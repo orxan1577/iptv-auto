@@ -1,0 +1,33 @@
+name: Update IPTV Playlist
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip install requests
+
+      - name: Run playlist updater
+        run: python3 auto_iptv.py
+
+      - name: Commit updated playlist
+        run: |
+          git config user.name "iptv-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add playlist.m3u channels.json
+          git commit -m "Auto update playlist" || echo "No changes"
+          git push
