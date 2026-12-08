@@ -20,55 +20,55 @@ DEFAULT_UA = (
 
 ORDERED_PRIORITY_LIST = [
     # 1. Azərbaycan kanalları (dəqiq sıra)
-    ("Space TV", "Azərbaycan", ["space tv", "space"]),
-    ("Dünya TV", "Azərbaycan", ["dünya tv", "dunya tv", "dünya", "dunya"]),
+    ("Space TV", "Azərbaycan", ["space tv"]),
+    ("Dünya TV", "Azərbaycan", ["dünya tv", "dunya tv"]),
     ("İctimai TV", "Azərbaycan", ["i̇ctimai tv", "ictimai tv", "i ctimai tv", "itv"]),
-    ("Azad Azərbaycan", "Azərbaycan", ["azad azərbaycan", "azad azerbaycan", "atv azərbaycan", "atv azerbaycan", "atv", "atv az"]),
+    ("Azad Azərbaycan", "Azərbaycan", ["azad azərbaycan", "azad azerbaycan", "atv azərbaycan", "atv azerbaycan", "atv az"]),
     ("AzTV", "Azərbaycan", ["aztv", "az tv", "azərbaycan tv", "azerbaycan tv"]),
     ("Xəzər", "Azərbaycan", ["xəzər", "xezer", "xəzər tv", "xezer tv", "khazar"]),
     ("ARB", "Azərbaycan", ["arb", "arb tv"]),
     ("Kanal S", "Azərbaycan", ["kanal s", "kanals"]),
     ("Kəpəz", "Azərbaycan", ["kəpəz", "kepez", "kəpəz tv", "kepez tv"]),
     ("Qafqaz", "Azərbaycan", ["qafqaz", "qafqaz tv"]),
-    ("Şirvan TV", "Azərbaycan", ["şirvan tv", "sirvan tv", "şirvan", "sirvan"]),
+    ("Şirvan TV", "Azərbaycan", ["şirvan tv", "sirvan tv"]),
     ("ELTV", "Azərbaycan", ["eltv", "el tv"]),
-    ("Naxçıvan TV", "Azərbaycan", ["naxçıvan tv", "naxcivan tv", "naxçıvan", "naxcivan"]),
+    ("Naxçıvan TV", "Azərbaycan", ["naxçıvan tv", "naxcivan tv"]),
     ("1TV", "Azərbaycan", ["1tv", "1 tv", "bir tv"]),
     ("FTV", "Azərbaycan", ["ftv", "f tv"]),
-    ("Araz TV", "Azərbaycan", ["araz tv", "araz"]),
-    ("Real TV", "Azərbaycan", ["real tv", "real"]),
+    ("Araz TV", "Azərbaycan", ["araz tv"]),
+    ("Real TV", "Azərbaycan", ["real tv"]),
     ("Baku TV", "Azərbaycan", ["baku tv", "bakutv"]),
     ("ARB 24", "Azərbaycan", ["arb 24", "arb24"]),
-    ("MTV", "Azərbaycan", ["mtv", "mtv azərbaycan", "mtv azerbaycan"]),
+    ("MTV", "Azərbaycan", ["mtv azərbaycan", "mtv azerbaycan", "mtv"]),
     ("Balacan TV", "Azərbaycan", ["balacan tv", "balacan"]),
     ("Mədəniyyət", "Azərbaycan", ["mədəniyyət", "medeniyyet", "mədəniyyət tv", "medeniyyet tv"]),
-    ("İdman Azərbaycan", "Azərbaycan", ["i̇dman azərbaycan", "idman azerbaycan", "i̇dman tv", "idman tv", "idman"]),
-    ("CBC SPOR", "Azərbaycan", ["cbc spor", "cbc sport", "cbcsport", "cbc"]),
-    ("ARB Günəş", "Azərbaycan", ["arb günəş", "arb gunes", "arb gunesh", "günəş", "gunes"]),
+    ("İdman Azərbaycan", "Azərbaycan", ["i̇dman azərbaycan", "idman azerbaycan", "i̇dman tv", "idman tv"]),
+    ("CBC SPOR", "Azərbaycan", ["cbc spor", "cbc sport", "cbcsport"]),
+    ("ARB Günəş", "Azərbaycan", ["arb günəş", "arb gunes", "arb gunesh"]),
 
     # 2. Türkiyə kanalları (dəqiq sıra)
     ("Kanal 7", "Türkiyə", ["kanal7", "kanal 7"]),
     ("Kanal 7 Avrupa", "Türkiyə", ["kanal7 avrupa", "kanal 7 avrupa", "kanal 7 euro"]),
-    ("ATV", "Türkiyə", ["atv", "atv türkiye", "atv turkiye"]),
+    ("ATV", "Türkiyə", ["atv türkiye", "atv turkiye", "atv"]),
     ("ATV Avrupa", "Türkiyə", ["atv avrupa", "atv euro"]),
     ("Show Türk", "Türkiyə", ["show türk", "show turk", "showturk"]),
     ("Show Max", "Türkiyə", ["show max", "showmax"]),
-    ("Show TV", "Türkiyə", ["show tv", "show"]),
+    ("Show TV", "Türkiyə", ["show tv"]),
     ("Kanal D", "Türkiyə", ["kanal d", "kanald"]),
     ("EURO D", "Türkiyə", ["euro d", "eurod"]),
-    ("Star", "Türkiyə", ["star", "star tv"]),
+    ("Star", "Türkiyə", ["star tv"]),
     ("EUROSTAR", "Türkiyə", ["eurostar", "euro star"]),
     ("TV8", "Türkiyə", ["tv8", "tv 8"]),
     ("TV8.5", "Türkiyə", ["tv8. 5", "tv8.5", "tv 8.5", "tv8 5"]),
-    ("A2", "Türkiyə", ["a2", "a2 tv"]),
+    ("A2", "Türkiyə", ["a2 tv", "a2"]),
     ("TV2", "Türkiyə", ["tv2", "tv 2", "teve2"]),
-    ("Beyaz TV", "Türkiyə", ["beyaz tv", "beyaz"]),
+    ("Beyaz TV", "Türkiyə", ["beyaz tv"]),
     ("TRT 1", "Türkiyə", ["trt 1", "trt1"]),
     ("Sine5", "Türkiyə", ["sine5", "sine 5"]),
 ]
 
 KNOWN_EXTRA_TR_KEYWORDS = [
-    "trt ", "trt", "a haber", "ahaber", "a spor", "aspor", "habertürk", "haberturk",
+    "trt ", "a haber", "ahaber", "a spor", "aspor", "habertürk", "haberturk",
     "cnn türk", "cnn turk", "ntv", "halk tv", "szc", "sözcü", "sozcu", "tele1",
     "krt", "flash", "beyaz", "360", "tlc", "dmax", "nat geo", "national geographic",
     "disney", "minika", "cartoon network", "trt çocuk", "trt cocuk", "tjk", "fb tv",
@@ -87,10 +87,16 @@ RU_KEYWORDS = [
     "карусель", "мульт", "домашний", "спас", "ru ", " ру",
 ]
 
+ADULT_KEYWORDS = [
+    "xxx", "adult", "erotic", "erotik", "porn", "18+", "hustler", "private",
+    "brazzers", "penthouse", "playboy", "redlight", "dorcel", "vivid", "sex",
+    "babes", "fetish", "hentai", "cam4", "chaturbate",
+]
+
 
 def normalize_text(s: str) -> str:
     s = (s or "").lower().replace("i̇", "i").replace("ı", "i")
-    s = re.sub(r"[^a-z0-9əğüşöç\s\.]", " ", s)
+    s = re.sub(r"[^a-z0-9əğüşöç\s\.\+]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -254,6 +260,14 @@ def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group
     return None
 
 
+def is_foreign_dunya(cand: str, slot_name: str) -> bool:
+    if normalize_text(slot_name) in ("dünya tv", "dunya tv"):
+        non_az_markers = ["news", "pakistan", "urdu", "arabic", "persian", "farsi", "hindi", "bangla", "iran"]
+        if any(m in cand for m in non_az_markers):
+            return True
+    return False
+
+
 def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> bool:
     candidates = [normalize_text(str(item.get("name", "")))]
     aliases = item.get("aliases")
@@ -264,7 +278,7 @@ def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> 
 
     norm_aliases = [normalize_text(x) for x in [slot_name] + slot_aliases if normalize_text(x)]
     for cand in candidates:
-        if not cand:
+        if not cand or is_foreign_dunya(cand, slot_name):
             continue
         for na in norm_aliases:
             if cand == na or re.search(rf"(?:^|\s){re.escape(na)}(?:$|\s)", cand):
@@ -278,6 +292,8 @@ def classify_secondary_bucket(item: dict) -> str:
     url_norm = normalize_text(str((item.get("links") or [""])[0] if isinstance(item.get("links"), list) else item.get("url", "")))
     combined = f"{name_norm} {grp_norm}"
 
+    if any(k in combined for k in ADULT_KEYWORDS) or re.search(r"(?:^|\s)xxx(?:$|\s)", combined):
+        return "adult"
     if any(k in combined for k in KINO_KEYWORDS):
         return "kino"
     if any(k in combined for k in KNOWN_EXTRA_TR_KEYWORDS) or "tr.m3u" in url_norm or "türkiyə" in grp_norm or "turkiye" in grp_norm or "turkey" in grp_norm:
@@ -306,55 +322,86 @@ def main() -> None:
     if ext_sources:
         all_raw.extend(fetch_external_m3u(ext_sources))
 
-    # Hər prioritet kanal üçün uyğun gələn namizədləri topla (əvvəl channels.json, sonra xarici M3U)
-    ordered_tasks: list[tuple[dict, str, str]] = []
+    ordered_tasks: list[tuple[dict, str, str, str]] = []
     used_indices: set[int] = set()
 
-    for slot_name, slot_group, slot_aliases in ORDERED_PRIORITY_LIST:
+    for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ORDERED_PRIORITY_LIST):
+        matched_candidates = []
         for idx, item in enumerate(all_raw):
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                ordered_tasks.append((item, slot_name, slot_group))
-                used_indices.add(idx)
+                matched_candidates.append((idx, item))
+        for idx, item in matched_candidates:
+            ordered_tasks.append((item, slot_name, slot_group, f"priority:{slot_idx}"))
+            used_indices.add(idx)
 
-    # Qalan kanalları: 1) Digər Türk kanalları, 2) Rus kanalları, 3) Kino kanalları, 4) Xarici kanallar
-    extra_tr_tasks = []
-    ru_tasks = []
-    kino_tasks = []
-    foreign_tasks = []
+    extra_tr_raw = []
+    ru_raw = []
+    kino_raw = []
+    foreign_raw = []
+    adult_raw = []
 
     for idx, item in enumerate(all_raw):
         if idx in used_indices:
             continue
         bucket = classify_secondary_bucket(item)
         if bucket == "extra_tr":
-            extra_tr_tasks.append((item, "", "Türkiyə"))
+            extra_tr_raw.append(item)
         elif bucket == "ru":
-            ru_tasks.append((item, "", "Rus"))
+            ru_raw.append(item)
         elif bucket == "kino":
-            kino_tasks.append((item, "", "Kino Kanalları"))
+            kino_raw.append(item)
+        elif bucket == "adult":
+            adult_raw.append(item)
         else:
-            foreign_tasks.append((item, "", "Xarici Kanallar"))
+            foreign_raw.append(item)
 
-    final_tasks = ordered_tasks + extra_tr_tasks + ru_tasks + kino_tasks + foreign_tasks
+    sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
+
+    final_tasks = list(ordered_tasks)
+    for item in sorted(extra_tr_raw, key=sort_by_name):
+        final_tasks.append((item, "", "Türkiyə", "extra_tr"))
+    for item in sorted(ru_raw, key=sort_by_name):
+        final_tasks.append((item, "", "Rus", "ru"))
+    for item in sorted(kino_raw, key=sort_by_name):
+        final_tasks.append((item, "", "Kino Kanalları", "kino"))
+    for item in sorted(foreign_raw, key=sort_by_name):
+        final_tasks.append((item, "", "Xarici Kanallar", "foreign"))
+    for item in sorted(adult_raw, key=sort_by_name):
+        final_tasks.append((item, "", "18+", "adult"))
+
     print(f"Umumi yoxlanacaq kanal sayi: {len(final_tasks)}")
 
-    working = []
+    checked_results = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        for res in ex.map(
-            lambda t: check_channel(t[0], hide_dead, forced_name=t[1], forced_group=t[2]),
+        for task_meta, res in zip(
             final_tasks,
+            ex.map(
+                lambda t: check_channel(t[0], hide_dead, forced_name=t[1], forced_group=t[2]),
+                final_tasks,
+            ),
         ):
-            if res:
-                working.append(res)
+            checked_results.append((task_meta[3], res))
 
     unique_working = []
+    seen_priority_slots = set()
     seen_urls = set()
-    for item in working:
-        if item["url"] not in seen_urls:
-            seen_urls.add(item["url"])
-            unique_working.append(item)
+
+    for bucket_tag, res in checked_results:
+        if not res:
+            continue
+        if bucket_tag.startswith("priority:"):
+            if bucket_tag in seen_priority_slots or res["url"] in seen_urls:
+                continue
+            seen_priority_slots.add(bucket_tag)
+            seen_urls.add(res["url"])
+            unique_working.append(res)
+        else:
+            if res["url"] in seen_urls:
+                continue
+            seen_urls.add(res["url"])
+            unique_working.append(res)
 
     lines = [f'#EXTM3U xtv-name="{playlist_title}"']
     for item in unique_working:
