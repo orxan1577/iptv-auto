@@ -20,50 +20,50 @@ DEFAULT_UA = (
 
 ORDERED_PRIORITY_LIST = [
     # 1. Azərbaycan kanalları (dəqiq sıra)
-    ("Space TV", "Azərbaycan", ["space tv"]),
-    ("Dünya TV", "Azərbaycan", ["dünya tv", "dunya tv"]),
-    ("İctimai TV", "Azərbaycan", ["i̇ctimai tv", "ictimai tv", "i ctimai tv", "itv"]),
-    ("Azad Azərbaycan", "Azərbaycan", ["azad azərbaycan", "azad azerbaycan", "atv azərbaycan", "atv azerbaycan", "atv az"]),
-    ("AzTV", "Azərbaycan", ["aztv", "az tv", "azərbaycan tv", "azerbaycan tv"]),
-    ("Xəzər", "Azərbaycan", ["xəzər", "xezer", "xəzər tv", "xezer tv", "khazar"]),
-    ("ARB", "Azərbaycan", ["arb", "arb tv"]),
-    ("Kanal S", "Azərbaycan", ["kanal s", "kanals"]),
-    ("Kəpəz", "Azərbaycan", ["kəpəz", "kepez", "kəpəz tv", "kepez tv"]),
-    ("Qafqaz", "Azərbaycan", ["qafqaz", "qafqaz tv"]),
-    ("Şirvan TV", "Azərbaycan", ["şirvan tv", "sirvan tv"]),
-    ("ELTV", "Azərbaycan", ["eltv", "el tv"]),
-    ("Naxçıvan TV", "Azərbaycan", ["naxçıvan tv", "naxcivan tv"]),
-    ("1TV", "Azərbaycan", ["1tv", "1 tv", "bir tv"]),
-    ("FTV", "Azərbaycan", ["ftv", "f tv"]),
-    ("Araz TV", "Azərbaycan", ["araz tv"]),
-    ("Real TV", "Azərbaycan", ["real tv"]),
-    ("Baku TV", "Azərbaycan", ["baku tv", "bakutv"]),
-    ("ARB 24", "Azərbaycan", ["arb 24", "arb24"]),
-    ("MTV", "Azərbaycan", ["mtv azərbaycan", "mtv azerbaycan", "mtv"]),
+    ("Space TV", "Azərbaycan", ["space tv hd", "space tv"]),
+    ("Dünya TV", "Azərbaycan", ["dunya tv", "dünya tv", "dunya tv hd", "dünya tv hd"]),
+    ("İctimai TV", "Azərbaycan", ["ictimai tv hd", "ictimai tv", "i̇ctimai tv", "i ctimai tv", "itv"]),
+    ("Azad Azərbaycan", "Azərbaycan", ["atv azerbaijan hd", "atv azerbaijan", "azad azərbaycan", "azad azerbaycan", "atv azərbaycan", "atv azerbaycan", "atv az"]),
+    ("AzTV", "Azərbaycan", ["aztv hd", "aztv", "az tv", "azərbaycan tv", "azerbaycan tv"]),
+    ("Xəzər", "Azərbaycan", ["xazar tv hd", "xazar tv", "xəzər", "xezer", "xəzər tv", "xezer tv", "khazar"]),
+    ("ARB", "Azərbaycan", ["arb hd", "arb tv", "arb"]),
+    ("Kanal S", "Azərbaycan", ["kanal s hd", "kanal s", "kanals"]),
+    ("Kəpəz", "Azərbaycan", ["kəpəz tv", "kepez tv", "kəpəz", "kepez"]),
+    ("Qafqaz", "Azərbaycan", ["qafqaz tv", "qafqaz"]),
+    ("Şirvan TV", "Azərbaycan", ["şirvan tv", "sirvan tv", "şirvan", "sirvan"]),
+    ("ELTV", "Azərbaycan", ["eltv hd", "eltv", "el tv"]),
+    ("Naxçıvan TV", "Azərbaycan", ["naxçıvan tv", "naxcivan tv", "naxçıvan", "naxcivan"]),
+    ("1TV", "Azərbaycan", ["1tv hd", "1tv", "1 tv", "bir tv"]),
+    ("FTV", "Azərbaycan", ["ftv hd", "ftv", "f tv"]),
+    ("Araz TV", "Azərbaycan", ["araz tv hd", "araz tv"]),
+    ("Real TV", "Azərbaycan", ["real tv hd", "real tv"]),
+    ("Baku TV", "Azərbaycan", ["baku tv hd", "baku tv", "bakutv"]),
+    ("ARB 24", "Azərbaycan", ["arb24 hd", "arb 24 hd", "arb 24", "arb24"]),
+    ("MTV", "Azərbaycan", ["mtv azerbaijan", "mtv azərbaycan", "mtv azerbaycan", "mtv"]),
     ("Balacan TV", "Azərbaycan", ["balacan tv", "balacan"]),
-    ("Mədəniyyət", "Azərbaycan", ["mədəniyyət", "medeniyyet", "mədəniyyət tv", "medeniyyet tv"]),
-    ("İdman Azərbaycan", "Azərbaycan", ["i̇dman azərbaycan", "idman azerbaycan", "i̇dman tv", "idman tv"]),
-    ("CBC SPOR", "Azərbaycan", ["cbc spor", "cbc sport", "cbcsport"]),
-    ("ARB Günəş", "Azərbaycan", ["arb günəş", "arb gunes", "arb gunesh"]),
+    ("Mədəniyyət", "Azərbaycan", ["medeniyyet tv hd", "mədəniyyət tv", "medeniyyet tv", "mədəniyyət", "medeniyyet"]),
+    ("İdman Azərbaycan", "Azərbaycan", ["idman tv hd", "idman tv", "i̇dman azərbaycan", "idman azerbaycan", "i̇dman tv"]),
+    ("CBC SPOR", "Azərbaycan", ["cbc sport tv hd", "cbc sport hd", "cbc sport", "cbc spor", "cbcsport"]),
+    ("ARB Günəş", "Azərbaycan", ["arb gunes hd", "arb günəş", "arb gunes", "arb gunesh"]),
 
     # 2. Türkiyə kanalları (dəqiq sıra)
-    ("Kanal 7", "Türkiyə", ["kanal7", "kanal 7"]),
+    ("Kanal 7", "Türkiyə", ["kanal7 hd", "kanal 7 hd", "kanal7", "kanal 7"]),
     ("Kanal 7 Avrupa", "Türkiyə", ["kanal7 avrupa", "kanal 7 avrupa", "kanal 7 euro"]),
-    ("ATV", "Türkiyə", ["atv türkiye", "atv turkiye", "atv"]),
+    ("ATV", "Türkiyə", ["atv hd", "atv türkiye", "atv turkiye", "atv"]),
     ("ATV Avrupa", "Türkiyə", ["atv avrupa", "atv euro"]),
-    ("Show Türk", "Türkiyə", ["show türk", "show turk", "showturk"]),
+    ("Show Türk", "Türkiyə", ["show türk hd", "show turk hd", "show türk", "show turk", "showturk"]),
     ("Show Max", "Türkiyə", ["show max", "showmax"]),
-    ("Show TV", "Türkiyə", ["show tv"]),
-    ("Kanal D", "Türkiyə", ["kanal d", "kanald"]),
+    ("Show TV", "Türkiyə", ["show tv hd", "show tv"]),
+    ("Kanal D", "Türkiyə", ["kanal d hd", "kanal d", "kanald"]),
     ("EURO D", "Türkiyə", ["euro d", "eurod"]),
-    ("Star", "Türkiyə", ["star tv"]),
+    ("Star", "Türkiyə", ["star tv hd", "star tv"]),
     ("EUROSTAR", "Türkiyə", ["eurostar", "euro star"]),
-    ("TV8", "Türkiyə", ["tv8", "tv 8"]),
-    ("TV8.5", "Türkiyə", ["tv8. 5", "tv8.5", "tv 8.5", "tv8 5"]),
-    ("A2", "Türkiyə", ["a2 tv", "a2"]),
-    ("TV2", "Türkiyə", ["tv2", "tv 2", "teve2"]),
-    ("Beyaz TV", "Türkiyə", ["beyaz tv"]),
-    ("TRT 1", "Türkiyə", ["trt 1", "trt1"]),
+    ("TV8", "Türkiyə", ["tv8 hd", "tv 8 hd", "tv8", "tv 8"]),
+    ("TV8.5", "Türkiyə", ["tv8.5 hd", "tv8. 5", "tv8.5", "tv 8.5", "tv8 5"]),
+    ("A2", "Türkiyə", ["a2 hd", "a2 tv", "a2"]),
+    ("TV2", "Türkiyə", ["tv2 hd", "tv2", "tv 2", "teve2"]),
+    ("Beyaz TV", "Türkiyə", ["beyaz tv hd", "beyaz tv"]),
+    ("TRT 1", "Türkiyə", ["trt 1 hd", "trt1 hd", "trt 1", "trt1"]),
     ("Sine5", "Türkiyə", ["sine5", "sine 5"]),
 ]
 
@@ -260,10 +260,17 @@ def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group
     return None
 
 
-def is_foreign_dunya(cand: str, slot_name: str) -> bool:
-    if normalize_text(slot_name) in ("dünya tv", "dunya tv"):
+def is_wrong_slot_match(cand: str, slot_name: str) -> bool:
+    s_norm = normalize_text(slot_name)
+    if s_norm in ("dünya tv", "dunya tv"):
         non_az_markers = ["news", "pakistan", "urdu", "arabic", "persian", "farsi", "hindi", "bangla", "iran"]
         if any(m in cand for m in non_az_markers):
+            return True
+    if s_norm == "arb":
+        if "arb 24" in cand or "arb24" in cand or "gunes" in cand or "günəş" in cand:
+            return True
+    if s_norm == "1tv":
+        if "nr1" in cand or "1+1" in cand:
             return True
     return False
 
@@ -278,7 +285,7 @@ def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> 
 
     norm_aliases = [normalize_text(x) for x in [slot_name] + slot_aliases if normalize_text(x)]
     for cand in candidates:
-        if not cand or is_foreign_dunya(cand, slot_name):
+        if not cand or is_wrong_slot_match(cand, slot_name):
             continue
         for na in norm_aliases:
             if cand == na or re.search(rf"(?:^|\s){re.escape(na)}(?:$|\s)", cand):
