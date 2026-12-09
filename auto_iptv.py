@@ -10,8 +10,11 @@ BASE_DIR = Path(__file__).resolve().parent
 JSON_PATH = BASE_DIR / "channels.json"
 MEMORY_PATH = BASE_DIR / "known_channels.json"
 
-MAX_WORKERS = 32
-FFMPEG_TIMEOUT = 7
+MAX_WORKERS = 48
+FFMPEG_TIMEOUT = 4
+HTTP_TIMEOUT = 3
+MAX_SECONDARY_CHECK = 1200  # Xarici 2-ci dərəcəli kanalları vaxt uzanmasın deyə limitləyir
+
 DEFAULT_TITLE = "ORXAN USTA 0508932436"
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -24,7 +27,6 @@ DEFAULT_PORTALS = [
 ]
 
 EXTRA_AZ_GROUP = "Əlavə Azərbaycan"
-NOT_SHOWING_GROUP = "Görsədmir"
 
 CUSTOM_ORDERED_CHANNELS = [
     # Azərbaycan (sənin sıranla, 1-ci Space TV)
@@ -394,7 +396,7 @@ def fetch_external_m3u(urls: list[str]) -> list[dict]:
         if not isinstance(m3u_url, str) or not m3u_url.startswith(("http://", "https://")):
             continue
         try:
-            r = requests.get(m3u_url, headers={"User-Agent": DEFAULT_UA}, timeout=10)
+            r = requests.get(m3u_url, headers={"User-Agent": DEFAULT_UA}, timeout=7)
             if r.status_code == 200 and r.text:
                 parsed = parse_m3u_text(r.text)
                 print(f"Xarici M3U ({m3u_url}): {len(parsed)} kanal")
@@ -416,48 +418,27 @@ def is_valid_url(u: str) -> bool:
     return bool(p.netloc)
 
 
-def has_playable_hls_segment(m3u8_url: str, headers: dict) -> bool:
+def quick_http_alive(url: str, referer: str = "") -> bool:
+    headers = {"User-Agent": DEFAULT_UA}
+    if referer and is_valid_url(referer):
+        headers["Referer"] = referer
     try:
-        resp = requests.get(m3u8_url, headers=headers, timeout=4, allow_redirects=True)
-        if resp.status_code not in (200, 206) or not resp.text:
-            return False
-        lines = [ln.strip() for ln in resp.text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-        if not lines:
-            return False
-        first_uri = urljoin(resp.url, lines[0])
-        seg_resp = requests.get(first_uri, headers=headers, stream=True, timeout=4, allow_redirects=True)
-        if seg_resp.status_code not in (200, 206):
-            seg_resp.close()
-            return False
-        chunk = next(seg_resp.iter_content(chunk_size=1024), b"")
-        if len(chunk) == 0:
-            seg_resp.close()
-            return False
-        if ".m3u8" in first_uri.lower():
-            sub_text = chunk.decode("utf-8", errors="ignore") + seg_resp.raw.read(4096).decode("utf-8", errors="ignore")
-            seg_resp.close()
-            sub_lines = [ln.strip() for ln in sub_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-            if not sub_lines:
-                return False
-            ts_uri = urljoin(first_uri, sub_lines[0])
-            ts_resp = requests.get(ts_uri, headers=headers, stream=True, timeout=4, allow_redirects=True)
-            ok = ts_resp.status_code in (200, 206) and len(next(ts_resp.iter_content(chunk_size=1024), b"")) > 0
-            ts_resp.close()
-            return ok
-        seg_resp.close()
-        return True
+        r = requests.get(url, headers=headers, stream=True, timeout=HTTP_TIMEOUT, allow_redirects=True)
+        ok = r.status_code in (200, 206)
+        if ok and ".m3u8" in url.lower():
+            chunk = next(r.iter_content(chunk_size=512), b"")
+            ok = len(chunk) > 0
+        r.close()
+        return ok
     except Exception:
         return False
 
 
-def is_stream_showing(url: str, referer: str = "") -> bool:
-    headers = {"User-Agent": DEFAULT_UA}
-    if referer and is_valid_url(referer):
-        headers["Referer"] = referer
-
-    if url.startswith(("http://", "https://")) and ".m3u8" in url.lower():
-        if not has_playable_hls_segment(url, headers):
-            return False
+def is_stream_showing(url: str, referer: str = "", strict_ffmpeg: bool = False) -> bool:
+    if not quick_http_alive(url, referer):
+        return False
+    if not strict_ffmpeg:
+        return True
 
     cmd = [
         "ffmpeg",
@@ -495,9 +476,8 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
         visited_pages.add(p_url)
         portal_found_count = 0
         try:
-            r = requests.get(p_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=10)
+            r = requests.get(p_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=7)
             if r.status_code != 200 or not r.text:
-                print(f"Portal ({p_url}): cavab kodu {r.status_code}")
                 continue
 
             html = r.text
@@ -531,13 +511,17 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
                     })
 
             base_host = urlparse(p_url).netloc
+            sub_count = 0
             for href in HREF_RE.findall(html):
+                if sub_count >= 25:
+                    break
                 sub_url = urljoin(p_url, href)
                 if urlparse(sub_url).netloc == base_host and sub_url not in visited_pages:
                     if any(k in sub_url.lower() for k in ("tv", "live", "watch", "kanal", "az")):
                         visited_pages.add(sub_url)
+                        sub_count += 1
                         try:
-                            sr = requests.get(sub_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=6)
+                            sr = requests.get(sub_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=4)
                             if sr.status_code == 200 and sr.text:
                                 sub_html = sr.text
                                 sub_text = normalize_text(re.sub(r"<[^>]+>", " ", sub_html))
@@ -576,18 +560,19 @@ def find_new_working_link(
     referer: str,
     tried_urls: set[str],
     candidate_pool: list[str],
+    strict_ffmpeg: bool,
 ) -> str | None:
     norm_name = normalize_text(name)
     if not norm_name:
         return None
-    for cand in candidate_pool:
+    for cand in candidate_pool[:8]:
         if not isinstance(cand, str):
             continue
         u = cand.strip()
         if not is_valid_url(u) or u in tried_urls:
             continue
         tried_urls.add(u)
-        if is_stream_showing(u, referer or u):
+        if is_stream_showing(u, referer or u, strict_ffmpeg=strict_ffmpeg):
             return u
     return None
 
@@ -598,6 +583,7 @@ def check_channel(
     forced_group: str = "",
     forced_logo: str = "",
     new_candidates: list[str] | None = None,
+    strict_ffmpeg: bool = False,
 ) -> dict | None:
     name = format_name(str(ch.get("name", "Kanal")), forced_name=forced_name)
     original_group = forced_group or (str(ch.get("group") or "Xarici Kanallar").replace('"', "").strip() or "Xarici Kanallar")
@@ -621,9 +607,8 @@ def check_channel(
     if not valid_links and not new_candidates:
         return None
 
-    # 1. Öz mövcud / yaddaşdakı linklərini yoxla
-    for u in valid_links:
-        if is_stream_showing(u, referer):
+    for u in valid_links[:4]:
+        if is_stream_showing(u, referer, strict_ffmpeg=strict_ffmpeg):
             return {
                 "name": name,
                 "group": original_group,
@@ -634,8 +619,7 @@ def check_channel(
                 "is_showing": True,
             }
 
-    # 2. İşləməyibsə, yeni tapılan namizəd linklərdən işlək olanı axtar
-    found_new = find_new_working_link(name, referer, seen, new_candidates or [])
+    found_new = find_new_working_link(name, referer, seen, new_candidates or [], strict_ffmpeg=strict_ffmpeg)
     if found_new:
         return {
             "name": name,
@@ -647,16 +631,8 @@ def check_channel(
             "is_showing": True,
         }
 
-    # 3. Heç bir işlək link tapılmasa, "Görsədmir" papkasına at
-    return {
-        "name": name,
-        "group": NOT_SHOWING_GROUP,
-        "logo": logo,
-        "referer": referer if is_valid_url(referer) else "",
-        "url": valid_links[0] if valid_links else "",
-        "found_new_url": "",
-        "is_showing": False,
-    }
+    # İşləməyən kanalı silmək üçün None qaytarırıq
+    return None
 
 
 def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> bool:
@@ -731,7 +707,6 @@ def main() -> None:
     if ext_sources:
         all_ext_raw.extend(fetch_external_m3u(ext_sources))
 
-    # Xarici siyahılardan kanal adına görə əlavə namizəd linklər topla
     ext_candidates_by_name: dict[str, list[str]] = {}
     for ext_item in all_ext_raw:
         k = normalize_text(str(ext_item.get("name", "")))
@@ -746,8 +721,9 @@ def main() -> None:
     az_base_names = [c["name"] for c in CUSTOM_ORDERED_CHANNELS if c.get("group") == "Azərbaycan"]
     portal_matched, portal_unmatched = scrape_portal_streams(portals, az_base_names)
 
-    current_tasks: list[tuple[dict, str, str, str, str]] = [
-        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i:05d}")
+    # 1. Əsas prioritet kanallar (Azərbaycan, Türkiyə, İdman, 18+) — FFmpeg ilə dəqiq yoxlanır
+    priority_tasks: list[tuple[dict, str, str, str, str, bool]] = [
+        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i:05d}", True)
         for i, item in enumerate(CUSTOM_ORDERED_CHANNELS)
     ]
 
@@ -757,7 +733,7 @@ def main() -> None:
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                current_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx:05d}"))
+                priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx:05d}", True))
                 used_indices.add(idx)
 
     sport_raw = []
@@ -789,79 +765,42 @@ def main() -> None:
 
     sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
 
-    for seq, item in enumerate(sorted(sport_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "İdman", "", f"sport:{seq:05d}"))
-    for seq, item in enumerate(sorted(extra_tr_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "Türkiyə", "", f"extra_tr:{seq:05d}"))
-    for seq, item in enumerate(sorted(ru_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "Rus", "", f"ru:{seq:05d}"))
-    for seq, item in enumerate(sorted(kino_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "Kino Kanalları", "", f"kino:{seq:05d}"))
+    secondary_tasks: list[tuple[dict, str, str, str, str, bool]] = []
     for seq, item in enumerate(sorted(extra_az_raw, key=sort_by_name)):
-        current_tasks.append((item, "", EXTRA_AZ_GROUP, "", f"extra_az:{seq:05d}"))
+        secondary_tasks.append((item, "", EXTRA_AZ_GROUP, "", f"extra_az:{seq:05d}", True))
+    for seq, item in enumerate(sorted(extra_tr_raw, key=sort_by_name)):
+        secondary_tasks.append((item, "", "Türkiyə", "", f"extra_tr:{seq:05d}", True))
+    for seq, item in enumerate(sorted(sport_raw, key=sort_by_name)):
+        secondary_tasks.append((item, "", "İdman", "", f"sport:{seq:05d}", False))
+    for seq, item in enumerate(sorted(ru_raw, key=sort_by_name)):
+        secondary_tasks.append((item, "", "Rus", "", f"ru:{seq:05d}", False))
+    for seq, item in enumerate(sorted(kino_raw, key=sort_by_name)):
+        secondary_tasks.append((item, "", "Kino Kanalları", "", f"kino:{seq:05d}", False))
     for seq, item in enumerate(sorted(foreign_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "Xarici Kanallar", "", f"foreign:{seq:05d}"))
+        secondary_tasks.append((item, "", "Xarici Kanallar", "", f"foreign:{seq:05d}", False))
     for seq, item in enumerate(sorted(adult_raw, key=sort_by_name)):
-        current_tasks.append((item, "", "18+", "", f"adult:{seq:05d}"))
+        secondary_tasks.append((item, "", "18+", "", f"adult:{seq:05d}", False))
 
-    memory = load_memory()
-    for ch_item, f_name, f_group, f_logo, o_key in current_tasks:
-        norm_ch = normalize_text(f_name or str(ch_item.get("name", "")))
-        links = ch_item.get("links") if isinstance(ch_item.get("links"), list) else (
-            [ch_item.get("url")] if ch_item.get("url") else []
-        )
-        valid_links = [u.strip() for u in links if isinstance(u, str) and is_valid_url(u)]
-        if valid_links:
-            mem_key = f"{o_key}|{norm_ch}"
-            prev_data = memory.get(mem_key) or {}
-            prev_links = prev_data.get("links") or []
-            preserved_group = prev_data.get("original_group") or f_group or str(ch_item.get("group") or "Xarici Kanallar")
-            preserved_order = prev_data.get("order_key") or o_key
-            merged_links = list(dict.fromkeys(valid_links + [u for u in prev_links if is_valid_url(u)]))
-            memory[mem_key] = {
-                "name": format_name(str(ch_item.get("name", "Kanal")), forced_name=f_name),
-                "original_group": preserved_group,
-                "logo": f_logo or str(ch_item.get("logo") or ""),
-                "referer": str(ch_item.get("referer") or ch_item.get("page_url") or ""),
-                "links": merged_links,
-                "order_key": preserved_order,
-            }
+    current_tasks = priority_tasks + secondary_tasks[:MAX_SECONDARY_CHECK]
 
-    # Yoxlanacaq siyahı + yeni işlək link namizədləri
-    combined_tasks: list[tuple[dict, str, str, str, str, list[str], str]] = []
+    combined_tasks: list[tuple[dict, str, str, str, str, list[str], str, bool]] = []
     seen_task_keys = set()
 
-    for ch_item, f_name, f_group, f_logo, o_key in current_tasks:
+    for ch_item, f_name, f_group, f_logo, o_key, strict_ff in current_tasks:
         norm_ch = normalize_text(f_name or str(ch_item.get("name", "")))
         mem_key = f"{o_key}|{norm_ch}"
+        if mem_key in seen_task_keys:
+            continue
         seen_task_keys.add(mem_key)
         cands = list(portal_matched.get(norm_ch, [])) + list(ext_candidates_by_name.get(norm_ch, []))
-        combined_tasks.append((ch_item, f_name, f_group, f_logo, o_key, cands, mem_key))
+        combined_tasks.append((ch_item, f_name, f_group, f_logo, o_key, cands, mem_key, strict_ff))
 
-    for mem_key, m_data in memory.items():
-        if mem_key not in seen_task_keys:
-            norm_ch = normalize_text(str(m_data.get("name", "")))
-            cands = list(portal_matched.get(norm_ch, [])) + list(ext_candidates_by_name.get(norm_ch, []))
-            combined_tasks.append((
-                {
-                    "name": m_data.get("name", "Kanal"),
-                    "group": m_data.get("original_group", "Xarici Kanallar"),
-                    "logo": m_data.get("logo", ""),
-                    "referer": m_data.get("referer", ""),
-                    "links": m_data.get("links", []),
-                },
-                m_data.get("name", "Kanal"),
-                m_data.get("original_group", "Xarici Kanallar"),
-                m_data.get("logo", ""),
-                m_data.get("order_key", "foreign:99999"),
-                cands,
-                mem_key,
-            ))
-
-    print(f"Umumi yoxlanacaq kanal sayi: {len(combined_tasks)} (Yaddasda: {len(memory)})")
+    print(f"Umumi yoxlanacaq kanal sayi: {len(combined_tasks)}")
 
     checked_results = []
     recovered_count = 0
+    working_memory: dict[str, dict] = {}
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         for task_meta, res in zip(
             combined_tasks,
@@ -872,22 +811,27 @@ def main() -> None:
                     forced_group=t[2],
                     forced_logo=t[3],
                     new_candidates=t[5],
+                    strict_ffmpeg=t[7],
                 ),
                 combined_tasks,
             ),
         ):
-            if res:
+            if res and res.get("is_showing") and res.get("url"):
                 mem_key = task_meta[6]
-                if res.get("found_new_url") and mem_key in memory:
-                    new_u = res["found_new_url"]
-                    old_links = memory[mem_key].get("links") or []
-                    memory[mem_key]["links"] = list(dict.fromkeys([new_u] + old_links))
+                if res.get("found_new_url"):
                     recovered_count += 1
-                res["_order_key"] = task_meta[4] if res.get("is_showing") else f"not_showing:{task_meta[4]}"
+                res["_order_key"] = task_meta[4]
                 checked_results.append(res)
+                working_memory[mem_key] = {
+                    "name": res["name"],
+                    "original_group": res["group"],
+                    "logo": res["logo"],
+                    "referer": res["referer"],
+                    "links": [res["url"]],
+                    "order_key": task_meta[4],
+                }
 
-    save_memory(memory)
-
+    save_memory(working_memory)
     checked_results.sort(key=lambda x: x["_order_key"])
 
     unique_working = []
@@ -908,13 +852,8 @@ def main() -> None:
             seen_urls.add(res["url"])
             unique_working.append(res)
 
-    showing_count = sum(1 for x in unique_working if x.get("is_showing"))
-    not_showing_count = sum(1 for x in unique_working if not x.get("is_showing"))
-
     lines = [f'#EXTM3U xtv-name="{playlist_title}"']
     for item in unique_working:
-        if not item["url"]:
-            continue
         extinf = f'#EXTINF:-1 group-title="{item["group"]}"'
         if item["logo"]:
             extinf += f' tvg-logo="{item["logo"]}"'
@@ -925,7 +864,7 @@ def main() -> None:
         lines.append(item["url"])
 
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Gorseden: {showing_count} | Yeni linkle qayidan: {recovered_count} | Gorsetmir: {not_showing_count} | Fayl: {out_path}")
+    print(f"Gorseden: {len(unique_working)} | Yeni linkle qayidan: {recovered_count} | Fayl: {out_path}")
 
 
 if __name__ == "__main__":
