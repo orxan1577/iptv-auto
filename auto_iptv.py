@@ -22,7 +22,7 @@ CUSTOM_ORDERED_CHANNELS = [
     # Azərbaycan (sənin sıranla)
     {
         "name": OWNER_LABEL,
-        "group": "Azərbaycan",
+        "group": "Azərbaycan kanalar öz yerində qasın sralama itməsin işləməyən linklər yenisilə əvəz et hər yeri axdar yeni işlək m3u8 linklərin tap yenisilə əvəzet",
         "logo": "",
         "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
     },
