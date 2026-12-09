@@ -1,4 +1,6 @@
 #EXTM3U xtv-name="ORXAN USTA 0508932436"
+#EXTINF:-1 group-title="18+",Hustler TV
+http://5.57.74.130:8000/play/a0df/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Space TV
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Dünya TV
@@ -9,7 +11,7 @@ https://live.itv.az/itv.m3u8
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Az TV
 http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA
-#EXTINF:-1 group-title="Azərbaycan",Az TV (Alternativ 1)
+#EXTINF:-1 group-title="Alternativ Azərbaycan",Az TV (Alternativ 1)
 https://operativmm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Xəzər TV
 http://flussonic.izone.az:80/xezertv/mono.m3u8
@@ -21,7 +23,7 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan",ARB 24
 http://flussonic.izone.az:80/arb24/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan",ARB 24 (Alternativ 1)
+#EXTINF:-1 group-title="Alternativ Azərbaycan",ARB 24 (Alternativ 1)
 https://az.tvstream.az/hls/stream5/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Baku TV
 https://rtmp.baku.tv/hls/bakutv.m3u8
@@ -35,7 +37,7 @@ https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
-#EXTINF:-1 group-title="Azərbaycan",Ayaz TV (Alternativ 1)
+#EXTINF:-1 group-title="Alternativ Azərbaycan",Ayaz TV (Alternativ 1)
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
