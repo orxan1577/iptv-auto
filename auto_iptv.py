@@ -1,859 +1,326 @@
 import json
+import os
 import re
-import subprocess
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-from urllib.parse import urlparse, urljoin
-import requests
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
-ESAS_QOVLUK = Path(__file__).resolve().parent
-KANALLAR_JSON_YOLU = ESAS_QOVLUK / "channels.json"
-YADDAS_JSON_YOLU = ESAS_QOVLUK / "known_channels.json"
+# Fayl və mənbə ayarları
+CHANNELS_FILE = "channels.json"
+OUTPUT_M3U = "playlist.m3u"
+PLAYLIST_HEADER = '#EXTM3U url-tvg="" x-tvg-url=""'
 
-MAX_ISCI = 48
-FFMPEG_GOZLEME = 4
-HTTP_GOZLEME = 3
-MAX_IKINCI_DERECELI_YOXLAMA = 1200
+SOURCE_URLS = [
+    "https://tvstream.az/",
+    "https://canlitv.com/",
+    "https://operativmm.az/az/canli-tv",
+    "https://tv.canlitvvolo.com/",
+    "https://icma.az/",
+]
 
-STANDART_BASLIQ = "ORXAN USTA 0508932436"
-STANDART_BRAUZER = (
+# Əsas prioritet Azərbaycan kanalları (qorunur)
+PRIORITY_AZ_CHANNELS = [
+    "AzTV", "İctimai TV", "Azad Azərbaycan", "ATV", "Xəzər TV", "ARB",
+    "Real TV", "Baku TV", "CBC Sport", "İdman Azərbaycan", "Dünya TV",
+    "Kanal S", "ARB 24", "Mədəniyyət TV", "Space TV", "Şərq TV",
+    "Aztv HD", "İctimai HD", "Xəzər HD", "ARB Günəş", "CBC",
+    "Lider TV", "Region TV", "Kanal 13", "AOL TV", "Qafqaz TV",
+    "Sumqayıt TV", "Gəncə TV", "Lənkəran TV"
+]
+
+# Türk kanallarını tanımaq üçün açar sözlər / adlar
+TURKISH_KEYWORDS = [
+    "trt", "atv", "show tv", "kanal d", "star tv", "tv8", "tv 8",
+    "kanal 7", "ntv", "haberturk", "habertürk", "halk tv", "szc",
+    "sozcu", "sözcü", "beyaz tv", "a haber", "a spor", "360 tv",
+    "tele1", "krt", "ulke tv", "ülke tv", "benguturk", "bengütürk",
+    "tgrt", "cine5", "power tv", "kral tv", "number one", "dream turk",
+    "dream türk", "fx", "tlc", "dmax", "nat geo", "national geographic"
+]
+
+USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
-STANDART_PORTALLAR = [
-    "https://kontakttv.az/az",
-    "https://kinon.az/",
-]
 
-ELAVE_AZ_QRUPU = "Əlavə Azərbaycan"
-
-XUSUSI_SIRALANMIS_KANALLAR = [
-    {
-        "name": "Space TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
-    },
-    {
-        "name": "Dünya TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
-    },
-    {
-        "name": "İctimai TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://live.itv.az/itv.m3u8",
-    },
-    {
-        "name": "ATV Azərbaycan",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
-    },
-    {
-        "name": "Az TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA",
-    },
-    {
-        "name": "Xəzər TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/xezertv/mono.m3u8",
-    },
-    {
-        "name": "ARB TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/arb/mono.m3u8",
-    },
-    {
-        "name": "Kanal S",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
-    },
-    {
-        "name": "Kanal 17",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
-    },
-    {
-        "name": "ARB 24",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/arb24/mono.m3u8",
-    },
-    {
-        "name": "Baku TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
-    },
-    {
-        "name": "Real TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/realtv/mono.m3u8",
-    },
-    {
-        "name": "APA TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://stream.apa.tv/apastream/index.m3u8",
-    },
-    {
-        "name": "Şirvan TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8",
-    },
-    {
-        "name": "FTV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://stream.ftv.az/live/ftv.m3u8",
-    },
-    {
-        "name": "Ayaz TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8",
-    },
-    {
-        "name": "Azstar TV HD",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
-    },
-    {
-        "name": "EL TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://85.132.53.162:1935/live/eltv/playlist.m3u8",
-    },
-    {
-        "name": "KNTV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
-    },
-    {
-        "name": "Show Plus",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
-    },
-    {
-        "name": "Kanal 65 Music",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8",
-    },
-    {
-        "name": "Könül TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
-    },
-    {
-        "name": "Son Ümid TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8",
-    },
-    {
-        "name": "Max TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8",
-    },
-    {
-        "name": "Mahnı TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://mahnitvonline.xyz/mahnitv/index.m3u8",
-    },
-    {
-        "name": "Music Azerbaijan",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8",
-    },
-    {
-        "name": "Now Music AZ",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8",
-    },
-    {
-        "name": "Mədəniyyət TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://185.32.44.154/medeniyyet/index.m3u8",
-    },
-    {
-        "name": "Sirius TV HD",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8",
-    },
-    {
-        "name": "Kanal 7",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/wlfyj5l.png",
-        "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
-    },
-    {
-        "name": "ATV",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8",
-    },
-    {
-        "name": "Show Türk",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/fdZpGDj.png",
-        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
-    },
-    {
-        "name": "Show TV",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/1l7SCCu.png",
-        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
-    },
-    {
-        "name": "Kanal D",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web",
-    },
-    {
-        "name": "EURO D",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/x9kHsXo.png",
-        "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
-    },
-    {
-        "name": "Star",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9",
-    },
-    {
-        "name": "TV8",
-        "group": "Türkiyə",
-        "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
-        "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-    },
-    {
-        "name": "A2",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/NqHla2V.png",
-        "url": "http://58.147.140.106:8000/play/a0jj/index.m3u8",
-    },
-    {
-        "name": "TV2",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/tNKPSkO.png",
-        "url": "https://freem3u.xyz/api/live/play.m3u8?vid=255",
-    },
-    {
-        "name": "Beyaz TV",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
-    },
-    {
-        "name": "CBC Sport",
-        "group": "İdman",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
-    },
-    {
-        "name": "İdman Azərbaycan",
-        "group": "İdman",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
-    },
-    {
-        "name": "Hustler TV",
-        "group": "18+",
-        "logo": "",
-        "links": [
-            "http://5.57.74.130:8000/play/a0df/index.m3u8",
-            "http://193.33.240.8:8080/hustler_hd/index.m3u8",
-            "http://45.87.172.19:85/Hustler/index.m3u8",
-        ],
-    },
-]
-
-PRIORITET_18_SIYAHISI = [
-    ("Redlight HD", "18+", ["redlight hd", "redlight"]),
-    ("Private TV", "18+", ["private tv", "private hd", "private"]),
-    ("Dorcel TV", "18+", ["dorcel tv", "dorcel hd", "dorcel"]),
-    ("Playboy TV", "18+", ["playboy tv", "playboy"]),
-    ("Hustler TV", "18+", ["blue hustler", "hustler hd", "hustler tv", "hustler"]),
-    ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
-]
-
-IDMAN_ACAR_SOZLERI = [
-    "sport", "sports", "spor", "idman", "cbc sport", "cbc spor",
-    "a spor", "aspor", "fb tv", "gs tv", "beşiktaş", "besiktas",
-    "sports tv", "tjk", "setanta", "bein sports", "матч", "match",
-]
-
-ELAVE_TURK_ACAR_SOZLERI = [
-    "trt ", "a haber", "ahaber", "habertürk", "haberturk",
-    "cnn türk", "cnn turk", "ntv", "halk tv", "szc", "sözcü", "sozcu", "tele1",
-    "krt", "flash", "beyaz", "360", "tlc", "dmax", "nat geo", "national geographic",
-    "disney", "minika", "cartoon network", "trt çocuk", "trt cocuk",
-    "kral pop", "kral tv", "power",
-]
-
-KINO_ACAR_SOZLERI = [
-    "kino", "cinema", "film", "movie", "movies", "boxoffice", "box office",
-    "action", "drama", "comedy", "horror", "thriller", "sci-fi", "classic",
-    "sinema", "dizi",
-]
-
-RUS_ACAR_SOZLERI = [
-    "russia", "россия", "первый", "нтв", "тнт", "стс", "рен тв", "рен",
-    "мир", "звезда", "твц", "пятница", "ю", "2x2", "суббота",
-    "карусель", "мульт", "домашний", "спас", "ru ", " ру",
-]
-
-BOYUK_18_ACAR_SOZLERI = [
-    "redlight", "private", "dorcel", "playboy", "hustler", "brazzers",
-    "penthouse", "vivid", "hentai",
-]
-
-M3U8_IFADESI = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:[^\s"'<>\\]*)?""", re.I)
-KECID_IFADESI = re.compile(r"""href=["']([^"']+)["']""", re.I)
+def normalize_name(name: str) -> str:
+    """Kanal adlarını müqayisə etmək üçün standart formaya salır."""
+    s = name.lower()
+    s = re.sub(r"\b(hd|fhd|uhd|4k|sd|tr|turk|türk|az|aze|live|canli|canlı|tv)\b", " ", s)
+    s = re.sub(r"[^a-z0-9əüöğşıç]+", "", s)
+    return s.strip()
 
 
-def metni_normallasdir(metn):
-    metn = (metn or "").lower().replace("i̇", "i").replace("ı", "i")
-    metn = re.sub(r"[^a-z0-9əğüşöç\s\.\+]", " ", metn)
-    return re.sub(r"\s+", " ", metn).strip()
+def is_adult_channel(name: str, group: str = "") -> bool:
+    text = f"{name} {group}".lower()
+    adult_markers = ["18+", "xxx", "adult", "erotic", "porn", "nsfw"]
+    return any(m in text for m in adult_markers)
 
 
-def adi_formatla(xam_ad, mecburi_ad=""):
-    if mecburi_ad:
-        return mecburi_ad.strip()
-    return (xam_ad or "Kanal").replace("\n", " ").replace("\r", " ").strip() or "Kanal"
-
-
-def m3u_metnini_oxu(metn):
-    elementler = []
-    cari_ad = "Kanal"
-    cari_qrup = "Xarici Kanallar"
-    cari_logo = ""
-    cari_referans = ""
-
-    for xam_setir in metn.splitlines():
-        setir = xam_setir.strip()
-        if not setir:
-            continue
-        if setir.startswith("#EXTINF:"):
-            qrup_t = re.search(r'group-title="([^"]*)"', setir)
-            logo_t = re.search(r'tvg-logo="([^"]*)"', setir)
-            ref_t = re.search(r'http-referrer="([^"]*)"', setir)
-            cari_qrup = qrup_t.group(1).strip() if qrup_t and qrup_t.group(1).strip() else "Xarici Kanallar"
-            cari_logo = logo_t.group(1).strip() if logo_t else ""
-            cari_referans = ref_t.group(1).strip() if ref_t else ""
-            ad_hissesi = setir.split(",", 1)[1].strip() if "," in setir else "Kanal"
-            cari_ad = ad_hissesi or "Kanal"
-        elif not setir.startswith("#"):
-            if setir.startswith(("http://", "https://", "rtmp://", "rtsp://")):
-                elementler.append({
-                    "name": cari_ad,
-                    "group": cari_qrup,
-                    "logo": cari_logo,
-                    "referer": cari_referans,
-                    "links": [setir],
-                })
-            cari_ad = "Kanal"
-            cari_qrup = "Xarici Kanallar"
-            cari_logo = ""
-            cari_referans = ""
-    return elementler
-
-
-def xarici_m3u_cek(unvanlar):
-    toplanan = []
-    for m3u_unvani in unvanlar:
-        if not isinstance(m3u_unvani, str) or not m3u_unvani.startswith(("http://", "https://")):
-            continue
-        try:
-            cavab = requests.get(m3u_unvani, headers={"User-Agent": STANDART_BRAUZER}, timeout=HTTP_GOZLEME)
-            if cavab.status_code == 200 and cavab.text:
-                oxunan = m3u_metnini_oxu(cavab.text)
-                print(f"Xarici M3U {m3u_unvani} {len(oxunan)} kanal tapildi")
-                toplanan.extend(oxunan)
-        except Exception as xeta:
-            print(f"Xarici M3U xetasi {m3u_unvani} {xeta}")
-    return toplanan
-
-
-def unvan_duzgundurmu(unvan):
-    if not isinstance(unvan, str):
-        return False
-    unvan = unvan.strip()
-    if not unvan or "YENI_" in unvan:
-        return False
-    if not unvan.startswith(("http://", "https://", "rtmp://", "rtsp://")):
-        return False
-    bolunen = urlparse(unvan)
-    return bool(bolunen.netloc)
-
-
-def suretli_canli_yoxla(unvan, referans=""):
-    basliqlar = {"User-Agent": STANDART_BRAUZER}
-    if referans and unvan_duzgundurmu(referans):
-        basliqlar["Referer"] = referans
-    try:
-        cavab = requests.get(unvan, headers=basliqlar, stream=True, timeout=HTTP_GOZLEME, allow_redirects=True)
-        canlidir = cavab.status_code in (200, 206)
-        if canlidir and ".m3u8" in unvan.lower():
-            parca = next(cavab.iter_content(chunk_size=512), b"")
-            canlidir = len(parca) > 0
-        cavab.close()
-        return canlidir
-    except Exception:
-        return False
-
-
-def yayim_gosterirmi(unvan, referans="", ciddi_ffmpeg=False):
-    if not suretli_canli_yoxla(unvan, referans):
-        return False
-    if not ciddi_ffmpeg:
+def is_turkish_channel(name: str, group: str = "") -> bool:
+    text = f"{name} {group}".lower()
+    if any(k in text for k in TURKISH_KEYWORDS):
         return True
-
-    emr = [
-        "ffmpeg",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-nostdin",
-        "-user_agent",
-        STANDART_BRAUZER,
-    ]
-    if referans and unvan_duzgundurmu(referans):
-        emr.extend(["-headers", f"Referer: {referans}\r\n"])
-    emr.extend(["-i", unvan, "-t", "1", "-f", "null", "-"])
-
-    try:
-        netice = subprocess.run(
-            emr,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=FFMPEG_GOZLEME,
-        )
-        return netice.returncode == 0
-    except Exception:
-        return False
-
-
-def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
-    uygun_linkler = {metni_normallasdir(ad): [] for ad in az_kanal_adlari}
-    elave_portal_kanallari = []
-    baxilmis_sehifeler = set()
-
-    for p_unvan in portal_unvanlari:
-        if not unvan_duzgundurmu(p_unvan) or p_unvan in baxilmis_sehifeler:
-            continue
-        baxilmis_sehifeler.add(p_unvan)
-        tapilan_say = 0
-        try:
-            cavab = requests.get(p_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=7)
-            if cavab.status_code != 200 or not cavab.text:
-                continue
-
-            html = cavab.text
-            tapilan_m3u8 = [urljoin(p_unvan, m.replace("\\/", "/")) for m in M3U8_IFADESI.findall(html)]
-            tapilan_say += len(tapilan_m3u8)
-
-            for u in tapilan_m3u8:
-                if not unvan_duzgundurmu(u):
-                    continue
-                yer = html.find(u)
-                parca = html[max(0, yer - 350): min(len(html), yer + 350)]
-                temiz_parca = metni_normallasdir(re.sub(r"<[^>]+>", " ", parca))
-
-                uygun_acar = None
-                for kanal_adi in az_kanal_adlari:
-                    norm_kanal = metni_normallasdir(kanal_adi)
-                    if norm_kanal and norm_kanal in temiz_parca:
-                        uygun_acar = norm_kanal
-                        break
-
-                if uygun_acar:
-                    if u not in uygun_linkler[uygun_acar]:
-                        uygun_linkler[uygun_acar].append(u)
-                else:
-                    elave_portal_kanallari.append({
-                        "name": f"AZ Portal {urlparse(p_unvan).netloc}",
-                        "group": ELAVE_AZ_QRUPU,
-                        "logo": "",
-                        "referer": p_unvan,
-                        "url": u,
-                    })
-
-            esas_domen = urlparse(p_unvan).netloc
-            alt_say = 0
-            for kecid in KECID_IFADESI.findall(html):
-                if alt_say >= 25:
-                    break
-                alt_unvan = urljoin(p_unvan, kecid)
-                if urlparse(alt_unvan).netloc == esas_domen and alt_unvan not in baxilmis_sehifeler:
-                    if any(acar in alt_unvan.lower() for acar in ("tv", "live", "watch", "kanal", "az")):
-                        baxilmis_sehifeler.add(alt_unvan)
-                        alt_say += 1
-                        try:
-                            alt_cavab = requests.get(alt_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=4)
-                            if alt_cavab.status_code == 200 and alt_cavab.text:
-                                alt_html = alt_cavab.text
-                                alt_metn = metni_normallasdir(re.sub(r"<[^>]+>", " ", alt_html))
-                                for m3u8_tapilan in M3U8_IFADESI.findall(alt_html):
-                                    su = urljoin(alt_unvan, m3u8_tapilan.replace("\\/", "/"))
-                                    if not unvan_duzgundurmu(su):
-                                        continue
-                                    tapilan_say += 1
-                                    yerlesdirildi = False
-                                    for kanal_adi in az_kanal_adlari:
-                                        norm_kanal = metni_normallasdir(kanal_adi)
-                                        if norm_kanal and (norm_kanal in alt_metn or norm_kanal in metni_normallasdir(alt_unvan)):
-                                            if su not in uygun_linkler[norm_kanal]:
-                                                uygun_linkler[norm_kanal].append(su)
-                                            yerlesdirildi = True
-                                            break
-                                    if not yerlesdirildi:
-                                        elave_portal_kanallari.append({
-                                            "name": f"AZ {urlparse(alt_unvan).path.strip('/') or urlparse(alt_unvan).netloc}",
-                                            "group": ELAVE_AZ_QRUPU,
-                                            "logo": "",
-                                            "referer": alt_unvan,
-                                            "url": su,
-                                        })
-                        except Exception:
-                            pass
-            print(f"Portal {p_unvan} {tapilan_say} eded m3u8 link tapildi")
-        except Exception as xeta:
-            print(f"Portal xetasi {p_unvan} {xeta}")
-
-    return uygun_linkler, elave_portal_kanallari
-
-
-def yeni_islek_link_tap(ad, referans, yoxlanmis_linkler, namized_hovuz, ciddi_ffmpeg):
-    if not metni_normallasdir(ad):
-        return None
-    for namized in namized_hovuz[:8]:
-        if not isinstance(namized, str):
-            continue
-        u = namized.strip()
-        if not unvan_duzgundurmu(u) or u in yoxlanmis_linkler:
-            continue
-        yoxlanmis_linkler.add(u)
-        if yayim_gosterirmi(u, referans or u, ciddi_ffmpeg=ciddi_ffmpeg):
-            return u
-    return None
-
-
-def kanali_yoxla(kanal, mecburi_ad="", mecburi_qrup="", mecburi_logo="", yeni_namizedler=None, ciddi_ffmpeg=False):
-    ad = adi_formatla(str(kanal.get("name", "Kanal")), mecburi_ad=mecburi_ad)
-    qrup = mecburi_qrup or (str(kanal.get("group") or "Xarici Kanallar").replace('"', "").strip() or "Xarici Kanallar")
-    logo = mecburi_logo or str(kanal.get("logo") or "").strip()
-    referans = str(kanal.get("referer") or kanal.get("page_url") or "").strip()
-
-    xam_linkler = kanal.get("links")
-    if not isinstance(xam_linkler, list):
-        tek_link = kanal.get("url") or kanal.get("stream_url") or kanal.get("link") or ""
-        xam_linkler = [tek_link] if tek_link else []
-
-    kecidli_linkler = []
-    gorulen = set()
-    for l in xam_linkler:
-        if isinstance(l, str):
-            u = l.strip()
-            if unvan_duzgundurmu(u) and u not in gorulen:
-                gorulen.add(u)
-                kecidli_linkler.append(u)
-
-    if not kecidli_linkler and not yeni_namizedler:
-        return None
-
-    for u in kecidli_linkler[:4]:
-        if yayim_gosterirmi(u, referans, ciddi_ffmpeg=ciddi_ffmpeg):
-            return {
-                "name": ad,
-                "group": qrup,
-                "logo": logo,
-                "referer": referans if unvan_duzgundurmu(referans) else "",
-                "url": u,
-                "found_new_url": "",
-                "is_showing": True,
-            }
-
-    yeni_tapilan = yeni_islek_link_tap(ad, referans, gorulen, yeni_namizedler or [], ciddi_ffmpeg=ciddi_ffmpeg)
-    if yeni_tapilan:
-        return {
-            "name": ad,
-            "group": qrup,
-            "logo": logo,
-            "referer": referans if unvan_duzgundurmu(referans) else "",
-            "url": yeni_tapilan,
-            "found_new_url": yeni_tapilan,
-            "is_showing": True,
-        }
-
-    return None
-
-
-def prioritet_slot_uygundurmu(element, slot_adi, leqebler):
-    namizedler = [metni_normallasdir(str(element.get("name", "")))]
-    ek_leqebler = element.get("aliases")
-    if isinstance(ek_leqebler, list):
-        for a in ek_leqebler:
-            if isinstance(a, str):
-                namizedler.append(metni_normallasdir(a))
-
-    norm_leqebler = [metni_normallasdir(x) for x in [slot_adi] + leqebler if metni_normallasdir(x)]
-    for namized in namizedler:
-        if not namized:
-            continue
-        for nl in norm_leqebler:
-            if namized == nl or re.search(rf"(?:^|\s){re.escape(nl)}(?:$|\s)", namized):
-                return True
+    # Qrup adında türk sözü keçirsə
+    if re.search(r"\b(türk|turk|turkey|türkiye|turkiye|tr)\b", group.lower()):
+        return True
     return False
 
 
-def ikinci_dereceli_qrup_sec(element):
-    ad_norm = metni_normallasdir(str(element.get("name", "")))
-    qrup_norm = metni_normallasdir(str(element.get("group", "")))
-    link_norm = metni_normallasdir(str((element.get("links") or [""])[0] if isinstance(element.get("links"), list) else element.get("url", "")))
-    birlesik = f"{ad_norm} {qrup_norm}"
-
-    if any(re.search(rf"(?:^|\s){re.escape(k)}(?:$|\s)", birlesik) for k in BOYUK_18_ACAR_SOZLERI):
-        return "adult"
-    if any(k in birlesik for k in IDMAN_ACAR_SOZLERI):
-        return "sport"
-    if any(k in birlesik for k in KINO_ACAR_SOZLERI):
-        return "kino"
-    if any(k in birlesik for k in ELAVE_TURK_ACAR_SOZLERI) or "tr.m3u" in link_norm or "türkiyə" in qrup_norm or "turkiye" in qrup_norm or "turkey" in qrup_norm:
-        return "extra_tr"
-    if any(k in birlesik for k in RUS_ACAR_SOZLERI) or re.search(r"[а-яё]", str(element.get("name", "")).lower()) or "ru.m3u" in link_norm or "russia" in qrup_norm:
-        return "ru"
-    if "az.m3u" in link_norm or "azərbaycan" in qrup_norm or "azerbaijan" in qrup_norm:
-        return "extra_az"
-    return "foreign"
+def fetch_text(url: str, timeout: int = 12) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "tr-TR,tr;q=0.9,az;q=0.8,en;q=0.7",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+        encoding = resp.headers.get_content_charset() or "utf-8"
+        return raw.decode(encoding, errors="ignore")
 
 
-def yaddasi_yaz(yaddas):
-    YADDAS_JSON_YOLU.write_text(json.dumps(yaddas, ensure_ascii=False, indent=2), encoding="utf-8")
+def check_stream_url(url: str, timeout: int = 7) -> bool:
+    """Linkin əlçatan olub-olmadığını yoxlayır."""
+    if not url or not url.startswith(("http://", "https://")):
+        return False
+    # Abunəlik / login səhifələrini dərhal rədd et
+    bad_patterns = ["/account/", "/login", "/register", "/subscription", "/checkout"]
+    if any(p in url.lower() for p in bad_patterns):
+        return False
+
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(
+                url,
+                method=method,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Range": "bytes=0-2048",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                code = getattr(resp, "status", 200)
+                if 200 <= code < 400:
+                    if method == "GET":
+                        chunk = resp.read(512)
+                        # HTML login səhifəsi qaytarırsa şübhəli say
+                        if b"<form" in chunk.lower() and b"password" in chunk.lower():
+                            return False
+                    return True
+        except Exception:
+            if method == "GET":
+                return False
+    return False
+
+
+def clean_title(raw_title: str) -> str:
+    title = re.sub(r"<[^>]+>", " ", raw_title)
+    title = re.sub(r"&[a-zA-Z0-9#]+;", " ", title)
+    title = re.sub(r"\s+", " ", title).strip(" -|:/\t\r\n")
+    return title[:80]
+
+
+def extract_streams_from_html(base_url: str, html: str) -> list[dict]:
+    """Səhifədən .m3u8 və ya uyğun kanal/axın namizədlərini çıxarır."""
+    found = []
+
+    # 1. Birbaşa .m3u8 linkləri
+    m3u8_matches = re.findall(r"""https?://[^\s"'<>]+\.m3u8[^\s"'<>]*""", html, flags=re.I)
+    for m_url in set(m3u8_matches):
+        # Ətrafındakı mətnə görə ad tapmağa çalış
+        idx = html.find(m_url)
+        context = html[max(0, idx - 220): idx + len(m_url) + 120]
+        title_match = re.search(r"""(?:title|name|channel|label)["']?\s*[:=]\s*["']([^"']{2,60})["']""", context, re.I)
+        name = clean_title(title_match.group(1)) if title_match else ""
+        if not name:
+            slug = urllib.parse.urlparse(m_url).path.split("/")[-2] or urllib.parse.urlparse(m_url).path.split("/")[-1]
+            name = clean_title(slug.replace("-", " ").replace("_", " "))
+        if name:
+            found.append({
+                "name": name,
+                "url": m_url.strip(),
+                "group": "Türk Kanalları" if is_turkish_channel(name) else "Digər",
+                "source": base_url,
+            })
+
+    # 2. A / Link taglarından kanal səhifələri və ya axın linkləri
+    link_matches = re.findall(r"""<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", html, flags=re.I | re.S)
+    for href, inner in link_matches:
+        full_url = urllib.parse.urljoin(base_url, href.strip())
+        text_name = clean_title(inner)
+        if not text_name or len(text_name) < 2:
+            continue
+        # Yalnız m3u8 və ya canlı/tv/kanal/izle kimi görünən linklər
+        if ".m3u8" in full_url.lower() or any(k in full_url.lower() for k in ["canli", "canlı", "tv", "kanal", "izle", "watch", "live", "stream"]):
+            found.append({
+                "name": text_name,
+                "url": full_url,
+                "group": "Türk Kanalları" if is_turkish_channel(text_name, full_url) else "Digər",
+                "source": base_url,
+            })
+
+    return found
+
+
+def resolve_playable_stream(candidate_url: str, depth: int = 0) -> str | None:
+    """Əgər link birbaşa axın deyilsə, səhifənin içindən .m3u8 çıxarmağa çalışır."""
+    if not candidate_url:
+        return None
+    if ".m3u8" in candidate_url.lower() and check_stream_url(candidate_url):
+        return candidate_url
+
+    if depth >= 1:
+        return candidate_url if check_stream_url(candidate_url) else None
+
+    try:
+        page = fetch_text(candidate_url, timeout=9)
+        m3u8_list = re.findall(r"""https?://[^\s"'<>]+\.m3u8[^\s"'<>]*""", page, flags=re.I)
+        for m_url in m3u8_list:
+            m_clean = m_url.replace("\\/", "/").strip()
+            if check_stream_url(m_clean):
+                return m_clean
+    except Exception:
+        pass
+
+    return candidate_url if check_stream_url(candidate_url) else None
+
+
+def scrape_all_sources() -> list[dict]:
+    """Bütün mənbələrdən namizəd kanalları toplayır."""
+    all_items = []
+    for src in SOURCE_URLS:
+        try:
+            html = fetch_text(src, timeout=12)
+            items = extract_streams_from_html(src, html)
+            all_items.extend(items)
+            print(f"[OK] {src} -> {len(items)} namizəd tapıldı")
+        except Exception as e:
+            print(f"[WARN] {src} oxunmadı: {e}")
+    return all_items
+
+
+def load_existing_channels() -> list[dict]:
+    if os.path.exists(CHANNELS_FILE):
+        with open(CHANNELS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, list):
+                return data
+    return []
+
+
+def find_alternative_url(channel_name: str, scraped_items: list[dict], exclude_url: str = "") -> str | None:
+    """Dayanan kanal üçün toplanmış mənbələrdən uyğun alternativ link axtarır."""
+    target_norm = normalize_name(channel_name)
+    if not target_norm:
+        return None
+
+    candidates = []
+    for item in scraped_items:
+        c_url = item.get("url", "")
+        if not c_url or c_url == exclude_url:
+            continue
+        c_norm = normalize_name(item.get("name", ""))
+        if not c_norm:
+            continue
+        if target_norm == c_norm or target_norm in c_norm or c_norm in target_norm:
+            candidates.append(c_url)
+
+    for cand in candidates[:8]:
+        resolved = resolve_playable_stream(cand)
+        if resolved:
+            return resolved
+    return None
 
 
 def main():
-    if not KANALLAR_JSON_YOLU.exists():
-        raise FileNotFoundError(f"channels.json fayli tapilmadi {KANALLAR_JSON_YOLU}")
+    existing = load_existing_channels()
+    scraped_items = scrape_all_sources()
 
-    with open(KANALLAR_JSON_YOLU, "r", encoding="utf-8") as fayl:
-        konfiq = json.load(fayl)
+    # Mövcud kanalların normal adlarını yadda saxla
+    existing_norms = {normalize_name(ch.get("name", "")) for ch in existing if ch.get("name")}
+    existing_urls = {ch.get("url", "") for ch in existing if ch.get("url")}
 
-    pleylist_basligi = str(konfiq.get("Playlist_title") or STANDART_BASLIQ).strip() or STANDART_BASLIQ
-    cixis_adi = str(konfiq.get("output_file") or "playlist.m3u").strip() or "playlist.m3u"
-    cixis_yolu = ESAS_QOVLUK / cixis_adi
-
-    esas_kanallar = [c for c in (konfiq.get("channels") or []) if isinstance(c, dict)]
-    xarici_menbeler = [u for u in (konfiq.get("external_m3u_sources") or konfiq.get("sources") or []) if isinstance(u, str)]
-    portallar = [u for u in (konfiq.get("portals") or STANDART_PORTALLAR) if isinstance(u, str)]
-
-    butun_xarici = list(esas_kanallar)
-    if xarici_menbeler:
-        butun_xarici.extend(xarici_m3u_cek(xarici_menbeler))
-
-    ada_gore_namizedler = {}
-    for xarici_kanal in butun_xarici:
-        acar = metni_normallasdir(str(xarici_kanal.get("name", "")))
-        linkler = xarici_kanal.get("links") if isinstance(xarici_kanal.get("links"), list) else (
-            [xarici_kanal.get("url")] if xarici_kanal.get("url") else []
-        )
-        if acar:
-            for l in linkler:
-                if isinstance(l, str) and unvan_duzgundurmu(l):
-                    ada_gore_namizedler.setdefault(acar, []).append(l.strip())
-
-    az_esas_adlar = [c["name"] for c in XUSUSI_SIRALANMIS_KANALLAR if c.get("group") == "Azərbaycan"]
-    portal_uygun, portal_elave = portal_yayimlarini_topla(portallar, az_esas_adlar)
-
-    prioritet_isler = [
-        (element, element["name"], element["group"], element.get("logo", ""), f"custom:{i:05d}", True)
-        for i, element in enumerate(XUSUSI_SIRALANMIS_KANALLAR)
+    # 1. Mənbələrdən Türk kanallarını ayır və siyahıda olmayanları əlavə et
+    turkish_candidates = [
+        item for item in scraped_items
+        if is_turkish_channel(item.get("name", ""), item.get("group", ""))
     ]
 
-    istifade_olunan_indeksler = set()
-    for slot_idx, (slot_adi, slot_qrupu, leqebler) in enumerate(PRIORITET_18_SIYAHISI):
-        for idx, element in enumerate(butun_xarici):
-            if idx in istifade_olunan_indeksler:
-                continue
-            if prioritet_slot_uygundurmu(element, slot_adi, leqebler):
-                prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
-                istifade_olunan_indeksler.add(idx)
+    added_turkish = 0
+    for item in turkish_candidates:
+        c_name = item["name"]
+        c_norm = normalize_name(c_name)
+        c_url = item["url"]
 
-    idman_xam = []
-    elave_turk_xam = []
-    rus_xam = []
-    kino_xam = []
-    elave_az_xam = list(portal_elave)
-    xarici_xam = []
-    boyuk_18_xam = []
-
-    for idx, element in enumerate(butun_xarici):
-        if idx in istifade_olunan_indeksler:
+        if not c_norm or c_norm in existing_norms or c_url in existing_urls:
             continue
-        qrup_novu = ikinci_dereceli_qrup_sec(element)
-        if qrup_novu == "sport":
-            idman_xam.append(element)
-        elif qrup_novu == "extra_tr":
-            elave_turk_xam.append(element)
-        elif qrup_novu == "ru":
-            rus_xam.append(element)
-        elif qrup_novu == "kino":
-            kino_xam.append(element)
-        elif qrup_novu == "extra_az":
-            elave_az_xam.append(element)
-        elif qrup_novu == "adult":
-            boyuk_18_xam.append(element)
+        if is_adult_channel(c_name, item.get("group", "")):
+            continue
+
+        playable = resolve_playable_stream(c_url)
+        if playable:
+            existing.append({
+                "name": c_name,
+                "url": playable,
+                "group": "Türk Kanalları",
+                "is_turkish": True,
+                "priority": False,
+            })
+            existing_norms.add(c_norm)
+            existing_urls.add(playable)
+            added_turkish += 1
+
+    print(f"[INFO] Yeni əlavə edilən Türk kanalları: {added_turkish}")
+
+    # 2. Bütün kanalları yoxla və dayananları əvəz et
+    updated_channels = []
+    for ch in existing:
+        name = ch.get("name", "Adsız Kanal")
+        group = ch.get("group", "Ümumi")
+        url = ch.get("url", "")
+        is_priority = ch.get("name") in PRIORITY_AZ_CHANNELS or ch.get("priority") is True
+
+        # 18+ kanalları filtr ilə silmə
+        if is_adult_channel(name, group):
+            ch["group"] = group or "18+"
+            updated_channels.append(ch)
+            continue
+
+        is_alive = check_stream_url(url)
+        if not is_alive:
+            alt_url = find_alternative_url(name, scraped_items, exclude_url=url)
+            if alt_url:
+                ch["url"] = alt_url
+                is_alive = True
+                print(f"[REPLACED] {name} -> {alt_url}")
+
+        if is_alive or is_priority:
+            updated_channels.append(ch)
         else:
-            xarici_xam.append(element)
+            print(f"[REMOVED] İşləməyən kanal çıxarıldı: {name}")
 
-    ada_gore_sirala = lambda x: (metni_normallasdir(str(x.get("name", ""))), str(x.get("name", "")))
+    # Nəticəni yadda saxla
+    with open(CHANNELS_FILE, "w", encoding="utf-8") as f:
+        json.dump(updated_channels, f, ensure_ascii=False, indent=2)
 
-    ikinci_dereceli_isler = []
-    for sira, element in enumerate(sorted(elave_az_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", ELAVE_AZ_QRUPU, "", f"extra_az:{sira:05d}", True))
-    for sira, element in enumerate(sorted(elave_turk_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "Türkiyə", "", f"extra_tr:{sira:05d}", True))
-    for sira, element in enumerate(sorted(idman_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "İdman", "", f"sport:{sira:05d}", False))
-    for sira, element in enumerate(sorted(rus_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "Rus", "", f"ru:{sira:05d}", False))
-    for sira, element in enumerate(sorted(kino_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "Kino Kanalları", "", f"kino:{sira:05d}", False))
-    for sira, element in enumerate(sorted(xarici_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "Xarici Kanallar", "", f"foreign:{sira:05d}", False))
-    for sira, element in enumerate(sorted(boyuk_18_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "18+", "", f"adult:{sira:05d}", False))
+    # M3U faylını yaz
+    lines = [PLAYLIST_HEADER]
+    for ch in updated_channels:
+        c_name = ch.get("name", "Kanal").replace('"', "")
+        c_group = ch.get("group", "Ümumi").replace('"', "")
+        c_url = ch.get("url", "")
+        if c_url:
+            lines.append(f'#EXTINF:-1 group-title="{c_group}",{c_name}')
+            lines.append(c_url)
 
-    cari_isler = prioritet_isler + ikinci_dereceli_isler[:MAX_IKINCI_DERECELI_YOXLAMA]
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
-    birbasa_az_kanallari = []
-    yoxlanacaq_isler = []
-    gorulen_acarlar = set()
-
-    for element, m_ad, m_qrup, m_logo, s_acari, ciddi_ff in cari_isler:
-        if s_acari.startswith("custom:") and m_qrup == "Azərbaycan":
-            linkler = element.get("links") if isinstance(element.get("links"), list) else (
-                [element.get("url")] if element.get("url") else []
-            )
-            ilk_link = next((l.strip() for l in linkler if isinstance(l, str) and unvan_duzgundurmu(l)), "")
-            if ilk_link:
-                birbasa_az_kanallari.append({
-                    "name": adi_formatla(str(element.get("name", "Kanal")), mecburi_ad=m_ad),
-                    "group": m_qrup,
-                    "logo": m_logo or str(element.get("logo") or "").strip(),
-                    "referer": str(element.get("referer") or element.get("page_url") or "").strip(),
-                    "url": ilk_link,
-                    "found_new_url": "",
-                    "is_showing": True,
-                    "_order_key": s_acari,
-                })
-            continue
-
-        norm_kanal = metni_normallasdir(m_ad or str(element.get("name", "")))
-        yaddas_acari = f"{s_acari}|{norm_kanal}"
-        if yaddas_acari in gorulen_acarlar:
-            continue
-        gorulen_acarlar.add(yaddas_acari)
-        namizedler = list(portal_uygun.get(norm_kanal, [])) + list(ada_gore_namizedler.get(norm_kanal, []))
-        yoxlanacaq_isler.append((element, m_ad, m_qrup, m_logo, s_acari, namizedler, yaddas_acari, ciddi_ff))
-
-    print(f"Birbasa elave olunan Azerbaycan kanallari {len(birbasa_az_kanallari)}")
-    print(f"Umumi yoxlanacaq kanal sayi {len(yoxlanacaq_isler)}")
-
-    yoxlanmis_neticeler = list(birbasa_az_kanallari)
-    berpa_olunan_say = 0
-    islek_yaddas = {}
-
-    with ThreadPoolExecutor(max_workers=MAX_ISCI) as icraci:
-        for is_melumati, netice in zip(
-            yoxlanacaq_isler,
-            icraci.map(
-                lambda t: kanali_yoxla(
-                    t[0],
-                    mecburi_ad=t[1],
-                    mecburi_qrup=t[2],
-                    mecburi_logo=t[3],
-                    yeni_namizedler=t[5],
-                    ciddi_ffmpeg=t[7],
-                ),
-                yoxlanacaq_isler,
-            ),
-        ):
-            if netice and netice.get("is_showing") and netice.get("url"):
-                yaddas_acari = is_melumati[6]
-                if netice.get("found_new_url"):
-                    berpa_olunan_say += 1
-                netice["_order_key"] = is_melumati[4]
-                yoxlanmis_neticeler.append(netice)
-                islek_yaddas[yaddas_acari] = {
-                    "name": netice["name"],
-                    "original_group": netice["group"],
-                    "logo": netice["logo"],
-                    "referer": netice["referer"],
-                    "links": [netice["url"]],
-                    "order_key": is_melumati[4],
-                }
-
-    yaddasi_yaz(islek_yaddas)
-    yoxlanmis_neticeler.sort(key=lambda x: x["_order_key"])
-
-    unikal_islek = []
-    gorulen_prioritet_slotlar = set()
-    gorulen_unvanlar = set()
-
-    for netice in yoxlanmis_neticeler:
-        sira_acari = netice["_order_key"]
-        if sira_acari.startswith(("custom:", "adult_priority:")):
-            if sira_acari in gorulen_prioritet_slotlar or netice["url"] in gorulen_unvanlar:
-                continue
-            gorulen_prioritet_slotlar.add(sira_acari)
-            gorulen_unvanlar.add(netice["url"])
-            unikal_islek.append(netice)
-        else:
-            if netice["url"] in gorulen_unvanlar:
-                continue
-            gorulen_unvanlar.add(netice["url"])
-            unikal_islek.append(netice)
-
-    setirler = [f'#EXTM3U xtv-name="{pleylist_basligi}"']
-    for kanal in unikal_islek:
-        extinf = f'#EXTINF:-1 group-title="{kanal["group"]}"'
-        if kanal["logo"]:
-            extinf += f' tvg-logo="{kanal["logo"]}"'
-        extinf += f',{kanal["name"]}'
-        setirler.append(extinf)
-        if kanal["referer"]:
-            setirler.append(f'#EXTVLCOPT:http-referrer={kanal["referer"]}')
-        setirler.append(kanal["url"])
-
-    cixis_yolu.write_text("\n".join(setirler) + "\n", encoding="utf-8")
-    print(f"Gosteren {len(unikal_islek)} Yeni linkle qayidan {berpa_olunan_say} Fayl {cixis_yolu}")
+    print(f"[DONE] Yekun kanal sayı: {len(updated_channels)} -> {OUTPUT_M3U}")
 
 
 if __name__ == "__main__":
