@@ -7,12 +7,9 @@ https://stream.dunyatv.az/live/dunyatv.m3u8
 https://thm-it-roku.otteravision.com/thm/it/it.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Azad Azərbaycan
 #EXTVLCOPT:http-referrer=https://www.atv.az/
-https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
 #EXTINF:-1 group-title="Azərbaycan",AzTV
 http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png",ARB
-#EXTVLCOPT:http-referrer=https://tvstream.az/
-https://az.tvstream.az/hls/stream5/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 group-title="Azərbaycan",Kəpəz
@@ -25,12 +22,17 @@ https://live.eltv.az/live/eltv/playlist.m3u8
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/YOr1Oac.png",FTV
 https://master.tucableip.com/ftvhd/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",Baku TV
+https://rtmp.baku.tv/hls/bakutv.m3u8
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png",ARB 24
+#EXTVLCOPT:http-referrer=https://tvstream.az/
+https://az.tvstream.az/hls/stream5/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/pdCAUrP.png",MTV
 http://hls.volgograd1vtv.cdnvideo.ru/volgograd1vtv/volgograd1vtv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/wlfyj5l.png",Kanal 7
 https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/HyVUwFC.png",ATV
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+#EXTINF:-1 group-title="Türkiyə",ATV
+https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fdZpGDj.png",Show Türk
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1l7SCCu.png",Show TV
@@ -270,8 +272,6 @@ http://fashionlive.mediacdn.ru/cdn/fashiontv/playlist.m3u8
 https://ssai.aniview.com/api/v1/hls/stream.m3u8?AVS_SSAIID=67c0c39764ad6f7dab07aa0b&AV_APPNAME=[ADS.APP_NAME]&AV_APPPKGNAME=[ADS.APP_BUNDLE]&AV_APPSTOREURL=[ADS.APP_STORE_URL]&AV_CCPA=[ADS.US_PRIVACY]&AV_CLIENT_SECTION=ftv_secrets&AV_CONSENT=[ADS.GDPR_CONSENT]&AV_CONTENT_CAT=IAB7&AV_CONTENT_CHANNEL=&AV_CONTENT_CONTEXT=&AV_CONTENT_EPISODE=&AV_CONTENT_GENRE=fashion+and+lifestyle&AV_CONTENT_ID=[ADS.VIDAA_ADS_CONTENTID]&AV_CONTENT_KEYWORDS=&AV_CONTENT_LANGUAGE=en&AV_CONTENT_LENGTH=&AV_CONTENT_NETWORK=&AV_CONTENT_PROVIDER=FTV&AV_CONTENT_RATING=R&AV_CONTENT_SEASON=&AV_CONTENT_SERIES=&AV_CONTENT_TITLE=&AV_CONTENT_URL=&AV_DNT=[ADS.DNT]&AV_GDPR=[ADS.GDPR]&AV_HEIGHT=[ADS.H]&AV_IDFA=[ADS.IFA]&AV_IFA_TYPE=[ADS.IFA_TYPE]&AV_LANGUAGE=[ADS.DEVICE_LANGUAGE]&AV_OSVERS=[ADS.DEVICE_OSV]&AV_RTB_DEVICE_TYPE=[ADS.DEVICE_TYPE]&AV_VAUTH=[ADS.VAUTH]&AV_WIDTH=[ADS.W]&Content_Id=[ADS.ADS_CONTENTID]&ads.vidaa_ads_param=1191723366&cb=[CACHEBUSTER]&content_channel_name=ftv+-fashiontv+Secrets&content_livestream=1
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/qBVqtYd.png",FB TV (720p)
 http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.fehervartv.hu/css/img/icon-1-2.png",Fehervar TV (360p)
-https://cloudfront44.lexanetwork.com:1344/freerelay/fehervartv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://yt3.googleusercontent.com/rDtVRwirMau7LnqmpkNHMrsqCQ7TtWTIbXePXFcY_GWDMs4z64A-w2XBG92t-IV4-C8UoEI=s900-c-k-c0x00ffffff-no-rj",FGN Channel (360p)
 https://samitaorigin.tangotv.in/FGNCHANNEL/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/mRsnztA.png",FightBox Rossiya
@@ -367,6 +367,8 @@ https://amg00376-magellan-amg00376c5-samsung-au-1708.playouts.now.amagi.tv/playl
 https://server-23.stream-server.nl:1936/Magic-PowerRadio/Magic-PowerRadio/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://mahdawioun.tv/wp-content/uploads/2024/03/New-Logo-Color.png",MahdawiounTV (1080p) [Geo-blocked]
 https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/2zCOXmH.png",Mezokovesdi Televizio (360p)
+https://cloudfront44.lexanetwork.com:1344/freerelay/mezokovesdvtv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/MYU7dsZ.png",MGSTV (360p) [Not 24/7]
 #EXTVLCOPT:http-referrer=https://mgstv.co.id/live-streaming/
 https://mgstv.siar.us/live/mgstv.m3u8
@@ -506,10 +508,6 @@ https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk4%2Fu
 https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk5%2Fusergen0grnd8l2y6gw-got.htm
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/6/69/Prima_Sport_%28Czech_Republic%29.svg/revision/latest?cb=20260728085614",Prima Sport Czechia
 http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/prima_sport/live_mq?offsetSeconds=0
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.primaplay.ro/uploads/thumb/publisher/b05ce5d64523401d0fc3225c5b629019.png",Prima Sport PPV 1
-https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki1%2Fusergendx6kal0r2bsm-got.htm
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.primaplay.ro/uploads/thumb/publisher/a8c4cd410038eab9d207fd2f15d4d1ce.png",Prima Sport PPV 2
-https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuki2%2Fusergendxpk2s6utg0l-got.htm
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/kzdRmTN.png",PSL TV (360p)
 https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/psl/G0262_003/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://puntotvdigital.net/wp-content/uploads/2024/02/logo.png",Punto TV Digital 40 (360p) [Geo-blocked]
@@ -582,8 +580,6 @@ http://91.235.165.117:8001/play/a08f/index.m3u8
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YJYdHKO.png",Toronto 360 TV (720p) [Not 24/7]
 http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png",Triunfo 96.9 FM (360p)
-https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/iOCQdyD.png",TRT 2 (1440p) [Geo-blocked]
 https://tv-trt2.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JrWFwBd.png",TRT 3 (1080p)
@@ -600,6 +596,8 @@ https://tv-e-okul01.medya.trt.com.tr/master.m3u8
 https://tv-e-okul00.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/vj2L2L2.png",TRT EBA Lise (720p)
 https://tv-e-okul02.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fCHQYWS.png",TRT Genc (1440p) [Geo-blocked]
+https://tv-trtgenc.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/g0jPOcC.png",TRT (Greece) (720p)
 https://av.hellasnet.tv/rst/trt/main_stream.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",TRT Haber (720p)
@@ -612,8 +610,6 @@ https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png",TRT Turk (720p)
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG",TRT (Venezuela) (410p) [Not 24/7]
-https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",TRT World (720p)
 https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",TRT World HD
@@ -646,8 +642,6 @@ http://45.170.130.224:8000/play/a020/index.m3u8
 https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://beltelecom.by/sites/default/files/2026-02/img-news-btk-new-channel-voentv_0.png",VoyenTV (1080p)
 http://media1.skifnet.by/voentv/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/x8jstsh.png",VTV Mor (360p)
-https://cloudfront44.lexanetwork.com:1344/freerelay/morvtv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/p3L2vSL.png",WeHoTV (360p)
 https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/Btw83JA.png",WGGS-TV 16.1
@@ -666,8 +660,6 @@ https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8
 https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/hNuWZWe.png",Zjarr TV (360p)
 https://zjarr.future.al/hls/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/wPqCtwR.png",Zuglo TV (360p)
-https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/4fhBbam.png",3ABN Russia (720p)
 https://hls.tv.3angels.ru/stream.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/1uLGa3w.png",Agro TV (Peru) (720p)
@@ -828,8 +820,6 @@ http://88.212.7.14/live/test_amc_25p/playlist.m3u8
 http://88.212.7.14/live/amc_hun/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/EVD0aIt.png",AMC Thrillers (1080p)
 https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://image.roku.com/developer_channels/prod/16f5571a82819e8992a748c70b256cbe63105f4b546b73d129668dc2cb701d91.png",American Horrors (480p)
-http://107.167.7.162:8081/playlist/amhor/playlist.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://cdn.pixabay.com/photo/2021/06/26/18/11/live-6366830_960_720.png",Aneflix Live (720p)
 https://stream-cdn-iad.vaughnsoft.net/play/live_a_neflix01.flv
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/VXZgrNy.png",Anger Management Channel (1080p)
@@ -903,8 +893,6 @@ https://jmp2.uk/plu-61c0925c738ecd000882450a.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/2tdMyef.png",AWTV (1080p) [Geo-blocked]
 #EXTVLCOPT:http-referrer=https://awtv.com.br
 https://awtv.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",AXN Asia Vietnam (720p)
-http://antm.dynu.net:14285/rtp/232.84.1.14:8058
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/Peo1QiZ.png",AXN Black (United States) Czech Republic
 http://88.212.15.50/live/test_black/playlist.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/Peo1QiZ.png",AXN Black (United States) Poland (576p)
@@ -1015,8 +1003,6 @@ https://cafefhls.wns.live/hls/stream.m3u8
 https://rpn.bozztv.com/gusa/gusa-camerasmile/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/S4xqZgV.png",Canal Cine Dios
 https://canal.mediaserver.com.co/live/cinedios.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Canal%2B_Action_2024.svg/1920px-Canal%2B_Action_2024.svg.png",Canal+ Action Europe Austria
-https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F3856042964fb24f530c4bc
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/66a7aa44cd0d31000843942b/colorLogoPNG.png",Caroline in the City
 https://jmp2.uk/plu-66a7ab4dcd0d3100084395b4.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/66a7aa44cd0d31000843942b/colorLogoPNG.png",Caroline in the City DK
@@ -1115,8 +1101,6 @@ https://stream8.cinerama.uz/1227/tracks-v1a1/mono.m3u8
 https://dokagents.site/live/cinemaraton/mono.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://assets.antenaplay.ro/2026/03/10/RMNdkVBCTNfsogsYqHaB.png",Cinemaraton Plus (1080i)
 https://hls02ns.antenaplay.ro/hls/cinemaraton-plus-hd/index.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/D2qNVZ7.png",CinemaWorld Vietnam (720p)
-http://antm.dynu.net:14285/rtp/232.84.1.44:8244
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Cinemax_2_%282016%29.png/960px-Cinemax_2_%282016%29.png",Cinemax 2
 http://88.212.15.50/live/test_cinemax2_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Cinemax_2_%282016%29.png/960px-Cinemax_2_%282016%29.png",Cinemax 2 Romania (576i)
@@ -1147,6 +1131,8 @@ https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8
 https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://cdn.gamma.app/tfnglu66dwji8hw/d36b2d5c45a544749b3739d46fb119cc/original/CineWow.png",CineWow (576i)
 https://hls01ns.antenaplay.ro/hls/cinewow-sd/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/uuzuvD0.png",City Eden KinoAction [Not 24/7]
+https://cityeden.catcast.tv/content/41333/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/SOLGQxQ.jpg",Claro Cinema (1080p)
 http://45.171.64.30:6060/play/a039/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/M6FFkc3.png",Classic Arts Showcase (720p)
@@ -1538,8 +1524,6 @@ http://213.91.179.28:8000/play/a03q
 http://213.91.179.28:8000/play/a04k
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0022K5ZV.png?lock=720x540",like Gecko) Chrome/154.0.0.0 Safari/537.36" group-title="KINO | Movies",Zee Action (576p)
 http://103.175.73.12:8080/live/270/270_0.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/qVYt8kP.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Comedy;Movies",Viasat Kino Comedy
-http://138.201.201.47/playlist.php?id=viasat_comedy
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/6GuHXnr.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="KINO | Movies",Telecine Cult
 http://45.185.15.154:9080/stream/64/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/MO2Ynki.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="KINO | Movies",Telecine Fun
@@ -1548,12 +1532,6 @@ http://45.185.15.154:9080/stream/63/index.m3u8
 http://45.185.15.154:9080/stream/28/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/Nky0hRo.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="KINO | Movies",Telecine Touch
 http://45.185.15.154:9080/stream/29/index.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/HwsNIDK.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Movies",Viasat Kino Action
-http://138.201.201.47/playlist.php?id=viasat_action
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Viasat_Kino_Logo_2025.svg",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Movies",Viasat Kino (Ukraine)
-http://138.201.201.47/playlist.php?id=viasat_kino
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GPiE2Rb.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Movies",Viasat Kino World
-http://138.201.201.47/playlist.php?id=viasat_world
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/HBO_Pop.svg/960px-HBO_Pop.svg.png",like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36" group-title="Comedy",HBO Pop Latin America (1080p)
 https://cdnbarinas.tvzamora.com/hbopop/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://static.wikia.nocookie.net/tvfanon6528/images/c/c6/Prima_Comedy_%282022-.n.v.%29.png",like Gecko) Chrome/158.0.0.0 Safari/537.36" group-title="Comedy",Prima Comedy
@@ -2375,14 +2353,20 @@ https://rundle.tv/proxy5.php?src=https://atlantida1.aquax001.shop/epi/usergendxt
 http://195.189.60.253/118/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/1f51bd5f-5c9a-486d-8720-800de7f73129-width200-quality90.jpeg",Viasat Explore Classic (720p)
 https://da9c49fa.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLXBsX1ZpYXNhdEV4cGxvcmVfSExT/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/HwsNIDK.png",Viasat Kino Action
+http://138.201.201.47/playlist.php?id=viasat_action
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/qVYt8kP.png",Viasat Kino Comedy
+http://138.201.201.47/playlist.php?id=viasat_comedy
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/0/0f/Viasat_Kino_2025.svg/revision/latest?cb=20250506205346",Viasat Kino (Romania) (576i)
 http://91.235.165.117:8001/play/a055/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Viasat_Kino_Logo_2025.svg",Viasat Kino (Ukraine)
+http://138.201.201.47/playlist.php?id=viasat_kino
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GPiE2Rb.png",Viasat Kino World
+http://138.201.201.47/playlist.php?id=viasat_world
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/TMmyuzh.png",viju TV1000 action (1080p)
 https://stream8.cinerama.uz/1225/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/Meak2y4.png",viju TV1000 russkoe (1080p)
 https://stream8.cinerama.uz/1058/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/OQXEhqu.png",Vinh Long TV 3 (720p)
-https://dethich.pw/thvl3/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png",Warner Channel (1080p)
 https://cdnbarinas.tvzamora.com/warner/index.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png",Warner Channel Colombia (1080p)
@@ -2431,8 +2415,6 @@ https://dash2.antik.sk/live/1plus1_marathon/playlist.m3u8
 https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com/out/v1/55cdf73af7894775ba6de8f57482b66a/CMAF_HLS/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_10TV/images/LOGO_HD/image.png",10 TV (720p)
 https://mumbai-edge.smartplaytv.in/10TV/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/bSXKdK5.png",100% NEWS (576p)
-http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/dWA9y2J.png",1001 Noites (480p)
 https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/kVREx1Q.png",111 TV (720p)
@@ -2890,8 +2872,8 @@ https://cdn.pishow.tv/ott/live/471/master.m3u8
 https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Gtwk8ic.png",Absolute Reality by WE TV (1080p)
 https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/tqMDscD.png",ABTelevision (720p)
-https://live-evg8.tv360.bitel.com.pe/bitel/abctelevisionSRT/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/l4TSfDr.png",ABTV Bariloche
+https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/61a52615cbef2500072876e2/colorLogoPNG_1756972226445.png",Acapulco Shore
 https://jmp2.uk/plu-61a52615cbef2500072876e2.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/61a52615cbef2500072876e2/colorLogoPNG_1756972226445.png",Acapulco Shore US
@@ -2934,8 +2916,6 @@ https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_014/Stream/playlist.m3u
 https://streamtv.mediasector.es/hls/activatv/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/I1wdWAo.png",Active Family HD (1080i)
 http://92.114.85.87:8010/play/a00p/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://files.catbox.moe/8v2y8m.png",ACTV (Belgium) (504p)
-https://dlgt0tdl2hpq3.cloudfront.net/rtbf/clr-rtbf/4db788c7/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Z6lB0Ww.png",ACTV (United States) (720p)
 https://castus-vod-dev.s3.amazonaws.com/vod_clients/athens/live/ch2/video.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/8pzEmcJ.jpeg",ACW UG TV (480p)
@@ -2987,8 +2967,6 @@ https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/spQgX7X.png",Afrique Media (720p)
 #EXTVLCOPT:http-referrer=https://odysee.com
 https://cloud.odysee.live/content/fe06b3cdc9412e359368b2455b6ea5e93856e382/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/232ndRK.png",Afrobeat TV Entertainment (1080p)
-https://stream.ecable.tv/afrobeats/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/jvnkrEF.png",AfroLandTV (1080p)
 https://alt-al.otteravision.com/alt/al/al.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/fWlLvRA.png",Afroturk TV (1080p)
@@ -3357,6 +3335,8 @@ https://app-live.org/live/3268334b/index.m3u8
 https://dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch1/video.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nfur3FR.png",AMP 2 (720p)
 https://dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch2/video.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/Amritgurbani.png",Amrit Gurbani (720p)
+https://samitaorigin.tangotv.in/AMRITGURBANI/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/WdSjlPl.png",Amrita TV (720p)
 https://ddash74r36xqp.cloudfront.net/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/KXdvPum.png",Amu TV
@@ -3491,8 +3471,6 @@ https://live.antenna-tv.com/detskoe/index.m3u8
 https://antennasicilialive.cdn.netrw.it/antennasicilialive/hls/ccr/antennasicilia/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nUKFDsb.jpeg",Antenne Kaernten (720p)
 https://60efd7a2b4d02.streamlock.net/a_kaernten/ngrp:livestream_all/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/EPIMMaB.png",Antenne Reunion (720p) [Not 24/7]
-https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8?location=ZEOP01
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/qnappvd.jpeg",Antenne Steiermark (720p)
 https://60efd7a2b4d02.streamlock.net/a_steiermark/ngrp:livestream_all/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/dAO9llk.png",Anthony Bourdain: Parts Unknown
@@ -3515,8 +3493,6 @@ https://2-fss-2.streamhoster.com/pl_124/206820-4338160-1/playlist.m3u8
 https://d1msejlow1t3l4.cloudfront.net/fta/apnnews/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/IM4D8Wz.png",Apna Punjab TV (Canada) (720p)
 https://plus.gigabitcdn.net/live-stream/apna-punjab-H3sE/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.apnapunjab.tv/images/logo.png",Apna Punjab TV (India) (576p)
-https://samitaorigin.tangotv.in/APNAPUNJAB/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/C43Cc9N.png",Apostol TV (576p)
 https://live.apostoltv.hu/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://storage.approvaltv.com/2026/03/approvallogo.png",Approval TV (720p)
@@ -3778,10 +3754,6 @@ https://2-fss-2.streamhoster.com/pl_120/206858-4404552-1/playlist.m3u8
 https://jmp2.uk/plu-62bc1784120ba80007935aaa.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Nqvx6nz.png",AXN Black (Poland) (576i)
 http://92.114.85.87:8014/play/a00h/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uVFenKm.png",AXN Spin (576i)
-https://rundle.tv/proxy5.php?src=https://cronos.mangora1.cfd/spyn/usergencs85ja0j1rrnd.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/47IKxmt.png",AXN White (United States) (576i)
-https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rnd.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/47IKxmt.png",AXN White (United States) Poland (576p)
 http://185.227.34.179:8080/axn-white/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar",Ayaz TV
@@ -3850,8 +3822,6 @@ https://cloudfront41.lexanetwork.com:1344/relay01/livestream002.sdp/playlist.m3u
 https://fox.hostlagarto.com:8081/bajotechotv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/balabol_vse.jpg",Balabol (1080p)
 https://cdn-dvr.ntv.ru/Balabol/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/EqOzhYw.png",Balafon TV [Geo-blocked]
-https://broadcasting-channels.com:9044/hls/test.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://vote.rtrk.kz/img/balapan-logo.png",Balapan HD (1080p)
 https://balapantv-stream.qazcdn.com/balapantv/balapantv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://balatontelevizio.hu/wp-content/uploads/2020/05/balaton_tv_logo.png",Balaton TV (432p)
@@ -3906,8 +3876,6 @@ https://livestream.telvue.com/billerica2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/pl
 https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/zKQMDsu.png",BATV Public Channel (1080p)
 https://livestream.telvue.com/billerica1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Gry2KEN.jpg",Bayon TV (720p)
-https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/c2esKHg.png",Baywatch
 https://jmp2.uk/plu-62bdae69a47b6c00076af298.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ScyTG6P.png",BBC Arabic (720p)
@@ -4152,6 +4120,8 @@ https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8
 https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/kEETRln.png",Binge (720p)
 https://videostack1.cdnstream1.com:1936/binge-tv/binge-tv/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar",Binh Thuan TV (720p)
+https://dethich.pw/lamdong2/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/lhglEUP.png",Bio Bio TV (1080p)
 https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/bbtv/bbtv.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/0/05/A_logo_for_BizTV.png",Biz TV (1080p)
@@ -4215,8 +4185,6 @@ https://shift03.isp.bg/BNT1_HD/index.m3u8
 https://shift03.isp.bg/BNT3_HD/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Lw8b3yu.png",BNT 4 (1080p)
 https://shift03.isp.bg/BNT4_HD/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ZqhizdP.png",Boas Novas (1080p)
-https://cdn.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/5f1aca0b4e448e00075e7c5e/colorLogoPNG.png",Bob Esponja (720p)
 https://jmp2.uk/plu-5f1aca0b4e448e00075e7c5e.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/62545c0b002f4b0007688b61/colorLogoPNG.png",Bob Esponja Calca Quadrada (720p)
@@ -4338,8 +4306,6 @@ https://edge.kuzeykibrissmart.tv/brt1hd/bant1/chunks.m3u8
 https://5bf7b725107e5.streamlock.net/brtv/brtv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/U3qlEAp.png",BRTV (Turkiye) (720p) [Geo-blocked]
 https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/QFmyjZN/unnamed-1.png",Bruno Masi TV (720p)
-https://rds3.desdeparaguay.net/brunomasitv/brunomasitv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/IDotHmQ.png",BST (1080p)
 http://bst.bratsk.ru/hls/bst2/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/BSTV.png",BSTV (India) (720p)
@@ -4406,8 +4372,6 @@ https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae0
 http://23.237.104.106:8080/USA_BUZZR/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/I06TSx0.png",BVC
 https://vivo.solumedia.com:19360/bvnet/bvnet.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/BVG.png",BVG (576p)
-https://mumt05.tangotv.in/87NeALx2BVG/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/BVN_logo.svg/960px-BVN_logo.svg.png",BVN (576p)
 http://c9851ec-rbm-hilv-fsly.cdn.redbee.live/L2/c0620faf/27ea2088.isml/.mpd
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/0OkSa6c.png",BX1 (504p)
@@ -4428,8 +4392,8 @@ https://stream.arcast.com.ar/casse/casse/playlist.m3u8
 http://181.78.211.244:8005/play/a09u/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uZr0cXB.png",Caccia e Pesca (720p)
 http://102.129.186.182:81/cacciapesca/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/BxQPPAA.png",Cadena A (576p)
-http://190.181.61.93:8000/play/a00k/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/lafmmRa.jpeg",CAD TV
+https://videoserver.tmcreativos.com:19360/dcsajkpvrh/dcsajkpvrh.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/3yeGDTP.png",Cadena Elite (720p) [Not 24/7]
 https://cloudvideo.servers10.com:8081/8004/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/stvzqzd.png",Cadena TV (720p) [Not 24/7]
@@ -4636,8 +4600,6 @@ https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8
 https://vivo.solumedia.com:19360/cooperativa/cooperativa.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/0cqcyz4/Logo-2020-azul-El-lider-de-la-zona.png",Canal 7 Talanga Vision (720p)
 https://amixtv.com:8081/talangavision/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ILfXDRs.png",Canal 7 TeleValencia (576p)
-https://play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/iJMH0UK.png",Canal 7 TV (720p)
 https://stream.arcast.com.ar/envivo/castv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/HYuSqJy.png",Canal 79 La Costa (240p)
@@ -4656,8 +4618,6 @@ https://mdstrm.com/live-stream-playlist/5a7b1e63a8da282c34d65445.m3u8
 https://live.obslivestream.com/canal8/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/G7TaQ1L.png",Canal 8 Mar del Plata (720p) [Not 24/7]
 https://canal8mdq.unpocodeawita.workers.dev
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/6lAA8lL.png",Canal 8 Sincelejo (720p)
-http://181.78.21.38:8000/play/a0df/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/peOIG1F.png",Canal 8 TV+ (720p)
 https://movil.ejeserver.com/live/canal8tv.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/mKju6hk.png",Canal 8 Vision TV (1080p)
@@ -4737,8 +4697,6 @@ https://live-evg10.tv360.bitel.com.pe/bitel/anqaratv/playlist.m3u8
 https://canalmalaga-tv-live.flumotion.com/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ODMa27W.jpg",Canal Mas Television (720p)
 https://movil.ejeserver.com/live/teledoradahd.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rdHygJ1.png",Canal Mas TV (720p)
-https://live-evg11.tv360.bitel.com.pe/bitel/mastvSRT/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/G0x4xqa.png",Canal Metropolitano de Noticias
 https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nCAt3QN.png",Canal Motor (720p)
@@ -4751,9 +4709,6 @@ http://38.250.174.39:8199/play/a03o/index.m3u8
 https://movil.ejeserver.com/live/nets.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Canal_Once_logo_2025.png",Canal Once (1080p)
 https://vivo.canaloncelive.tv/securepkgr3/oncemexico/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/TYiMGUD.png",Canal Once Plus (720p)
-#EXTVLCOPT:http-referrer=https://canal11.uy
-https://5e50264bd6766.streamlock.net/canal11ury/videocanal11ury/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rfnFqU3.png",Canal Oracion Con Son (1080p)
 https://canal.mediaserver.com.co/live/oracionconson.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/USD6Wn8.png",Canal Orbe 21 (1080p)
@@ -4763,6 +4718,8 @@ https://60417ddeaf0d9.streamlock.net/srtc/smil:srtc.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/h7qelDq.png",Canal Pro
 #EXTVLCOPT:http-referrer=https://www.canalpro.com.py/en-vivo
 https://www.desde-paraguay.com/pro.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://new.opencaster.com/uploads/logos/logo_306_1756336707.png",Canal Pulpo TV
+https://vs20.live.opencaster.com/canalpulpotv_bdeee6e2/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5PhTaHp.png",Canal RCN (1080p)
 http://38.134.250.110:8000/play/a00i/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/SN9kFKh.png",Canal San Roque (1080p) [Not 24/7]
@@ -4890,6 +4847,8 @@ https://cloud.fastchannel.es/manifiest/hls/prog9/catatumbotv.m3u8
 https://uni8rtmp.tulix.tv/cfntv/cfntv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/EL0rWD3.png",Catholic TV (1080p)
 https://catholictvhd-lh.akamaized.net/hls/live/2043390/CTVLiveHD/master.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://caribbeanadvantage.com/images/CAtv-logo-512.png",CAtv (1080p) [Not 24/7]
+https://video2.getstreamhosting.com:19360/8216/8216.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/w89yw36.png",Catve FM (720p) [Not 24/7]
 https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/4m7Iazm.png",Catve Master TV (720p) [Not 24/7]
@@ -5684,6 +5643,8 @@ https://d5.tv360.ca:3453/live/cd5live.m3u8
 https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/V8AUJP6.png",Da Vinci (1080p)
 https://stream8.cinerama.uz/1231/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/iBx7K1M.png",Da Vinci Asia Vietnam (1080p)
+https://vmttv.dpdns.org/tv360?id=davinci-hd
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/YC7JCHo.png",DAAI TV
 https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/BH1N6TA.png",Dabanga TV (1080p)
@@ -5997,6 +5958,8 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/20.m3u8
 http://85.237.89.159:3342/ar-s/Discovery-HD/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel (Poland)
 http://46.149.222.219:18002/discoverychannel
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel Southeast Asia (720p)
+http://antm.dynu.net:14285/rtp/232.84.1.47:8262
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",Discovery Channel (United States) (1080p)
 http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png",Discovery Home & Health Latin America (1080p)
@@ -6143,6 +6106,8 @@ https://jmp2.uk/plu-65a67c494a10d800085cab06.m3u8
 https://webtv.dreamtv.cm/memfs/e4f1dd84-8a47-4164-add4-d024efd9a1fa.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/vJ8VaZi.png",Dream Turk (720p)
 https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XRUDhqQ.png",Dream TV (480p)
+https://streamfi-dreamtv1.zettawiseroutes.com:8181/hls/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/k8U0e0b.png",Dreiko TV (720p) [Not 24/7]
 https://cloudvideo.servers10.com:8081/8020/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://play-lh.googleusercontent.com/P1gCOSlZjwEzxi6wy4zcvqYwBf6SdTXiGhnuIAIW8lNu9Ka-v28vXz2vUFqwFXQH6mCeFkQdphJVjYK0Qj30hQ=w240-h480-rw",Drishya TV (576p)
@@ -6187,8 +6152,6 @@ https://dash3.antik.sk/live/test_duck_plus/playlist.m3u8
 https://streamer20.multimedia.blue/Eltrona/DudelangeTV/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Zh60l1x.png",Dukh Nivaran (720p) [Not 24/7]
 http://cdn12.henico.net:8080/live/dncal/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/dukhniwaran.png",Dukhnivaran Patiala Live (720p)
-https://samitaorigin.tangotv.in/DUKHNIWARAN/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/JvlO3PU.png",Duma TV (720p)
 http://185.23.80.23:8080/DumaTV/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c0/DumDum_logo.svg",DumDum (720p)
@@ -6300,8 +6263,6 @@ https://live.ekamraott.com/bharat/bharat/index.m3u8
 http://78.108.244.134:8899/ekids
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.dsmart.com.tr/epg/images/0x60/5ffc18c6cfef0b15933a8b65",Ekoturk (720p)
 https://cdn.ekoturk.net/hls/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/lRpkGHj.png",Ekushey TV (480p)
-https://ekusheyserver.com/etvlivesn.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/KvsrWyE.png",El 3 de Conce (1080p)
 https://5ff3d9babae13.streamlock.net/xedkektnqj/xedkektnqj/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/frKCBTN.png",El 33 Originals (1080p) [Not 24/7]
@@ -6404,6 +6365,8 @@ http://190.181.61.93:8000/play/1520/index.m3u8
 https://cdn5.smart-tv-data.com/ena/ena_channel/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn.energeek.cl/logos/EG-Retro-2025_pfp.png",EnerGeek (1080p) [Geo-blocked]
 https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8?token=IPTVgh26
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn.energeek.cl/logos/EG-Fan-2025_pfp.png",EnerGeek FAN (720p) [Geo-blocked]
+https://cl-2.backend.energeek.cl/bkp/egfan/mobile/index.m3u8?token=IPTVgh26
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn.energeek.cl/logos/EG-Radio-2025_pfp.png",EnerGeek Radio (720p) [Geo-blocked]
 https://cl-2.backend.energeek.cl/bkp/egradio/mobile/index.m3u8?token=IPTVgh26
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/GVKjI5c.jpeg",Energia TV (720p) [Not 24/7]
@@ -6456,8 +6419,6 @@ https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da6
 https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_EPIC/images/LOGO_HD/image.png",Epic TV Digital (1080p)
 https://d1fodel5fjpe8b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-68r9vf9490xt2/master.m3u8?ads.ads_cdn=cf&ads.cdn=cf
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/3S4P7ob.png",Epiloges TV (480p)
-https://gra1.crystalweb.net:1936/epilogestv/epilogestv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nYVqhu8.png",Epirus TV1 (720p)
 #EXTVLCOPT:http-referrer=https://rtmp.fyi/
 https://rtmp.win:3929/live/epiruslive.m3u8
@@ -6606,6 +6567,8 @@ https://infochh.trkeurasia.ru/hlsinfoch/infochhd.m3u8
 https://183.giatvcdn.com/ssh101/ssh101/eurotvlive/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/HFWWzKT.png",Euro TV (Italy) (720p) [Not 24/7]
 https://5f22d76e220e1.streamlock.net/eurotv/eurotv/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/yXAtmI6.png",Eurochannel
+http://45.186.240.164:9000/stream/54/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/bc84c3b7-6008-4ee3-8f6a-e4bb4365f082-width200-quality90.jpeg",Euronews (720p)
 https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png",Euronews English (720p)
@@ -6666,6 +6629,8 @@ https://playtv4k.live/live/EVTELE/index.m3u8
 https://evandis.streamakaci.tv/str_evandis_evandis/str_evandis_multi/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/61c1de93244e500007581d69/colorLogoPNG.png",Eventyrlig Oppussing
 https://jmp2.uk/plu-61c1de93244e500007581d69.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/fFIq7tY.png",Eveo (720p) [Not 24/7]
+https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/fBc9JSM.png",EVI TV (720p)
 https://mistserver.evi-tv.com/hls/evi_tv_live/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/LdsRz2E.png",EWTN/Bonum TV
@@ -6896,8 +6861,6 @@ https://techtraveleat.in/stream.m3u8?id=foodxp
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/foody/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/6272511cb389bb0007b30b09/colorLogoPNG.png",For laekker til love
 https://jmp2.uk/plu-6272511cb389bb0007b30b09.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/1oMboXL.png",For You TV
-https://stream.az-multimedia.com:3325/live/foryoutvlive.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/V5vvuLK.png",Forensic Files
 https://jmp2.uk/plu-62e92392a3e6270007f562e8.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/deeQqYZ.png",Forever Kids
@@ -6940,6 +6903,8 @@ http://92.114.85.87:8015/play/a00a/index.m3u8
 https://foxsoul-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/O9BapV9.png",Fox Sports 1 (720p)
 http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png",Fox Sports HD
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/FhMQrJk.png",Fox Sports News (1080p)
 https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/tvstations/images/8/8e/KBSIO6.png",Fox (United States) KBSI (720p) [Not 24/7]
@@ -7008,6 +6973,8 @@ https://amg00488-foxdigital-amg00488c4-vizio-us-900.playouts.now.amagi.tv/playli
 https://amg00488-foxdigital-fox35orlandowofl-vizious-i7zzw.amagi.tv/playlist/amg00488-foxdigital-fox35orlandowofl-vizious/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/France_2_2018.svg/960px-France_2_2018.svg.png",France 2 (1080p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_2/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/u8N6uoj.png",France 24 (1080p)
+https://freem3u.xyz/api/live/play.m3u8?vid=10007
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",France 24 Arabic (1080p)
 https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",France 24 English (1080p)
@@ -7161,6 +7128,8 @@ https://event.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8
 https://2-fss-1.streamhoster.com/pl_122/amlst:206018-2645902/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uBC8e96.png",Genial TV (720p)
 https://v1.tustreaming.cl/genialtv/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/iH2Lx6E.png",Genios TV (1080p)
+https://sc3.wasidata.com/Genios2_1902/video.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/619263ee9541940007d20d60/colorLogoPNG.png",Geordie Shore (Germany)
 https://jmp2.uk/plu-619263ee9541940007d20d60.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/619263ee9541940007d20d60/colorLogoPNG.png",Geordie Shore (Germany) GB
@@ -7407,6 +7376,8 @@ https://cdn.streamingcpanel.com:3447/live/hainavisionlive.m3u8
 https://cdn.haititivi.com/website/haitinews/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/1CdGSbU.png",Hakka TV
 https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/bM4VZDH.png",Hala London (1080p)
+https://halalondon-live.ercdn.net/halalondon/halalondon.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/028M4Ew.png",Hala TV (1080p) [Not 24/7]
 https://stream.panet.com/edge/halaTV/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://pbs.twimg.com/profile_images/1779495135841075200/aPINrLwe_400x400.png",Halab Today TV (1080p)
@@ -7483,8 +7454,6 @@ https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8
 https://jmp2.uk/plu-61f07513227feb00073ee6bc.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Z5Ppzbi.png",Hebei TV (2160p)
 https://event.pull.hebtv.com/live/live101.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Osw5yRW.png",Hebi News Channel (480p) [Not 24/7]
-http://pili-live-hls.hebitv.com/hebi/hebi.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i0.wp.com/hebrontv.in/wp-content/uploads/2023/11/hebron-.png?w=512",Hebron TV (1080p)
 https://account20.livebox.co.in/charleshls/live.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/koMQZNX.png",Hechos Ecuador (1080p) [Not 24/7]
@@ -7602,8 +7571,6 @@ https://183.giatvcdn.com/giatv/giatv-hlektratv/hlektratv/playlist.m3u8
 http://123.140.197.22/stream/1/play.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/HLN_%28TV_network%29_2017_logo.svg/960px-HLN_%28TV_network%29_2017_logo.svg.png",HLN (720p)
 http://23.237.104.106:8080/USA_HLN/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Gffq8ks.png",Hluttaw S & D
-https://mrtvott.com/cache/MRTV-HLUTTAW/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/gwPaw3v.png",HMI PROMZ NEWS (720p)
 https://video1.getstreamhosting.com:1936/8326/8326/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://yt3.googleusercontent.com/aj3kdBQTgfxP-bDnleou4m1ykjPRFexvfTZZuvWlNc75Hn9-NTqXYEdEJ_KOcTSsbKj24K1B9BM=s512-c-k-c0x00ffffff-no-rj",Hmong TV Network (720p)
@@ -7775,12 +7742,12 @@ https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8
 https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.i24news.tv/images/favicon.png",i24NEWS Hebrew (1080p)
 https://i24newshebrew-cdn.encoders.immergo.tv/master.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/HY7EL5e.png",IasiTV Life (1080p) [Not 24/7]
+https://tv.streambox.ro/hls/itv/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_IBC24/images/LOGO_HD/image.png",IBC 24 (1080p)
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0bfbd0b9de7f4407949202296560c0fe/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ZNEz5Wx.png",IBC Bakthi (1080p)
 https://ibc.massstream.net/IBC2/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uVt9vBa.png",IBC Tamil (1080p)
-https://ibc.massstream.net/IBC/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/hkV51ij.png",IBN TV (480p)
 http://138.68.138.119:8080/live/5a8993709ea19/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/eKy2ocd.png",IBN TV Africa (720p)
@@ -8055,6 +8022,8 @@ https://scl.edge.grupoz.cl/isatv/live/playlist.m3u8
 https://livecdn.live247stream.com/isaac/tv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ISAI_ARUVI/images/LOGO_HD/image.png",Isai Aruvi (396p)
 https://segment.yuppcdn.net/140622/isaiaruvi/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/EfsHaMQ.png",Isango TV (480p) [Not 24/7]
+http://80.241.215.175:1935/isangostar/isangostar/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/IsfahanTV.svg/960px-IsfahanTV.svg.png",Isfahan TV (576p)
 https://ncdn.telewebion.ir/esfahan/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/qzApokm.png",Ishtar TV SD (1080p)
@@ -8266,8 +8235,6 @@ https://livecdn.premiumfree.tv/afxpstr/K24Backup/index.m3u8
 https://live.skystream.in/live/keralam2742/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/oIe98p4.png",Kaback TV (1080p)
 https://broadlio.com/hls/tv/kaback-tv.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/kabaddi_24x7.png",Kabaddi 24x7 (720p)
-https://samitaorigin.tangotv.in/KABADDI24X7/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/VxAHOgr.png",Kabbalah for the People Israel (504p) [Not 24/7]
 https://edge3.uk.kab.tv/live/tv66-heb-high/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/6pulSHZ.png",kabel eins
@@ -8298,8 +8265,6 @@ https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8
 https://tv.kaludecolombia.com/memfs/d71c0104-4752-4690-bdbf-19aa849da6c4.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Kan11Logo.svg/960px-Kan11Logo.svg.png",Kan 11 (1080p)
 https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/KanHinuchit.svg/960px-KanHinuchit.svg.png",Kan Educational
-https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan_edu/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_KANAK_NEWS/images/LOGO_HD/image.png",Kanak News (576p)
 https://d1msejlow1t3l4.cloudfront.net/fta/kanaknews/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/51xCkXG.png",Kanal 12 (720p)
@@ -8390,8 +8355,6 @@ http://rtmp1.40e.hu:8000/live/ktv.m3u8
 https://jmp2.uk/plu-5fcea93ffcf94500071c4b2f.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/5ffcc5130fd98c0007f2e216/colorLogoPNG.png",Kenan & Kel BR
 https://jmp2.uk/plu-5ffcc5130fd98c0007f2e216.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/FQKPjsm.png",Kent Turk (1080p) [Not 24/7]
-https://live.artidijitalmedya.com/artidijital_kentturktv/kentturktv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/tvstations/images/2/29/WKLE.png/revision/latest?cb=20210528010650",Kentucky Educational Television WKMJ-TV (480p)
 https://2-fss-1.streamhoster.com/pl_122/amlst:200914-2942150/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/tvstations/images/2/29/WKLE.png/revision/latest?cb=20210528010650",Kentucky Educational Television WKPC-TV (480p)
@@ -8424,10 +8387,14 @@ https://cdn.pishow.tv/ott/live/1473/master.m3u8
 https://amg07653-apmc-amg07653c9-samsung-us-8740.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/wkzwXFO.png",KIIO-LD 10.1
 http://livestream.usatv.com/hls/master-iUSATVLIVENET.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Spu4s89.png",KIIO-LD 10.4 (480p)
+https://streamer1.connectto.com/AABC_WEB_1201/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/vZdNp5S.png",KiKA (1080p) [Not 24/7]
 https://kikahls.akamaized.net/hls/live/2022690/livetvkika_ww/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/vZdNp5S.png",KiKA HD
 https://dash4.antik.sk/live/test_kika_tizen/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/id/e/e4/Kilisuci_TV_NEW_LOGO_2016.png",Kilisuci TV
+https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/dujrwRE.png",King TV (720p) [Not 24/7]
 https://streamer12.vdn.dstreamone.net/kingtv/kingtv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/thumb/1/14/Kish_tv.svg/960px-Kish_tv.svg.png",Kish TV (576p)
@@ -8482,6 +8449,8 @@ https://cdn.ottlive.co.in/kolkatatv/index.m3u8
 https://komhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/DifVZkz.png",Komaromi Televizio (400p)
 https://cloudfront44.lexanetwork.com:1344/relay01/HDE017.sdp/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://tvcongress.ru/bitrix/templates/mbntheme/img/logo_tvc.svg",Kongress TV (1080p)
+https://live-3.otcnet.ru/congresstv/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://kontrachannel.gr/wp-content/uploads/2026/09/kontrachannel24.png",Kontra Channel (1080p)
 https://kontralive.siliconweb.com/live/kontratv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.konyaolaytv.com/upload/tema/20230307__5154687762.jpg",Konya Olay TV (720p)
@@ -8634,8 +8603,6 @@ https://play.video.serverroom.net/lanuovatvbas/livestream/playlist.m3u8
 https://eu1.servers10.com:8081/8068/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/AWdgMCC.png",La Popular TV (720p)
 https://tv.arkeo.cl:1936/enlacetv1/enlacetv1/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ti5Fg5D.png",La Potente Radio TV
-https://latamvdo.com:3626/hybrid/play.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nJOVM6e.png",La Red (1080p)
 http://186.33.57.100:8000/play/a2sz/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/2896-294x165-FFFFFF.jpg",La Ruta TV
@@ -8652,6 +8619,8 @@ https://59d39900ebfb8.streamlock.net/top107/top107/playlist.m3u8
 https://tsw.streamingwebtv24.it:1936/eslife1/eslife1/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.pinimg.com/736x/46/24/d3/4624d356bfdaa6254c2597f686108841.jpg",La Tremenda TV (1080p)
 https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/jMwZp7z.png",La Une (1080p)
+http://41.205.93.154/LA-UNE/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://gia.tv/streams/pstream/208429.png",La Voz de Jesus HD (720p) [Not 24/7]
 https://183.giatvcdn.com/giatvplayout7/giatv-208429/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Zv8CxZX.png",La Voz de Maria (720p)
@@ -8662,8 +8631,6 @@ https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/LA7HD/Live.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.telewebion.com/channelsLogo/ZDVlODRiYjI3NWUyOTFmOGJmYjIwOTQyMDAyMzRkMmUzYjVmOGUyMTBhNTE0MGI5ZDAyOTMzZDdmZDQyNDM5OA/default",LabbaykTV (720p)
 https://ncdn.telewebion.ir/labbayk/live/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.tlm.de/assets/uploads/general/Sonstiges/LogoExt/_500xAUTO_crop_center-center_none/21labor14.jpg",labor14 (720p)
-https://5acade5fc0c29.streamlock.net/OKGera/tmbz_live_high.stream/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.omnys.com/media/news/lac-news24-icona.png",LaC News 24 (720p)
 https://f5842579ff984c1c98d63b8d789673eb.msvdn.net/live/S27391994/HVvPMzy/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_m_xSJFydxZ9QBU-85OuchjmzS0Bo0_Tukmk7to8hBfyl8=s512-c-k-c0x00ffffff-no-rj",Lacrosse TV (720p)
@@ -9206,8 +9173,6 @@ https://d3k8wzt41aflvx.cloudfront.net/Mediaset_AU/Live.m3u8
 https://d3k8wzt41aflvx.cloudfront.net/MediasetUSA/Live.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%9C%D0%B8-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0%2B_%282024%29.svg/250px-%D0%9C%D0%B8-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0%2B_%282024%29.svg.png",like Gecko) Chrome/149.0.0.0 Safari/537.36" group-title="General",My Ukraina+
 https://api-tv.ipnet.ua/api/v1/manifest/2118742680.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/1AEhXyS.png",like Gecko) Chrome/149.0.0.0 Safari/537.36" group-title="General",RTVi (576p)
-https://shift03.isp.bg/RTVi/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/33m1wPN.png",like Gecko) Chrome/149.0.0.0 Safari/537.36" group-title="IDMAN | Sports",Max Sport 2 (720p)
 http://213.91.179.28:8000/play/a0at
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/eGiGgZ2.png",like Gecko) Chrome/149.0.0.0 Safari/537.36" group-title="IDMAN | Sports",Max Sport 3 (720p)
@@ -9268,16 +9233,12 @@ https://dokagents.site/live/digilife/mono.m3u8
 https://live3vox.antenaplay.ro/a3free/a3free.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/gs1L1mW.png",like Gecko) Chrome/155.0.0.0 Safari/537.36" group-title="Religious",Canal Mas (720p)
 https://canalmasuruguay.com/hls/720p/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/4m6ZnU3.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Auto",Avtoradio Ukraine
-http://138.201.201.47//playlist.php?id=avtoradio_fm
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/CNBC_Indonesia_2025.svg/960px-CNBC_Indonesia_2025.svg.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Business",CNBC Indonesia
 https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/pX4U9OG.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Documentary",DocuBox Polska
 https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F28937292062f43eb29b758
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/tr/b/b6/Gametoon_HD_logo.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Entertainment",Gametoon Polska
 https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F3115121417365d361fa7f9
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/GPXrpJC.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="General",Suspilne. Donbas
-http://138.201.201.47/playlist.php?id=suspilne-donbas
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5pMo7dL.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="IDMAN | Sports",Real Madrid TV (1080p)
 http://90.163.85.113:8093/stream/26/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/FabFP5A.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="IDMAN | Sports",Trace Sport Stars SD
@@ -9619,6 +9580,8 @@ https://mumbai-edge.smartplaytv.in/MahaBhakthi/index.m3u8
 https://mumbai-edge.smartplaytv.in/MahaMax/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/buT76vR.png",Mahaa News (1080p)
 https://mumbai-edge.smartplaytv.in/MahaNews/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/wdfdKvC.png",Mahaasin TV
+https://mahaasintv.livebox.co.in/mahaasintvhls/mahaasintv.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/c/cb/Mahabad_tv.png",Mahabad TV (576p)
 https://ncdn.telewebion.ir/mahabad/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/GtABiJI.png",Mahalla (576p)
@@ -9739,6 +9702,8 @@ https://vivo.solumedia.com:19360/masfm/masfm.m3u8
 https://vs20.live.opencaster.com/masnetwork_695ba32a/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/FG4nfRX.jpg",Mas Noticias Television (720p)
 https://www.amixtv.com:8081/mntvh/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn.m3u.cl/logo/1495_Mas_Radio_TV.png",Mas Radio TV (1080p)
+https://iptv.intersurtv.cl/intersur_mauletv/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/unE2LGz.jpg",Mas Talk (1080p)
 https://vod2live.univtec.com/manifest/89290956-94ab-4950-accb-a54bbd7e176f.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/3XuwlkQ.jpg",MAS TV
@@ -9787,8 +9752,6 @@ https://cdn.katapy.io/cache/stream/katapytv/dieu/playlist.m3u8
 http://181.119.97.124:8080/play/a00w/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/UC8WrEN.jpg",Maxivision TV (720p)
 https://video03.logicahost.com.br/maxivisiontv/maxivisiontv/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Maya_TV_logo.png/960px-Maya_TV_logo.png",Maya TV
-https://media.streambrothers.com:19360/8036/8036.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/fjgzW20.png",Mazhavil Manorama (576p)
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ad6c59acd03b4b5a9928e32d7fee66db/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/P7PUHIx.png",Mazzika (576p)
@@ -9909,8 +9872,6 @@ https://hdbox.chunklistv.com/live?stream=megabox
 http://15.204.196.147:22880/MEGANOTICIA-MEGAMEDIA-EE.UU-PROVEEDOR/video.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/wAw2XJJ.png",MegaTV Yacuiba (720p)
 https://edge.enhdtv.com/8220/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/b8/Canal_19%27s_logo_%28Second_Era%29_in_2002.png",Megavision Canal 19 (720p)
-http://45.167.1.138:8000/play/a02b
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/HbdYU9k.png",Megavision Canal 21 (720p)
 https://mgvchannel21-ioriver-cdn.encoders.immergo.tv/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/u5ECnZd.png",MegaVision TV (480p)
@@ -9968,6 +9929,8 @@ https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/in
 https://tglmp04.akamaized.net/out/v1/898b1cbac7c747e3b1f3deb460e9b67e/manifest.mpd
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/iVfzakA.png",Mexiquense TV (720p)
 https://5e50264bd6766.streamlock.net/mexiquense/videomexiquense/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.mtv.com.lb/images/header/mfm-logo.svg",mfm (1080p)
+https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://dtil.tmsimg.com/assets/s143539_ld_h15_aa.png?lock=720x540",Mh 1 Music (720p)
 https://livestream.jswk.online/playlisttest/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar",Mh 1 Prime (576p)
@@ -10191,16 +10154,6 @@ https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg0
 https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",Mr Bean Animated IT (1080p)
 https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uyv7oJH.png",MRTV
-https://mrtvott.com/cache/MRTV-HD/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/c9q6oT0.png",MRTV Entertainment
-https://mrtvott.com/cache/MRTV-Ent-HD/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/f4PWvrW.jpg",MRTV Farmer
-https://mrtvott.com/cache/MRTV-FARMER/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5eK8Bc4.png",MRTV News
-https://mrtvott.com/cache/MRTV-NEWS-HD/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5aLFslk.jpg",MRTV NRC
-https://mrtvott.com/cache/MRTV-NRC-HD/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/cFTR4kC.png",MRTV Sports [Not 24/7]
 https://mrtvott.com/cache/MRTV-SPORT/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/QZcENP2.png",MRVTV Channel 44 (720p)
@@ -10304,8 +10257,6 @@ https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxI
 http://connectiktv.ddns.net:5000/mytvchannel/@mytvchannel/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/bjlzu5k.png",MY5 (576p)
 https://stream8.cinerama.uz/1217/tracks-v1a1/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ClmWqE5.png",Myanmar International TV
-https://mrtvott.com/cache/MITV/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/VJndl0m.png",MyDestination.TV (720p)
 https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/K4gwstM.png",Mystery TV (1080p)
@@ -10316,6 +10267,8 @@ https://d2bog959vw5xq.cloudfront.net/playlist/amg00627-banijayfast-mythbusters-s
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/myzen_tv/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/N-tv_logo-september2017.svg/960px-N-tv_logo-september2017.svg.png",n-tv
 https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://livetv.ashokadigital.net/upload/logo/1739890627_WhatsApp_Image_2025-02-18_at_8.25.19_PM__1_-removebg-preview.png",N Vision (1080p)
+https://ipcloud.live/nvision/nvisionhd/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/N24Doku.svg/960px-N24Doku.svg.png",N24 Doku
 https://jmp2.uk/plu-60080e8a4bf36000076a81b1.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/O8WONFB.png",Nabawi TV (720p)
@@ -10627,8 +10580,12 @@ https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12XH_A1/index
 https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12KH_A1/index_new.m3u8?omap=https
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/News_12_logo_2019.png/960px-News_12_logo_2019.png",News12 Conneticut (1080p) [Geo-blocked]
 https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12CH_FFLD_MILF_A1/index_new.m3u8?omap=https
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/News_12_logo_2019.png/960px-News_12_logo_2019.png",News12 Hudson Valley (1080p) [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12HH_A1/index_new.m3u8?omap=https
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/News_12_logo_2019.png/960px-News_12_logo_2019.png",News12 Long Island (1080p) [Geo-blocked]
 https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12LH_WEST_A1/index_new.m3u8?omap=https
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/News_12_logo_2019.png/960px-News_12_logo_2019.png",News12 New Jersey (1080p) [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12JH_CENT_A1/index_new.m3u8?omap=https
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Ez7qAZP.png",News12 New York (1080p)
 https://cda7bae2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTmV3czEyTmV3WW9ya19ITFM/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/News_12_logo_2019.png/960px-News_12_logo_2019.png",News12 Westchester (1080p) [Geo-blocked]
@@ -10741,8 +10698,6 @@ https://jmp2.uk/plu-67f3eb1c443f0671bc03ece8.m3u8
 https://jmp2.uk/plu-6824ce95f09106f4b18f4114.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/5f121460b73ac6000719fbaf/colorLogoPNG_1748348856602.png",Nick Jr. Club (United States) LatAm (720p)
 https://jmp2.uk/plu-5ddd7cb2cbb9010009b4fe32.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/6p3eFgf.png",Nick Jr. (Italy) (720p)
-http://102.129.186.182:81/nick/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/KT4tdQs.png",Nick Jr. Latin America (1080p)
 https://streaming.onnethn.com/NICK_JR/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/62bdb75c3afd1200079146a6/colorLogoPNG.png",Nick Jr. Pluto TV (720p)
@@ -10771,6 +10726,8 @@ http://93.92.17.139:9981/stream/channelid/788918401?profile=pass
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nickelodeon/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/E84jnP8.png",Nickelodeon (Germany)
 https://ma.anixa.tv/clips/stream/nickelodeon/playlist.php
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Nickelodeon_2009_logo.svg/960px-Nickelodeon_2009_logo.svg.png",Nickelodeon Global (576p)
+http://62.210.114.45:4321/stream/nickelodeonruslithuania/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nickelodeon_Junior.png/960px-Nickelodeon_Junior.png",Nickelodeon Junior (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nickelodeon_junior/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/E84jnP8.png",Nickelodeon Latin America (1080p)
@@ -10930,6 +10887,8 @@ https://live.novosadska.tv/hls/mystream.m3u8
 https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/qiCCX5X.png",Now 70s (720p)
 https://lightningnow70-samsungau.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5EYjWK7.png",NOW (720p)
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/YyPnMeB.png",Now 80s (1080p)
 https://lightningnow80-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/660c209e19ca71000846cf38/colorLogoPNG.png",Now 90s00s (1080p)
@@ -11039,8 +10998,6 @@ https://oan-plus-tcl.amagi.tv/playlist.m3u8
 https://5e85d90130e77.streamlock.net/6020/6020/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ISI5KDd.png",Oberpfalz TV (1080p)
 https://oberpfalztv.iptv-playoutcenter.de/oberpfalztv/oberpfalztv.stream_1/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/jFP50g2.png",Obshchestvennoe Nezavisimoe Televidenie (576p)
-http://85.238.112.40:8810/hls_sec/239.33.75.33-.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/%C3%93%C4%8Dko_logo_2012.png/960px-%C3%93%C4%8Dko_logo_2012.png",Ocko (540p)
 https://ocko-live-dash.ssl.cdn.cra.cz/cra_live2/ocko.stream.1.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5rw9tWy.png",Ocko Black
@@ -11217,6 +11174,8 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_doco/live.livx/playlist
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_edge/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/hYrP2P0.png",One (Israel) (1080p)
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_1/live.livx/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/UPlfzFx.png",One (Malta) (720p)
+https://2-fss-1.streamhoster.com/pl_148/201830-1293592-1/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/dLgoKJ0.png",One Music Television
 https://oneapp.b-cdn.net/1080p/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotv.catchup.cdn.jio.com/dare_images/images/One_Paschima.png",One Paschima (400p)
@@ -11281,6 +11240,8 @@ https://orf3.mdn.ors.at/orf/orf3/qxa/manifest.m3u8
 https://web12.mdn.ors.at/orf/web12/qxa/manifest.mpd
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/ORF_Sport%2B.svg/960px-ORF_Sport%2B.svg.png",ORF Sport+
 https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/QI3b4HI.png",Origen Channel (1080p) [Geo-blocked]
+https://play.cdn.enetres.net/6E5C615AA5FF4123ACAF0DAB57B7B8DC022/022/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/8/8b/Orizont_TV.svg/revision/latest/scale-to-width-down/1000?cb=20241219232954",Orizont TV (576i)
 https://hls01ns.antenaplay.ro/hls/orizont-tv-sd/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Ia7iULa.png",Orler TV (420p) [Not 24/7]
@@ -11340,8 +11301,6 @@ https://pac12-firetv.amagi.tv/playlist.m3u8
 https://5f22d76e220e1.streamlock.net/pacicontemporarychannel/pacicontemporarychannel/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/OtT1qYE.png",Pacific Island Network (1080p)
 https://cdn.vegasplus.us/vegas/mpin/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/padharosa.png",Padharo SA (720p)
-https://samitaorigin.tangotv.in/PADHAROSA/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/en/a/a4/Padre_Pio_TV.jpg",Padre Pio TV (1080p)
 https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/1655_FreeTV_Paigam.png",Paigham Television (576p)
@@ -11366,8 +11325,6 @@ https://streampanelcp.palmundofm.cl/hls/palmundofm/visual/hd.m3u8
 http://live.stream.cdn.pamirtv.com/ptv/d0dbe915091d400bd8ee7f27f0791303.sdp/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Logo_Panamericana_2020.png/1280px-Logo_Panamericana_2020.png",Panamericana TV (1080p)
 http://45.171.108.253:8888/PANAMERICANA/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/BJVlOVA.jpeg",Panche Television
-https://vs20.live.opencaster.com/panche_3c70d368/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar",PanerexTV (720p)
 https://panerextv.rudd-adhara.ts.net/hls/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XOJzlfS.png",Panico (576p)
@@ -11428,6 +11385,8 @@ https://cpcdn.azureedge.net/PASCOCOFLLIVE1/PASCOCOFLLIVE1/playlist.m3u8
 http://15.204.246.24:8080/PasionesHD/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/VGnbWjO.png",Pasiones Latin America HD (1080p)
 https://cdnbarinas.tvzamora.com/pasiones/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/oFuWBZO.png",Patagonia Radio TV (720p)
+https://video01.logicahost.com.br/grupomedia/grupomedia/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://patitv.com.tr/wp-content/themes/pati-tv/assets/img/logo-240.png",Pati TV (1080p)
 https://patitv.radyotelekomtv.com:3958/live/patitvlive.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/UAKLJAt.png",Pauta (1080p)
@@ -11516,6 +11475,8 @@ https://s.emisoras.tv:8081/penielmusical/index.m3u8
 https://s.emisoras.tv:8081/penielbibliaabierta/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Jw6d3dR.png",Pent TV (720p)
 https://playlist.dacast.com/live/a72117af-d78e-7ffe-7c12-1af6cd4a8483-live-42172a86-494b-a866-498f-dbaff4b5e3c0/master.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/MsIx7Ax.png",People Are Awesome (1080p)
+https://mumbai-edge.smartplaytv.in/PeopleAreAwesome/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/MsIx7Ax.png",People Are Awesome Poland (720p)
 https://3ab76e42.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1Blb3BsZUFyZUF3ZXNvbWVfSExT/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://images.pluto.tv/channels/5d14fb6c84dd37df3b4290c5/colorLogoPNG_1730733871298.png",Peppa Pig
@@ -11600,10 +11561,10 @@ https://cdn15.live-tv.cloud/ua_infinitas_tv/pixel-abr/playlist.m3u8
 https://frndlymsl.akamaized.net/hls/live/2006426/pixlmsl/pixlmsl/playlist.m3u8?hdnts=st=1606053234~exp=3216054041~acl=*~hmac=208d261d9f98d76a5ac30aa2ce51751f88ee50cfc24812b7cbea8b0397489a07
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikitide.net/indietvwiki/0/03/Placid_(2026).svg",Placid (1080p) [Not 24/7]
 https://toy.vcdn.fyi/placid/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/EoLhvBN.png",Planea TV (720p)
+https://live-evg8.tv360.bitel.com.pe/bitel/planeatvSRT/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/8ZIBs8l.png",Planet 100.9 FM (1080p)
 https://streamlov.alsolnet.com/planet1009fm/live/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XyBKaXI.png",Planeta Channel [Not 24/7]
-https://vs20.live.opencaster.com/planetachannel_089eff6d/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/vEzeqHP.png",Platzi TV (1080p)
 https://mdstrm.com/live-stream-playlist/629a63ae8df27c082901f78b.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/1dmBqpf.png",Play TV (Cameroon) (720p) [Not 24/7]
@@ -12162,10 +12123,10 @@ http://158.69.24.53:8080/probashi_tv/index.m3u8
 https://streaming.astrakhan.ru/proastrakhanhd/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/0/0f/Profi_24_TV.png/revision/latest?cb=20251020190432",PROFI 24 TV (720p)
 https://live.ro24tv.ro/hls/stream.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9f/Promar_Television.png",PromarTV (576p)
-https://vcp.myplaytv.com/promar/promar/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/a9ORO1G.png",Pronems TV (1080p) [Not 24/7]
 https://fox.hostlagarto.com:8081/pronemstv/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/zGQpM3Y/download-7.png",Pronews TV (720p)
+https://pro.free.hr:3887/live/pronewslive.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/0PkyJ3U.png",Pronto-socorro: Historias De Emergencia
 https://jmp2.uk/plu-61bb72a7bf8c520007a8fd27.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/zZOk3nh.png",ProSieben (1080p)
@@ -12196,10 +12157,14 @@ https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/in
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3bc92ffb55814535801f929a1ac96c57/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/O1Bavlz.png",PTV Home
 http://103.86.132.58:9981/stream/service/2c87c87feb544ce8d317aa60f5cafa62
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/WDHoSVz.png",PTV (Ukraine) (720p)
+https://cdn15.live-tv.cloud/ua_infinitas_tv/hrpl-abr/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/JxEzgDP.png",Public 4K TV HD
 http://103.180.240.141:8080/hls/main1/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUBLIC_TV/images/LOGO_HD/image.png",Public TV (720p)
 https://cdn.pishow.tv/ott/live/439/master.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/nO4cV3E.png",Pucon TV (1080p)
+https://redirector.dps.live/hls/pucontv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUDHARI_NEWS/images/LOGO_HD/image.png",Pudhari News (576p)
 https://streams.tangotv.in/PUDHARINEWS/ORIGIN/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://pbs.twimg.com/profile_images/1274572654016675842/A6v8Qo_X_400x400.jpg",Puissance TV
@@ -12275,16 +12240,14 @@ https://stream.qmusic.nl/qmusic/videohls.m3u8
 https://live-evg5.tv360.bitel.com.pe/bitel/qollasuyotv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/oWJauwQ.png",Qosqo Times (720p)
 https://live-evg5.tv360.bitel.com.pe/bitel/qosqo/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.tvchinese.net/uploads/tv/qdtv2.jpg",QTV-2
-http://video10.qtv.com.cn/drm/qtv2at/manifest.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.tvchinese.net/uploads/tv/qdtv5.jpg",QTV-5
-http://video10.qtv.com.cn/drm/qtv5at/manifest.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ZsTuADb.png",QTV Gambia (720p) [Not 24/7]
 https://player.qtv.gm/hls/live.stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uWiOoVg.png",Quang Nam TV
 https://freem3u.xyz/api/live/play.m3u8?vid=80
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/6f8EYC2.jpeg",Quantica TV
 https://videostream.shockmedia.com.ar:19360/quanticatv/quanticatv.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XfNSWp0.png",Quarto Canale Flegreo (720p)
+https://live.mariatvcdn.com/dialogos/171e41deedf405f10c7dd6311387fb43.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/GvyF2Wh.png",Qub TV (720p)
 https://live.djemba.ro/memfs/474f9942-f72b-4130-817a-435cd54b2c36.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rzRs0ed.png",Qudsuna TV (1080i)
@@ -12349,6 +12312,9 @@ https://amg00378-mavtv-amg00378c2-samsung-au-1790.playouts.now.amagi.tv/playlist
 https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Rada_TV_%282021%29.svg/960px-Rada_TV_%282021%29.svg.png",Rada TV (720p)
 https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/id/4/42/Logo_RadarTV_Lampung.png",Radar Lampung TV (480p)
+#EXTVLCOPT:http-referrer=https://radartvnews.com/live-streaming/
+https://www.streaming.radartv.co.id/hls/test.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wixstatic.com/media/ba7a6c_6cc667c69cf24b94934b9d7f2e9853a5~mv2.png",RadiantTV (1080p)
 https://rpn.bozztv.com/radiant/radiant/radiant/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/pwCs0YY/512px-VRT-Radio-1-logo-svg.png",Radio 1 (Belgium) (720p)
@@ -13009,8 +12975,6 @@ https://scl.edge.grupoz.cl/rtcstreaming/live/playlist.m3u8
 http://41.180.140.146:4200/bysid/2117
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/4z0FiEA.png",RTH-TV1 (1080p)
 https://2-fss-2.streamhoster.com/pl_120/amlst:206708-4203440/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/kf818kM.png",RTHK TV 31 (1080p) [Geo-blocked]
-https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Ut9VcT3.png",RTK 3 (1080p)
 https://gjirafa-video-live.gjirafa.net/gjvideo-livestream/rtk3/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/9PNlbaq.png",RTL 102.5 Best (1080p)
@@ -13071,8 +13035,6 @@ http://190.181.61.93:8000/play/a00n/index.m3u8
 https://flash2.xdevel.com/rtptv/rtptv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmadeira_2026.png",RTP Madeira SD (504p) [Not 24/7]
 https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpmemoria_2026.png",RTP Memoria (504p) [Not 24/7]
-https://streaming-live.rtp.pt/liverepeater/smil:rtpmem.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/RTP_Mundo.svg/1920px-RTP_Mundo.svg.png",RTP Mundo (576p)
 https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/rtp_internacional/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png",RTP Noticias (720p) [Not 24/7]
@@ -13282,6 +13244,8 @@ https://nimble.tuyapro.es/saltv/tv/playlist.m3u8
 https://d2o3r1shda7xvv.cloudfront.net/index_5.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/IoSqOH7.png",Salajeanul INFO (720p)
 https://twitch.n4ri.xyz/salajeanulnfo1/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/00Ifzgo.png",Salam TV (720p)
+https://live.salamtelevisi.com/hls/0/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/f/f0/IRIB_Salamat_Logo.png",Salamat TV (576p)
 https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/aDbc64y.png",Salem News Channel (1080p)
@@ -13413,6 +13377,8 @@ https://watch.sardius.media/channels/Ea867F3e1F56B06/site_c5402f016A/live.m3u8
 https://watch.sardius.media/channels/Ea867F3e1F56B06/site_8D363D13Eb/live.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/NJu6oYB.png",SBN TV International (720p)
 https://watch.sardius.media/channels/Ea867F3e1F56B06/site_09a4778E89/live.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/tc1ALuu.png",SBT Nacional (1080p)
+https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/42/SBT_News_2025.svg",SBT News (720p)
 https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/d/d0/Logotipo_do_SBT_Nova_Mutum.png",SBT Nova Mutum (818p)
@@ -13640,8 +13606,6 @@ https://5d0d1d7a6be9e.streamlock.net/sicom/canal1/playlist.m3u8
 https://streamunoapp.com:3809/live/siembratvlive.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/zRX91Xr.png",Siembra TV (Venezuela) (720p) [Not 24/7]
 https://cloud2.streaminglivehd.com:1936/siembratv/siembratv/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/d1N2WzD.png",Siglo XXI TV (720p)
-https://edge.enhdtv.com/sigloxxi/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/DXKx102.png",Sigma TV (576p) [Not 24/7]
 https://sl2.sigmatv.com/hls/live.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/YKXoIsr.png",Sikh Spiritual Centre Rexdale (720p)
@@ -13652,8 +13616,6 @@ https://hlspackager.akamaized.net/live/DB/SILKWAY/SILKWAY/SILKWAY.m3u8
 https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/io9o30K.jpg",Simavision Canal 18 (1080p)
 https://stream1.28tv.online/Simavision/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/S2QJ3bc.png",Simferopol 24
-https://simf.1tvcrimea.ru/simferopol24.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/FfYVCJC.png",Simon (720p) [Geo-blocked]
 https://hls.simon.ua/live-HD/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/fpwU2IQ.png",Sin tetas no hay paraiso
@@ -14401,8 +14363,6 @@ https://tef.servertv.online:3268/live/teflive.m3u8
 https://ncdn.telewebion.ir/tehran/live/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/PCVOdup.png",Tehzeeb TV (720p)
 https://cdn.pishow.tv/ott/live/239/master.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",Tele 1 (1080p)
-https://tele1-live.ercdn.net/tele1/tele1.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Tele_5_Logo_2021.svg/500px-Tele_5_Logo_2021.svg.png",TELE 5 (576p)
 https://wer.hopslan.com/tele5X/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XymK2PR.png",Tele Abruzzo (384p)
@@ -14415,6 +14375,8 @@ https://tv2.fastcast4u.com:3238/live/radiotelebostonlive.m3u8
 http://fms.tvavicenza.it:1935/telechiara/diretta/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/3822-294x165-FFFFFF.jpg",Tele Dajabon TV (720p) [Not 24/7]
 https://5790d294af2dc.streamlock.net/dajabon/dajabon/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://dominicanchannels.com/wp-content/uploads/teledominicana.png",Tele Dominicana TV (720p) [Not 24/7]
+https://vdopanel.jlahozconsulting.com/p/3417/hybrid/play.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/w5NTWpl.png",Tele Elx (1080p)
 https://tvdirecto.teleelx.es/stream/teleelx.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/OxgSGUW.png",Tele Liguria Sud (576p)
@@ -14771,8 +14733,6 @@ https://b01c02nl.mediatriple.net/videoonlylive/mtsxxkzwwuqtglive/broadcast_5fe46
 https://canli.tgrthaber.com/tgrt.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uOfb3y1.png",Thai Chaiyo
 https://live.thaichaiyo.tv/tcy/live-transmux.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://thainguyentv.vn/modules/frontend/themes/ptthtn/images/logo.png",Thai Nguyen TV (720p)
-https://streaming.thainguyentv.vn/hls/livestream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Okcnmt6.png",Thai Parliament Television (1080p) [Not 24/7]
 https://tv-live.tpchannel.org/live/tv.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/CwalZjr.png",Thai PBS (576p)
@@ -15158,8 +15118,6 @@ https://amg01821-lovetvchannels-lovemagazineuk-samsungse-p1sf1.amagi.tv/playlist
 https://hls01ns.antenaplay.ro/hls/tralala-desene-animate-hd/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/xJBMnjy.png",TraLaLa TV
 https://hls01ns.antenaplay.ro/hls/tralala-hd/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/6/62/Trans_TV_2013.svg/960px-Trans_TV_2013.svg.png",Trans TV HD (720p)
-https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/dreamlogos/images/e/e4/Travel_Channel_International_%282017%29.svg/revision/latest?cb=20250820081027",Travel Channel (Czech Republic)
 http://88.212.15.50/live/test_travel_channel_hd_hevc/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/a/a3/Travel_Channel_2D_2014.svg/revision/latest?cb=20180112215118",Travel Channel (Hungary)
@@ -15194,8 +15152,6 @@ https://hls01ns.antenaplay.ro/hls/trinitas-tv-sd/index.m3u8
 https://live.suricloud.com/hls/tbntv/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/QrUYjOS.png",Trivu (1080p)
 http://190.93.224.42/TRIVU-TV/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/5rPdHhb.png",Tropi Q 99.7 FM (1080p)
-https://www.streaming507.net:19360/videotropiq/videotropiq.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/WcM7BP5.png",Tropical Moon Urban TV [Not 24/7]
 https://sistemastr.tropicalmoonmedia.com/live/D8E123ACA054EF85B153C354A481A406/4.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/oMML5Ue.png",Tropicalia 93.9 FM
@@ -15288,8 +15244,6 @@ https://edge1.socialsmart.tv/tv52/bant1/playlist.m3u8
 https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/j51rBro.png",TV A Critica (1080p)
 https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/I7XGMhj.png",TV A Folha (720p)
-https://video01.logicahost.com.br/tvafolha/tvafolha/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rsfnv4Z.png",TV Aldeia (720p)
 https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/eqmOhtP.png",TV Alianca Catarinense (720p)
@@ -15300,8 +15254,6 @@ http://194.163.157.137:8080/hls/radioalsace.m3u8
 https://stmv5.samcast.com.br/wagner7919/wagner7919/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/4yZV72X.png",TV Arad (576i)
 https://live.djemba.ro/memfs/1b01c281-126d-4787-9d51-9e06c96bb9f9.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/3395A2h.png",TV Arapuan (720p)
-https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/MAhJkK9.png",TV Arta (720p)
 https://gjirafa-video-live.gjirafa.net/gjvideo-live/mps-vgx-u9p-qv1/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/0/06/TV_AS.png/revision/latest/scale-to-width-down/1000?cb=20241117150631",TV AS (Romania)
@@ -15408,8 +15360,6 @@ https://streaming.grupomediosdelnorte.com:19360/tvexitos/tvexitos.m3u8
 https://streamer1.streamhost.org/salive/GMItvfh/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/yaEyv29.png",TV FANB (576p)
 http://200.59.191.177:8000/play/a0le/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/jsbwnRb.png",TV Florencia (720p)
-https://cdn.streamhispanatv.net:3819/live/tvflorecialive.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/RqQDUzX.png",TV from the Danish Parliament (1080p) [Not 24/7]
 https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/0sksWse.png",TV Gazeta (720p)
@@ -15436,8 +15386,6 @@ https://stream01.welocal.stream/stream/fhd-tvingolstadt_44349/ngrp:stream_all/pl
 https://itnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/UWMHnOG.png",TV Jadran (720p) [Not 24/7]
 https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/0psj3fj.png",TV Jefimija (576p)
-https://live.jefimija.eu/hls/stream.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Zo9lJgP.png",TV Johaniter (720p)
 https://protokolldns.xyz/johaniterweb44547dsd/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rOQKiMO.png",TV Justica (720p)
@@ -15693,6 +15641,8 @@ https://live.wrencdn.in/wrencdn/hls/tv13_web/index.m3u8
 https://hls-live-tv2000.akamaized.net/hls/live/2028510/tv2000/master.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/TV27_News.png",TV27 News (1080p)
 https://stream.ottlive.co.in/tv27/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/8t967Hq.png",TV3 (Ghana) (1080p)
+https://cdn.adesaplus.com/TV3/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/uRMq5HC.jpeg",TV3 La Plata (480p)
 https://live.amelbatv.co:81/teleopita/index.fmp4.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/TV30India.png",TV30 India (1080p)
@@ -15787,8 +15737,6 @@ https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_asia_main_1080.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tve/live.livx/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/RpKLCMvp/tve.png",TVE Internacional Europe HD (1080p) [Geo-blocked]
 https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_1080.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/txV8lw0.png",TVenLinea (1080p)
-https://srt.tvdatta.com/tvenlinea/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/QX5DVUB.png",TVes (1080p)
 http://45.226.205.96:48000/play/a0dn/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/rS9i9RL.png",TVG Cativos
@@ -16082,8 +16030,6 @@ http://tv.ulagos.cl/web/live.m3u8
 http://194.213.121.1:4321/udp/228.0.0.42:1234
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/brCSiGh.png",UAA TV (1080p)
 https://5fe2654d6127d.streamlock.net/uaa2/videouaa2/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/BdZGS66.png",UATV (1080p) [Not 24/7]
-https://unlimited1-us.dps.live/uatv/uatv.smil/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/jBhfcqy.png",Ucayalina de Television (720p)
 https://live-evg11.tv360.bitel.com.pe/bitel/utv/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/ehMz9T5.png",UCTV (720p) [Not 24/7]
@@ -16274,8 +16220,6 @@ https://d1rc86nwwc9fag.cloudfront.net/140622/v6newsdev/playlist.m3u8?hdnts=st=17
 https://6n3yope4d9ok-hls-live.5centscdn.com/vaanavil/TV.stream/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://static.g-cdn.app/streams/vacation-channel-il-hd.png",Vacation Channel
 https://d1yd8hohnldm33.cloudfront.net/out/v1/19dee23c2cc24f689bd4e1288661ee0c/index_2.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://papaji.freetvindia.com/media/channels/Valam_TV.png",Valam TV (720p)
-http://cabletv.valamtv.in/hls/stream0.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/NMI2Wed.png",Vale TV (480p) [Not 24/7]
 https://59d39900ebfb8.streamlock.net/valetv_480/valetv_480/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/RvIkFxp.png",Valle Nuevo TV
@@ -16523,38 +16467,21 @@ https://live-evg10.tv360.bitel.com.pe/bitel/nasca/playlist.m3u8
 https://vsin-sgrewind.streamguys1.com/scte/live-2k/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/TUhFzql.png",VTV Canal 17 (720p)
 http://190.181.61.93:8000/play/a00f/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/qjm4B0J.png",VTV Canal 32 (1080p)
+https://cnn.livestreaminggroup.info:3507/live/vtv32live.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.postimg.cc/cJRJr3BR/2560px-VTV-Indonesia-White-2023-svg.png",VTV (Indonesia) (720p)
+#EXTVLCOPT:http-referrer=https://youtv.live/
+https://flv.intechmedia.net/live/ch107.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/6bY9Umo.png",VTV (Maldives)
 https://sunplay-cdn.bitratelabs.com/live/local-channel/vtv-7a0f24809c234ea78d972b1f336ac1b9/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_VTV_GUJARATI/images/LOGO_HD/image.png",VTV News (1080p)
 https://d2lk5u59tns74c.cloudfront.net/out/v1/bbbd0954bad143e783c4bd3ab6ed05bc/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/0bFVvKj.png",VTV Valle de Aconcagua (720p) [Not 24/7]
 https://unlimited1-us.dps.live/vtv/vtv.smil/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Logo_VTV1_-_%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_Vi%E1%BB%87t_Nam.svg/960px-Logo_VTV1_-_%C4%90%C3%A0i_Truy%E1%BB%81n_h%C3%ACnh_Vi%E1%BB%87t_Nam.svg.png",VTV1 HD (720p)
-https://dethich.pw/vtv1/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/VTV10_logo_2026.png/960px-VTV10_logo_2026.png",VTV10 (720p)
-https://dethich.pw/vtv10/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/VTV2_logo_07-09-2026.png/960px-VTV2_logo_07-09-2026.png",VTV2 HD (1080p)
 http://125hvt.ddns.net:21585/vtv2/playlist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/VTV3_logo_07-09-2026.png/960px-VTV3_logo_07-09-2026.png",VTV3 (576p)
 http://125hvt.ddns.net:21585/vtv3/playlist.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/VTV3_logo_07-09-2026.png/960px-VTV3_logo_07-09-2026.png",VTV3 HD (720p)
-https://dethich.pw/vtv3/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/cd/VTV4_logo_2026.png",VTV4 HD (720p)
-https://dethich.pw/vtv4/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4c/VTV5_logo_2025.png",VTV5 HD (720p)
-https://dethich.pw/vtv5/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/dd/VTV5_T%C3%A2y_Nam_B%E1%BB%99.webp",VTV5 Tay Nam Bo HD (1080p)
-https://dethich.pw/vtv5tnb/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a5/Logo_m%E1%BB%9Bi_2026.webp",VTV5 Tay Nguyen HD (1080p)
-http://dethich.pw/vtv5tn/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4e/VTV6_new_logo_2026.webp",VTV6 (720p)
-https://dethich.pw/vtv6/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.ibb.co/Q3twkrbY/IMG-2681.webp",VTV7 HD (720p)
-https://dethich.pw/vtv7/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f2/VTV8_logo_2026.png",VTV8 HD (720p)
-https://dethich.pw/vtv8/index.m3u8
-#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3b/VTV9_logo_2026.png",VTV9 HD (720p)
-https://dethich.pw/vtv9/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://www.yupptv.com/seo_img/UGC_GEC_big.jpg",Vyas Channel (576p)
 https://playhls.media.nic.in/hls/live/vyas/vyas.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/4Wwptd3.png",Vychodoceska TV (1080p)
@@ -17009,6 +16936,8 @@ https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8
 https://stream8.cinerama.uz/1250/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/8wbTnNW.png",ZICO TV (720p)
 https://gjirafa-video-live.gjirafa.net/gjvideo-live/j3a-n14-2pf-g3s/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XBHvR5J.png",Zindagi TV (576p) [Not 24/7]
+https://5ad386ff92705.streamlock.net/live_transcoder/ngrp:zindagitv.stream_all/chunklist.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/logos/channel/logos/zingabad.png",Zingabad (1080p)
 https://stream.ottlive.co.in/zingabad/index.m3u8
 #EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/KJmefse.png",Zitata TV
