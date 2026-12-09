@@ -1,9 +1,11 @@
 {
+  "hide_dead_channels": false,
   "portals": [
     "https://kontakttv.az/az",
     "https://kinon.az/"
   ],
-  "sources": [
+  "external_m3u_sources": [
+    "https://iptv-org.github.io/iptv/index.m3u",
     "https://iptv-org.github.io/iptv/countries/az.m3u",
     "https://iptv-org.github.io/iptv/countries/tr.m3u",
     "https://iptv-org.github.io/iptv/countries/ru.m3u"
@@ -12,8 +14,256 @@
     {
       "name": "Space TV",
       "group": "Azərbaycan",
+      "logo": "",
       "official_url": "https://kontakttv.az/az",
       "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8"
+    },
+    {
+      "name": "Dünya TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://stream.dunyatv.az/live/dunyatv.m3u8"
+    },
+    {
+      "name": "İctimai TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://live.itv.az/itv.m3u8"
+    },
+    {
+      "name": "ATV Azərbaycan",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8"
+    },
+    {
+      "name": "Az TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA"
+    },
+    {
+      "name": "Xəzər TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/xezertv/mono.m3u8"
+    },
+    {
+      "name": "ARB TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/arb/mono.m3u8"
+    },
+    {
+      "name": "Kanal S",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8"
+    },
+    {
+      "name": "Kanal 17",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://85.132.78.122:8050/hls/stream/index.m3u8"
+    },
+    {
+      "name": "ARB 24",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/arb24/mono.m3u8"
+    },
+    {
+      "name": "Baku TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://rtmp.baku.tv/hls/bakutv.m3u8"
+    },
+    {
+      "name": "Real TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/realtv/mono.m3u8"
+    },
+    {
+      "name": "APA TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://stream.apa.tv/apastream/index.m3u8"
+    },
+    {
+      "name": "Şirvan TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8"
+    },
+    {
+      "name": "FTV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://stream.ftv.az/live/ftv.m3u8"
+    },
+    {
+      "name": "Ayaz TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8"
+    },
+    {
+      "name": "Azstar TV HD",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8"
+    },
+    {
+      "name": "EL TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://85.132.53.162:1935/live/eltv/playlist.m3u8"
+    },
+    {
+      "name": "KNTV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "Show Plus",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://rtmp.showplus.tv/hls/myshow.m3u8"
+    },
+    {
+      "name": "Kanal 65 Music",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8"
+    },
+    {
+      "name": "Könül TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8"
+    },
+    {
+      "name": "Son Ümid TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8"
+    },
+    {
+      "name": "Max TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "Mahnı TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://mahnitvonline.xyz/mahnitv/index.m3u8"
+    },
+    {
+      "name": "Music Azerbaijan",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8"
+    },
+    {
+      "name": "Now Music AZ",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8"
+    },
+    {
+      "name": "Mədəniyyət TV",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "http://185.32.44.154/medeniyyet/index.m3u8"
+    },
+    {
+      "name": "Sirius TV HD",
+      "group": "Azərbaycan",
+      "logo": "",
+      "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8"
+    },
+    {
+      "name": "Kanal 7",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/wlfyj5l.png",
+      "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
+    },
+    {
+      "name": "ATV",
+      "group": "Türkiyə",
+      "logo": "",
+      "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8"
+    },
+    {
+      "name": "Show Türk",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/fdZpGDj.png",
+      "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8"
+    },
+    {
+      "name": "Show TV",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/1l7SCCu.png",
+      "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+    },
+    {
+      "name": "Kanal D",
+      "group": "Türkiyə",
+      "logo": "",
+      "url": "https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web"
+    },
+    {
+      "name": "EURO D",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/x9kHsXo.png",
+      "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8"
+    },
+    {
+      "name": "Star",
+      "group": "Türkiyə",
+      "logo": "",
+      "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9"
+    },
+    {
+      "name": "TV8",
+      "group": "Türkiyə",
+      "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
+      "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3"
+    },
+    {
+      "name": "A2",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/NqHla2V.png",
+      "url": "http://58.147.140.106:8000/play/a0jj/index.m3u8"
+    },
+    {
+      "name": "TV2",
+      "group": "Türkiyə",
+      "logo": "https://i.imgur.com/tNKPSkO.png",
+      "url": "https://freem3u.xyz/api/live/play.m3u8?vid=255"
+    },
+    {
+      "name": "Beyaz TV",
+      "group": "Türkiyə",
+      "logo": "",
+      "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8"
+    },
+    {
+      "name": "CBC Sport",
+      "group": "İdman",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8"
+    },
+    {
+      "name": "İdman Azərbaycan",
+      "group": "İdman",
+      "logo": "",
+      "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8"
     }
   ]
 }
+ 
