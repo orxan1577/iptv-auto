@@ -1,81 +1,53 @@
 EXTM3U
-#PLAYLIST:orxan
-
 #EXTINF:-1 tvg-id="SpaceTV.az" tvg-name="Space TV" group-title="Azərbaycan",Space TV
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
-
 #EXTINF:-1 tvg-name="Dünya TV" group-title="Azərbaycan",Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
-
 #EXTINF:-1 tvg-id="IctimaiTV.az@SD" tvg-name="İctimai TV" group-title="Azərbaycan",İctimai TV
 https://live.itv.az/itv.m3u8
-
 #EXTINF:-1 tvg-name="ATV Azərbaycan" group-title="Azərbaycan",ATV Azərbaycan
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
-
 #EXTINF:-1 tvg-id="AzTV.az@SD" tvg-name="Az TV" group-title="Azərbaycan",Az TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA
-
 #EXTINF:-1 tvg-name="Xəzər TV" group-title="Azərbaycan",Xəzər TV
 http://flussonic.izone.az:80/xezertv/mono.m3u8
-
 #EXTINF:-1 tvg-name="ARB TV" group-title="Azərbaycan",ARB TV
 http://flussonic.izone.az:80/arb/mono.m3u8
-
 #EXTINF:-1 tvg-name="Kanal S" group-title="Azərbaycan",Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
-
 #EXTINF:-1 tvg-name="Kanal 17" group-title="Digər",Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
-
 #EXTINF:-1 tvg-name="ARB 24" group-title="Azərbaycan",ARB 24
 http://flussonic.izone.az:80/arb24/mono.m3u8
-
 #EXTINF:-1 tvg-name="Baku TV" group-title="Azərbaycan",Baku TV
 https://rtmp.baku.tv/hls/bakutv.m3u8
-
 #EXTINF:-1 tvg-name="Real TV" group-title="Azərbaycan",Real TV
 http://flussonic.izone.az:80/realtv/mono.m3u8
-
 #EXTINF:-1 tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
-
 #EXTINF:-1 tvg-name="Ayaz TV" group-title="Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
-
 #EXTINF:-1 tvg-name="Azstar TV HD" group-title="Beynəlxalq",Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
-
 #EXTINF:-1 tvg-name="EL TV" group-title="Azərbaycan",EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
-
 #EXTINF:-1 tvg-name="KNTV" group-title="Beynəlxalq",KNTV
 https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
-
 #EXTINF:-1 tvg-name="Show Plus" group-title="Beynəlxalq",Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
-
 #EXTINF:-1 tvg-name="Könül TV" group-title="Azərbaycan",Könül TV
 http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8
-
 #EXTINF:-1 tvg-name="Son Ümid TV" group-title="Azərbaycan",Son Ümid TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
-
 #EXTINF:-1 tvg-name="Max TV" group-title="Beynəlxalq",Max TV
 https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
-
 #EXTINF:-1 tvg-name="Mahnı TV" group-title="Musiqi",Mahnı TV
 https://mahnitvonline.xyz/mahnitv/index.m3u8
-
-
-
 #EXTINF:-1 tvg-name="CBC Sport" group-title="Azərbaycan",CBC Sport
 http://flussonic.izone.az:80/cbcsporthd/mono.m3u8
-
 #EXTINF:-1 tvg-name="İdman Azərbaycan" group-title="Azərbaycan",İdman Azərbaycan
 http://flussonic.izone.az:80/idmanaz/mono.m3u8
-
 #EXTINF:-1 tvg-name="Sirius TV HD" group-title="Beynəlxalq",Sirius TV HD
 https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/wlfyj5l.png",Kanal 7
