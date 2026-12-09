@@ -26,6 +26,10 @@ https://rtmp.baku.tv/hls/bakutv.m3u8
 http://flussonic.izone.az:80/realtv/mono.m3u8
 #EXTINF:-1 tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
+#EXTINF:-1,Şirvan TV
+https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
+#EXTINF:-1,FTV
+https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-name="Ayaz TV" group-title="Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 tvg-name="Azstar TV HD" group-title="Beynəlxalq",Azstar TV HD
@@ -36,6 +40,8 @@ http://85.132.53.162:1935/live/eltv/playlist.m3u8
 https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-name="Show Plus" group-title="Beynəlxalq",Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
+#EXTINF:-1,Kanal 65 Music
+https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
 #EXTINF:-1 tvg-name="Könül TV" group-title="Azərbaycan",Könül TV
 http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8
 #EXTINF:-1 tvg-name="Son Ümid TV" group-title="Azərbaycan",Son Ümid TV
@@ -44,6 +50,12 @@ https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
 https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-name="Mahnı TV" group-title="Musiqi",Mahnı TV
 https://mahnitvonline.xyz/mahnitv/index.m3u8
+#EXTINF:-1,Music Azerbaijan
+https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8
+#EXTINF:-1,Now Music AZ
+https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
+#EXTINF:-1,Mədəniyyət TV
+http://185.32.44.154/medeniyyet/index.m3u8
 #EXTINF:-1 tvg-name="CBC Sport" group-title="Azərbaycan",CBC Sport
 http://flussonic.izone.az:80/cbcsporthd/mono.m3u8
 #EXTINF:-1 tvg-name="İdman Azərbaycan" group-title="Azərbaycan",İdman Azərbaycan
