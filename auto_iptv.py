@@ -1,3 +1,4 @@
-Dəqiq axdar kanları rəsmi işlək lişlək linklərin tap
-Bütün ünvanlardan m3u8 linklərini yoxla və əlavə elə
-Bütün Azərbaycan kanaların siahıya sal hamısı işlək olsun
+
+# Dəqiq axdar kanalları rəsmi işlək linklərini tap
+# Bütün ünvanlardan m3u8 linklərini yoxla və əlavə elə
+# Bütün Azərbaycan kanallarını siyahıya sal hamısı işlək olsun
