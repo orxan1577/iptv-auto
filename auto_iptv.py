@@ -12,17 +12,16 @@ JSON_PATH = BASE_DIR / "channels.json"
 MAX_WORKERS = 32
 FFMPEG_TIMEOUT = 6
 DEFAULT_TITLE = "ORXAN USTA 0508932436"
-OWNER_LABEL = "ORXAN USTA 0508932436"
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
 CUSTOM_ORDERED_CHANNELS = [
-    # Azərbaycan (sənin sıranla)
+    # Azərbaycan (sənin sıranla, 1-ci Space TV)
     {
-        "name": OWNER_LABEL,
-        "group": "Azərbaycan kanalar öz yerində qasın sralama itməsin işləməyən linklər yenisilə əvəz et hər yeri axdar yeni işlək m3u8 linklərin tap yenisilə əvəzet",
+        "name": "Space TV",
+        "group": "Azərbaycan",
         "logo": "",
         "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
     },
@@ -189,18 +188,6 @@ CUSTOM_ORDERED_CHANNELS = [
         "url": "http://185.32.44.154/medeniyyet/index.m3u8",
     },
     {
-        "name": "CBC Sport",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
-    },
-    {
-        "name": "İdman Azərbaycan",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
-    },
-    {
         "name": "Sirius TV HD",
         "group": "Azərbaycan",
         "logo": "",
@@ -274,6 +261,20 @@ CUSTOM_ORDERED_CHANNELS = [
         "logo": "",
         "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
     },
+
+    # İdman (ayrı papka / qrup)
+    {
+        "name": "CBC Sport",
+        "group": "İdman",
+        "logo": "",
+        "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
+    },
+    {
+        "name": "İdman Azərbaycan",
+        "group": "İdman",
+        "logo": "",
+        "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
+    },
 ]
 
 ADULT_PRIORITY_LIST = [
@@ -285,12 +286,18 @@ ADULT_PRIORITY_LIST = [
     ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
 ]
 
+SPORT_KEYWORDS = [
+    "sport", "sports", "spor", "idman", "cbc sport", "cbc spor",
+    "a spor", "aspor", "fb tv", "gs tv", "beşiktaş", "besiktas",
+    "sports tv", "tjk", "setanta", "bein sports", "матч", "match",
+]
+
 KNOWN_EXTRA_TR_KEYWORDS = [
-    "trt ", "a haber", "ahaber", "a spor", "aspor", "habertürk", "haberturk",
+    "trt ", "a haber", "ahaber", "habertürk", "haberturk",
     "cnn türk", "cnn turk", "ntv", "halk tv", "szc", "sözcü", "sozcu", "tele1",
     "krt", "flash", "beyaz", "360", "tlc", "dmax", "nat geo", "national geographic",
-    "disney", "minika", "cartoon network", "trt çocuk", "trt cocuk", "tjk", "fb tv",
-    "gs tv", "beşiktaş", "besiktas", "sports tv", "kral pop", "kral tv", "power",
+    "disney", "minika", "cartoon network", "trt çocuk", "trt cocuk",
+    "kral pop", "kral tv", "power",
 ]
 
 KINO_KEYWORDS = [
@@ -301,7 +308,7 @@ KINO_KEYWORDS = [
 
 RU_KEYWORDS = [
     "russia", "россия", "первый", "нтв", "тнт", "стс", "рен тв", "рен",
-    "матч", "мир", "звезда", "твц", "пятница", "ю", "2x2", "суббота",
+    "мир", "звезда", "твц", "пятница", "ю", "2x2", "суббота",
     "карусель", "мульт", "домашний", "спас", "ru ", " ру",
 ]
 
@@ -319,13 +326,8 @@ def normalize_text(s: str) -> str:
 
 def format_name(raw_name: str, forced_name: str = "") -> str:
     if forced_name:
-        clean = forced_name.strip()
-    else:
-        clean = (raw_name or "Kanal").replace("\n", " ").replace("\r", " ").strip() or "Kanal"
-    norm = normalize_text(clean)
-    if "space" in norm and ("tv" in norm or norm == "space"):
-        return OWNER_LABEL
-    return clean
+        return forced_name.strip()
+    return (raw_name or "Kanal").replace("\n", " ").replace("\r", " ").strip() or "Kanal"
 
 
 def parse_m3u_text(text: str) -> list[dict]:
@@ -433,7 +435,13 @@ def is_stream_alive(url: str, referer: str = "") -> bool:
         return False
 
 
-def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group: str = "", forced_logo: str = "") -> dict | None:
+def check_channel(
+    ch: dict,
+    hide_dead: bool,
+    forced_name: str = "",
+    forced_group: str = "",
+    forced_logo: str = "",
+) -> dict | None:
     name = format_name(str(ch.get("name", "Kanal")), forced_name=forced_name)
     group = forced_group or (str(ch.get("group") or "Xarici Kanallar").replace('"', "").strip() or "Xarici Kanallar")
     logo = forced_logo or str(ch.get("logo") or "").strip()
@@ -503,6 +511,8 @@ def classify_secondary_bucket(item: dict) -> str:
 
     if any(re.search(rf"(?:^|\s){re.escape(k)}(?:$|\s)", combined) for k in ADULT_KEYWORDS):
         return "adult"
+    if any(k in combined for k in SPORT_KEYWORDS):
+        return "sport"
     if any(k in combined for k in KINO_KEYWORDS):
         return "kino"
     if any(k in combined for k in KNOWN_EXTRA_TR_KEYWORDS) or "tr.m3u" in url_norm or "türkiyə" in grp_norm or "turkiye" in grp_norm or "turkey" in grp_norm:
@@ -531,14 +541,12 @@ def main() -> None:
     if ext_sources:
         all_ext_raw.extend(fetch_external_m3u(ext_sources))
 
-    # 1. Sənin verdiyin Azərbaycan və Türkiyə kanalları dəqiq sıra ilə birinci yerləşdirilir
     custom_tasks = [
-        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i}")
+        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i}", False)
         for i, item in enumerate(CUSTOM_ORDERED_CHANNELS)
     ]
 
-    # 2. Xarici siyahılardan 18+ prioritet kanallar
-    adult_priority_tasks: list[tuple[dict, str, str, str, str]] = []
+    adult_priority_tasks: list[tuple[dict, str, str, str, str, bool]] = []
     used_indices: set[int] = set()
 
     for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ADULT_PRIORITY_LIST):
@@ -546,9 +554,10 @@ def main() -> None:
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                adult_priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx}"))
+                adult_priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx}", hide_dead))
                 used_indices.add(idx)
 
+    sport_raw = []
     extra_tr_raw = []
     ru_raw = []
     kino_raw = []
@@ -559,7 +568,9 @@ def main() -> None:
         if idx in used_indices:
             continue
         bucket = classify_secondary_bucket(item)
-        if bucket == "extra_tr":
+        if bucket == "sport":
+            sport_raw.append(item)
+        elif bucket == "extra_tr":
             extra_tr_raw.append(item)
         elif bucket == "ru":
             ru_raw.append(item)
@@ -573,18 +584,20 @@ def main() -> None:
     sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
 
     final_tasks = list(custom_tasks)
+    for item in sorted(sport_raw, key=sort_by_name):
+        final_tasks.append((item, "", "İdman", "", "sport", False))
     for item in sorted(extra_tr_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Türkiyə", "", "extra_tr"))
+        final_tasks.append((item, "", "Türkiyə", "", "extra_tr", hide_dead))
     for item in sorted(ru_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Rus", "", "ru"))
+        final_tasks.append((item, "", "Rus", "", "ru", hide_dead))
     for item in sorted(kino_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Kino Kanalları", "", "kino"))
+        final_tasks.append((item, "", "Kino Kanalları", "", "kino", hide_dead))
     for item in sorted(foreign_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Xarici Kanallar", "", "foreign"))
+        final_tasks.append((item, "", "Xarici Kanallar", "", "foreign", hide_dead))
 
     final_tasks.extend(adult_priority_tasks)
     for item in sorted(adult_raw, key=sort_by_name):
-        final_tasks.append((item, "", "18+", "", "adult"))
+        final_tasks.append((item, "", "18+", "", "adult", hide_dead))
 
     print(f"Umumi yoxlanacaq kanal sayi: {len(final_tasks)}")
 
@@ -595,7 +608,7 @@ def main() -> None:
             ex.map(
                 lambda t: check_channel(
                     t[0],
-                    hide_dead,
+                    t[5],
                     forced_name=t[1],
                     forced_group=t[2],
                     forced_logo=t[3],
