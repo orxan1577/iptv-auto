@@ -2,23 +2,31 @@ name: Update IPTV Playlist
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python and FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-pip
+          sudo apt-get install -y ffmpeg
           pip install requests
 
       - name: Run playlist updater
@@ -27,8 +35,17 @@ jobs:
       - name: Commit updated playlist
         run: |
           git config user.name "iptv-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add playlist.m3u channels.json
-          git commit -m "Auto update playlist" || echo "No changes"
-          git pull --rebase origin main || true
-          git push origin HEAD:main
+          git config user.email "iptv-bot@users.noreply.github.com"
+
+          if git diff --quiet playlist.m3u && [ -z "$(git ls-files --others --exclude-standard playlist.m3u)" ]; then
+            echo "playlist.m3u faylinda deyisiklik yoxdur."
+            exit 0
+          fi
+
+          git add playlist.m3u
+          git commit -m "Auto update playlist" || true
+          git fetch origin main
+          git reset --soft origin/main
+          git add playlist.m3u
+          git commit -m "Auto update playlist"
+          git push origin main --force
