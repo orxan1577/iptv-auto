@@ -18,35 +18,136 @@ DEFAULT_UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
-ORDERED_PRIORITY_LIST = [
-    # 1. Azərbaycan kanalları (dəqiq sıra)
-    ("Space TV", "Azərbaycan", ["space tv hd", "space tv"]),
-    ("Dünya TV", "Azərbaycan", ["dunya tv", "dünya tv", "dunya tv hd", "dünya tv hd"]),
-    ("İctimai TV", "Azərbaycan", ["ictimai tv hd", "ictimai tv", "i̇ctimai tv", "i ctimai tv", "itv"]),
-    ("Azad Azərbaycan", "Azərbaycan", ["atv azerbaijan hd", "atv azerbaijan", "azad azərbaycan", "azad azerbaycan", "atv azərbaycan", "atv azerbaycan", "atv az"]),
-    ("AzTV", "Azərbaycan", ["aztv hd", "aztv", "az tv", "azərbaycan tv", "azerbaycan tv"]),
-    ("Xəzər", "Azərbaycan", ["xazar tv hd", "xazar tv", "xəzər", "xezer", "xəzər tv", "xezer tv", "khazar"]),
-    ("ARB", "Azərbaycan", ["arb hd", "arb tv", "arb"]),
-    ("Kanal S", "Azərbaycan", ["kanal s hd", "kanal s", "kanals"]),
-    ("Kəpəz", "Azərbaycan", ["kəpəz tv", "kepez tv", "kəpəz", "kepez"]),
-    ("Qafqaz", "Azərbaycan", ["qafqaz tv", "qafqaz"]),
-    ("Şirvan TV", "Azərbaycan", ["şirvan tv", "sirvan tv", "şirvan", "sirvan"]),
-    ("ELTV", "Azərbaycan", ["eltv hd", "eltv", "el tv"]),
-    ("Naxçıvan TV", "Azərbaycan", ["naxçıvan tv", "naxcivan tv", "naxçıvan", "naxcivan"]),
-    ("1TV", "Azərbaycan", ["1tv hd", "1tv", "1 tv", "bir tv"]),
-    ("FTV", "Azərbaycan", ["ftv hd", "ftv", "f tv"]),
-    ("Araz TV", "Azərbaycan", ["araz tv hd", "araz tv"]),
-    ("Real TV", "Azərbaycan", ["real tv hd", "real tv"]),
-    ("Baku TV", "Azərbaycan", ["baku tv hd", "baku tv", "bakutv"]),
-    ("ARB 24", "Azərbaycan", ["arb24 hd", "arb 24 hd", "arb 24", "arb24"]),
-    ("MTV", "Azərbaycan", ["mtv azerbaijan", "mtv azərbaycan", "mtv azerbaycan", "mtv"]),
-    ("Balacan TV", "Azərbaycan", ["balacan tv", "balacan"]),
-    ("Mədəniyyət", "Azərbaycan", ["medeniyyet tv hd", "mədəniyyət tv", "medeniyyet tv", "mədəniyyət", "medeniyyet"]),
-    ("İdman Azərbaycan", "Azərbaycan", ["idman tv hd", "idman tv", "i̇dman azərbaycan", "idman azerbaycan", "i̇dman tv"]),
-    ("CBC SPOR", "Azərbaycan", ["cbc sport tv hd", "cbc sport hd", "cbc sport", "cbc spor", "cbcsport"]),
-    ("ARB Günəş", "Azərbaycan", ["arb gunes hd", "arb günəş", "arb gunes", "arb gunesh"]),
+CUSTOM_AZ_CHANNELS = [
+    {
+        "name": OWNER_LABEL,
+        "group": "Azərbaycan",
+        "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
+    },
+    {
+        "name": "Dünya TV",
+        "group": "Azərbaycan",
+        "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
+    },
+    {
+        "name": "İctimai TV",
+        "group": "Azərbaycan",
+        "url": "https://live.itv.az/itv.m3u8",
+    },
+    {
+        "name": "ATV Azərbaycan",
+        "group": "Azərbaycan",
+        "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
+    },
+    {
+        "name": "Az TV",
+        "group": "Azərbaycan",
+        "url": "http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA",
+    },
+    {
+        "name": "Xəzər TV",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/xezertv/mono.m3u8",
+    },
+    {
+        "name": "ARB TV",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/arb/mono.m3u8",
+    },
+    {
+        "name": "Kanal S",
+        "group": "Azərbaycan",
+        "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
+    },
+    {
+        "name": "Kanal 17",
+        "group": "Azərbaycan",
+        "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
+    },
+    {
+        "name": "ARB 24",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/arb24/mono.m3u8",
+    },
+    {
+        "name": "Baku TV",
+        "group": "Azərbaycan",
+        "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
+    },
+    {
+        "name": "Real TV",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/realtv/mono.m3u8",
+    },
+    {
+        "name": "APA TV",
+        "group": "Azərbaycan",
+        "url": "http://stream.apa.tv/apastream/index.m3u8",
+    },
+    {
+        "name": "Ayaz TV",
+        "group": "Azərbaycan",
+        "url": "https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8",
+    },
+    {
+        "name": "Azstar TV HD",
+        "group": "Azərbaycan",
+        "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
+    },
+    {
+        "name": "EL TV",
+        "group": "Azərbaycan",
+        "url": "http://85.132.53.162:1935/live/eltv/playlist.m3u8",
+    },
+    {
+        "name": "KNTV",
+        "group": "Azərbaycan",
+        "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
+    },
+    {
+        "name": "Show Plus",
+        "group": "Azərbaycan",
+        "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
+    },
+    {
+        "name": "Könül TV",
+        "group": "Azərbaycan",
+        "url": "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
+    },
+    {
+        "name": "Son Ümid TV",
+        "group": "Azərbaycan",
+        "url": "https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8",
+    },
+    {
+        "name": "Max TV",
+        "group": "Azərbaycan",
+        "url": "https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8",
+    },
+    {
+        "name": "Mahnı TV",
+        "group": "Azərbaycan",
+        "url": "https://mahnitvonline.xyz/mahnitv/index.m3u8",
+    },
+    {
+        "name": "CBC Sport",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
+    },
+    {
+        "name": "İdman Azərbaycan",
+        "group": "Azərbaycan",
+        "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
+    },
+    {
+        "name": "Sirius TV HD",
+        "group": "Azərbaycan",
+        "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8",
+    },
+]
 
-    # 2. Türkiyə kanalları (dəqiq sıra)
+ORDERED_PRIORITY_LIST = [
+    # Türkiyə kanalları (dəqiq sıra)
     ("Kanal 7", "Türkiyə", ["kanal7 hd", "kanal 7 hd", "kanal7", "kanal 7"]),
     ("Kanal 7 Avrupa", "Türkiyə", ["kanal7 avrupa", "kanal 7 avrupa", "kanal 7 euro"]),
     ("ATV", "Türkiyə", ["atv hd", "atv türkiye", "atv turkiye", "atv"]),
@@ -65,6 +166,15 @@ ORDERED_PRIORITY_LIST = [
     ("Beyaz TV", "Türkiyə", ["beyaz tv hd", "beyaz tv"]),
     ("TRT 1", "Türkiyə", ["trt 1 hd", "trt1 hd", "trt 1", "trt1"]),
     ("Sine5", "Türkiyə", ["sine5", "sine 5"]),
+]
+
+ADULT_PRIORITY_LIST = [
+    ("Redlight HD", "18+", ["redlight hd", "redlight"]),
+    ("Private TV", "18+", ["private tv", "private hd", "private"]),
+    ("Dorcel TV", "18+", ["dorcel tv", "dorcel hd", "dorcel"]),
+    ("Playboy TV", "18+", ["playboy tv", "playboy"]),
+    ("Blue Hustler", "18+", ["blue hustler", "hustler hd", "hustler tv", "hustler"]),
+    ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
 ]
 
 KNOWN_EXTRA_TR_KEYWORDS = [
@@ -88,9 +198,8 @@ RU_KEYWORDS = [
 ]
 
 ADULT_KEYWORDS = [
-    "xxx", "adult", "erotic", "erotik", "porn", "18+", "hustler", "private",
-    "brazzers", "penthouse", "playboy", "redlight", "dorcel", "vivid", "sex",
-    "babes", "fetish", "hentai", "cam4", "chaturbate",
+    "redlight", "private", "dorcel", "playboy", "hustler", "brazzers",
+    "penthouse", "vivid", "hentai",
 ]
 
 
@@ -260,21 +369,6 @@ def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group
     return None
 
 
-def is_wrong_slot_match(cand: str, slot_name: str) -> bool:
-    s_norm = normalize_text(slot_name)
-    if s_norm in ("dünya tv", "dunya tv"):
-        non_az_markers = ["news", "pakistan", "urdu", "arabic", "persian", "farsi", "hindi", "bangla", "iran"]
-        if any(m in cand for m in non_az_markers):
-            return True
-    if s_norm == "arb":
-        if "arb 24" in cand or "arb24" in cand or "gunes" in cand or "günəş" in cand:
-            return True
-    if s_norm == "1tv":
-        if "nr1" in cand or "1+1" in cand:
-            return True
-    return False
-
-
 def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> bool:
     candidates = [normalize_text(str(item.get("name", "")))]
     aliases = item.get("aliases")
@@ -285,7 +379,7 @@ def match_priority_slot(item: dict, slot_name: str, slot_aliases: list[str]) -> 
 
     norm_aliases = [normalize_text(x) for x in [slot_name] + slot_aliases if normalize_text(x)]
     for cand in candidates:
-        if not cand or is_wrong_slot_match(cand, slot_name):
+        if not cand:
             continue
         for na in norm_aliases:
             if cand == na or re.search(rf"(?:^|\s){re.escape(na)}(?:$|\s)", cand):
@@ -299,7 +393,7 @@ def classify_secondary_bucket(item: dict) -> str:
     url_norm = normalize_text(str((item.get("links") or [""])[0] if isinstance(item.get("links"), list) else item.get("url", "")))
     combined = f"{name_norm} {grp_norm}"
 
-    if any(k in combined for k in ADULT_KEYWORDS) or re.search(r"(?:^|\s)xxx(?:$|\s)", combined):
+    if any(re.search(rf"(?:^|\s){re.escape(k)}(?:$|\s)", combined) for k in ADULT_KEYWORDS):
         return "adult"
     if any(k in combined for k in KINO_KEYWORDS):
         return "kino"
@@ -325,23 +419,37 @@ def main() -> None:
     base_channels = [c for c in (cfg.get("channels") or []) if isinstance(c, dict)]
     ext_sources = [u for u in (cfg.get("external_m3u_sources") or []) if isinstance(u, str)]
 
-    all_raw = list(base_channels)
+    all_ext_raw = list(base_channels)
     if ext_sources:
-        all_raw.extend(fetch_external_m3u(ext_sources))
+        all_ext_raw.extend(fetch_external_m3u(ext_sources))
 
+    # 1. Sənin verdiyin Azərbaycan kanalları dəqiq sıra ilə birinci yerləşdirilir
+    custom_az_tasks = [
+        (item, item["name"], "Azərbaycan", f"custom_az:{i}")
+        for i, item in enumerate(CUSTOM_AZ_CHANNELS)
+    ]
+
+    # 2. Xarici siyahılardan Türkiyə prioritet kanalları
     ordered_tasks: list[tuple[dict, str, str, str]] = []
     used_indices: set[int] = set()
 
     for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ORDERED_PRIORITY_LIST):
-        matched_candidates = []
-        for idx, item in enumerate(all_raw):
+        for idx, item in enumerate(all_ext_raw):
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                matched_candidates.append((idx, item))
-        for idx, item in matched_candidates:
-            ordered_tasks.append((item, slot_name, slot_group, f"priority:{slot_idx}"))
-            used_indices.add(idx)
+                ordered_tasks.append((item, slot_name, slot_group, f"priority:{slot_idx}"))
+                used_indices.add(idx)
+
+    # 3. Xarici siyahılardan sənin 6 əsas 18+ kanalın
+    adult_priority_tasks: list[tuple[dict, str, str, str]] = []
+    for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ADULT_PRIORITY_LIST):
+        for idx, item in enumerate(all_ext_raw):
+            if idx in used_indices:
+                continue
+            if match_priority_slot(item, slot_name, slot_aliases):
+                adult_priority_tasks.append((item, slot_name, slot_group, f"adult_priority:{slot_idx}"))
+                used_indices.add(idx)
 
     extra_tr_raw = []
     ru_raw = []
@@ -349,7 +457,7 @@ def main() -> None:
     foreign_raw = []
     adult_raw = []
 
-    for idx, item in enumerate(all_raw):
+    for idx, item in enumerate(all_ext_raw):
         if idx in used_indices:
             continue
         bucket = classify_secondary_bucket(item)
@@ -366,7 +474,7 @@ def main() -> None:
 
     sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
 
-    final_tasks = list(ordered_tasks)
+    final_tasks = list(custom_az_tasks) + list(ordered_tasks)
     for item in sorted(extra_tr_raw, key=sort_by_name):
         final_tasks.append((item, "", "Türkiyə", "extra_tr"))
     for item in sorted(ru_raw, key=sort_by_name):
@@ -375,6 +483,8 @@ def main() -> None:
         final_tasks.append((item, "", "Kino Kanalları", "kino"))
     for item in sorted(foreign_raw, key=sort_by_name):
         final_tasks.append((item, "", "Xarici Kanallar", "foreign"))
+
+    final_tasks.extend(adult_priority_tasks)
     for item in sorted(adult_raw, key=sort_by_name):
         final_tasks.append((item, "", "18+", "adult"))
 
@@ -398,7 +508,7 @@ def main() -> None:
     for bucket_tag, res in checked_results:
         if not res:
             continue
-        if bucket_tag.startswith("priority:"):
+        if bucket_tag.startswith(("custom_az:", "priority:", "adult_priority:")):
             if bucket_tag in seen_priority_slots or res["url"] in seen_urls:
                 continue
             seen_priority_slots.add(bucket_tag)
