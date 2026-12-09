@@ -22,6 +22,7 @@ DEFAULT_PORTALS = [
     "https://kinon.az/",
 ]
 
+ALT_AZ_GROUP = "Alternativ Azərbaycan"
 EXTRA_AZ_GROUP = "Əlavə Azərbaycan"
 MAX_EXTRA_PER_AZ_CHANNEL = 3
 
@@ -283,6 +284,16 @@ CUSTOM_ORDERED_CHANNELS = [
         "logo": "",
         "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
     },
+    {
+        "name": "Hustler TV",
+        "group": "18+",
+        "logo": "",
+        "links": [
+            "http://5.57.74.130:8000/play/a0df/index.m3u8",
+            "http://193.33.240.8:8080/hustler_hd/index.m3u8",
+            "http://45.87.172.19:85/Hustler/index.m3u8",
+        ],
+    },
 ]
 
 ADULT_PRIORITY_LIST = [
@@ -290,7 +301,7 @@ ADULT_PRIORITY_LIST = [
     ("Private TV", "18+", ["private tv", "private hd", "private"]),
     ("Dorcel TV", "18+", ["dorcel tv", "dorcel hd", "dorcel"]),
     ("Playboy TV", "18+", ["playboy tv", "playboy"]),
-    ("Blue Hustler", "18+", ["blue hustler", "hustler hd", "hustler tv", "hustler"]),
+    ("Hustler TV", "18+", ["blue hustler", "hustler hd", "hustler tv", "hustler"]),
     ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
 ]
 
@@ -455,15 +466,17 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
         if not is_valid_url(p_url) or p_url in visited_pages:
             continue
         visited_pages.add(p_url)
+        portal_found_count = 0
         try:
             r = requests.get(p_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=10)
             if r.status_code != 200 or not r.text:
+                print(f"Portal ({p_url}): cavab kodu {r.status_code}")
                 continue
 
             html = r.text
             found_m3u8 = [urljoin(p_url, m.replace("\\/", "/")) for m in M3U8_RE.findall(html)]
+            portal_found_count += len(found_m3u8)
 
-            # Səhifə daxilində kanal adı və m3u8 linkini birlikdə axtar
             for u in found_m3u8:
                 if not is_valid_url(u):
                     continue
@@ -490,7 +503,6 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
                         "url": u,
                     })
 
-            # Eyni domen daxilindəki kanal səhifələrini də qısa yoxla
             base_host = urlparse(p_url).netloc
             for href in HREF_RE.findall(html):
                 sub_url = urljoin(p_url, href)
@@ -506,6 +518,7 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
                                     su = urljoin(sub_url, sm.replace("\\/", "/"))
                                     if not is_valid_url(su):
                                         continue
+                                    portal_found_count += 1
                                     placed = False
                                     for ch_name in az_channel_names:
                                         norm_ch = normalize_text(ch_name)
@@ -524,6 +537,7 @@ def scrape_portal_streams(portal_urls: list[str], az_channel_names: list[str]) -
                                         })
                         except Exception:
                             pass
+            print(f"Portal ({p_url}): {portal_found_count} m3u8 link tapildi")
         except Exception as e:
             print(f"Portal xetasi ({p_url}): {e}")
 
@@ -644,7 +658,6 @@ def main() -> None:
     az_base_names = [c["name"] for c in CUSTOM_ORDERED_CHANNELS if c.get("group") == "Azərbaycan"]
     portal_matched, portal_unmatched = scrape_portal_streams(portals, az_base_names)
 
-    # Eyni Azərbaycan kanallarının yeni m3u8 linklərini (1 kanaldan 3 ədədə qədər) əlavə et
     expanded_custom_channels: list[dict] = []
     for ch in CUSTOM_ORDERED_CHANNELS:
         expanded_custom_channels.append(ch)
@@ -653,20 +666,18 @@ def main() -> None:
             existing_url = str(ch.get("url") or "").strip()
             added_for_ch = 0
 
-            # Əvvəl portaldan tapılan eyni kanal m3u8 linkləri
             for p_m3u in portal_matched.get(norm_ch, []):
                 if added_for_ch >= MAX_EXTRA_PER_AZ_CHANNEL:
                     break
                 if p_m3u != existing_url:
                     expanded_custom_channels.append({
                         "name": f"{ch['name']} (Alternativ {added_for_ch + 1})",
-                        "group": "Azərbaycan",
+                        "group": ALT_AZ_GROUP,
                         "logo": ch.get("logo", ""),
                         "url": p_m3u,
                     })
                     added_for_ch += 1
 
-            # Xarici M3U-larda da eyni adlı m3u8 varsa, 3-ə tamamlamaq üçün əlavə et
             if added_for_ch < MAX_EXTRA_PER_AZ_CHANNEL:
                 for ext_item in all_ext_raw:
                     if added_for_ch >= MAX_EXTRA_PER_AZ_CHANNEL:
@@ -676,7 +687,7 @@ def main() -> None:
                     if ext_name == norm_ch and is_valid_url(ext_url) and ext_url != existing_url:
                         expanded_custom_channels.append({
                             "name": f"{ch['name']} (Alternativ {added_for_ch + 1})",
-                            "group": "Azərbaycan",
+                            "group": ALT_AZ_GROUP,
                             "logo": ch.get("logo", ""),
                             "url": ext_url,
                         })
@@ -689,7 +700,7 @@ def main() -> None:
             item["group"],
             item.get("logo", ""),
             f"custom:{i:05d}",
-            item.get("group") == "Azərbaycan",  # Azərbaycan kanalları silinmir
+            item.get("group") in ("Azərbaycan", ALT_AZ_GROUP),
         )
         for i, item in enumerate(expanded_custom_channels)
     ]
