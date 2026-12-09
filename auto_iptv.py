@@ -3,7 +3,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 import requests
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -11,271 +11,10 @@ JSON_PATH = BASE_DIR / "channels.json"
 
 MAX_WORKERS = 32
 FFMPEG_TIMEOUT = 6
-DEFAULT_TITLE = "ORXAN USTA 0508932436"
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
-
-CUSTOM_ORDERED_CHANNELS = [
-    # Azərbaycan (sənin sıranla, 1-ci Space TV)
-    {
-        "name": "Space TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
-    },
-    {
-        "name": "Dünya TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
-    },
-    {
-        "name": "İctimai TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://live.itv.az/itv.m3u8",
-    },
-    {
-        "name": "ATV Azərbaycan",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
-    },
-    {
-        "name": "Az TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA",
-    },
-    {
-        "name": "Xəzər TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/xezertv/mono.m3u8",
-    },
-    {
-        "name": "ARB TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/arb/mono.m3u8",
-    },
-    {
-        "name": "Kanal S",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
-    },
-    {
-        "name": "Kanal 17",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
-    },
-    {
-        "name": "ARB 24",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/arb24/mono.m3u8",
-    },
-    {
-        "name": "Baku TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
-    },
-    {
-        "name": "Real TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/realtv/mono.m3u8",
-    },
-    {
-        "name": "APA TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://stream.apa.tv/apastream/index.m3u8",
-    },
-    {
-        "name": "Şirvan TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8",
-    },
-    {
-        "name": "FTV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://stream.ftv.az/live/ftv.m3u8",
-    },
-    {
-        "name": "Ayaz TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8",
-    },
-    {
-        "name": "Azstar TV HD",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
-    },
-    {
-        "name": "EL TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://85.132.53.162:1935/live/eltv/playlist.m3u8",
-    },
-    {
-        "name": "KNTV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
-    },
-    {
-        "name": "Show Plus",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
-    },
-    {
-        "name": "Kanal 65 Music",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8",
-    },
-    {
-        "name": "Könül TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
-    },
-    {
-        "name": "Son Ümid TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8",
-    },
-    {
-        "name": "Max TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8",
-    },
-    {
-        "name": "Mahnı TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://mahnitvonline.xyz/mahnitv/index.m3u8",
-    },
-    {
-        "name": "Music Azerbaijan",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8",
-    },
-    {
-        "name": "Now Music AZ",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8",
-    },
-    {
-        "name": "Mədəniyyət TV",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "http://185.32.44.154/medeniyyet/index.m3u8",
-    },
-    {
-        "name": "Sirius TV HD",
-        "group": "Azərbaycan",
-        "logo": "",
-        "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8",
-    },
-
-    # Türkiyə (sənin sıranla)
-    {
-        "name": "Kanal 7",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/wlfyj5l.png",
-        "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
-    },
-    {
-        "name": "ATV",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8",
-    },
-    {
-        "name": "Show Türk",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/fdZpGDj.png",
-        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
-    },
-    {
-        "name": "Show TV",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/1l7SCCu.png",
-        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
-    },
-    {
-        "name": "Kanal D",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web",
-    },
-    {
-        "name": "EURO D",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/x9kHsXo.png",
-        "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
-    },
-    {
-        "name": "Star",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9",
-    },
-    {
-        "name": "TV8",
-        "group": "Türkiyə",
-        "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
-        "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
-    },
-    {
-        "name": "A2",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/NqHla2V.png",
-        "url": "http://58.147.140.106:8000/play/a0jj/index.m3u8",
-    },
-    {
-        "name": "TV2",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/tNKPSkO.png",
-        "url": "https://freem3u.xyz/api/live/play.m3u8?vid=255",
-    },
-    {
-        "name": "Beyaz TV",
-        "group": "Türkiyə",
-        "logo": "",
-        "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
-    },
-
-    # İdman (ayrı papka / qrup)
-    {
-        "name": "CBC Sport",
-        "group": "İdman",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
-    },
-    {
-        "name": "İdman Azərbaycan",
-        "group": "İdman",
-        "logo": "",
-        "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
-    },
-]
 
 ADULT_PRIORITY_LIST = [
     ("Redlight HD", "18+", ["redlight hd", "redlight"]),
@@ -316,6 +55,8 @@ ADULT_KEYWORDS = [
     "redlight", "private", "dorcel", "playboy", "hustler", "brazzers",
     "penthouse", "vivid", "hentai",
 ]
+
+M3U8_RE = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:[^\s"'<>\\]*)?""", re.I)
 
 
 def normalize_text(s: str) -> str:
@@ -372,7 +113,7 @@ def fetch_external_m3u(urls: list[str]) -> list[dict]:
         if not isinstance(m3u_url, str) or not m3u_url.startswith(("http://", "https://")):
             continue
         try:
-            r = requests.get(m3u_url, headers={"User-Agent": DEFAULT_UA}, timeout=10)
+            r = requests.get(m3u_url, headers={"User-Agent": DEFAULT_UA}, timeout=12)
             if r.status_code == 200 and r.text:
                 parsed = parse_m3u_text(r.text)
                 print(f"Xarici M3U ({m3u_url}): {len(parsed)} kanal")
@@ -435,17 +176,52 @@ def is_stream_alive(url: str, referer: str = "") -> bool:
         return False
 
 
+def find_replacement_url(
+    name: str,
+    referer: str,
+    current_urls: list[str],
+    fallback_candidates: dict[str, list[str]] | None,
+) -> str | None:
+    if not fallback_candidates:
+        return None
+
+    norm_name = normalize_text(name)
+    if not norm_name:
+        return None
+
+    tried = set(current_urls)
+    candidate_pool: list[str] = []
+
+    for key, urls in fallback_candidates.items():
+        if not key or key.startswith("__"):
+            continue
+        if key == norm_name or (len(norm_name) >= 3 and (norm_name in key or key in norm_name)):
+            candidate_pool.extend(urls)
+
+    for cand in candidate_pool:
+        if not isinstance(cand, str):
+            continue
+        u = cand.strip()
+        if not is_valid_url(u) or u in tried:
+            continue
+        tried.add(u)
+        if is_stream_alive(u, referer or u):
+            return u
+
+    return None
+
+
 def check_channel(
     ch: dict,
-    hide_dead: bool,
     forced_name: str = "",
     forced_group: str = "",
     forced_logo: str = "",
+    fallback_candidates: dict[str, list[str]] | None = None,
 ) -> dict | None:
     name = format_name(str(ch.get("name", "Kanal")), forced_name=forced_name)
     group = forced_group or (str(ch.get("group") or "Xarici Kanallar").replace('"', "").strip() or "Xarici Kanallar")
     logo = forced_logo or str(ch.get("logo") or "").strip()
-    referer = str(ch.get("referer") or ch.get("page_url") or "").strip()
+    referer = str(ch.get("referer") or ch.get("page_url") or ch.get("official_url") or "").strip()
 
     raw_links = ch.get("links")
     if not isinstance(raw_links, list):
@@ -464,15 +240,6 @@ def check_channel(
     if not valid_links:
         return None
 
-    if not hide_dead:
-        return {
-            "name": name,
-            "group": group,
-            "logo": logo,
-            "referer": referer if is_valid_url(referer) else "",
-            "url": valid_links[0],
-        }
-
     for u in valid_links:
         if is_stream_alive(u, referer):
             return {
@@ -482,6 +249,17 @@ def check_channel(
                 "referer": referer if is_valid_url(referer) else "",
                 "url": u,
             }
+
+    replacement = find_replacement_url(name, referer, valid_links, fallback_candidates)
+    if replacement:
+        return {
+            "name": name,
+            "group": group,
+            "logo": logo,
+            "referer": referer if is_valid_url(referer) else "",
+            "url": replacement,
+        }
+
     return None
 
 
@@ -529,24 +307,46 @@ def main() -> None:
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
-    playlist_title = str(cfg.get("Playlist_title") or DEFAULT_TITLE).strip() or DEFAULT_TITLE
     out_name = str(cfg.get("output_file") or "playlist.m3u").strip() or "playlist.m3u"
     out_path = BASE_DIR / out_name
-    hide_dead = bool(cfg.get("hide_dead_channels", True))
 
-    base_channels = [c for c in (cfg.get("channels") or []) if isinstance(c, dict)]
-    ext_sources = [u for u in (cfg.get("external_m3u_sources") or []) if isinstance(u, str)]
+    custom_ordered = [c for c in (cfg.get("channels") or []) if isinstance(c, dict)]
+    ext_sources = [
+        u for u in (cfg.get("external_m3u_sources") or cfg.get("sources") or [])
+        if isinstance(u, str)
+    ]
+    portals = [u for u in (cfg.get("portals") or []) if isinstance(u, str)]
 
-    all_ext_raw = list(base_channels)
+    fallback_by_name: dict[str, list[str]] = {}
+    for p_url in portals:
+        try:
+            r = requests.get(p_url, headers={"User-Agent": DEFAULT_UA, "Referer": p_url}, timeout=10)
+            if r.status_code == 200 and r.text:
+                for m in M3U8_RE.findall(r.text):
+                    u = urljoin(p_url, m.replace("\\/", "/"))
+                    fallback_by_name.setdefault("__portal__", []).append(u)
+        except Exception:
+            pass
+
+    all_ext_raw: list[dict] = []
     if ext_sources:
         all_ext_raw.extend(fetch_external_m3u(ext_sources))
 
+    for item in all_ext_raw:
+        k = normalize_text(str(item.get("name", "")))
+        links = item.get("links") if isinstance(item.get("links"), list) else ([item.get("url")] if item.get("url") else [])
+        if k:
+            for l in links:
+                if isinstance(l, str) and is_valid_url(l):
+                    fallback_by_name.setdefault(k, []).append(l.strip())
+
+    # Hər kanalın öz sabit mövqeyini qorumaq üçün tag veririk
     custom_tasks = [
-        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i}", False)
-        for i, item in enumerate(CUSTOM_ORDERED_CHANNELS)
+        (item, item["name"], item.get("group", "Azərbaycan"), item.get("logo", ""), f"custom:{i:05d}")
+        for i, item in enumerate(custom_ordered)
     ]
 
-    adult_priority_tasks: list[tuple[dict, str, str, str, str, bool]] = []
+    adult_priority_tasks: list[tuple[dict, str, str, str, str]] = []
     used_indices: set[int] = set()
 
     for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ADULT_PRIORITY_LIST):
@@ -554,7 +354,7 @@ def main() -> None:
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                adult_priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx}", hide_dead))
+                adult_priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx:05d}"))
                 used_indices.add(idx)
 
     sport_raw = []
@@ -584,20 +384,20 @@ def main() -> None:
     sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
 
     final_tasks = list(custom_tasks)
-    for item in sorted(sport_raw, key=sort_by_name):
-        final_tasks.append((item, "", "İdman", "", "sport", False))
-    for item in sorted(extra_tr_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Türkiyə", "", "extra_tr", hide_dead))
-    for item in sorted(ru_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Rus", "", "ru", hide_dead))
-    for item in sorted(kino_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Kino Kanalları", "", "kino", hide_dead))
-    for item in sorted(foreign_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Xarici Kanallar", "", "foreign", hide_dead))
+    for seq, item in enumerate(sorted(sport_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "İdman", "", f"sport:{seq:05d}"))
+    for seq, item in enumerate(sorted(extra_tr_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "Türkiyə", "", f"extra_tr:{seq:05d}"))
+    for seq, item in enumerate(sorted(ru_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "Rus", "", f"ru:{seq:05d}"))
+    for seq, item in enumerate(sorted(kino_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "Kino Kanalları", "", f"kino:{seq:05d}"))
+    for seq, item in enumerate(sorted(foreign_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "Xarici Kanallar", "", f"foreign:{seq:05d}"))
 
     final_tasks.extend(adult_priority_tasks)
-    for item in sorted(adult_raw, key=sort_by_name):
-        final_tasks.append((item, "", "18+", "", "adult", hide_dead))
+    for seq, item in enumerate(sorted(adult_raw, key=sort_by_name)):
+        final_tasks.append((item, "", "18+", "", f"adult:{seq:05d}"))
 
     print(f"Umumi yoxlanacaq kanal sayi: {len(final_tasks)}")
 
@@ -608,27 +408,31 @@ def main() -> None:
             ex.map(
                 lambda t: check_channel(
                     t[0],
-                    t[5],
                     forced_name=t[1],
                     forced_group=t[2],
                     forced_logo=t[3],
+                    fallback_candidates=fallback_by_name,
                 ),
                 final_tasks,
             ),
         ):
-            checked_results.append((task_meta[4], res))
+            if res:
+                res["_order_key"] = task_meta[4]
+                checked_results.append(res)
+
+    # İşlək kanalları öz orijinal sıra açarına görə yerləşdiririk
+    checked_results.sort(key=lambda x: x["_order_key"])
 
     unique_working = []
-    seen_priority_slots = set()
+    seen_slots = set()
     seen_urls = set()
 
-    for bucket_tag, res in checked_results:
-        if not res:
-            continue
-        if bucket_tag.startswith(("custom:", "adult_priority:")):
-            if bucket_tag in seen_priority_slots or res["url"] in seen_urls:
+    for res in checked_results:
+        order_key = res["_order_key"]
+        if order_key.startswith(("custom:", "adult_priority:")):
+            if order_key in seen_slots or res["url"] in seen_urls:
                 continue
-            seen_priority_slots.add(bucket_tag)
+            seen_slots.add(order_key)
             seen_urls.add(res["url"])
             unique_working.append(res)
         else:
@@ -637,7 +441,7 @@ def main() -> None:
             seen_urls.add(res["url"])
             unique_working.append(res)
 
-    lines = [f'#EXTM3U xtv-name="{playlist_title}"']
+    lines = ["#EXTM3U"]
     for item in unique_working:
         extinf = f'#EXTINF:-1 group-title="{item["group"]}"'
         if item["logo"]:
