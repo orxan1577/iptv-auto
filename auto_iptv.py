@@ -18,154 +18,262 @@ DEFAULT_UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
-CUSTOM_AZ_CHANNELS = [
+CUSTOM_ORDERED_CHANNELS = [
+    # Azərbaycan (sənin sıranla)
     {
         "name": OWNER_LABEL,
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://erlyvideo.izone.az:80/spacetv/mono.m3u8",
     },
     {
         "name": "Dünya TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
     },
     {
         "name": "İctimai TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://live.itv.az/itv.m3u8",
     },
     {
         "name": "ATV Azərbaycan",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
     },
     {
         "name": "Az TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA",
     },
     {
         "name": "Xəzər TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/xezertv/mono.m3u8",
     },
     {
         "name": "ARB TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/arb/mono.m3u8",
     },
     {
         "name": "Kanal S",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
     },
     {
         "name": "Kanal 17",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
     },
     {
         "name": "ARB 24",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/arb24/mono.m3u8",
     },
     {
         "name": "Baku TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
     },
     {
         "name": "Real TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/realtv/mono.m3u8",
     },
     {
         "name": "APA TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://stream.apa.tv/apastream/index.m3u8",
+    },
+    {
+        "name": "Şirvan TV",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8",
+    },
+    {
+        "name": "FTV",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "https://stream.ftv.az/live/ftv.m3u8",
     },
     {
         "name": "Ayaz TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8",
     },
     {
         "name": "Azstar TV HD",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
     },
     {
         "name": "EL TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://85.132.53.162:1935/live/eltv/playlist.m3u8",
     },
     {
         "name": "KNTV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
     },
     {
         "name": "Show Plus",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
+    },
+    {
+        "name": "Kanal 65 Music",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8",
     },
     {
         "name": "Könül TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
     },
     {
         "name": "Son Ümid TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8",
     },
     {
         "name": "Max TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8",
     },
     {
         "name": "Mahnı TV",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://mahnitvonline.xyz/mahnitv/index.m3u8",
+    },
+    {
+        "name": "Music Azerbaijan",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8",
+    },
+    {
+        "name": "Now Music AZ",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8",
+    },
+    {
+        "name": "Mədəniyyət TV",
+        "group": "Azərbaycan",
+        "logo": "",
+        "url": "http://185.32.44.154/medeniyyet/index.m3u8",
     },
     {
         "name": "CBC Sport",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
     },
     {
         "name": "İdman Azərbaycan",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
     },
     {
         "name": "Sirius TV HD",
         "group": "Azərbaycan",
+        "logo": "",
         "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8",
     },
-]
 
-ORDERED_PRIORITY_LIST = [
-    # Türkiyə kanalları (dəqiq sıra)
-    ("Kanal 7", "Türkiyə", ["kanal7 hd", "kanal 7 hd", "kanal7", "kanal 7"]),
-    ("Kanal 7 Avrupa", "Türkiyə", ["kanal7 avrupa", "kanal 7 avrupa", "kanal 7 euro"]),
-    ("ATV", "Türkiyə", ["atv hd", "atv türkiye", "atv turkiye", "atv"]),
-    ("ATV Avrupa", "Türkiyə", ["atv avrupa", "atv euro"]),
-    ("Show Türk", "Türkiyə", ["show türk hd", "show turk hd", "show türk", "show turk", "showturk"]),
-    ("Show Max", "Türkiyə", ["show max", "showmax"]),
-    ("Show TV", "Türkiyə", ["show tv hd", "show tv"]),
-    ("Kanal D", "Türkiyə", ["kanal d hd", "kanal d", "kanald"]),
-    ("EURO D", "Türkiyə", ["euro d", "eurod"]),
-    ("Star", "Türkiyə", ["star tv hd", "star tv"]),
-    ("EUROSTAR", "Türkiyə", ["eurostar", "euro star"]),
-    ("TV8", "Türkiyə", ["tv8 hd", "tv 8 hd", "tv8", "tv 8"]),
-    ("TV8.5", "Türkiyə", ["tv8.5 hd", "tv8. 5", "tv8.5", "tv 8.5", "tv8 5"]),
-    ("A2", "Türkiyə", ["a2 hd", "a2 tv", "a2"]),
-    ("TV2", "Türkiyə", ["tv2 hd", "tv2", "tv 2", "teve2"]),
-    ("Beyaz TV", "Türkiyə", ["beyaz tv hd", "beyaz tv"]),
-    ("TRT 1", "Türkiyə", ["trt 1 hd", "trt1 hd", "trt 1", "trt1"]),
-    ("Sine5", "Türkiyə", ["sine5", "sine 5"]),
+    # Türkiyə (sənin sıranla)
+    {
+        "name": "Kanal 7",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/wlfyj5l.png",
+        "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
+    },
+    {
+        "name": "ATV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8",
+    },
+    {
+        "name": "Show Türk",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/fdZpGDj.png",
+        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
+    },
+    {
+        "name": "Show TV",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/1l7SCCu.png",
+        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
+    },
+    {
+        "name": "Kanal D",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web",
+    },
+    {
+        "name": "EURO D",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/x9kHsXo.png",
+        "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
+    },
+    {
+        "name": "Star",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9",
+    },
+    {
+        "name": "TV8",
+        "group": "Türkiyə",
+        "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
+        "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+    },
+    {
+        "name": "A2",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/NqHla2V.png",
+        "url": "http://58.147.140.106:8000/play/a0jj/index.m3u8",
+    },
+    {
+        "name": "TV2",
+        "group": "Türkiyə",
+        "logo": "https://i.imgur.com/tNKPSkO.png",
+        "url": "https://freem3u.xyz/api/live/play.m3u8?vid=255",
+    },
+    {
+        "name": "Beyaz TV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+    },
 ]
 
 ADULT_PRIORITY_LIST = [
@@ -325,10 +433,10 @@ def is_stream_alive(url: str, referer: str = "") -> bool:
         return False
 
 
-def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group: str = "") -> dict | None:
+def check_channel(ch: dict, hide_dead: bool, forced_name: str = "", forced_group: str = "", forced_logo: str = "") -> dict | None:
     name = format_name(str(ch.get("name", "Kanal")), forced_name=forced_name)
     group = forced_group or (str(ch.get("group") or "Xarici Kanallar").replace('"', "").strip() or "Xarici Kanallar")
-    logo = str(ch.get("logo") or "").strip()
+    logo = forced_logo or str(ch.get("logo") or "").strip()
     referer = str(ch.get("referer") or ch.get("page_url") or "").strip()
 
     raw_links = ch.get("links")
@@ -423,32 +531,22 @@ def main() -> None:
     if ext_sources:
         all_ext_raw.extend(fetch_external_m3u(ext_sources))
 
-    # 1. Sənin verdiyin Azərbaycan kanalları dəqiq sıra ilə birinci yerləşdirilir
-    custom_az_tasks = [
-        (item, item["name"], "Azərbaycan", f"custom_az:{i}")
-        for i, item in enumerate(CUSTOM_AZ_CHANNELS)
+    # 1. Sənin verdiyin Azərbaycan və Türkiyə kanalları dəqiq sıra ilə birinci yerləşdirilir
+    custom_tasks = [
+        (item, item["name"], item["group"], item.get("logo", ""), f"custom:{i}")
+        for i, item in enumerate(CUSTOM_ORDERED_CHANNELS)
     ]
 
-    # 2. Xarici siyahılardan Türkiyə prioritet kanalları
-    ordered_tasks: list[tuple[dict, str, str, str]] = []
+    # 2. Xarici siyahılardan 18+ prioritet kanallar
+    adult_priority_tasks: list[tuple[dict, str, str, str, str]] = []
     used_indices: set[int] = set()
 
-    for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ORDERED_PRIORITY_LIST):
-        for idx, item in enumerate(all_ext_raw):
-            if idx in used_indices:
-                continue
-            if match_priority_slot(item, slot_name, slot_aliases):
-                ordered_tasks.append((item, slot_name, slot_group, f"priority:{slot_idx}"))
-                used_indices.add(idx)
-
-    # 3. Xarici siyahılardan sənin 6 əsas 18+ kanalın
-    adult_priority_tasks: list[tuple[dict, str, str, str]] = []
     for slot_idx, (slot_name, slot_group, slot_aliases) in enumerate(ADULT_PRIORITY_LIST):
         for idx, item in enumerate(all_ext_raw):
             if idx in used_indices:
                 continue
             if match_priority_slot(item, slot_name, slot_aliases):
-                adult_priority_tasks.append((item, slot_name, slot_group, f"adult_priority:{slot_idx}"))
+                adult_priority_tasks.append((item, slot_name, slot_group, "", f"adult_priority:{slot_idx}"))
                 used_indices.add(idx)
 
     extra_tr_raw = []
@@ -474,19 +572,19 @@ def main() -> None:
 
     sort_by_name = lambda x: (normalize_text(str(x.get("name", ""))), str(x.get("name", "")))
 
-    final_tasks = list(custom_az_tasks) + list(ordered_tasks)
+    final_tasks = list(custom_tasks)
     for item in sorted(extra_tr_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Türkiyə", "extra_tr"))
+        final_tasks.append((item, "", "Türkiyə", "", "extra_tr"))
     for item in sorted(ru_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Rus", "ru"))
+        final_tasks.append((item, "", "Rus", "", "ru"))
     for item in sorted(kino_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Kino Kanalları", "kino"))
+        final_tasks.append((item, "", "Kino Kanalları", "", "kino"))
     for item in sorted(foreign_raw, key=sort_by_name):
-        final_tasks.append((item, "", "Xarici Kanallar", "foreign"))
+        final_tasks.append((item, "", "Xarici Kanallar", "", "foreign"))
 
     final_tasks.extend(adult_priority_tasks)
     for item in sorted(adult_raw, key=sort_by_name):
-        final_tasks.append((item, "", "18+", "adult"))
+        final_tasks.append((item, "", "18+", "", "adult"))
 
     print(f"Umumi yoxlanacaq kanal sayi: {len(final_tasks)}")
 
@@ -495,11 +593,17 @@ def main() -> None:
         for task_meta, res in zip(
             final_tasks,
             ex.map(
-                lambda t: check_channel(t[0], hide_dead, forced_name=t[1], forced_group=t[2]),
+                lambda t: check_channel(
+                    t[0],
+                    hide_dead,
+                    forced_name=t[1],
+                    forced_group=t[2],
+                    forced_logo=t[3],
+                ),
                 final_tasks,
             ),
         ):
-            checked_results.append((task_meta[3], res))
+            checked_results.append((task_meta[4], res))
 
     unique_working = []
     seen_priority_slots = set()
@@ -508,7 +612,7 @@ def main() -> None:
     for bucket_tag, res in checked_results:
         if not res:
             continue
-        if bucket_tag.startswith(("custom_az:", "priority:", "adult_priority:")):
+        if bucket_tag.startswith(("custom:", "adult_priority:")):
             if bucket_tag in seen_priority_slots or res["url"] in seen_urls:
                 continue
             seen_priority_slots.add(bucket_tag)
