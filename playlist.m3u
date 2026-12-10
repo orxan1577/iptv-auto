@@ -61,6 +61,8 @@ https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
 https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə",Kanal D
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/NqHla2V.png",A2
+http://58.147.140.106:8000/play/a0jj/index.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/EBtgnxR.png",360 RFTV (576p) [Geo-blocked]
@@ -81,6 +83,8 @@ https://tvdatta.com:3578/live/antenaunolive.m3u8
 https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/O4uI0Uy.png",Atomic TV (360p)
 https://atomic.streamnet.ro/atomictv.m3u8
+#EXTINF:-1 group-title="Türkiyə",ATV
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/m1LK6rY.png",Bacan Te Veo (360p)
 https://stmv6.voxtvhd.com.br/vacantveo2/vacantveo2/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.postimg.cc/JzqSzcj9/200px-Logo-bdg-tv-2016.png",Bandung TV (360p)
@@ -111,12 +115,12 @@ http://176.65.153.40:6002/play/a013/index.m3u8
 https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_1_5128000.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",Cartoon Network (United States) [Not 24/7;Geo-blocked]
 https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/30/KRTV_3_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",CBS KRTV (1080p)
+https://amg01438-amg01438c36-vizio-us-10859.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/huCBOIy.png",Cerritos TV3 (360p)
 https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/cerritos/G0010_002/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/LGs524I.png",CFM TV Channel 98 (360p)
 https://cdn3.wowza.com/5/djRwZmQvTEJidmZD/cityftmyers/G2083_002/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/bPoPAbR.png",CGNTV Chinese (1080p)
-https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8
 #EXTINF:-1 group-title="Türkiyə",Chosen TV English (360p)
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/L0vaDea.png",City TV Channel 3/41 (360p)
@@ -125,8 +129,12 @@ https://edge-f.swagit.com/live/chinohillsca/live-1-a/playlist.m3u8
 https://cdn3.wowza.com/5/bGZUOHp2TnhudnM2/santamonica/G0039_002/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/OfNV6I7.png",CityTV San Diego (360p)
 https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/sandiego/G1826_005/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/Ki3ySUE.png",CNA (Algeria) (360p) [Not 24/7]
+https://live.creacast.com/cna/stream/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/IjtaG1m.png",Crime 360 (1080p)
 https://f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQ3JpbWUzNjBfSExT/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/pb0TFQt.jpeg",CT-N Court Feed (360p) [Not 24/7]
+http://video.ct-n.com/live/ctnSupreme/playlist_DVR.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/pb0TFQt.jpeg",CT-N Live Stream 2 (360p) [Not 24/7]
 http://video.ct-n.com/live/web2stream/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/vOvoHBC.png",Cypress Channel 36 (360p)
@@ -143,6 +151,8 @@ http://15.204.246.24:8080/DisneyHD/index.m3u8
 http://181.78.8.199:8000/play/a0dn/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",Disney Channel Latin America Mexico (720p)
 http://45.166.93.156:9999/play/a0f3/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg",Disney Channel Latin America North (576p)
+http://138.121.15.230:9002/DISNEY-CHANNEL/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/2022_Disney_Channel_logo.svg",Disney Channel (Poland) HD (1080p)
 http://185.227.34.179:8080/disney-channel-hd/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2024_Disney_Channel_text_logo.svg/960px-2024_Disney_Channel_text_logo.svg.png",Disney Channel (United States) (720p)
@@ -153,6 +163,8 @@ http://190.14.10.19:16000/play/a02d/index.m3u8
 http://111.88.7.92:8000/play/a00o/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a8/2015_Disney_XD_logo.svg",Disney XD (576p)
 http://185.227.34.179:8080/disney-xd/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/uGd9fnn.png",DMAX (Italy) (1080p)
+https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DMAX/CMAF/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/uGd9fnn.png",DMAX (Italy) HD (720p)
 http://102.129.186.182:81/dmax/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png",DMAX (Turkiye) (1080p)
@@ -161,6 +173,8 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/d
 https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lF0iofX.png",Euro Indie Music Chart TV (360p)
 http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/GFTAN5Q.png",FashionTV Paris L'Original (1080p)
+https://edge-fast3.evrideo.tv/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://grupomediosdelnorte.com/iptv/galaxia.png",GalaxiATeVe (360p)
 https://streaming.grupomediosdelnorte.com:19360/galaxiateve/galaxiateve.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/jehiyV7.png",Glendale 11 AZ (360p)
@@ -177,6 +191,8 @@ http://61.82.49.4:1935/live/_definst_/tv.stream/playlist.m3u8
 https://edge1-us-miami.picarto.tv/stream/hls/golive%2bXSTUDIOCODE/0_1/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://tv.ihypnosis.org.uk/logo.png",iHypnosis TV (360p)
 https://tv.ihypnosis.org.uk/live/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/bkpCGP6.png",Impacto Television (360p) [Not 24/7]
+https://cloudvideo.servers10.com:8081/impactotv/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1nJl0Pv.png",INTV Australia (720p)
 http://tv1.intv.mk:1935/live/intv/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/ZiPL9ar.png",KempenTV (480p)
@@ -209,9 +225,6 @@ http://88.212.7.14/live/ngc_hun/index.m3u8
 http://88.212.7.14/live/ngw_hun/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/aOa73uT.png",like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Kids",Disney Channel (Hungary)
 http://88.212.7.14/live/disney_channel_hun/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18" group-title="Documentary",National Geographic Wild (Romania)
-#EXTVLCOPT:http-referrer=https://cool-tv.net/
-https://flash1.bogulus1.cfd/wild/usergenr9qsi5gt.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/En2sLlW.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Lifestyle",DMAX (Spain)
 http://90.163.85.113:8093/stream/51/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36" group-title="Animation;Kids",Cartoon Network Latin America South Pacific (1080p)
@@ -220,36 +233,34 @@ https://cdnbarinas.tvzamora.com/cartoon_network/index.m3u8
 https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/sWcwIte.png",Magic PowerRadio (288p) [Not 24/7]
 https://server-23.stream-server.nl:1936/Magic-PowerRadio/Magic-PowerRadio/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://mahdawioun.tv/wp-content/uploads/2024/03/New-Logo-Color.png",MahdawiounTV (1080p) [Geo-blocked]
-https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/TJvf8vd.png",Minimax (Pakistan) (360p)
 https://vodzong.mjunoon.tv:8087/streamtest/disckids-157-1/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Latin America (1080p)
 http://15.204.246.24:8080/NatGeoHD/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (Mexico) (1080p)
+http://138.121.15.230:9002/NAT-GEO/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (Romania) HD (1080i)
 http://92.83.151.161:8808/play/a042/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/nxY84W5.png",NBC KNTV (1080p)
 https://d368vp0qqzvkid.cloudfront.net/11603/88889711/hls/master.m3u8?ads.xumo_channelId=88889711a&ads.xumo_ifaType=&ads.xumo_providerId=3822&ads.xumo_providerName=NBCNBA
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/gtZLzxq.png",ntv (720p)
 https://protokolldns.xyz/ntv.l.i.v.e5547892023/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/n79nkVC.png",NTV (Brazil) (720p)
+https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/SoBhuIb.png",NTV (Cambodia)
 http://43.252.18.195:5080/LiveApp/streams/ntvhd.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/KQtQg5y.png",NTV (Canada) CJON-DT (480p)
 https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/FfKBvz5.png",NTV-Hit (576p)
 http://178.134.1.158:8081/ntvhit/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/3ChnWGg.png",NTV Law (576p)
-https://cdn.ntv.ru/th_pravo/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/jnXpcwV.png",NTV (Maldives)
 https://sunplay-cdn.bitratelabs.com/live/local-channel/ntv-e3d4300b49c8c901e9339174215d7580/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/9r1BKzK.png",NTV (Russia) +2 (576p)
-https://cdn.ntv.ru/ntv2/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/9r1BKzK.png",NTV (Russia) +4 (576p)
 https://cdn.ntv.ru/ntv4/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/QdVa8tl.png",NTV Series (576p)
 https://cdn.ntv.ru/th_serial/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/rX6K6qT.png",NTV Style (576p)
-https://cdn.ntv.ru/th_style/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://play-lh.googleusercontent.com/YwH6c1AqIM7LFOIBx0taFOmdHeoyIhLChk8PZCEHMtdm06-fK4fmpmsTl9tMjDRHSvOtz6gFKQygccgXQgAVSTE",NTV UAE HD (720p)
+https://stream.logichost.in/NTV/live/chunklist_w833817414.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YEUhPBv.png",NTV+
 https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/dYRJ7F0.png",NuView TV (360p)
@@ -276,14 +287,20 @@ https://stream.radio350.nl/hls/radio350.m3u8
 https://f-tx-edge-87.christianworldmedia.com/EJCFG/mp4:EJCFG/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/970zAEn.png",RedADvenir TV KSCE (360p)
 https://2-fss-2.streamhoster.com/pl_120/200226-1449024-1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/pyOjdZs.png",Retro Music TV (360p)
+https://stream.mediawork.cz/retrotv/retrotvHQ1/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/I60nQuR.png",RFPtv (360p)
 https://video03.logicahost.com.br/rfptv/rfptv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/BFfLV0y.png",RTB (360p) [Not 24/7]
+https://edge12.vedge.infomaniak.com/livecast/ik:rtblive1_8/manifest.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/97/Savoir_m%C3%A9dia_logo_3.png",Savoir media CFTU-DT (360p)
 https://hls.savoir.media/live/stream.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://yt3.ggpht.com/ytc/AKedOLTrvk7gv0uCQ8QdGREqv6Rtzm4F6UMetdxKub6D=s400-c-k-c0x00ffffff-no-rj",Senillosa TV (360p)
 https://player.videohost.click/senillosatv/senillosatv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lJ4MLHn.png",Shalom TV (360p)
 https://media.streambrothers.com:1936/8400/8400/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1l7SCCu.png",Show TV
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CyQ472C.png",SLO County Channel 21 (360p)
 https://agp-nimble.streamguys1.com/SLOC/SLOC/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/BxpdvsG.png",Sozcu TV (1080p)
@@ -310,12 +327,10 @@ http://79.127.238.228:14433
 http://91.235.165.117:8001/play/a08f/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YJYdHKO.png",Toronto 360 TV (720p) [Not 24/7]
 http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/dEfI2M9.png",TRT Arabi (1080p) [Not 24/7]
+https://tv-trtarabi.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/TRT_EBA_TV_logo.svg/960px-TRT_EBA_TV_logo.svg.png",TRT EBA (720p)
 https://tv-e-okul01.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",TRT Haber (720p)
-https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JgUzRH8.png",TRT Muzik (720p)
-https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG",TRT (Venezuela) (410p) [Not 24/7]
 https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",TRT World HD
@@ -336,6 +351,8 @@ https://rpn.bozztv.com/gusa/gusa-TVSFlashback/index.m3u8
 https://rpn.bozztv.com/gusa/gusa-tvsvintage/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Logo_UniM%C3%A1s_2021.svg/960px-Logo_UniM%C3%A1s_2021.svg.png",UniMas KFTR-DT (1080p) [Geo-blocked]
 https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://beltelecom.by/sites/default/files/2026-02/img-news-btk-new-channel-voentv_0.png",VoyenTV (1080p)
+http://media1.skifnet.by/voentv/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/p3L2vSL.png",WeHoTV (360p)
 https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/XGQfBbW.png",White Plains Community Media (360p)
@@ -500,8 +517,6 @@ https://tv.huachotv.com/stream.m3u8
 http://190.93.224.42/JUSTICIA-TV/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/1H3h1HL.png",like Gecko) Chrome/144.0.0.0 Safari/537.36" group-title="Cooking",Telecafe (Russia) (720p)
 https://cdn4.skygo.mn/live/disk1/Telecafe/HLSv3-FTA/Telecafe.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/gbjdiLW.jpeg",Onda TV (Peru) (1080p)
-https://v4.tustreaming.cl:2020/hls/ondatv/ondatv.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/33XGMch.png",Prima (Russia) (1080p)
 https://tele2dvrnat01-02.cdnvideo.ru/stream/NAT_Prima/hls/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://radiopotok.ru/f/station/512/1812.png",Radio 1 (Russia) (720p) [Geo-blocked]
@@ -544,8 +559,6 @@ https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
 https://livestream.perucast.com/hls/stream.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/GtNkuAc.png",SolTV (Peru) (720p)
 https://5790d294af2dc.streamlock.net/streamtv/streamtv/playlist.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nM7LbmV.png",SONGTV Russia
-https://songtv.hls.iptvdc.com/web-russia/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.ibb.co/y0TcsXw/512px-VRT-Stu-Bru-logo-svg.png",StuBru (1080p)
 https://live.vrtcdn.be/groupb/live/450aa9d1-7173-47f3-aaaa-9701426f8ddd/live.isml/.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/eotfCMd.png",Super Canal (Peru) (720p)
@@ -644,6 +657,8 @@ https://live-evg10.tv360.bitel.com.pe/bitel/bicolorpremium_abr/bitel/bicolorprem
 https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/685029cda1e091e16ff57fc8/colorLogoPNG_1750246109707.png",Brondby TV
 https://jmp2.uk/plu-685029cda1e091e16ff57fc8.m3u8
+#EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/0L9tW3Z.png",Canal Showsport (720p)
+https://livestream.lumpentv.com.ar/hls/lumpen.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/eMjutHS.png",CBS Sports Golazo Network (720p)
 https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/q8BENJg.png",CBS Sports HQ (720p)
@@ -689,6 +704,8 @@ http://92.83.151.161:8808/play/a041/index.m3u8
 http://92.83.151.161:8808/play/a046/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/T1ci5UK.png",Digi Sport 3 HD (1080i)
 http://92.83.151.161:8808/play/a048/index.m3u8
+#EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/Knj9I6f.png",Digi Sport 4 (1080i)
+http://92.83.151.161:8808/play/a04d/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/tNKPSkO.png",Dong Nai TV 2 (1080p)
 https://freem3u.xyz/api/live/play.m3u8?vid=255
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/SFYhgrt.png",DraftKings Network (1080p)
@@ -861,8 +878,6 @@ https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8
 https://a-cdn.klowdtv.com/live2/horsetv_720p/playlist.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://www.htspor.com/images/manifest/social-share-logo.png",HTSpor TV (1080p)
 https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
-#EXTINF:-1 group-title="İdman" tvg-logo="https://upload.wikimedia.org/wikipedia/vi/3/3f/HTV_THETHAO_2014.png",HTV Sports (1080p)
-https://dethich.pw/htvthethao/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/FUTqh2L.png",Inter TV (Italy) (1080p)
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/a40chFI.png",InTrouble (1080p)
@@ -948,6 +963,8 @@ https://h.jcp.live.opencaster.com/play_src/index.m3u8
 https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/n9RQLIM.jpg",Mpira TV (1080p)
 https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8
+#EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/cFTR4kC.png",MRTV Sports [Not 24/7]
+https://mrtvott.com/cache/MRTV-SPORT/master.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1834.png",MUTV (720p)
 https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/2ByDyzL.png",Nautical Channel (720p)
@@ -1008,6 +1025,8 @@ https://jmp2.uk/plu-5ff3934600d4c7000733ff49.m3u8
 https://jmp2.uk/plu-5f32d2db0af67400077f29c4.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/619e1874e0d3a7000729a036/colorLogoPNG.png",Pluto TV Fishing
 https://jmp2.uk/plu-619e1874e0d3a7000729a036.m3u8
+#EXTINF:-1 group-title="18+",Hustler
+http://5.57.74.130:8000/play/a0df/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/68dfa431cc3c6cd904053100/colorLogoPNG_1761838112979.png",Pluto TV Handbold Highlights
 https://jmp2.uk/plu-68dfa431cc3c6cd904053100.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/6618f54baec96800081525ec/colorLogoPNG_1762173655031.png",Pluto TV Handbold Live
@@ -1026,8 +1045,6 @@ https://jmp2.uk/plu-68ac55fe3efb41cd979a6877.m3u8
 https://jmp2.uk/plu-639b4f75d3d35c0007d37b30.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/608030eff4b6f70007e1684c/colorLogoPNG_1746816937164.png",Pluto TV Sport (Germany)
 https://jmp2.uk/plu-608030eff4b6f70007e1684c.m3u8
-#EXTINF:-1 group-title="18+",Hustler
-http://5.57.74.130:8000/play/a0df/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/6357f3de3643ba0007bc0b50/colorLogoPNG_1746816938506.png",Pluto TV Sport (Sweden)
 https://jmp2.uk/plu-62cd74e38f6f0d000798cd93.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://images.pluto.tv/channels/6357f3de3643ba0007bc0b50/colorLogoPNG_1746816938506.png",Pluto TV Sport (Sweden) DK
@@ -1204,14 +1221,10 @@ http://45.170.130.224:8000/play/a020/index.m3u8
 https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/thumb/f/f5/Iribvarzesh2022.png/960px-Iribvarzesh2022.png",Varzesh TV (1082p)
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
-#EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/ARhIkvR.png",Vinh Long TV 4 (720p)
-https://dethich.pw/thvl4/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/6EGV2eo.png",Vinx TV (1080p)
 https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://smotreshka.server-img.lfstrm.tv/images/media/59/20/592021ab74bddb93907e2b18997215a9.png",Volleyball (1080p)
 https://fonbet.mediacdn.ru/live/volleyball/playlist.m3u8
-#EXTINF:-1 group-title="İdman" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4e/VTV6_new_logo_2026.webp",VTV6 (720p)
-https://dethich.pw/vtv6/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/K4GDwMp.png",W-Sport
 http://88.212.7.14/live/wsport_atk/index.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/Btw83JA.png",WGGS-TV 16.1
