@@ -1,51 +1,36 @@
-name: Update IPTV Playlist
+name: Update IPTV Playlist Every 2 Hours
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  update-playlist:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Python and FFmpeg
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Python dependencies and FFmpeg
+      - name: Run auto_iptv.py
+        run: python auto_iptv.py
+
+      - name: Commit and push changes
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          pip install requests
-
-      - name: Run playlist updater
-        run: python3 auto_iptv.py
-
-      - name: Commit updated playlist
-        run: |
-          git config user.name "iptv-bot"
-          git config user.email "iptv-bot@users.noreply.github.com"
-
-          if git diff --quiet playlist.m3u && [ -z "$(git ls-files --others --exclude-standard playlist.m3u)" ]; then
-            echo "playlist.m3u faylinda deyisiklik yoxdur."
-            exit 0
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add playlist.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update playlist.m3u"
+            git push
+          else
+            echo "Dəyişiklik yoxdur, commit atlandı."
           fi
-
-          git add playlist.m3u
-          git commit -m "Auto update playlist" || true
-          git fetch origin main
-          git reset --soft origin/main
-          git add playlist.m3u
-          git commit -m "Auto update playlist"
-          git push origin main --force
