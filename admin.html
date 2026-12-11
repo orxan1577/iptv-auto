@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanal Axtar və M3U8 Dəyiş</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+    }
+    .panel {
+      max-width: 860px;
+      margin: 0 auto 16px;
+      background: #1e293b;
+      padding: 14px;
+      border-radius: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    input, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .search-box {
+      border: 2px solid #38bdf8;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.save {
+      background: #16a34a;
+    }
+    button.gray {
+      background: #334155;
+    }
+    .status {
+      font-size: 13px;
+      color: #fbbf24;
+      min-height: 18px;
+    }
+    .results {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .name {
+      font-size: 17px;
+      font-weight: bold;
+      color: #7dd3fc;
+    }
+    .meta {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Kanal Axtar və M3U8 Linkini Dəyiş</h2>
+
+    <input id="search" class="search-box" oninput="renderChannels()" placeholder="İstədiyin kanalın adını yaz (məs: Show TV, ATV, İctimai)..." autofocus />
+
+    <details>
+      <summary style="cursor:pointer; color:#cbd5e1;">GitHub Bağlantı Ayarları</summary>
+      <div style="display:grid; gap:8px; margin-top:8px;">
+        <input id="owner" placeholder="GitHub istifadəçi adı" />
+        <input id="repo" placeholder="Repo adı" />
+        <input id="jsonPath" value="channels.json" placeholder="JSON fayl yolu (channels.json)" />
+        <input id="m3uPath" value="playlist.m3u" placeholder="M3U fayl yolu (playlist.m3u)" />
+        <input id="token" type="password" placeholder="GitHub Token (yazmaq üçün)" />
+      </div>
+    </details>
+
+    <div class="btns">
+      <button onclick="loadAllSources()">Kanalları Gətir</button>
+      <button class="save" onclick="saveChanges()">Dəyişiklikləri GitHub-a Yaz</button>
+      <button class="gray" onclick="clearSearch()">Axtarışı Təmizlə</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <div id="results" class="results"></div>
+
+  <script>
+    let allItems = [];
+    let rawJsonObj = null;
+    let jsonSha = "";
+    let m3uSha = "";
+
+    const cfgIds = ["owner", "repo", "jsonPath", "m3uPath", "token"];
+    cfgIds.forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem("ch_tool_" + id);
+      if (saved) el.value = saved;
+      el.addEventListener("change", () => localStorage.setItem("ch_tool_" + id, el.value.trim()));
+    });
+
+    function setStatus(msg) {
+      document.getElementById("status").textContent = msg;
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/i̇/g, "i")
+        .replace(/ı/g, "i")
+        .replace(/ə/g, "e")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
+        .trim();
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function encodeBase64Utf8(text) {
+      const bytes = new TextEncoder().encode(text);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function parseM3U(text) {
+      const lines = text.split(/\r?\n/);
+      const items = [];
+      let curName = "";
+      let curGroup = "";
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        if (line.startsWith("#EXTINF:")) {
+          const grpMatch = line.match(/group-title="([^"]*)"/);
+          curGroup = grpMatch ? grpMatch[1] : "";
+          const commaIdx = line.indexOf(",");
+          curName = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : "Kanal";
+        } else if (!line.startsWith("#")) {
+          items.push({
+            source: "m3u",
+            name: curName || "Kanal",
+            group: curGroup,
+            url: line,
+            lineIndex: i
+          });
+          curName = "";
+          curGroup = "";
+        }
+      }
+      return { lines, items };
+    }
+
+    let m3uRawLines = [];
+
+    async function fetchRepoFile(owner, repo, path, token) {
+      const headers = token ? { Authorization: `token ${token}` } : {};
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, { headers });
+      if (!res.ok) return null;
+      return await res.json();
+    }
+
+    async function loadAllSources() {
+      const owner = document.getElementById("owner").value.trim();
+      const repo = document.getElementById("repo").value.trim();
+      const jsonPath = document.getElementById("jsonPath").value.trim() || "channels.json";
+      const m3uPath = document.getElementById("m3uPath").value.trim() || "playlist.m3u";
+      const token = document.getElementById("token").value.trim();
+
+      if (!owner || !repo) {
+        setStatus("GitHub istifadəçi adı və repo adını daxil et.");
+        return;
+      }
+
+      setStatus("Kanallar yüklənir...");
+      allItems = [];
+      rawJsonObj = null;
+      jsonSha = "";
+      m3uSha = "";
+      m3uRawLines = [];
+
+      const jsonFile = await fetchRepoFile(owner, repo, jsonPath, token);
+      if (jsonFile && jsonFile.content) {
+        jsonSha = jsonFile.sha;
+        const parsed = JSON.parse(decodeBase64Utf8(jsonFile.content));
+        rawJsonObj = parsed;
+        const arr = Array.isArray(parsed.channels) ? parsed.channels : (Array.isArray(parsed) ? parsed : []);
+        arr.forEach((ch, idx) => {
+          const urlVal = typeof ch.url === "string" && ch.url.trim()
+            ? ch.url.trim()
+            : (Array.isArray(ch.links) && ch.links.length ? String(ch.links[0] || "").trim() : "");
+          allItems.push({
+            source: "json",
+            name: String(ch.name || `Kanal ${idx + 1}`),
+            group: String(ch.group || ""),
+            url: urlVal,
+            refObj: ch
+          });
+        });
+      }
+
+      const m3uFile = await fetchRepoFile(owner, repo, m3uPath, token);
+      if (m3uFile && m3uFile.content) {
+        m3uSha = m3uFile.sha;
+        const m3uText = decodeBase64Utf8(m3uFile.content);
+        const parsedM3u = parseM3U(m3uText);
+        m3uRawLines = parsedM3u.lines;
+        parsedM3u.items.forEach(item => allItems.push(item));
+      }
+
+      renderChannels();
+      setStatus(`Cəmi ${allItems.length} kanal tapıldı. Axtarış yerinə kanal adını yaz.`);
+    }
+
+    function renderChannels() {
+      const query = normalizeText(document.getElementById("search").value);
+      const box = document.getElementById("results");
+      box.innerHTML = "";
+
+      const filtered = query
+        ? allItems.filter(item =>
+            normalizeText(item.name).includes(query) ||
+            normalizeText(item.group).includes(query)
+          )
+        : allItems.slice(0, 100);
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="card"><div class="name">Bu adda kanal tapılmadı</div></div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("div");
+        title.className = "name";
+        title.textContent = item.name;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = `${item.group ? "Qrup: " + item.group + " • " : ""}Mənbə: ${item.source.toUpperCase()}`;
+
+        const input = document.createElement("input");
+        input.value = item.url;
+        input.placeholder = "https://.../index.m3u8";
+        input.oninput = () => {
+          item.url = input.value.trim();
+          if (item.source === "json" && item.refObj) {
+            item.refObj.url = item.url;
+            if (Array.isArray(item.refObj.links)) {
+              if (item.refObj.links.length === 0) item.refObj.links.push(item.url);
+              else item.refObj.links[0] = item.url;
+            }
+          } else if (item.source === "m3u" && typeof item.lineIndex === "number") {
+            m3uRawLines[item.lineIndex] = item.url;
+          }
+        };
+
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(input);
+        box.appendChild(card);
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById("search").value = "";
+      renderChannels();
+      document.getElementById("search").focus();
+    }
+
+    async function saveChanges() {
+      const owner = document.getElementById("owner").value.trim();
+      const repo = document.getElementById("repo").value.trim();
+      const jsonPath = document.getElementById("jsonPath").value.trim() || "channels.json";
+      const m3uPath = document.getElementById("m3uPath").value.trim() || "playlist.m3u";
+      const token = document.getElementById("token").value.trim();
+
+      if (!owner || !repo || !token) {
+        setStatus("Yazmaq üçün GitHub istifadəçi adı, repo adı və Token lazımdır.");
+        return;
+      }
+
+      setStatus("GitHub-a yazılır...");
+      let savedCount = 0;
+
+      if (rawJsonObj && jsonSha) {
+        const resJson = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${jsonPath}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `token ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update channel links from search panel",
+            content: encodeBase64Utf8(JSON.stringify(rawJsonObj, null, 2)),
+            sha: jsonSha
+          })
+        });
+        if (resJson.ok) {
+          const jOut = await resJson.json();
+          jsonSha = jOut.content.sha;
+          savedCount++;
+        }
+      }
+
+      if (m3uRawLines.length > 0 && m3uSha) {
+        const resM3u = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${m3uPath}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `token ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update playlist.m3u links from search panel",
+            content: encodeBase64Utf8(m3uRawLines.join("\n")),
+            sha: m3uSha
+          })
+        });
+        if (resM3u.ok) {
+          const mOut = await resM3u.json();
+          m3uSha = mOut.content.sha;
+          savedCount++;
+        }
+      }
+
+      setStatus(savedCount > 0 ? "Dəyişikliklər yadda saxlanıldı!" : "Yazmaq mümkün olmadı (Token və ya fayl yolunu yoxla).");
+    }
+  </script>
+</body>
+</html>
