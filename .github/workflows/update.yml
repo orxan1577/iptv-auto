@@ -5,6 +5,10 @@ on:
     - cron: "0 */2 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: iptv-playlist-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -28,7 +32,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           pip install requests
 
       - name: Run auto_iptv.py
@@ -164,6 +168,7 @@ jobs:
           git add playlist.m3u
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update playlist.m3u"
+            git pull --rebase -X theirs origin main
             git push
           else
             echo "Dəyişiklik yoxdur, commit atlandı."
