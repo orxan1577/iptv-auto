@@ -575,6 +575,72 @@ def sayt_m3u8_topla(sayt_unvanlari, qrup_adi, ad_on_eki):
     return toplanan_kanallar
 
 
+def portal_alternativ_kanallar_topla(portal_unvanlari, qrup_adi, ad_on_eki, movcud_unvanlar):
+    alternativ_kanallar = []
+    baxilan_sehifeler = set()
+    gorulen_alt_unvanlar = set(movcud_unvanlar)
+
+    for p_unvan in portal_unvanlari:
+        if not unvan_duzgundurmu(p_unvan) or p_unvan in baxilan_sehifeler:
+            continue
+        baxilan_sehifeler.add(p_unvan)
+        tapilan_say = 0
+        try:
+            cavab = requests.get(p_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=7)
+            if cavab.status_code != 200 or not cavab.text:
+                continue
+
+            html = cavab.text
+            sehife_linkleri = []
+
+            for u in m3u8_linkleri_cixar(html, p_unvan):
+                yer = html.find(u)
+                if yer == -1:
+                    yer = html.find(u.replace("&", "&amp;"))
+                parca = html[max(0, yer - 250): min(len(html), yer + 250)] if yer != -1 else ""
+                temiz_parca = metni_normallasdir(re.sub(r"<[^>]+>", " ", parca))
+                etiket = temiz_parca[:40].strip() if temiz_parca else urlparse(p_unvan).netloc
+                sehife_linkleri.append((u, p_unvan, etiket))
+
+            esas_domen = urlparse(p_unvan).netloc
+            alt_say = 0
+            for kecid in KECID_IFADESI.findall(html):
+                if alt_say >= 25:
+                    break
+                alt_unvan = urljoin(p_unvan, kecid)
+                if urlparse(alt_unvan).netloc == esas_domen and alt_unvan not in baxilan_sehifeler:
+                    if any(acar in alt_unvan.lower() for acar in ("tv", "live", "watch", "kanal", "az", "tr", "ru")):
+                        baxilan_sehifeler.add(alt_unvan)
+                        alt_say += 1
+                        try:
+                            alt_cavab = requests.get(alt_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=4)
+                            if alt_cavab.status_code == 200 and alt_cavab.text:
+                                alt_yol = urlparse(alt_unvan).path.strip("/") or urlparse(alt_unvan).netloc
+                                for su in m3u8_linkleri_cixar(alt_cavab.text, alt_unvan):
+                                    sehife_linkleri.append((su, alt_unvan, alt_yol[:40]))
+                        except Exception:
+                            pass
+
+            for idx_l, (u, ref_u, etiket) in enumerate(sehife_linkleri, start=1):
+                if u in gorulen_alt_unvanlar:
+                    continue
+                gorulen_alt_unvanlar.add(u)
+                tapilan_say += 1
+                alternativ_kanallar.append({
+                    "name": f"{ad_on_eki} Alternativ {idx_l} ({etiket})",
+                    "group": qrup_adi,
+                    "logo": "",
+                    "referer": ref_u,
+                    "url": u,
+                })
+
+            print(f"Portal alternativ {p_unvan} ({qrup_adi}) {tapilan_say} eded yeni link tapildi")
+        except Exception as xeta:
+            print(f"Portal alternativ xetasi {p_unvan} {xeta}")
+
+    return alternativ_kanallar
+
+
 def unvan_duzgundurmu(unvan):
     if not isinstance(unvan, str):
         return False
@@ -879,6 +945,25 @@ def main():
     rus_sayt_kanallari = sayt_m3u8_topla(rus_saytlari, "Rus", "RU Sayt")
     butun_xarici.extend(turk_sayt_kanallari)
     butun_xarici.extend(rus_sayt_kanallari)
+
+    movcud_unvanlar = set()
+    for k in XUSUSI_SIRALANMIS_KANALLAR + butun_xarici:
+        if isinstance(k.get("url"), str) and k.get("url").strip():
+            movcud_unvanlar.add(k.get("url").strip())
+        if isinstance(k.get("links"), list):
+            for lk in k.get("links"):
+                if isinstance(lk, str) and lk.strip():
+                    movcud_unvanlar.add(lk.strip())
+
+    az_alternativler = portal_alternativ_kanallar_topla(butun_az_portallar, ELAVE_AZ_QRUPU, "AZ", movcud_unvanlar)
+    movcud_unvanlar.update(x["url"] for x in az_alternativler)
+    tr_alternativler = portal_alternativ_kanallar_topla(turk_saytlari, "Türkiyə", "TR", movcud_unvanlar)
+    movcud_unvanlar.update(x["url"] for x in tr_alternativler)
+    ru_alternativler = portal_alternativ_kanallar_topla(rus_saytlari, "Rus", "RU", movcud_unvanlar)
+
+    butun_xarici.extend(az_alternativler)
+    butun_xarici.extend(tr_alternativler)
+    butun_xarici.extend(ru_alternativler)
 
     ada_gore_namizedler = {}
     for xarici_kanal in butun_xarici:
