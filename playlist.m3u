@@ -31,10 +31,10 @@ https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
-https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
+https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", KNTV
 https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Show Plus
