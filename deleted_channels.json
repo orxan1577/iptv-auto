@@ -1,0 +1,28 @@
+{
+  "names": [
+    "mahdawiountv (1080p) [geo-blocked]",
+    "actualidad 360",
+    "cna (algeria) (360p) [not 24/7]",
+    "disney jr. latin america (1080p)",
+    "disney jr. latin america south (1080p)",
+    "disney junior (poland) (576p)",
+    "duta tv (360p) [not 24/7]",
+    "vinh long tv 4 (720p)",
+    "vtv6 (720p)",
+    "htv sports (1080p)",
+    "360 rftv (576p) [geo-blocked]"
+  ],
+  "urls": [
+    "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
+    "https://jmp2.uk/plu-67517fae5534bb0008187997.m3u8",
+    "https://live.creacast.com/cna/stream/playlist.m3u8",
+    "http://190.14.10.19:16000/play/a02d/index.m3u8",
+    "http://45.185.163.75:8000/play/a016/index.m3u8",
+    "http://111.88.7.92:8000/play/a00o/index.m3u8",
+    "https://dutatv.siar.us/dutatv/live/playlist.m3u8",
+    "https://dethich.pw/thvl4/index.m3u8",
+    "https://dethich.pw/vtv6/index.m3u8",
+    "https://dethich.pw/htvthethao/index.m3u8",
+    "https://acceso.mediosdecostarica.com:3638/live/360rftvcrlive.m3u8"
+  ]
+}
