@@ -13,7 +13,8 @@ YADDAS_JSON_YOLU = ESAS_QOVLUK / "known_channels.json"
 MAX_ISCI = 48
 FFMPEG_GOZLEME = 4
 HTTP_GOZLEME = 3
-MAX_IKINCI_DERECELI_YOXLAMA = 1200
+MAX_IKINCI_DERECELI_YOXLAMA = 2500
+MAKSIMUM_ELAVE_KANAL = 1000
 
 STANDART_BASLIQ = "ORXAN USTA 0508932436"
 STANDART_BRAUZER = (
@@ -58,6 +59,7 @@ RUS_PORTALLAR = [
 ELAVE_AZ_QRUPU = "Əlavə Azərbaycan"
 FUTBOL_QRUPU = "Futbol"
 TURK_SINEMA_QRUPU = "Türk Sinema"
+RUS_KINO_QRUPU = "Rus Kino"
 
 XUSUSI_SIRALANMIS_KANALLAR = [
     {
@@ -442,6 +444,13 @@ KINO_ACAR_SOZLERI = [
     "sinema", "dizi",
 ]
 
+RUS_KINO_ACAR_SOZLERI = [
+    "русское кино", "дом кино", "кино тв", "кинокомедия", "кино comedy",
+    "киносвидание", "киносемья", "киносерия", "наше новое кино",
+    "москино", "еврокино", "иллюзион", "кинопремьера", "кинохит",
+    "русский роман", "русский бестселлер", "киномикс", "киноужас",
+]
+
 RUS_ACAR_SOZLERI = [
     "russia", "россия", "первый", "нтв", "тнт", "перец", "peretz",
     "стс", "рен тв", "рен", "мир", "звезда", "твц", "пятница",
@@ -790,6 +799,7 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
 def yeni_islek_link_tap(ad, referans, yoxlanmis_linkler, namized_hovuz, ciddi_ffmpeg):
     if not metni_normallasdir(ad):
         return None
+    # tkn və tokenli linklərə üstünlük verərək yeni işlək link axtar
     namized_sira = sorted(
         [x for x in namized_hovuz if isinstance(x, str)],
         key=lambda s: (0 if tkn_linkdirmi(s) else (1 if "?" in s else 2)),
@@ -888,6 +898,15 @@ def ikinci_dereceli_qrup_sec(element):
         return "sport"
     if any(k in birlesik for k in TURK_SINEMA_ACAR_SOZLERI):
         return "turk_sinema"
+    if any(k in birlesik for k in RUS_KINO_ACAR_SOZLERI) or (
+        any(k in birlesik for k in KINO_ACAR_SOZLERI)
+        and (
+            any(rk in birlesik for rk in RUS_ACAR_SOZLERI)
+            or re.search(r"[а-яё]", str(element.get("name", "")).lower())
+            or "ru.m3u" in link_norm
+        )
+    ):
+        return "rus_kino"
     if any(k in birlesik for k in KINO_ACAR_SOZLERI):
         return "kino"
     if (
@@ -991,6 +1010,7 @@ def main():
                 prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
                 istifade_olunan_indeksler.add(idx)
 
+    # Xarici mənbələrdəki orijinal rus adlarına (НТВ, ТНТ, Перец və s.) uyğun namizəd linkləri "Rus" qrupuna yönləndir
     for r_idx, rus_obyekt in enumerate(XUSUSI_RUS_KANALLARI):
         rus_ad = rus_obyekt["name"]
         rus_leqebler = rus_obyekt.get("aliases", [])
@@ -1019,6 +1039,7 @@ def main():
                 False,
             ))
 
+    # Orijinal futbol, Türk futbolu və dünya çempionatı kanallarını "Futbol" qrupuna yönləndir
     for f_idx, fb_obyekt in enumerate(XUSUSI_FUTBOL_KANALLARI):
         fb_ad = fb_obyekt["name"]
         fb_leqebler = fb_obyekt.get("aliases", [])
@@ -1047,6 +1068,7 @@ def main():
                 False,
             ))
 
+    # Türk sinema kanallarını "Türk Sinema" qrupuna yönləndir
     for ts_idx, ts_obyekt in enumerate(XUSUSI_TURK_SINEMA_KANALLARI):
         ts_ad = ts_obyekt["name"]
         ts_leqebler = ts_obyekt.get("aliases", [])
@@ -1077,6 +1099,7 @@ def main():
 
     futbol_xam = []
     turk_sinema_xam = []
+    rus_kino_xam = []
     idman_xam = []
     elave_turk_xam = []
     rus_xam = []
@@ -1093,6 +1116,8 @@ def main():
             futbol_xam.append(element)
         elif qrup_novu == "turk_sinema":
             turk_sinema_xam.append(element)
+        elif qrup_novu == "rus_kino":
+            rus_kino_xam.append(element)
         elif qrup_novu == "sport":
             idman_xam.append(element)
         elif qrup_novu == "extra_tr":
@@ -1117,6 +1142,8 @@ def main():
         ikinci_dereceli_isler.append((element, "", "Türkiyə", "", f"extra_tr:{sira:05d}", True))
     for sira, element in enumerate(sorted(turk_sinema_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", TURK_SINEMA_QRUPU, "", f"turk_sinema:{sira:05d}", False))
+    for sira, element in enumerate(sorted(rus_kino_xam, key=ada_gore_sirala)):
+        ikinci_dereceli_isler.append((element, "", RUS_KINO_QRUPU, "", f"rus_kino:{sira:05d}", False))
     for sira, element in enumerate(sorted(futbol_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", FUTBOL_QRUPU, "", f"futbol:{sira:05d}", False))
     for sira, element in enumerate(sorted(rus_xam, key=ada_gore_sirala)):
@@ -1208,10 +1235,18 @@ def main():
     unikal_islek = []
     gorulen_prioritet_slotlar = set()
     gorulen_unvanlar = set()
+    elave_kanal_sayi = 0
 
     for netice in yoxlanmis_neticeler:
         sira_acari = netice["_order_key"]
-        if sira_acari.startswith(("custom:", "adult_priority:", "ru_priority:", "futbol_priority:", "turk_sinema_priority:")):
+        prioritetdir = sira_acari.startswith((
+            "custom:",
+            "adult_priority:",
+            "ru_priority:",
+            "futbol_priority:",
+            "turk_sinema_priority:",
+        ))
+        if prioritetdir:
             if sira_acari in gorulen_prioritet_slotlar or netice["url"] in gorulen_unvanlar:
                 continue
             gorulen_prioritet_slotlar.add(sira_acari)
@@ -1220,7 +1255,10 @@ def main():
         else:
             if netice["url"] in gorulen_unvanlar:
                 continue
+            if elave_kanal_sayi >= MAKSIMUM_ELAVE_KANAL:
+                continue
             gorulen_unvanlar.add(netice["url"])
+            elave_kanal_sayi += 1
             unikal_islek.append(netice)
 
     # Əvvəlki Hustler TV girişlərini təmizlə və 513-cü sıraya (512-ci indeksə) yerləşdir
