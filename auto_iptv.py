@@ -283,28 +283,6 @@ XUSUSI_SIRALANMIS_KANALLAR = [
     },
 ]
 
-HUSTLER_KANAL_OBYEKTI = {
-    "name": "Hustler",
-    "group": "18+",
-    "logo": "",
-    "links": [
-        "http://5.57.74.130:8000/play/a0df/index.m3u8",
-        "http://193.33.240.8:8080/hustler_hd/index.m3u8",
-        "http://45.87.172.19:85/Hustler/index.m3u8",
-    ],
-}
-
-HUSTLER_TV_KANAL_OBYEKTI = {
-    "name": "Hustler TV",
-    "group": "18+",
-    "logo": "",
-    "links": [
-        "http://5.57.74.130:8000/play/a0df/index.m3u8",
-        "http://193.33.240.8:8080/hustler_hd/index.m3u8",
-        "http://45.87.172.19:85/Hustler/index.m3u8",
-    ],
-}
-
 PRIORITET_18_SIYAHISI = [
     ("Redlight HD", "18+", ["redlight hd", "redlight"]),
     ("Private TV", "18+", ["private tv", "private hd", "private"]),
@@ -648,7 +626,9 @@ def prioritet_slot_uygundurmu(element, slot_adi, leqebler):
 def ikinci_dereceli_qrup_sec(element):
     ad_norm = metni_normallasdir(str(element.get("name", "")))
     qrup_norm = metni_normallasdir(str(element.get("group", "")))
-    link_norm = metni_normallasdir(str((element.get("links") or [""])[0] if isinstance(element.get("links"), list) else element.get("url", "")))
+    link_norm = metni_normallasdir(
+        str((element.get("links") or [""])[0] if isinstance(element.get("links"), list) else element.get("url", ""))
+    )
     birlesik = f"{ad_norm} {qrup_norm}"
 
     if any(re.search(rf"(?:^|\s){re.escape(k)}(?:$|\s)", birlesik) for k in BOYUK_18_ACAR_SOZLERI):
@@ -657,9 +637,20 @@ def ikinci_dereceli_qrup_sec(element):
         return "sport"
     if any(k in birlesik for k in KINO_ACAR_SOZLERI):
         return "kino"
-    if any(k in birlesik for k in ELAVE_TURK_ACAR_SOZLERI) or "tr.m3u" in link_norm or "türkiyə" in qrup_norm or "turkiye" in qrup_norm or "turkey" in qrup_norm:
+    if (
+        any(k in birlesik for k in ELAVE_TURK_ACAR_SOZLERI)
+        or "tr.m3u" in link_norm
+        or "türkiyə" in qrup_norm
+        or "turkiye" in qrup_norm
+        or "turkey" in qrup_norm
+    ):
         return "extra_tr"
-    if any(k in birlesik for k in RUS_ACAR_SOZLERI) or re.search(r"[а-яё]", str(element.get("name", "")).lower()) or "ru.m3u" in link_norm or "russia" in qrup_norm:
+    if (
+        any(k in birlesik for k in RUS_ACAR_SOZLERI)
+        or re.search(r"[а-яё]", str(element.get("name", "")).lower())
+        or "ru.m3u" in link_norm
+        or "russia" in qrup_norm
+    ):
         return "ru"
     if "az.m3u" in link_norm or "azərbaycan" in qrup_norm or "azerbaijan" in qrup_norm:
         return "extra_az"
@@ -692,8 +683,10 @@ def main():
     ada_gore_namizedler = {}
     for xarici_kanal in butun_xarici:
         acar = metni_normallasdir(str(xarici_kanal.get("name", "")))
-        linkler = xarici_kanal.get("links") if isinstance(xarici_kanal.get("links"), list) else (
-            [xarici_kanal.get("url")] if xarici_kanal.get("url") else []
+        linkler = (
+            xarici_kanal.get("links")
+            if isinstance(xarici_kanal.get("links"), list)
+            else ([xarici_kanal.get("url")] if xarici_kanal.get("url") else [])
         )
         if acar:
             for l in linkler:
@@ -770,8 +763,10 @@ def main():
 
     for element, m_ad, m_qrup, m_logo, s_acari, ciddi_ff in cari_isler:
         if s_acari.startswith("custom:") and m_qrup == "Azərbaycan":
-            linkler = element.get("links") if isinstance(element.get("links"), list) else (
-                [element.get("url")] if element.get("url") else []
+            linkler = (
+                element.get("links")
+                if isinstance(element.get("links"), list)
+                else ([element.get("url")] if element.get("url") else [])
             )
             ilk_link = next((l.strip() for l in linkler if isinstance(l, str) and unvan_duzgundurmu(l)), "")
             if ilk_link:
