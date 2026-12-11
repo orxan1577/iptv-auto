@@ -301,6 +301,29 @@ XUSUSI_SIRALANMIS_KANALLAR = [
     },
 ]
 
+# Orijinal rus adları (xarici M3U mənbələrindən uyğun link tapıldıqda "Rus" qrupuna salınır)
+XUSUSI_RUS_KANALLARI = [
+    {"name": "НТВ", "aliases": ["нтв", "ntv", "нтв hd"]},
+    {"name": "ТНТ", "aliases": ["тнт", "tnt", "тнт hd"]},
+    {"name": "Перец", "aliases": ["перец", "peretz", "перец tv", "перец тв"]},
+    {"name": "Первый канал", "aliases": ["первый канал", "первый", "1tv", "channel one russia"]},
+    {"name": "Россия 1", "aliases": ["россия 1", "россия-1", "russia 1", "россия1"]},
+    {"name": "Россия 24", "aliases": ["россия 24", "россия-24", "russia 24", "россия24"]},
+    {"name": "СТС", "aliases": ["стс", "ctc", "стс love"]},
+    {"name": "РЕН ТВ", "aliases": ["рен тв", "рентв", "ren tv"]},
+    {"name": "Пятница!", "aliases": ["пятница", "пятница!", "friday"]},
+    {"name": "ТВ Центр", "aliases": ["тв центр", "твц", "tvc"]},
+    {"name": "Домашний", "aliases": ["домашний", "domashniy"]},
+    {"name": "Звезда", "aliases": ["звезда", "tv zvezda"]},
+    {"name": "МИР", "aliases": ["мир", "мир 24", "mir"]},
+    {"name": "Карусель", "aliases": ["карусель", "karusel"]},
+    {"name": "2x2", "aliases": ["2x2", "2х2"]},
+    {"name": "Ю", "aliases": ["ю", "ю тв", "u tv"]},
+    {"name": "Суббота!", "aliases": ["суббота", "суббота!", "subbota"]},
+    {"name": "Мульт", "aliases": ["мульт", "mult"]},
+    {"name": "Спас", "aliases": ["спас", "spas"]},
+]
+
 PRIORITET_18_SIYAHISI = [
     ("Redlight HD", "18+", ["redlight hd", "redlight"]),
     ("Private TV", "18+", ["private tv", "private hd", "private"]),
@@ -331,9 +354,10 @@ KINO_ACAR_SOZLERI = [
 ]
 
 RUS_ACAR_SOZLERI = [
-    "russia", "россия", "первый", "нтв", "тнт", "стс", "рен тв", "рен",
-    "мир", "звезда", "твц", "пятница", "ю", "2x2", "суббота",
-    "карусель", "мульт", "домашний", "спас", "ru ", " ру",
+    "russia", "россия", "первый", "нтв", "тнт", "перец", "peretz",
+    "стс", "рен тв", "рен", "мир", "звезда", "твц", "пятница",
+    "ю", "2x2", "2х2", "суббота", "карусель", "мульт", "домашний",
+    "спас", "ru ", " ру",
 ]
 
 BOYUK_18_ACAR_SOZLERI = [
@@ -347,7 +371,7 @@ KECID_IFADESI = re.compile(r"""href=["']([^"']+)["']""", re.I)
 
 def metni_normallasdir(metn):
     metn = (metn or "").lower().replace("i̇", "i").replace("ı", "i")
-    metn = re.sub(r"[^a-z0-9əğüşöç\s\.\+]", " ", metn)
+    metn = re.sub(r"[^a-z0-9əğüşöçа-яё\s\.\+\!]", " ", metn)
     return re.sub(r"\s+", " ", metn).strip()
 
 
@@ -728,6 +752,35 @@ def main():
                 prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
                 istifade_olunan_indeksler.add(idx)
 
+    # Xarici mənbələrdəki orijinal rus adlarına (НТВ, ТНТ, Перец və s.) uyğun namizəd linkləri "Rus" qrupuna yönləndir
+    for r_idx, rus_obyekt in enumerate(XUSUSI_RUS_KANALLARI):
+        rus_ad = rus_obyekt["name"]
+        rus_leqebler = rus_obyekt.get("aliases", [])
+        toplanan_rus_linkler = []
+        for idx, element in enumerate(butun_xarici):
+            if idx in istifade_olunan_indeksler:
+                continue
+            if prioritet_slot_uygundurmu(element, rus_ad, rus_leqebler):
+                linkler = (
+                    element.get("links")
+                    if isinstance(element.get("links"), list)
+                    else ([element.get("url")] if element.get("url") else [])
+                )
+                for l in linkler:
+                    if isinstance(l, str) and unvan_duzgundurmu(l) and l.strip() not in toplanan_rus_linkler:
+                        toplanan_rus_linkler.append(l.strip())
+                istifade_olunan_indeksler.add(idx)
+
+        if toplanan_rus_linkler:
+            prioritet_isler.append((
+                {"name": rus_ad, "links": toplanan_rus_linkler},
+                rus_ad,
+                "Rus",
+                "",
+                f"ru_priority:{r_idx:05d}",
+                False,
+            ))
+
     idman_xam = []
     elave_turk_xam = []
     rus_xam = []
@@ -762,10 +815,10 @@ def main():
         ikinci_dereceli_isler.append((element, "", ELAVE_AZ_QRUPU, "", f"extra_az:{sira:05d}", True))
     for sira, element in enumerate(sorted(elave_turk_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Türkiyə", "", f"extra_tr:{sira:05d}", True))
-    for sira, element in enumerate(sorted(idman_xam, key=ada_gore_sirala)):
-        ikinci_dereceli_isler.append((element, "", "İdman", "", f"sport:{sira:05d}", False))
     for sira, element in enumerate(sorted(rus_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Rus", "", f"ru:{sira:05d}", False))
+    for sira, element in enumerate(sorted(idman_xam, key=ada_gore_sirala)):
+        ikinci_dereceli_isler.append((element, "", "İdman", "", f"sport:{sira:05d}", False))
     for sira, element in enumerate(sorted(kino_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Kino Kanalları", "", f"kino:{sira:05d}", False))
     for sira, element in enumerate(sorted(xarici_xam, key=ada_gore_sirala)):
@@ -854,7 +907,7 @@ def main():
 
     for netice in yoxlanmis_neticeler:
         sira_acari = netice["_order_key"]
-        if sira_acari.startswith(("custom:", "adult_priority:")):
+        if sira_acari.startswith(("custom:", "adult_priority:", "ru_priority:")):
             if sira_acari in gorulen_prioritet_slotlar or netice["url"] in gorulen_unvanlar:
                 continue
             gorulen_prioritet_slotlar.add(sira_acari)
