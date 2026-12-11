@@ -1,10 +1,12 @@
 import json
 import re
+import ssl
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse, urljoin
-import requests
+from urllib.request import Request, urlopen
 
 ESAS_QOVLUK = Path(__file__).resolve().parent
 KANALLAR_JSON_YOLU = ESAS_QOVLUK / "channels.json"
@@ -32,6 +34,10 @@ YENI_KANALLAR_QRUPU = "Yeni Kanallar"
 ALL_CHANNELS_QRUPU = "All Channels"
 
 ELAVE_AZ_QRUPU = "Əlavə Azərbaycan"
+
+SSL_KONTEKSTI = ssl.create_default_context()
+SSL_KONTEKSTI.check_hostname = False
+SSL_KONTEKSTI.verify_mode = ssl.CERT_NONE
 
 TURK_ONCELIK_KANALLARI = [
     {
@@ -370,6 +376,18 @@ M3U8_IFADESI = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:[^\s"'<>\\]*)?""", r
 KECID_IFADESI = re.compile(r"""href=["']([^"']+)["']""", re.I)
 
 
+def http_metn_al(unvan, referans="", gozleme=HTTP_GOZLEME):
+    basliqlar = {"User-Agent": STANDART_BRAUZER}
+    if referans and unvan_duzgundurmu(referans):
+        basliqlar["Referer"] = referans
+    sorgu = Request(unvan, headers=basliqlar)
+    with urlopen(sorgu, timeout=gozleme, context=SSL_KONTEKSTI) as cavab:
+        kod = getattr(cavab, "status", None) or cavab.getcode()
+        baytlar = cavab.read()
+        kodlasdirma = cavab.headers.get_content_charset() or "utf-8"
+        return kod, baytlar.decode(kodlasdirma, errors="replace")
+
+
 def metni_normallasdir(metn):
     metn = (metn or "").lower().replace("i̇", "i").replace("ı", "i")
     metn = re.sub(r"[^a-z0-9əğüşöç\s\.\+]", " ", metn)
@@ -424,9 +442,9 @@ def xarici_m3u_cek(unvanlar):
         if not isinstance(m3u_unvani, str) or not m3u_unvani.startswith(("http://", "https://")):
             continue
         try:
-            cavab = requests.get(m3u_unvani, headers={"User-Agent": STANDART_BRAUZER}, timeout=HTTP_GOZLEME)
-            if cavab.status_code == 200 and cavab.text:
-                oxunan = m3u_metnini_oxu(cavab.text)
+            kod, metn = http_metn_al(m3u_unvani, gozleme=HTTP_GOZLEME)
+            if kod == 200 and metn:
+                oxunan = m3u_metnini_oxu(metn)
                 print(f"Xarici M3U {m3u_unvani} {len(oxunan)} kanal tapildi")
                 toplanan.extend(oxunan)
         except Exception as xeta:
@@ -451,14 +469,15 @@ def suretli_canli_yoxla(unvan, referans=""):
     if referans and unvan_duzgundurmu(referans):
         basliqlar["Referer"] = referans
     try:
-        cavab = requests.get(unvan, headers=basliqlar, stream=True, timeout=HTTP_GOZLEME, allow_redirects=True)
-        canlidir = cavab.status_code in (200, 206)
-        if canlidir and ".m3u8" in unvan.lower():
-            parca = next(cavab.iter_content(chunk_size=512), b"")
-            canlidir = len(parca) > 0
-        cavab.close()
-        return canlidir
-    except Exception:
+        sorgu = Request(unvan, headers=basliqlar)
+        with urlopen(sorgu, timeout=HTTP_GOZLEME, context=SSL_KONTEKSTI) as cavab:
+            kod = getattr(cavab, "status", None) or cavab.getcode()
+            canlidir = kod in (200, 206)
+            if canlidir and ".m3u8" in unvan.lower():
+                parca = cavab.read(512)
+                canlidir = len(parca) > 0
+            return canlidir
+    except (HTTPError, URLError, Exception):
         return False
 
 
@@ -530,11 +549,10 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
         baxilmis_sehifeler.add(p_unvan)
         tapilan_say = 0
         try:
-            cavab = requests.get(p_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=7)
-            if cavab.status_code != 200 or not cavab.text:
+            kod, html = http_metn_al(p_unvan, referans=p_unvan, gozleme=7)
+            if kod != 200 or not html:
                 continue
 
-            html = cavab.text
             tapilan_m3u8 = m3u8_linkleri_cixar(html, p_unvan)
             tapilan_say += len(tapilan_m3u8)
 
@@ -573,9 +591,8 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
                         baxilmis_sehifeler.add(alt_unvan)
                         alt_say += 1
                         try:
-                            alt_cavab = requests.get(alt_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=4)
-                            if alt_cavab.status_code == 200 and alt_cavab.text:
-                                alt_html = alt_cavab.text
+                            alt_kod, alt_html = http_metn_al(alt_unvan, referans=p_unvan, gozleme=4)
+                            if alt_kod == 200 and alt_html:
                                 alt_metn = metni_normallasdir(re.sub(r"<[^>]+>", " ", alt_html))
                                 for su in m3u8_linkleri_cixar(alt_html, alt_unvan):
                                     tapilan_say += 1
@@ -613,9 +630,9 @@ def azerbaycan_m3u8_linklerini_topla(xarici_menbeler, az_esas_adlar):
         if not isinstance(menbe, str) or "az" not in menbe.lower():
             continue
         try:
-            cavab = requests.get(menbe, headers={"User-Agent": STANDART_BRAUZER}, timeout=HTTP_GOZLEME)
-            if cavab.status_code == 200 and cavab.text:
-                for k in m3u_metnini_oxu(cavab.text):
+            kod, metn = http_metn_al(menbe, gozleme=HTTP_GOZLEME)
+            if kod == 200 and metn:
+                for k in m3u_metnini_oxu(metn):
                     ilk = next((l.strip() for l in (k.get("links") or []) if unvan_duzgundurmu(l) and ".m3u8" in l.lower()), "")
                     if ilk and ilk not in gorulen_urller:
                         gorulen_urller.add(ilk)
@@ -626,7 +643,7 @@ def azerbaycan_m3u8_linklerini_topla(xarici_menbeler, az_esas_adlar):
                             "referer": menbe,
                             "url": ilk,
                         })
-                for u in m3u8_linkleri_cixar(cavab.text, menbe):
+                for u in m3u8_linkleri_cixar(metn, menbe):
                     if u not in gorulen_urller:
                         gorulen_urller.add(u)
                         ad_namized = slug_adi_tap(u)
@@ -643,9 +660,9 @@ def azerbaycan_m3u8_linklerini_topla(xarici_menbeler, az_esas_adlar):
 
     for p_unvan in STANDART_PORTALLAR:
         try:
-            cavab = requests.get(p_unvan, headers={"User-Agent": STANDART_BRAUZER, "Referer": p_unvan}, timeout=6)
-            if cavab.status_code == 200 and cavab.text:
-                for u in m3u8_linkleri_cixar(cavab.text, p_unvan):
+            kod, html = http_metn_al(p_unvan, referans=p_unvan, gozleme=6)
+            if kod == 200 and html:
+                for u in m3u8_linkleri_cixar(html, p_unvan):
                     if u not in gorulen_urller:
                         gorulen_urller.add(u)
                         elave_az_m3u8.append({
@@ -683,10 +700,9 @@ def showtv_sehifesinden_kanallari_cek(movcud_acarlar):
     bu_defe_gorulen = set()
 
     try:
-        cavab = requests.get(SHOWTV_SEHIFESI, headers={"User-Agent": STANDART_BRAUZER, "Referer": SHOWTV_SEHIFESI}, timeout=8)
-        if cavab.status_code != 200 or not cavab.text:
+        kod, html = http_metn_al(SHOWTV_SEHIFESI, referans=SHOWTV_SEHIFESI, gozleme=8)
+        if kod != 200 or not html:
             return yeni_qrup_kanallari, all_channels_kanallari
-        html = cavab.text
     except Exception as xeta:
         print(f"ShowTV sehife xetasi {SHOWTV_SEHIFESI} {xeta}")
         return yeni_qrup_kanallari, all_channels_kanallari
@@ -716,9 +732,8 @@ def showtv_sehifesinden_kanallari_cek(movcud_acarlar):
 
         if not secilen_url and item["page"] != SHOWTV_SEHIFESI:
             try:
-                sub_c = requests.get(item["page"], headers={"User-Agent": STANDART_BRAUZER, "Referer": SHOWTV_SEHIFESI}, timeout=5)
-                if sub_c.status_code == 200 and sub_c.text:
-                    sub_html = sub_c.text
+                sub_kod, sub_html = http_metn_al(item["page"], referans=SHOWTV_SEHIFESI, gozleme=5)
+                if sub_kod == 200 and sub_html:
                     basliq_t = re.search(r"<title[^>]*>([^<]+)</title>", sub_html, re.I)
                     if basliq_t:
                         temiz_ad = re.sub(
