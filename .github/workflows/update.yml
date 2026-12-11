@@ -38,13 +38,15 @@ jobs:
       - name: Run auto_iptv.py
         run: python auto_iptv.py
 
-      - name: Preserve custom channels and Show TV after Azerbaijani channels
+      - name: Keep admin order, deletions, custom channels, and Show TV
         run: |
           python - << 'EOF'
-          import os, re
+          import json, os, re
 
           playlist_path = "playlist.m3u"
           backup_path = "/tmp/prev_playlist.m3u"
+          deleted_log_path = "/tmp/deleted_channels.json"
+
           if not os.path.exists(playlist_path):
               raise SystemExit(0)
 
@@ -55,6 +57,9 @@ jobs:
           if os.path.exists(backup_path):
               with open(backup_path, "r", encoding="utf-8", errors="ignore") as f:
                   old_text = f.read()
+
+          def norm_name(s):
+              return re.sub(r"\s+", " ", (s or "").lower()).strip()
 
           def parse_entries(text):
               lines = text.replace("\r", "").split("\n")
@@ -95,43 +100,118 @@ jobs:
               return headers, entries
 
           new_headers, new_entries = parse_entries(new_text)
-          _, old_entries = parse_entries(old_text) if old_text else ([], [])
+          old_headers, old_entries = parse_entries(old_text) if old_text else ([], [])
 
-          new_urls = {e["url"].strip() for e in new_entries}
-          new_names_norm = {re.sub(r"\s+", " ", e["name"].lower()).strip() for e in new_entries}
+          if not old_entries:
+              raise SystemExit(0)
 
-          # Köhnə siyahıda olub yeni skriptin gətirmədiyi əlavə kanalları tap
-          custom_entries = []
-          seen_custom_urls = set()
-          for e in old_entries:
-              u = e["url"].strip()
-              n = re.sub(r"\s+", " ", e["name"].lower()).strip()
-              if u and u not in new_urls and n not in new_names_norm and u not in seen_custom_urls:
-                  seen_custom_urls.add(u)
-                  custom_entries.append(e)
+          deleted_data = {"names": [], "urls": []}
+          if os.path.exists(deleted_log_path):
+              try:
+                  with open(deleted_log_path, "r", encoding="utf-8") as f:
+                      deleted_data = json.load(f)
+              except Exception:
+                  pass
 
-          # Show TV kanalını da hər zaman qorunan siyahıya daxil et
+          old_names_set = {norm_name(e["name"]) for e in old_entries if norm_name(e["name"])}
+          old_urls_set = {e["url"].strip() for e in old_entries if e["url"].strip()}
+
+          # Əvvəlki siyahıda olub yeni siyahıda olmayanları silinmiş kimi qeydə al
+          for e in new_entries:
+              nn = norm_name(e["name"])
+              uu = e["url"].strip()
+              if nn and nn not in old_names_set and nn not in deleted_data["names"]:
+                  deleted_data["names"].append(nn)
+              if uu and uu not in old_urls_set and uu not in deleted_data["urls"]:
+                  deleted_data["urls"].append(uu)
+
+          # Əgər kanal əvvəlki siyahıda yox idisə və sonradan admin paneldən silindisə, onu silinmişlərə əlavə et
+          # Bunun üçün yeni gələn amma old_entries-də qalmayanları izləyirik
+          prev_seen_path = "/tmp/seen_channels.json"
+          seen_data = {"names": [], "urls": []}
+          if os.path.exists(prev_seen_path):
+              try:
+                  with open(prev_seen_path, "r", encoding="utf-8") as f:
+                      seen_data = json.load(f)
+              except Exception:
+                  pass
+
+          for s_name in list(seen_data["names"]):
+              if s_name not in old_names_set and s_name not in deleted_data["names"]:
+                  deleted_data["names"].append(s_name)
+          for s_url in list(seen_data["urls"]):
+              if s_url not in old_urls_set and s_url not in deleted_data["urls"]:
+                  deleted_data["urls"].append(s_url)
+
+          deleted_names = set(deleted_data["names"])
+          deleted_urls = set(deleted_data["urls"])
+
+          # Yeni siyahıdakı kanalları ad və url üzrə xəritələ
+          new_by_name = {}
+          new_by_url = {}
+          for e in new_entries:
+              nn = norm_name(e["name"])
+              uu = e["url"].strip()
+              if nn and nn not in new_by_name:
+                  new_by_name[nn] = e
+              if uu and uu not in new_by_url:
+                  new_by_url[uu] = e
+
+          used_new_urls = set()
+          ordered = []
+
+          # 1. Admin paneldə yığılmış köhnə sıranı və düzəlişləri saxla
+          for old_e in old_entries:
+              nn = norm_name(old_e["name"])
+              uu = old_e["url"].strip()
+              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                  continue
+
+              matched_new = new_by_name.get(nn) or new_by_url.get(uu)
+              if matched_new:
+                  used_new_urls.add(matched_new["url"].strip())
+                  merged_e = {
+                      "name": old_e["name"],
+                      "extinf": old_e["extinf"],
+                      "extras": old_e["extras"] or matched_new["extras"],
+                      "url": matched_new["url"].strip() if matched_new["url"].strip() else uu
+                  }
+                  ordered.append(merged_e)
+              else:
+                  ordered.append(old_e)
+
+          # 2. Silinməmiş yeni kanalları əlavə et
+          for e in new_entries:
+              nn = norm_name(e["name"])
+              uu = e["url"].strip()
+              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                  continue
+              if uu and uu not in used_new_urls:
+                  ordered.append(e)
+
+          # 3. Show TV kanalını tap və ya əlavə et, sonra Azərbaycan kanallarından dərhal sonraya qoy
           show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
           show_tv_entry = None
-          for e in custom_entries:
+          remaining = []
+          for e in ordered:
               if "show tv" in e["name"].lower() or "showtv" in e["url"].lower():
-                  show_tv_entry = e
-                  break
+                  if show_tv_entry is None:
+                      show_tv_entry = e
+              else:
+                  remaining.append(e)
 
-          if not show_tv_entry and show_tv_url not in new_urls:
+          if show_tv_entry is None:
               show_tv_entry = {
                   "name": "Show TV",
                   "extinf": "#EXTINF:-1, Show TV",
                   "extras": [],
                   "url": show_tv_url
               }
-              custom_entries.insert(0, show_tv_entry)
 
-          # Azərbaycan kanallarının bitdiyi yeri tap (ilk türk/digər kanal və ya son azərbaycan kanalı)
           az_keywords = ("az", "atv", "xezer", "xəzər", "arb", "ictimai", "space", "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real")
           insert_pos = 0
           found_az = False
-          for i, e in enumerate(new_entries):
+          for i, e in enumerate(remaining):
               n = e["name"].lower()
               g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
               g = g_match.group(1).lower() if g_match else ""
@@ -143,14 +223,19 @@ jobs:
                   insert_pos = i
                   break
 
-          # Təkrar düşməsin deyə custom_entries-dən Show TV-ni ayrıca yerləşdirmək üçün ayır
-          other_custom = [e for e in custom_entries if e is not show_tv_entry]
-          to_insert_after_az = ([show_tv_entry] if show_tv_entry else []) + other_custom
+          final_entries = remaining[:insert_pos] + [show_tv_entry] + remaining[insert_pos:]
 
-          merged = new_entries[:insert_pos] + to_insert_after_az + new_entries[insert_pos:]
+          # Növbəti run üçün mövcud siyahını yadda saxla
+          seen_data["names"] = sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])})
+          seen_data["urls"] = sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
+          with open(prev_seen_path, "w", encoding="utf-8") as f:
+              json.dump(seen_data, f)
+          with open(deleted_log_path, "w", encoding="utf-8") as f:
+              json.dump(deleted_data, f)
 
-          out_lines = list(new_headers)
-          for e in merged:
+          headers_to_use = old_headers if old_headers else new_headers
+          out_lines = list(headers_to_use)
+          for e in final_entries:
               out_lines.append(e["extinf"])
               for ex in e["extras"]:
                   out_lines.append(ex)
@@ -158,17 +243,18 @@ jobs:
 
           with open(playlist_path, "w", encoding="utf-8") as f:
               f.write("\n".join(out_lines) + "\n")
-          print(f"Qorunan əlavə kanallar birləşdirildi: {len(to_insert_after_az)} kanal.")
+          print(f"Tam qoruma tətbiq olundu. Ümumi kanal sayı: {len(final_entries)}")
           EOF
 
-      - name: Commit and push changes
+      - name: Commit and push changes safely
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add playlist.m3u
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update playlist.m3u"
-            git pull --rebase -X theirs origin main
+            git fetch origin main
+            git rebase -X ours origin/main || (git rebase --abort && git merge -s ours origin/main --no-edit)
             git push
           else
             echo "Dəyişiklik yoxdur, commit atlandı."
