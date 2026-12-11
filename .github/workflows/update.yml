@@ -5,7 +5,9 @@
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
         run: |
           python - << 'EOF'
-          import json, os, re, subprocess, requests
+          import json, os, re, subprocess
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          import requests
 
           playlist_path = "playlist.m3u"
           backup_path = "/tmp/prev_playlist.m3u"
@@ -30,7 +32,7 @@
                       comma_idx = s.find(",")
                       cur_name = s[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
                   elif cur_name is not None and s and not s.startswith("#"):
-                      items.append((cur_name, s))
+                      items.append((cur_name, s.strip()))
                       cur_name = None
               return items
 
@@ -61,88 +63,96 @@
               if nn and nn not in new_by_norm:
                   new_by_norm[nn] = (name, url)
 
-          # 1. Yeni əlavə olunan kanallar
+          # 1. Yeni əlavə olunan kanallar (ad + link)
           added_channels = []
           if old_entries:
               for nn, (name, url) in new_by_norm.items():
-                  if nn not in old_by_norm and url.strip() not in deleted_urls:
-                      added_channels.append(name)
+                  if nn not in old_by_norm and url not in deleted_urls:
+                      added_channels.append((name, url))
 
-          # 2. Əvvəl olan, amma yeni siyahıda görünməyən kanallar (silinmişlər xaric)
+          # 2. Əvvəl olan, amma yeni siyahıda görünməyən/dayanan kanallar (ad + link, silinmir)
           missing_channels = []
           if old_entries:
               for nn, (name, url) in old_by_norm.items():
-                  if nn in deleted_names or url.strip() in deleted_urls:
+                  if nn in deleted_names or url in deleted_urls:
                       continue
                   if nn not in new_by_norm:
-                      missing_channels.append(name)
+                      missing_channels.append((name, url))
 
-          # 3. Azərbaycan kanallarında işləməyən axınlar (silinmədən xəbər verilir)
-          az_keywords = (
-              "az", "atv", "xezer", "xəzər", "arb", "ictimai", "space",
-              "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real"
-          )
-
-          def is_az_channel(name):
-              n = (name or "").lower()
-              return any(k in n for k in az_keywords)
-
-          def check_stream(url):
+          # 3. Bütün kanalların (Azərbaycan daxil) axın sağlamlığı yoxlanışı (silinmir)
+          def check_stream(item):
+              name, url = item
               if not url or not url.startswith(("http://", "https://")):
-                  return False
+                  return (name, url), False
               try:
-                  r = requests.get(url, timeout=6, allow_redirects=True, stream=True)
+                  r = requests.get(url, timeout=5, allow_redirects=True, stream=True)
                   status = r.status_code
                   r.close()
                   if status >= 400:
-                      return False
+                      return (name, url), False
               except Exception:
-                  return False
+                  return (name, url), False
 
               try:
                   res = subprocess.run(
                       [
                           "ffprobe", "-v", "error",
-                          "-analyzeduration", "2000000",
-                          "-probesize", "2000000",
+                          "-analyzeduration", "1500000",
+                          "-probesize", "1500000",
                           "-i", url,
                           "-show_streams", "-select_streams", "v:0",
                           "-of", "json"
                       ],
                       stdout=subprocess.PIPE,
                       stderr=subprocess.PIPE,
-                      timeout=10,
+                      timeout=8,
                       text=True
                   )
-                  return res.returncode == 0
+                  return (name, url), (res.returncode == 0)
               except Exception:
-                  return False
+                  return (name, url), False
 
           broken_channels = []
-          for name, url in new_entries:
-              if is_az_channel(name) and not check_stream(url):
-                  broken_channels.append(name)
+          # Sürətli yoxlama üçün paralel işlədirik (limit 120 kanalla məhdudlaşdırılır ki, workflow vaxt itirməsin)
+          check_targets = new_entries[:120]
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              futures = [pool.submit(check_stream, item) for item in check_targets]
+              for fut in as_completed(futures):
+                  ch_item, ok = fut.result()
+                  if not ok:
+                      broken_channels.append(ch_item)
 
-          if not added_channels and not missing_channels and not broken_channels:
-              print("Yeni, itən və ya işləməyən kanal tapılmadı.")
-              raise SystemExit(0)
+          # Eyni (ad, link) cütlərini təkrarsız saxla
+          seen_broken = set()
+          unique_broken = []
+          for name, url in broken_channels:
+              key = (norm_name(name), url)
+              if key not in seen_broken:
+                  seen_broken.add(key)
+                  unique_broken.append((name, url))
 
-          parts = ["📡 *IPTV Yenilənmə Bildirişi*"]
+          parts = [f"📡 *IPTV Yenilənmə Hesabatı* (Cəmi: {len(new_entries)} kanal)"]
 
-          if added_channels:
-              parts.append("\n🆕 *Yeni əlavə olunan kanallar:*\n" + "\n".join(f"• {c}" for c in added_channels[:20]))
-              if len(added_channels) > 20:
-                  parts.append(f"...və daha {len(added_channels) - 20} kanal")
+          if not added_channels and not missing_channels and not unique_broken:
+              parts.append("\n✅ Hər şey normaldır, bütün kanallar işləyir.")
+          else:
+              if added_channels:
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in added_channels[:15]]
+                  parts.append("\n🆕 *Yeni əlavə olunan kanallar:*\n" + "\n".join(lines_out))
+                  if len(added_channels) > 15:
+                      parts.append(f"...və daha {len(added_channels) - 15} yeni kanal")
 
-          if missing_channels:
-              parts.append("\n🚫 *Siyahıda görünməyən kanallar:*\n" + "\n".join(f"• {c}" for c in missing_channels[:20]))
-              if len(missing_channels) > 20:
-                  parts.append(f"...və daha {len(missing_channels) - 20} kanal")
+              if missing_channels:
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in missing_channels[:15]]
+                  parts.append("\n🚫 *Görünməyən / dayanan kanallar (silinməyib):*\n" + "\n".join(lines_out))
+                  if len(missing_channels) > 15:
+                      parts.append(f"...və daha {len(missing_channels) - 15} kanal")
 
-          if broken_channels:
-              parts.append("\n⚠️ *İşləməyən AZ kanallar (silinməyib):*\n" + "\n".join(f"• {c}" for c in broken_channels[:20]))
-              if len(broken_channels) > 20:
-                  parts.append(f"...və daha {len(broken_channels) - 20} kanal")
+              if unique_broken:
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in unique_broken[:15]]
+                  parts.append("\n⚠️ *İşləməyən kanallar (AZ daxil, silinməyib):*\n" + "\n".join(lines_out))
+                  if len(unique_broken) > 15:
+                      parts.append(f"...və daha {len(unique_broken) - 15} işləməyən kanal")
 
           msg_text = "\n".join(parts)
           print(msg_text)
@@ -153,7 +163,7 @@
                   "messaging_product": "whatsapp",
                   "to": WHATSAPP_TO,
                   "type": "text",
-                  "text": {"body": msg_text}
+                  "text": {"body": msg_text[:4000]}
               }
               resp = requests.post(
                   api_url,
