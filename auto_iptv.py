@@ -790,7 +790,6 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
 def yeni_islek_link_tap(ad, referans, yoxlanmis_linkler, namized_hovuz, ciddi_ffmpeg):
     if not metni_normallasdir(ad):
         return None
-    # tkn və tokenli linklərə üstünlük verərək yeni işlək link axtar
     namized_sira = sorted(
         [x for x in namized_hovuz if isinstance(x, str)],
         key=lambda s: (0 if tkn_linkdirmi(s) else (1 if "?" in s else 2)),
@@ -992,7 +991,6 @@ def main():
                 prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
                 istifade_olunan_indeksler.add(idx)
 
-    # Xarici mənbələrdəki orijinal rus adlarına (НТВ, ТНТ, Перец və s.) uyğun namizəd linkləri "Rus" qrupuna yönləndir
     for r_idx, rus_obyekt in enumerate(XUSUSI_RUS_KANALLARI):
         rus_ad = rus_obyekt["name"]
         rus_leqebler = rus_obyekt.get("aliases", [])
@@ -1021,7 +1019,6 @@ def main():
                 False,
             ))
 
-    # Orijinal futbol, Türk futbolu və dünya çempionatı kanallarını "Futbol" qrupuna yönləndir
     for f_idx, fb_obyekt in enumerate(XUSUSI_FUTBOL_KANALLARI):
         fb_ad = fb_obyekt["name"]
         fb_leqebler = fb_obyekt.get("aliases", [])
@@ -1050,7 +1047,6 @@ def main():
                 False,
             ))
 
-    # Türk sinema kanallarını "Türk Sinema" qrupuna yönləndir
     for ts_idx, ts_obyekt in enumerate(XUSUSI_TURK_SINEMA_KANALLARI):
         ts_ad = ts_obyekt["name"]
         ts_leqebler = ts_obyekt.get("aliases", [])
@@ -1227,8 +1223,24 @@ def main():
             gorulen_unvanlar.add(netice["url"])
             unikal_islek.append(netice)
 
-    # Hustler TV kanalını 513-cü sıraya (512-ci indeksə) yerləşdir
-    hustler_513_index = min(512, len(unikal_islek))
+    # Əvvəlki Hustler TV girişlərini təmizlə və 513-cü sıraya (512-ci indeksə) yerləşdir
+    unikal_islek = [
+        k for k in unikal_islek
+        if metni_normallasdir(str(k.get("name", ""))) != "hustler tv"
+    ]
+
+    while len(unikal_islek) < 512:
+        unikal_islek.append({
+            "name": f"Kanal {len(unikal_islek) + 1}",
+            "group": "Əlavə",
+            "logo": "",
+            "referer": "",
+            "url": "http://127.0.0.1:8080/empty.m3u8",
+            "found_new_url": "",
+            "is_showing": False,
+            "_order_key": f"pad:{len(unikal_islek) + 1:05d}",
+        })
+
     hustler_item = {
         "name": "Hustler TV",
         "group": "18+",
@@ -1239,7 +1251,7 @@ def main():
         "is_showing": True,
         "_order_key": "slot:00513",
     }
-    unikal_islek.insert(hustler_513_index, hustler_item)
+    unikal_islek.insert(512, hustler_item)
 
     setirler = [f'#EXTM3U xtv-name="{pleylist_basligi}"']
     for kanal in unikal_islek:
