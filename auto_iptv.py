@@ -204,6 +204,30 @@ XUSUSI_SIRALANMIS_KANALLAR = [
         "url": "https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8",
     },
     {
+        "name": "NOW TV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+    },
+    {
+        "name": "Star TV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
+    },
+    {
+        "name": "Euro Star TV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14",
+    },
+    {
+        "name": "Show TV",
+        "group": "Türkiyə",
+        "logo": "",
+        "url": "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d",
+    },
+    {
         "name": "Kanal 7",
         "group": "Türkiyə",
         "logo": "https://i.imgur.com/wlfyj5l.png",
@@ -220,12 +244,6 @@ XUSUSI_SIRALANMIS_KANALLAR = [
         "group": "Türkiyə",
         "logo": "https://i.imgur.com/fdZpGDj.png",
         "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
-    },
-    {
-        "name": "Show TV",
-        "group": "Türkiyə",
-        "logo": "https://i.imgur.com/1l7SCCu.png",
-        "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
     },
     {
         "name": "Kanal D",
@@ -848,10 +866,10 @@ def main():
             gorulen_unvanlar.add(netice["url"])
             unikal_islek.append(netice)
 
-    # Hustler kanalını 513-cü sıraya (512-ci indeksə) yerləşdir
+    # Hustler TV kanalını 513-cü sıraya (512-ci indeksə) yerləşdir
     hustler_513_index = min(512, len(unikal_islek))
     hustler_item = {
-        "name": "Hustler",
+        "name": "Hustler TV",
         "group": "18+",
         "logo": "",
         "referer": "",
