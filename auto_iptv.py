@@ -26,7 +26,38 @@ STANDART_PORTALLAR = [
     "https://kinon.az/",
 ]
 
+AZ_PORTALLAR = [
+    "https://kontakttv.az/az",
+    "https://kinon.az/",
+    "https://aztv.az/",
+    "https://itv.az/",
+    "https://operativmm.az/tr/canli-tv",
+]
+
+TURK_PORTALLAR = [
+    "https://www.canlitv.com/",
+    "https://www.canlitv.vin/",
+    "https://www.canlitv.life/",
+    "https://www.tv8.com.tr/canli-yayin",
+    "https://www.showtv.com.tr/canli-yayin",
+    "https://www.kanald.com.tr/canli-yayin",
+    "https://www.startv.com.tr/canli-yayin",
+    "https://www.atv.com.tr/canli-yayin",
+    "https://www.nowtv.com.tr/canli-yayin",
+    "https://www.trtizle.com/",
+]
+
+RUS_PORTALLAR = [
+    "https://www.1tv.ru/live",
+    "https://smotrim.ru/",
+    "https://www.ntv.ru/air/",
+    "https://rutube.ru/live/",
+    "https://okko.tv/channels",
+]
+
 ELAVE_AZ_QRUPU = "Əlavə Azərbaycan"
+FUTBOL_QRUPU = "Futbol"
+TURK_SINEMA_QRUPU = "Türk Sinema"
 
 XUSUSI_SIRALANMIS_KANALLAR = [
     {
@@ -301,7 +332,7 @@ XUSUSI_SIRALANMIS_KANALLAR = [
     },
 ]
 
-# Orijinal rus adları (xarici M3U mənbələrindən uyğun link tapıldıqda "Rus" qrupuna salınır)
+# Orijinal rus adları (xarici M3U mənbələrindən və saytlardan uyğun link tapıldıqda "Rus" qrupuna salınır)
 XUSUSI_RUS_KANALLARI = [
     {"name": "НТВ", "aliases": ["нтв", "ntv", "нтв hd"]},
     {"name": "ТНТ", "aliases": ["тнт", "tnt", "тнт hd"]},
@@ -324,6 +355,50 @@ XUSUSI_RUS_KANALLARI = [
     {"name": "Спас", "aliases": ["спас", "spas"]},
 ]
 
+# Orijinal futbol, Türk futbolu və dünya çempionatı kanalları ("Futbol" qrupuna düşür)
+XUSUSI_FUTBOL_KANALLARI = [
+    {"name": "Setanta Sports", "aliases": ["setanta sports", "setanta"]},
+    {"name": "Setanta Sports 1", "aliases": ["setanta sports 1", "setanta 1"]},
+    {"name": "Setanta Sports 2", "aliases": ["setanta sports 2", "setanta 2"]},
+    {"name": "beIN Sports 1", "aliases": ["bein sports 1", "bein sport 1", "bein 1"]},
+    {"name": "beIN Sports 2", "aliases": ["bein sports 2", "bein sport 2", "bein 2"]},
+    {"name": "beIN Sports 3", "aliases": ["bein sports 3", "bein sport 3", "bein 3"]},
+    {"name": "beIN Sports 4", "aliases": ["bein sports 4", "bein sport 4", "bein 4"]},
+    {"name": "beIN Sports Haber", "aliases": ["bein sports haber", "bein haber"]},
+    {"name": "A Spor", "aliases": ["a spor", "aspor", "a sport"]},
+    {"name": "TRT Spor", "aliases": ["trt spor", "trt sport"]},
+    {"name": "TRT Spor Yıldız", "aliases": ["trt spor yildiz", "trt spor yıldız"]},
+    {"name": "S Sport", "aliases": ["s sport", "ssport"]},
+    {"name": "S Sport 2", "aliases": ["s sport 2", "ssport 2"]},
+    {"name": "CBC Sport", "aliases": ["cbc sport", "cbc spor"]},
+    {"name": "İdman Azərbaycan", "aliases": ["idman azerbaycan", "idman azərbaycan", "idman tv"]},
+    {"name": "Sky Sports Football", "aliases": ["sky sports football", "sky football"]},
+    {"name": "BT Sport / TNT Sports", "aliases": ["tnt sports", "bt sport"]},
+    {"name": "DAZN", "aliases": ["dazn"]},
+    {"name": "Match Football 1", "aliases": ["матч футбол 1", "match football 1"]},
+    {"name": "Match Football 2", "aliases": ["матч футбол 2", "match football 2"]},
+    {"name": "Match Football 3", "aliases": ["матч футбол 3", "match football 3"]},
+    {"name": "Match TV", "aliases": ["матч тв", "match tv"]},
+    {"name": "World Cup / FIFA TV", "aliases": ["world cup", "fifa", "champions league", "uefa"]},
+]
+
+# Türk sinema kanalları ("Türk Sinema" qrupuna düşür)
+XUSUSI_TURK_SINEMA_KANALLARI = [
+    {"name": "Sinema TV", "aliases": ["sinema tv", "sinema"]},
+    {"name": "Sinema TV HD", "aliases": ["sinema tv hd", "sinema hd"]},
+    {"name": "Sinema TV 1", "aliases": ["sinema tv 1", "sinema 1"]},
+    {"name": "Sinema TV 2", "aliases": ["sinema tv 2", "sinema 2"]},
+    {"name": "Sinema Aile", "aliases": ["sinema aile", "sinema tv aile"]},
+    {"name": "Sinema Aile 2", "aliases": ["sinema aile 2", "sinema tv aile 2"]},
+    {"name": "Sinema Komedi", "aliases": ["sinema komedi", "sinema tv komedi"]},
+    {"name": "Sinema Komedi 2", "aliases": ["sinema komedi 2", "sinema tv komedi 2"]},
+    {"name": "Sinema Dram", "aliases": ["sinema dram", "sinema tv dram"]},
+    {"name": "Sinema Aksiyon", "aliases": ["sinema aksiyon", "sinema tv aksiyon"]},
+    {"name": "Sinema 1001", "aliases": ["sinema 1001", "sinema tv 1001"]},
+    {"name": "Sinema Yerli", "aliases": ["sinema yerli", "turk sinema", "türk sinema", "yesilcam", "yeşilçam"]},
+    {"name": "FilmBox", "aliases": ["filmbox", "filmbox extra", "filmbox cinema"]},
+]
+
 PRIORITET_18_SIYAHISI = [
     ("Redlight HD", "18+", ["redlight hd", "redlight"]),
     ("Private TV", "18+", ["private tv", "private hd", "private"]),
@@ -333,10 +408,24 @@ PRIORITET_18_SIYAHISI = [
     ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
 ]
 
+FUTBOL_ACAR_SOZLERI = [
+    "football", "futbol", "soccer", "setanta", "bein sports", "bein sport",
+    "a spor", "aspor", "trt spor", "s sport", "ssport", "cbc sport",
+    "idman", "champions league", "uefa", "fifa", "world cup", "dünya çempionatı",
+    "super lig", "süper lig", "premier league", "la liga", "serie a", "bundesliga",
+    "матч футбол", "match football",
+]
+
 IDMAN_ACAR_SOZLERI = [
     "sport", "sports", "spor", "idman", "cbc sport", "cbc spor",
     "a spor", "aspor", "fb tv", "gs tv", "beşiktaş", "besiktas",
     "sports tv", "tjk", "setanta", "bein sports", "матч", "match",
+]
+
+TURK_SINEMA_ACAR_SOZLERI = [
+    "sinema", "sinema tv", "sinema aile", "sinema komedi", "sinema dram",
+    "sinema aksiyon", "sinema yerli", "yeşilçam", "yesilcam", "türk sinema",
+    "turk sinema", "filmbox", "dizi",
 ]
 
 ELAVE_TURK_ACAR_SOZLERI = [
@@ -365,8 +454,30 @@ BOYUK_18_ACAR_SOZLERI = [
     "penthouse", "vivid", "hentai",
 ]
 
-M3U8_IFADESI = re.compile(r"""https?://[^\s"'<>\\]+\.m3u8(?:[^\s"'<>\\]*)?""", re.I)
+# Tokenli, tkn-li və parametrsiz bütün .m3u8 linkləri
+M3U8_IFADESI = re.compile(
+    r"""https?://[^\s"'<>\\`]+\.m3u8(?:[?&/][^\s"'<>\\`]*)?""",
+    re.I,
+)
 KECID_IFADESI = re.compile(r"""href=["']([^"']+)["']""", re.I)
+
+
+def tkn_linkdirmi(unvan):
+    if not isinstance(unvan, str):
+        return False
+    return bool(re.search(r"(?:[?&/](?:tkn|token)[=/]|(?:^|[?&])tkn=)", unvan.lower()))
+
+
+def m3u8_linkleri_cixar(metn, esas_unvan=""):
+    netice = []
+    gorulen = set()
+    for xam in M3U8_IFADESI.findall(metn or ""):
+        temiz = xam.replace("\\/", "/").replace("&amp;", "&").strip().rstrip(",;)")
+        tam_unvan = urljoin(esas_unvan, temiz) if esas_unvan else temiz
+        if unvan_duzgundurmu(tam_unvan) and tam_unvan not in gorulen:
+            gorulen.add(tam_unvan)
+            netice.append(tam_unvan)
+    return netice
 
 
 def metni_normallasdir(metn):
@@ -431,6 +542,37 @@ def xarici_m3u_cek(unvanlar):
         except Exception as xeta:
             print(f"Xarici M3U xetasi {m3u_unvani} {xeta}")
     return toplanan
+
+
+def sayt_m3u8_topla(sayt_unvanlari, qrup_adi, ad_on_eki):
+    toplanan_kanallar = []
+    baxilan = set()
+    for s_unvan in sayt_unvanlari:
+        if not unvan_duzgundurmu(s_unvan) or s_unvan in baxilan:
+            continue
+        baxilan.add(s_unvan)
+        tapilan = 0
+        try:
+            cavab = requests.get(
+                s_unvan,
+                headers={"User-Agent": STANDART_BRAUZER, "Referer": s_unvan},
+                timeout=6,
+            )
+            if cavab.status_code == 200 and cavab.text:
+                html = cavab.text
+                for u in m3u8_linkleri_cixar(html, s_unvan):
+                    tapilan += 1
+                    toplanan_kanallar.append({
+                        "name": f"{ad_on_eki} {urlparse(s_unvan).netloc}",
+                        "group": qrup_adi,
+                        "logo": "",
+                        "referer": s_unvan,
+                        "url": u,
+                    })
+            print(f"Sayt {s_unvan} ({qrup_adi}) {tapilan} eded m3u8 link tapildi")
+        except Exception as xeta:
+            print(f"Sayt xetasi {s_unvan} {xeta}")
+    return toplanan_kanallar
 
 
 def unvan_duzgundurmu(unvan):
@@ -508,14 +650,14 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
                 continue
 
             html = cavab.text
-            tapilan_m3u8 = [urljoin(p_unvan, m.replace("\\/", "/")) for m in M3U8_IFADESI.findall(html)]
+            tapilan_m3u8 = m3u8_linkleri_cixar(html, p_unvan)
             tapilan_say += len(tapilan_m3u8)
 
             for u in tapilan_m3u8:
-                if not unvan_duzgundurmu(u):
-                    continue
                 yer = html.find(u)
-                parca = html[max(0, yer - 350): min(len(html), yer + 350)]
+                if yer == -1:
+                    yer = html.find(u.replace("&", "&amp;"))
+                parca = html[max(0, yer - 350): min(len(html), yer + 350)] if yer != -1 else ""
                 temiz_parca = metni_normallasdir(re.sub(r"<[^>]+>", " ", parca))
 
                 uygun_acar = None
@@ -552,10 +694,7 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
                             if alt_cavab.status_code == 200 and alt_cavab.text:
                                 alt_html = alt_cavab.text
                                 alt_metn = metni_normallasdir(re.sub(r"<[^>]+>", " ", alt_html))
-                                for m3u8_tapilan in M3U8_IFADESI.findall(alt_html):
-                                    su = urljoin(alt_unvan, m3u8_tapilan.replace("\\/", "/"))
-                                    if not unvan_duzgundurmu(su):
-                                        continue
+                                for su in m3u8_linkleri_cixar(alt_html, alt_unvan):
                                     tapilan_say += 1
                                     yerlesdirildi = False
                                     for kanal_adi in az_kanal_adlari:
@@ -585,9 +724,12 @@ def portal_yayimlarini_topla(portal_unvanlari, az_kanal_adlari):
 def yeni_islek_link_tap(ad, referans, yoxlanmis_linkler, namized_hovuz, ciddi_ffmpeg):
     if not metni_normallasdir(ad):
         return None
-    for namized in namized_hovuz[:8]:
-        if not isinstance(namized, str):
-            continue
+    # tkn və tokenli linklərə üstünlük verərək yeni işlək link axtar
+    namized_sira = sorted(
+        [x for x in namized_hovuz if isinstance(x, str)],
+        key=lambda s: (0 if tkn_linkdirmi(s) else (1 if "?" in s else 2)),
+    )
+    for namized in namized_sira[:12]:
         u = namized.strip()
         if not unvan_duzgundurmu(u) or u in yoxlanmis_linkler:
             continue
@@ -675,8 +817,12 @@ def ikinci_dereceli_qrup_sec(element):
 
     if any(re.search(rf"(?:^|\s){re.escape(k)}(?:$|\s)", birlesik) for k in BOYUK_18_ACAR_SOZLERI):
         return "adult"
+    if any(k in birlesik for k in FUTBOL_ACAR_SOZLERI):
+        return "futbol"
     if any(k in birlesik for k in IDMAN_ACAR_SOZLERI):
         return "sport"
+    if any(k in birlesik for k in TURK_SINEMA_ACAR_SOZLERI):
+        return "turk_sinema"
     if any(k in birlesik for k in KINO_ACAR_SOZLERI):
         return "kino"
     if (
@@ -717,10 +863,22 @@ def main():
     esas_kanallar = [c for c in (konfiq.get("channels") or []) if isinstance(c, dict)]
     xarici_menbeler = [u for u in (konfiq.get("external_m3u_sources") or konfiq.get("sources") or []) if isinstance(u, str)]
     portallar = [u for u in (konfiq.get("portals") or STANDART_PORTALLAR) if isinstance(u, str)]
+    az_saytlari = [u for u in (konfiq.get("az_portals") or AZ_PORTALLAR) if isinstance(u, str)]
+    turk_saytlari = [u for u in (konfiq.get("turk_portals") or TURK_PORTALLAR) if isinstance(u, str)]
+    rus_saytlari = [u for u in (konfiq.get("rus_portals") or RUS_PORTALLAR) if isinstance(u, str)]
 
     butun_xarici = list(esas_kanallar)
     if xarici_menbeler:
         butun_xarici.extend(xarici_m3u_cek(xarici_menbeler))
+
+    butun_az_portallar = list(dict.fromkeys(portallar + az_saytlari))
+    az_esas_adlar = [c["name"] for c in XUSUSI_SIRALANMIS_KANALLAR if c.get("group") == "Azərbaycan"]
+    portal_uygun, portal_elave = portal_yayimlarini_topla(butun_az_portallar, az_esas_adlar)
+
+    turk_sayt_kanallari = sayt_m3u8_topla(turk_saytlari, "Türkiyə", "TR Sayt")
+    rus_sayt_kanallari = sayt_m3u8_topla(rus_saytlari, "Rus", "RU Sayt")
+    butun_xarici.extend(turk_sayt_kanallari)
+    butun_xarici.extend(rus_sayt_kanallari)
 
     ada_gore_namizedler = {}
     for xarici_kanal in butun_xarici:
@@ -734,9 +892,6 @@ def main():
             for l in linkler:
                 if isinstance(l, str) and unvan_duzgundurmu(l):
                     ada_gore_namizedler.setdefault(acar, []).append(l.strip())
-
-    az_esas_adlar = [c["name"] for c in XUSUSI_SIRALANMIS_KANALLAR if c.get("group") == "Azərbaycan"]
-    portal_uygun, portal_elave = portal_yayimlarini_topla(portallar, az_esas_adlar)
 
     prioritet_isler = [
         (element, element["name"], element["group"], element.get("logo", ""), f"custom:{i:05d}", True)
@@ -781,6 +936,66 @@ def main():
                 False,
             ))
 
+    # Orijinal futbol, Türk futbolu və dünya çempionatı kanallarını "Futbol" qrupuna yönləndir
+    for f_idx, fb_obyekt in enumerate(XUSUSI_FUTBOL_KANALLARI):
+        fb_ad = fb_obyekt["name"]
+        fb_leqebler = fb_obyekt.get("aliases", [])
+        toplanan_fb_linkler = []
+        for idx, element in enumerate(butun_xarici):
+            if idx in istifade_olunan_indeksler:
+                continue
+            if prioritet_slot_uygundurmu(element, fb_ad, fb_leqebler):
+                linkler = (
+                    element.get("links")
+                    if isinstance(element.get("links"), list)
+                    else ([element.get("url")] if element.get("url") else [])
+                )
+                for l in linkler:
+                    if isinstance(l, str) and unvan_duzgundurmu(l) and l.strip() not in toplanan_fb_linkler:
+                        toplanan_fb_linkler.append(l.strip())
+                istifade_olunan_indeksler.add(idx)
+
+        if toplanan_fb_linkler:
+            prioritet_isler.append((
+                {"name": fb_ad, "links": toplanan_fb_linkler},
+                fb_ad,
+                FUTBOL_QRUPU,
+                "",
+                f"futbol_priority:{f_idx:05d}",
+                False,
+            ))
+
+    # Türk sinema kanallarını "Türk Sinema" qrupuna yönləndir
+    for ts_idx, ts_obyekt in enumerate(XUSUSI_TURK_SINEMA_KANALLARI):
+        ts_ad = ts_obyekt["name"]
+        ts_leqebler = ts_obyekt.get("aliases", [])
+        toplanan_ts_linkler = []
+        for idx, element in enumerate(butun_xarici):
+            if idx in istifade_olunan_indeksler:
+                continue
+            if prioritet_slot_uygundurmu(element, ts_ad, ts_leqebler):
+                linkler = (
+                    element.get("links")
+                    if isinstance(element.get("links"), list)
+                    else ([element.get("url")] if element.get("url") else [])
+                )
+                for l in linkler:
+                    if isinstance(l, str) and unvan_duzgundurmu(l) and l.strip() not in toplanan_ts_linkler:
+                        toplanan_ts_linkler.append(l.strip())
+                istifade_olunan_indeksler.add(idx)
+
+        if toplanan_ts_linkler:
+            prioritet_isler.append((
+                {"name": ts_ad, "links": toplanan_ts_linkler},
+                ts_ad,
+                TURK_SINEMA_QRUPU,
+                "",
+                f"turk_sinema_priority:{ts_idx:05d}",
+                False,
+            ))
+
+    futbol_xam = []
+    turk_sinema_xam = []
     idman_xam = []
     elave_turk_xam = []
     rus_xam = []
@@ -793,7 +1008,11 @@ def main():
         if idx in istifade_olunan_indeksler:
             continue
         qrup_novu = ikinci_dereceli_qrup_sec(element)
-        if qrup_novu == "sport":
+        if qrup_novu == "futbol":
+            futbol_xam.append(element)
+        elif qrup_novu == "turk_sinema":
+            turk_sinema_xam.append(element)
+        elif qrup_novu == "sport":
             idman_xam.append(element)
         elif qrup_novu == "extra_tr":
             elave_turk_xam.append(element)
@@ -815,6 +1034,10 @@ def main():
         ikinci_dereceli_isler.append((element, "", ELAVE_AZ_QRUPU, "", f"extra_az:{sira:05d}", True))
     for sira, element in enumerate(sorted(elave_turk_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Türkiyə", "", f"extra_tr:{sira:05d}", True))
+    for sira, element in enumerate(sorted(turk_sinema_xam, key=ada_gore_sirala)):
+        ikinci_dereceli_isler.append((element, "", TURK_SINEMA_QRUPU, "", f"turk_sinema:{sira:05d}", False))
+    for sira, element in enumerate(sorted(futbol_xam, key=ada_gore_sirala)):
+        ikinci_dereceli_isler.append((element, "", FUTBOL_QRUPU, "", f"futbol:{sira:05d}", False))
     for sira, element in enumerate(sorted(rus_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Rus", "", f"ru:{sira:05d}", False))
     for sira, element in enumerate(sorted(idman_xam, key=ada_gore_sirala)):
@@ -907,7 +1130,7 @@ def main():
 
     for netice in yoxlanmis_neticeler:
         sira_acari = netice["_order_key"]
-        if sira_acari.startswith(("custom:", "adult_priority:", "ru_priority:")):
+        if sira_acari.startswith(("custom:", "adult_priority:", "ru_priority:", "futbol_priority:", "turk_sinema_priority:")):
             if sira_acari in gorulen_prioritet_slotlar or netice["url"] in gorulen_unvanlar:
                 continue
             gorulen_prioritet_slotlar.add(sira_acari)
