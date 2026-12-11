@@ -15,6 +15,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Backup existing playlist before update
+        run: |
+          if [ -f playlist.m3u ]; then
+            cp playlist.m3u /tmp/prev_playlist.m3u
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -27,6 +33,129 @@ jobs:
 
       - name: Run auto_iptv.py
         run: python auto_iptv.py
+
+      - name: Preserve custom channels and Show TV after Azerbaijani channels
+        run: |
+          python - << 'EOF'
+          import os, re
+
+          playlist_path = "playlist.m3u"
+          backup_path = "/tmp/prev_playlist.m3u"
+          if not os.path.exists(playlist_path):
+              raise SystemExit(0)
+
+          with open(playlist_path, "r", encoding="utf-8", errors="ignore") as f:
+              new_text = f.read()
+
+          old_text = ""
+          if os.path.exists(backup_path):
+              with open(backup_path, "r", encoding="utf-8", errors="ignore") as f:
+                  old_text = f.read()
+
+          def parse_entries(text):
+              lines = text.replace("\r", "").split("\n")
+              headers = []
+              entries = []
+              cur_extinf = None
+              cur_extras = []
+              for line in lines:
+                  s = line.strip()
+                  if not s:
+                      if not entries and cur_extinf is None:
+                          headers.append(line)
+                      continue
+                  if s.startswith("#EXTM3U"):
+                      if s not in headers:
+                          headers.append(s)
+                      continue
+                  if s.startswith("#EXTINF:"):
+                      cur_extinf = s
+                      cur_extras = []
+                      continue
+                  if cur_extinf is not None and s.startswith("#"):
+                      cur_extras.append(s)
+                      continue
+                  if cur_extinf is not None and not s.startswith("#"):
+                      comma_idx = cur_extinf.find(",")
+                      name = cur_extinf[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
+                      entries.append({
+                          "name": name,
+                          "extinf": cur_extinf,
+                          "extras": cur_extras,
+                          "url": s
+                      })
+                      cur_extinf = None
+                      cur_extras = []
+              if not headers:
+                  headers = ["#EXTM3U"]
+              return headers, entries
+
+          new_headers, new_entries = parse_entries(new_text)
+          _, old_entries = parse_entries(old_text) if old_text else ([], [])
+
+          new_urls = {e["url"].strip() for e in new_entries}
+          new_names_norm = {re.sub(r"\s+", " ", e["name"].lower()).strip() for e in new_entries}
+
+          # Köhnə siyahıda olub yeni skriptin gətirmədiyi əlavə kanalları tap
+          custom_entries = []
+          seen_custom_urls = set()
+          for e in old_entries:
+              u = e["url"].strip()
+              n = re.sub(r"\s+", " ", e["name"].lower()).strip()
+              if u and u not in new_urls and n not in new_names_norm and u not in seen_custom_urls:
+                  seen_custom_urls.add(u)
+                  custom_entries.append(e)
+
+          # Show TV kanalını da hər zaman qorunan siyahıya daxil et
+          show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
+          show_tv_entry = None
+          for e in custom_entries:
+              if "show tv" in e["name"].lower() or "showtv" in e["url"].lower():
+                  show_tv_entry = e
+                  break
+
+          if not show_tv_entry and show_tv_url not in new_urls:
+              show_tv_entry = {
+                  "name": "Show TV",
+                  "extinf": "#EXTINF:-1, Show TV",
+                  "extras": [],
+                  "url": show_tv_url
+              }
+              custom_entries.insert(0, show_tv_entry)
+
+          # Azərbaycan kanallarının bitdiyi yeri tap (ilk türk/digər kanal və ya son azərbaycan kanalı)
+          az_keywords = ("az", "atv", "xezer", "xəzər", "arb", "ictimai", "space", "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real")
+          insert_pos = 0
+          found_az = False
+          for i, e in enumerate(new_entries):
+              n = e["name"].lower()
+              g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
+              g = g_match.group(1).lower() if g_match else ""
+              is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
+              if is_az:
+                  found_az = True
+                  insert_pos = i + 1
+              elif found_az:
+                  insert_pos = i
+                  break
+
+          # Təkrar düşməsin deyə custom_entries-dən Show TV-ni ayrıca yerləşdirmək üçün ayır
+          other_custom = [e for e in custom_entries if e is not show_tv_entry]
+          to_insert_after_az = ([show_tv_entry] if show_tv_entry else []) + other_custom
+
+          merged = new_entries[:insert_pos] + to_insert_after_az + new_entries[insert_pos:]
+
+          out_lines = list(new_headers)
+          for e in merged:
+              out_lines.append(e["extinf"])
+              for ex in e["extras"]:
+                  out_lines.append(ex)
+              out_lines.append(e["url"])
+
+          with open(playlist_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(out_lines) + "\n")
+          print(f"Qorunan əlavə kanallar birləşdirildi: {len(to_insert_after_az)} kanal.")
+          EOF
 
       - name: Commit and push changes
         run: |
