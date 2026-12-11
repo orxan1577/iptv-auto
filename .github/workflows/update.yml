@@ -1,3 +1,262 @@
+name: Update IPTV Playlist Every 2 Hours
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: iptv-playlist-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-playlist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Backup existing playlist before update
+        run: |
+          if [ -f playlist.m3u ]; then
+            cp playlist.m3u /tmp/prev_playlist.m3u
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get install -y ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install requests
+
+      - name: Run auto_iptv.py
+        run: python auto_iptv.py
+
+      - name: Keep admin order, deletions, custom channels, and Now TV -> Show TV
+        run: |
+          python - << 'EOF'
+          import json, os, re
+
+          playlist_path = "playlist.m3u"
+          backup_path = "/tmp/prev_playlist.m3u"
+          deleted_log_path = "deleted_channels.json"
+          prev_seen_path = "/tmp/seen_channels.json"
+
+          if not os.path.exists(playlist_path):
+              raise SystemExit(0)
+
+          with open(playlist_path, "r", encoding="utf-8", errors="ignore") as f:
+              new_text = f.read()
+
+          old_text = ""
+          if os.path.exists(backup_path):
+              with open(backup_path, "r", encoding="utf-8", errors="ignore") as f:
+                  old_text = f.read()
+
+          def norm_name(s):
+              return re.sub(r"\s+", " ", (s or "").lower()).strip()
+
+          def parse_entries(text):
+              lines = text.replace("\r", "").split("\n")
+              headers = []
+              entries = []
+              cur_extinf = None
+              cur_extras = []
+              for line in lines:
+                  s = line.strip()
+                  if not s:
+                      if not entries and cur_extinf is None:
+                          headers.append(line)
+                      continue
+                  if s.startswith("#EXTM3U"):
+                      if s not in headers:
+                          headers.append(s)
+                      continue
+                  if s.startswith("#EXTINF:"):
+                      cur_extinf = s
+                      cur_extras = []
+                      continue
+                  if cur_extinf is not None and s.startswith("#"):
+                      cur_extras.append(s)
+                      continue
+                  if cur_extinf is not None and not s.startswith("#"):
+                      comma_idx = cur_extinf.find(",")
+                      name = cur_extinf[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
+                      entries.append({
+                          "name": name,
+                          "extinf": cur_extinf,
+                          "extras": cur_extras,
+                          "url": s
+                      })
+                      cur_extinf = None
+                      cur_extras = []
+              if not headers:
+                  headers = ["#EXTM3U"]
+              return headers, entries
+
+          new_headers, new_entries = parse_entries(new_text)
+          old_headers, old_entries = parse_entries(old_text) if old_text else ([], [])
+
+          if not old_entries:
+              raise SystemExit(0)
+
+          deleted_data = {"names": [], "urls": []}
+          if os.path.exists(deleted_log_path):
+              try:
+                  with open(deleted_log_path, "r", encoding="utf-8") as f:
+                      loaded = json.load(f)
+                      if isinstance(loaded, dict):
+                          deleted_data["names"] = loaded.get("names", [])
+                          deleted_data["urls"] = loaded.get("urls", [])
+              except Exception:
+                  pass
+
+          seen_data = {"names": [], "urls": []}
+          if os.path.exists(prev_seen_path):
+              try:
+                  with open(prev_seen_path, "r", encoding="utf-8") as f:
+                      loaded_seen = json.load(f)
+                      if isinstance(loaded_seen, dict):
+                          seen_data["names"] = loaded_seen.get("names", [])
+                          seen_data["urls"] = loaded_seen.get("urls", [])
+              except Exception:
+                  pass
+
+          old_names_set = {norm_name(e["name"]) for e in old_entries if norm_name(e["name"])}
+          old_urls_set = {e["url"].strip() for e in old_entries if e["url"].strip()}
+
+          for s_name in list(seen_data["names"]):
+              if s_name not in old_names_set and s_name not in deleted_data["names"]:
+                  deleted_data["names"].append(s_name)
+          for s_url in list(seen_data["urls"]):
+              if s_url not in old_urls_set and s_url not in deleted_data["urls"]:
+                  deleted_data["urls"].append(s_url)
+
+          deleted_names = set(deleted_data["names"])
+          deleted_urls = set(deleted_data["urls"])
+
+          new_by_name = {}
+          new_by_url = {}
+          for e in new_entries:
+              nn = norm_name(e["name"])
+              uu = e["url"].strip()
+              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                  continue
+              if nn and nn not in new_by_name:
+                  new_by_name[nn] = e
+              if uu and uu not in new_by_url:
+                  new_by_url[uu] = e
+
+          used_new_urls = set()
+          ordered = []
+
+          # 1. Admin paneldə yığılmış köhnə sıranı və düzəlişləri saxla (silmədən)
+          for old_e in old_entries:
+              nn = norm_name(old_e["name"])
+              uu = old_e["url"].strip()
+              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                  continue
+
+              matched_new = new_by_name.get(nn) or new_by_url.get(uu)
+              if matched_new and matched_new["url"].strip():
+                  used_new_urls.add(matched_new["url"].strip())
+                  merged_e = {
+                      "name": old_e["name"],
+                      "extinf": old_e["extinf"],
+                      "extras": old_e["extras"] or matched_new["extras"],
+                      "url": matched_new["url"].strip()
+                  }
+                  ordered.append(merged_e)
+              else:
+                  ordered.append(old_e)
+
+          # 2. Silinməmiş yeni kanalları əlavə et
+          for e in new_entries:
+              nn = norm_name(e["name"])
+              uu = e["url"].strip()
+              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                  continue
+              if uu and uu not in used_new_urls:
+                  ordered.append(e)
+
+          # 3. Azərbaycan kanallarından dərhal sonra əvvəl NOW TV, sonra SHOW TV qoy
+          show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
+          now_tv_entry = None
+          show_tv_entry = None
+          remaining = []
+
+          for e in ordered:
+              n_low = e["name"].lower()
+              u_low = e["url"].lower()
+
+              if "now tv" in n_low or re.search(r"\bnow\b", n_low) or "nowtv" in u_low:
+                  if now_tv_entry is None:
+                      now_tv_entry = e
+              elif "show tv" in n_low or "showtv" in u_low:
+                  if show_tv_entry is None:
+                      show_tv_entry = e
+              else:
+                  remaining.append(e)
+
+          if show_tv_entry is None:
+              show_tv_entry = {
+                  "name": "Show TV",
+                  "extinf": "#EXTINF:-1, Show TV",
+                  "extras": [],
+                  "url": show_tv_url
+              }
+
+          az_keywords = (
+              "az", "atv", "xezer", "xəzər", "arb", "ictimai", "space",
+              "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real"
+          )
+          insert_pos = 0
+          found_az = False
+          for i, e in enumerate(remaining):
+              n = e["name"].lower()
+              g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
+              g = g_match.group(1).lower() if g_match else ""
+              is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
+              if is_az:
+                  found_az = True
+                  insert_pos = i + 1
+              elif found_az:
+                  insert_pos = i
+                  break
+
+          inserted_block = []
+          if now_tv_entry is not None:
+              inserted_block.append(now_tv_entry)
+          inserted_block.append(show_tv_entry)
+
+          final_entries = remaining[:insert_pos] + inserted_block + remaining[insert_pos:]
+
+          seen_data["names"] = sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])})
+          seen_data["urls"] = sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
+          with open(prev_seen_path, "w", encoding="utf-8") as f:
+              json.dump(seen_data, f)
+          with open(deleted_log_path, "w", encoding="utf-8") as f:
+              json.dump(deleted_data, f, ensure_ascii=False, indent=2)
+
+          headers_to_use = old_headers if old_headers else new_headers
+          out_lines = list(headers_to_use)
+          for e in final_entries:
+              out_lines.append(e["extinf"])
+              for ex in e["extras"]:
+                  out_lines.append(ex)
+              out_lines.append(e["url"])
+
+          with open(playlist_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(out_lines) + "\n")
+          print(f"Tam qoruma tətbiq olundu. Ümumi kanal sayı: {len(final_entries)}")
+          EOF
+
       - name: Check new, missing, and broken streams and send WhatsApp alert
         env:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
@@ -85,7 +344,7 @@
               if not url or not url.startswith(("http://", "https://")):
                   return (name, url), False
               try:
-                  r = requests.get(url, timeout=5, allow_redirects=True, stream=True)
+                  r = requests.get(url, timeout=6, allow_redirects=True, stream=True)
                   status = r.status_code
                   r.close()
                   if status >= 400:
@@ -97,15 +356,15 @@
                   res = subprocess.run(
                       [
                           "ffprobe", "-v", "error",
-                          "-analyzeduration", "1500000",
-                          "-probesize", "1500000",
+                          "-analyzeduration", "2000000",
+                          "-probesize", "2000000",
                           "-i", url,
                           "-show_streams", "-select_streams", "v:0",
                           "-of", "json"
                       ],
                       stdout=subprocess.PIPE,
                       stderr=subprocess.PIPE,
-                      timeout=8,
+                      timeout=10,
                       text=True
                   )
                   return (name, url), (res.returncode == 0)
@@ -113,7 +372,6 @@
                   return (name, url), False
 
           broken_channels = []
-          # Sürətli yoxlama üçün paralel işlədirik (limit 120 kanalla məhdudlaşdırılır ki, workflow vaxt itirməsin)
           check_targets = new_entries[:120]
           with ThreadPoolExecutor(max_workers=8) as pool:
               futures = [pool.submit(check_stream, item) for item in check_targets]
@@ -122,7 +380,6 @@
                   if not ok:
                       broken_channels.append(ch_item)
 
-          # Eyni (ad, link) cütlərini təkrarsız saxla
           seen_broken = set()
           unique_broken = []
           for name, url in broken_channels:
@@ -157,18 +414,22 @@
           msg_text = "\n".join(parts)
           print(msg_text)
 
-          if WHATSAPP_TOKEN and WHATSAPP_PHONE_ID and WHATSAPP_TO:
-              api_url = f"https://graph.facebook.com/v21.0/{WHATSAPP_PHONE_ID}/messages"
+          wa_token = os.environ.get("WHATSAPP_TOKEN", "").strip()
+          wa_phone_id = os.environ.get("WHATSAPP_PHONE_ID", "").strip()
+          wa_to = os.environ.get("WHATSAPP_TO", "").strip()
+
+          if wa_token and wa_phone_id and wa_to:
+              api_url = f"https://graph.facebook.com/v21.0/{wa_phone_id}/messages"
               payload = {
                   "messaging_product": "whatsapp",
-                  "to": WHATSAPP_TO,
+                  "to": wa_to,
                   "type": "text",
                   "text": {"body": msg_text[:4000]}
               }
               resp = requests.post(
                   api_url,
                   headers={
-                      "Authorization": f"Bearer {WHATSAPP_TOKEN}",
+                      "Authorization": f"Bearer {wa_token}",
                       "Content-Type": "application/json"
                   },
                   json=payload,
@@ -178,3 +439,18 @@
           else:
               print("WhatsApp secret-ləri hələ tam yazılmayıb (WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_TO).")
           EOF
+
+      - name: Commit and push changes safely
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add playlist.m3u
+          [ -f deleted_channels.json ] && git add deleted_channels.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update playlist.m3u"
+            git fetch origin main
+            git rebase -X ours origin/main || (git rebase --abort && git merge -s ours origin/main --no-edit)
+            git push
+          else
+            echo "Dəyişiklik yoxdur, commit atlandı."
+          fi
