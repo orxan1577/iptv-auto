@@ -33,7 +33,6 @@ ALL_CHANNELS_QRUPU = "All Channels"
 
 ELAVE_AZ_QRUPU = "Əlavə Azərbaycan"
 
-# Türk papkasının (Türkiyə qrupunun) 1-ci sırasında yerləşəcək 5 kanal
 TURK_ONCELIK_KANALLARI = [
     {
         "name": "TV8",
@@ -922,7 +921,6 @@ def main():
     portal_uygun, portal_elave = portal_yayimlarini_topla(portallar, az_esas_adlar)
     elave_az_m3u8 = azerbaycan_m3u8_linklerini_topla(xarici_menbeler, az_esas_adlar)
 
-    # Türk papkasının (Türkiyə qrupunun) 1-ci sırasında yerləşəcək 5 kanal
     turk_oncelik_isler = [
         (element, element["name"], "Türkiyə", element.get("logo", ""), f"turk_top:{i:05d}", False)
         for i, element in enumerate(TURK_ONCELIK_KANALLARI)
