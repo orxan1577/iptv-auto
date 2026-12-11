@@ -57,10 +57,10 @@ https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
 https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Mədəniyyət TV
 http://185.32.44.154/medeniyyet/index.m3u8
-#EXTINF:-1, Show TV
-https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d
 #EXTINF:-1, NOW TV
 https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
+#EXTINF:-1, Show TV
+https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d
 #EXTINF:-1 group-title="Türkiyə", Star TV
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
 #EXTINF:-1 group-title="Türkiyə", Euro Star TV
@@ -1241,8 +1241,8 @@ https://nosignal1.antenaplay.ro/hls/fb-one-sd/index.m3u8
 https://nosignal1.antenaplay.ro/hls/dzi-int-hd/index.m3u8
 #EXTINF:-1 group-title="Türk Sinema" tvg-logo="https://i.imgur.com/s3Sqd4L.png", Timeless Dizi Channel (Russia)
 https://allinonereborn2.online/xc/index.php?id=293310
-#EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
+#EXTINF:-1 group-title="Əlavə Azərbaycan", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
-#EXTINF:-1 group-title="Türkiyə",TR Sayt www.trtizle.com
+#EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
 #EXTVLCOPT:http-referrer=https://www.trtizle.com/
 https://tv-e-okul01.medya.trt.com.tr/master.m3u8
