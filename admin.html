@@ -277,13 +277,13 @@
     <input id="token" type="text" autocomplete="off" placeholder="GitHub Token (1 dəfə yaz, yadda qalacaq)..." />
 
     <div class="add-box">
-      <div class="add-title">Yeni Kanal Əlavə Et (M3U + Loqo formatına avtomatik düşür)</div>
+      <div class="add-title">Yeni Kanal Əlavə Et (1-ci sıraya düşür və M3U formatına yazılır)</div>
       <div class="add-grid">
         <input id="newName" type="text" placeholder="Yeni kanalın adı (məs: Xəzər TV)..." />
         <input id="newUrl" type="text" placeholder="https://.../stream.m3u8" />
         <input id="newLogo" type="text" placeholder="Şəkil/Loqo linki (https://.../logo.png)" />
       </div>
-      <button class="btn-add" type="button" onclick="addChannel()">+ Kanal Əlavə Et</button>
+      <button class="btn-add" type="button" onclick="addChannel()">+ Kanal Əlavə Et (1-ci Sıraya)</button>
     </div>
 
     <div class="btn-row">
@@ -489,7 +489,7 @@
 
       const extinf = setExtinfLogo(`#EXTINF:-1,${name}`, logo);
 
-      channels.push({
+      channels.unshift({
         name,
         group: "",
         logo,
@@ -503,7 +503,8 @@
       logoInput.value = "";
       activeEditor = { idx: null, mode: null };
       renderList();
-      setStatus(`"${name}" #${channels.length} sırasına əlavə olundu. M3U-ya yazmaq üçün "GitHub-a Yaz" bas.`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setStatus(`"${name}" #1 sırasına əlavə olundu. M3U-ya yazmaq üçün "GitHub-a Yaz" bas.`);
     }
 
     function moveChannel(fromIdx, toIdx) {
