@@ -1,5 +1,5 @@
 #EXTM3U xtv-name="ORXAN USTA 0508932436"
-#EXTINF:-1 group-title="Azərbaycan", Space TV. Orxan usta 0508932436
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="data:image/jpeg;base64, Space TV. Orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
