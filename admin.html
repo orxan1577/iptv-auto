@@ -44,10 +44,10 @@
     }
     .add-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .add-grid { grid-template-columns: 1fr; }
     }
     input, button {
@@ -126,12 +126,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .title-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
     .order-badge {
       background: #0f172a;
@@ -143,6 +145,29 @@
       font-weight: bold;
       flex-shrink: 0;
     }
+    .ch-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #090d16;
+      border: 1px solid #334155;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .ch-logo-empty {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px dashed #475569;
+      color: #94a3b8;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .ch-name {
       font-size: 16px;
       font-weight: bold;
@@ -152,15 +177,30 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
     .mini-btn {
       width: auto;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 13px;
       border-radius: 8px;
       background: #334155;
+    }
+    .edit-btn {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 13px;
+      border-radius: 8px;
+      background: #7c3aed;
+    }
+    .logo-btn {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 13px;
+      border-radius: 8px;
+      background: #0f766e;
     }
     .colon-btn {
       width: auto;
@@ -172,7 +212,7 @@
       border: 1px solid #38bdf8;
       color: #e0f2fe;
     }
-    .jump-row {
+    .inline-editor {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -180,34 +220,41 @@
       border: 1px solid #38bdf8;
       border-radius: 9px;
       padding: 8px;
+      flex-wrap: wrap;
     }
-    .jump-input {
-      width: 110px;
-      padding: 7px 10px;
+    .inline-input {
+      flex: 1 1 180px;
+      width: auto;
+      min-width: 140px;
+      padding: 8px 10px;
       font-size: 14px;
       background: #090d16;
       color: #fff;
       border: 1px solid #475569;
       border-radius: 7px;
     }
-    .jump-go {
+    .num-input {
+      width: 95px;
+      flex: 0 0 auto;
+    }
+    .ok-btn {
       width: auto;
-      padding: 7px 14px;
+      padding: 8px 13px;
       font-size: 13px;
       background: #16a34a;
       border-radius: 7px;
     }
-    .jump-cancel {
+    .cancel-btn {
       width: auto;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 13px;
       background: #475569;
       border-radius: 7px;
     }
     .drag-handle {
       width: auto;
-      padding: 8px 12px;
-      font-size: 17px;
+      padding: 8px 11px;
+      font-size: 16px;
       line-height: 1;
       border-radius: 8px;
       background: #0f172a;
@@ -230,10 +277,11 @@
     <input id="token" type="text" autocomplete="off" placeholder="GitHub Token (1 dəfə yaz, yadda qalacaq)..." />
 
     <div class="add-box">
-      <div class="add-title">Yeni Kanal Əlavə Et (M3U formatına avtomatik düşür)</div>
+      <div class="add-title">Yeni Kanal Əlavə Et (M3U + Loqo formatına avtomatik düşür)</div>
       <div class="add-grid">
         <input id="newName" type="text" placeholder="Yeni kanalın adı (məs: Xəzər TV)..." />
         <input id="newUrl" type="text" placeholder="https://.../stream.m3u8" />
+        <input id="newLogo" type="text" placeholder="Şəkil/Loqo linki (https://.../logo.png)" />
       </div>
       <button class="btn-add" type="button" onclick="addChannel()">+ Kanal Əlavə Et</button>
     </div>
@@ -257,7 +305,8 @@
     let channels = [];
     let fileSha = "";
     let touchDragIndex = null;
-    let activeJumpIdx = null;
+    // mode: "jump" | "name" | "logo" | null
+    let activeEditor = { idx: null, mode: null };
 
     const tokenEl = document.getElementById("token");
     const savedToken = localStorage.getItem("panel_gh_token");
@@ -301,6 +350,31 @@
       return btoa(bin);
     }
 
+    function escapeAttr(val) {
+      return String(val || "").replace(/"/g, "&quot;");
+    }
+
+    function setExtinfLogo(extinfLine, logoUrl) {
+      let line = extinfLine && extinfLine.startsWith("#EXTINF:")
+        ? extinfLine
+        : "#EXTINF:-1,";
+      const cleanLogo = (logoUrl || "").trim();
+
+      if (/tvg-logo="[^"]*"/i.test(line)) {
+        line = cleanLogo
+          ? line.replace(/tvg-logo="[^"]*"/i, `tvg-logo="${escapeAttr(cleanLogo)}"`)
+          : line.replace(/\s*tvg-logo="[^"]*"/i, "");
+      } else if (cleanLogo) {
+        const commaIdx = line.indexOf(",");
+        if (commaIdx !== -1) {
+          line = `${line.slice(0, commaIdx)} tvg-logo="${escapeAttr(cleanLogo)}"${line.slice(commaIdx)}`;
+        } else {
+          line = `${line} tvg-logo="${escapeAttr(cleanLogo)}"`;
+        }
+      }
+      return line;
+    }
+
     function parseM3U(text) {
       const lines = text.replace(/\r/g, "").split("\n");
       const headers = [];
@@ -339,11 +413,12 @@
             ? pendingExtinf.slice(commaIdx + 1).trim()
             : `Kanal ${parsed.length + 1}`;
           const groupMatch = pendingExtinf.match(/group-title="([^"]*)"/i);
-          const groupName = groupMatch ? groupMatch[1] : "";
+          const logoMatch = pendingExtinf.match(/tvg-logo="([^"]*)"/i);
 
           parsed.push({
             name: chName || `Kanal ${parsed.length + 1}`,
-            group: groupName,
+            group: groupMatch ? groupMatch[1] : "",
+            logo: logoMatch ? logoMatch[1].trim() : "",
             extinf: pendingExtinf,
             extras: pendingExtras,
             url: line
@@ -366,9 +441,7 @@
     function buildM3U() {
       const out = [...headerLines];
       for (const ch of channels) {
-        const baseExtinf = ch.extinf && ch.extinf.startsWith("#EXTINF:")
-          ? ch.extinf
-          : "#EXTINF:-1,";
+        let baseExtinf = setExtinfLogo(ch.extinf, ch.logo);
         const commaIdx = baseExtinf.indexOf(",");
         const updatedExtinf = commaIdx !== -1
           ? `${baseExtinf.slice(0, commaIdx + 1)} ${ch.name}`
@@ -395,7 +468,7 @@
       const result = parseM3U(m3uText);
       headerLines = result.headers;
       channels = result.parsed;
-      activeJumpIdx = null;
+      activeEditor = { idx: null, mode: null };
       renderList();
       setStatus(`Hazırdır: ${channels.length} kanal (${M3U_PATH})`);
     }
@@ -403,25 +476,32 @@
     function addChannel() {
       const nameInput = document.getElementById("newName");
       const urlInput = document.getElementById("newUrl");
+      const logoInput = document.getElementById("newLogo");
+
       const name = nameInput.value.trim();
       const url = urlInput.value.trim();
+      const logo = logoInput.value.trim();
 
       if (!name || !url) {
         setStatus("Yeni kanal üçün həm adı, həm də .m3u8 linkini yaz.");
         return;
       }
 
+      const extinf = setExtinfLogo(`#EXTINF:-1,${name}`, logo);
+
       channels.push({
         name,
         group: "",
-        extinf: `#EXTINF:-1,${name}`,
+        logo,
+        extinf,
         extras: [],
         url
       });
 
       nameInput.value = "";
       urlInput.value = "";
-      activeJumpIdx = null;
+      logoInput.value = "";
+      activeEditor = { idx: null, mode: null };
       renderList();
       setStatus(`"${name}" #${channels.length} sırasına əlavə olundu. M3U-ya yazmaq üçün "GitHub-a Yaz" bas.`);
     }
@@ -432,7 +512,7 @@
       if (fromIdx === clampedTo || fromIdx < 0 || fromIdx >= channels.length) return;
       const [moved] = channels.splice(fromIdx, 1);
       channels.splice(clampedTo, 0, moved);
-      activeJumpIdx = null;
+      activeEditor = { idx: null, mode: null };
       renderList();
       setStatus(`"${moved.name}" #${clampedTo + 1} sırasına atıldı. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
     }
@@ -444,6 +524,36 @@
         return;
       }
       moveChannel(fromIdx, targetNum - 1);
+    }
+
+    function applyNameChange(idx, newNameRaw) {
+      const cleanName = (newNameRaw || "").trim();
+      if (!cleanName) {
+        setStatus("Kanal adı boş ola bilməz.");
+        return;
+      }
+      channels[idx].name = cleanName;
+      activeEditor = { idx: null, mode: null };
+      renderList();
+      setStatus(`Kanal adı "${cleanName}" olaraq dəyişdirildi. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+    }
+
+    function applyLogoChange(idx, newLogoRaw) {
+      const cleanLogo = (newLogoRaw || "").trim();
+      channels[idx].logo = cleanLogo;
+      channels[idx].extinf = setExtinfLogo(channels[idx].extinf, cleanLogo);
+      activeEditor = { idx: null, mode: null };
+      renderList();
+      setStatus(`"${channels[idx].name}" kanalının şəkli yeniləndi. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+    }
+
+    function toggleEditor(idx, mode) {
+      if (activeEditor.idx === idx && activeEditor.mode === mode) {
+        activeEditor = { idx: null, mode: null };
+      } else {
+        activeEditor = { idx, mode };
+      }
+      renderList();
     }
 
     function renderList() {
@@ -476,15 +586,45 @@
         badge.className = "order-badge";
         badge.textContent = `#${realIdx + 1}`;
 
+        titleWrap.appendChild(badge);
+
+        if (ch.logo) {
+          const img = document.createElement("img");
+          img.className = "ch-logo";
+          img.src = ch.logo;
+          img.alt = ch.name || "Logo";
+          img.onerror = () => {
+            img.style.display = "none";
+          };
+          titleWrap.appendChild(img);
+        } else {
+          const emptyLogo = document.createElement("span");
+          emptyLogo.className = "ch-logo-empty";
+          emptyLogo.textContent = "TV";
+          titleWrap.appendChild(emptyLogo);
+        }
+
         const nameEl = document.createElement("div");
         nameEl.className = "ch-name";
         nameEl.textContent = ch.name || `Kanal ${realIdx + 1}`;
-
-        titleWrap.appendChild(badge);
         titleWrap.appendChild(nameEl);
 
         const controls = document.createElement("div");
         controls.className = "controls";
+
+        const editNameBtn = document.createElement("button");
+        editNameBtn.className = "edit-btn";
+        editNameBtn.type = "button";
+        editNameBtn.textContent = "✎";
+        editNameBtn.title = "Kanalın adını dəyiş";
+        editNameBtn.onclick = () => toggleEditor(realIdx, "name");
+
+        const logoBtn = document.createElement("button");
+        logoBtn.className = "logo-btn";
+        logoBtn.type = "button";
+        logoBtn.textContent = "🖼";
+        logoBtn.title = "Kanalın şəklini/loqosunu əlavə et və ya dəyiş";
+        logoBtn.onclick = () => toggleEditor(realIdx, "logo");
 
         const upBtn = document.createElement("button");
         upBtn.className = "mini-btn";
@@ -503,10 +643,7 @@
         colonBtn.type = "button";
         colonBtn.textContent = ":";
         colonBtn.title = "İstədiyin sıra nömrəsinə at";
-        colonBtn.onclick = () => {
-          activeJumpIdx = activeJumpIdx === realIdx ? null : realIdx;
-          renderList();
-        };
+        colonBtn.onclick = () => toggleEditor(realIdx, "jump");
 
         const handle = document.createElement("button");
         handle.className = "drag-handle";
@@ -549,6 +686,8 @@
           touchDragIndex = null;
         });
 
+        controls.appendChild(editNameBtn);
+        controls.appendChild(logoBtn);
         controls.appendChild(upBtn);
         controls.appendChild(downBtn);
         controls.appendChild(colonBtn);
@@ -556,15 +695,84 @@
 
         head.appendChild(titleWrap);
         head.appendChild(controls);
-
         card.appendChild(head);
 
-        if (activeJumpIdx === realIdx) {
-          const jumpRow = document.createElement("div");
-          jumpRow.className = "jump-row";
+        if (activeEditor.idx === realIdx && activeEditor.mode === "name") {
+          const editor = document.createElement("div");
+          editor.className = "inline-editor";
+
+          const nameInput = document.createElement("input");
+          nameInput.className = "inline-input";
+          nameInput.type = "text";
+          nameInput.placeholder = "Yeni kanal adı...";
+          nameInput.value = ch.name || "";
+          nameInput.onkeydown = (e) => {
+            if (e.key === "Enter") applyNameChange(realIdx, nameInput.value);
+          };
+
+          const okBtn = document.createElement("button");
+          okBtn.className = "ok-btn";
+          okBtn.type = "button";
+          okBtn.textContent = "Adı Dəyiş";
+          okBtn.onclick = () => applyNameChange(realIdx, nameInput.value);
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.className = "cancel-btn";
+          cancelBtn.type = "button";
+          cancelBtn.textContent = "×";
+          cancelBtn.onclick = () => {
+            activeEditor = { idx: null, mode: null };
+            renderList();
+          };
+
+          editor.appendChild(nameInput);
+          editor.appendChild(okBtn);
+          editor.appendChild(cancelBtn);
+          card.appendChild(editor);
+          setTimeout(() => nameInput.focus(), 0);
+        }
+
+        if (activeEditor.idx === realIdx && activeEditor.mode === "logo") {
+          const editor = document.createElement("div");
+          editor.className = "inline-editor";
+
+          const logoInput = document.createElement("input");
+          logoInput.className = "inline-input";
+          logoInput.type = "text";
+          logoInput.placeholder = "Şəkil/Loqo linki (https://.../logo.png)...";
+          logoInput.value = ch.logo || "";
+          logoInput.onkeydown = (e) => {
+            if (e.key === "Enter") applyLogoChange(realIdx, logoInput.value);
+          };
+
+          const okBtn = document.createElement("button");
+          okBtn.className = "ok-btn";
+          okBtn.type = "button";
+          okBtn.textContent = "Şəkli Yaz";
+          okBtn.onclick = () => applyLogoChange(realIdx, logoInput.value);
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.className = "cancel-btn";
+          cancelBtn.type = "button";
+          cancelBtn.textContent = "×";
+          cancelBtn.onclick = () => {
+            activeEditor = { idx: null, mode: null };
+            renderList();
+          };
+
+          editor.appendChild(logoInput);
+          editor.appendChild(okBtn);
+          editor.appendChild(cancelBtn);
+          card.appendChild(editor);
+          setTimeout(() => logoInput.focus(), 0);
+        }
+
+        if (activeEditor.idx === realIdx && activeEditor.mode === "jump") {
+          const editor = document.createElement("div");
+          editor.className = "inline-editor";
 
           const jumpInput = document.createElement("input");
-          jumpInput.className = "jump-input";
+          jumpInput.className = "inline-input num-input";
           jumpInput.type = "number";
           jumpInput.min = "1";
           jumpInput.placeholder = "Sıra №";
@@ -573,25 +781,25 @@
             if (e.key === "Enter") applyJump(realIdx, jumpInput.value);
           };
 
-          const goBtn = document.createElement("button");
-          goBtn.className = "jump-go";
-          goBtn.type = "button";
-          goBtn.textContent = "At";
-          goBtn.onclick = () => applyJump(realIdx, jumpInput.value);
+          const okBtn = document.createElement("button");
+          okBtn.className = "ok-btn";
+          okBtn.type = "button";
+          okBtn.textContent = "At";
+          okBtn.onclick = () => applyJump(realIdx, jumpInput.value);
 
           const cancelBtn = document.createElement("button");
-          cancelBtn.className = "jump-cancel";
+          cancelBtn.className = "cancel-btn";
           cancelBtn.type = "button";
           cancelBtn.textContent = "×";
           cancelBtn.onclick = () => {
-            activeJumpIdx = null;
+            activeEditor = { idx: null, mode: null };
             renderList();
           };
 
-          jumpRow.appendChild(jumpInput);
-          jumpRow.appendChild(goBtn);
-          jumpRow.appendChild(cancelBtn);
-          card.appendChild(jumpRow);
+          editor.appendChild(jumpInput);
+          editor.appendChild(okBtn);
+          editor.appendChild(cancelBtn);
+          card.appendChild(editor);
           setTimeout(() => jumpInput.focus(), 0);
         }
 
@@ -636,7 +844,7 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          message: `Update ${M3U_PATH} channels and order`,
+          message: `Update ${M3U_PATH} channels, logos and order`,
           content: encodeB64(updatedM3U),
           sha: fileSha
         })
@@ -648,7 +856,7 @@
       }
       const out = await res.json();
       fileSha = out.content.sha;
-      setStatus(`Bütün kanallar və sıralama ${M3U_PATH} faylında yadda saxlanıldı!`);
+      setStatus(`Bütün dəyişikliklər (adlar, şəkillər, sıralama) ${M3U_PATH} faylında yadda saxlanıldı!`);
     }
 
     loadChannels();
