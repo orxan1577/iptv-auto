@@ -281,27 +281,29 @@ XUSUSI_SIRALANMIS_KANALLAR = [
         "logo": "",
         "url": "http://flussonic.izone.az:80/idmanaz/mono.m3u8",
     },
-    {
-        "name": "Hustler TV",
-        "group": "18+",
-        "logo": "",
-        "links": [
-            "http://5.57.74.130:8000/play/a0df/index.m3u8",
-            "http://193.33.240.8:8080/hustler_hd/index.m3u8",
-            "http://45.87.172.19:85/Hustler/index.m3u8",
-        ],
-    },
-    {
-        "name": "Hustler",
-        "group": "18+",
-        "logo": "",
-        "links": [
-            "http://5.57.74.130:8000/play/a0df/index.m3u8",
-            "http://193.33.240.8:8080/hustler_hd/index.m3u8",
-            "http://45.87.172.19:85/Hustler/index.m3u8",
-        ],
-    },
 ]
+
+HUSTLER_KANAL_OBYEKTI = {
+    "name": "Hustler",
+    "group": "18+",
+    "logo": "",
+    "links": [
+        "http://5.57.74.130:8000/play/a0df/index.m3u8",
+        "http://193.33.240.8:8080/hustler_hd/index.m3u8",
+        "http://45.87.172.19:85/Hustler/index.m3u8",
+    ],
+}
+
+HUSTLER_TV_KANAL_OBYEKTI = {
+    "name": "Hustler TV",
+    "group": "18+",
+    "logo": "",
+    "links": [
+        "http://5.57.74.130:8000/play/a0df/index.m3u8",
+        "http://193.33.240.8:8080/hustler_hd/index.m3u8",
+        "http://45.87.172.19:85/Hustler/index.m3u8",
+    ],
+}
 
 PRIORITET_18_SIYAHISI = [
     ("Redlight HD", "18+", ["redlight hd", "redlight"]),
@@ -309,7 +311,6 @@ PRIORITET_18_SIYAHISI = [
     ("Dorcel TV", "18+", ["dorcel tv", "dorcel hd", "dorcel"]),
     ("Playboy TV", "18+", ["playboy tv", "playboy"]),
     ("Hustler TV", "18+", ["blue hustler", "hustler hd", "hustler tv", "hustler"]),
-    ("Hustler", "18+", ["hustler", "hustler tv", "hustler hd", "blue hustler"]),
     ("Brazzers TV Europe", "18+", ["brazzers tv europe", "brazzers tv", "brazzers"]),
 ]
 
@@ -851,6 +852,20 @@ def main():
                 continue
             gorulen_unvanlar.add(netice["url"])
             unikal_islek.append(netice)
+
+    # Hustler kanalını 513-cü sıraya (512-ci indeksə) yerləşdir
+    hustler_513_index = min(512, len(unikal_islek))
+    hustler_item = {
+        "name": "Hustler",
+        "group": "18+",
+        "logo": "",
+        "referer": "",
+        "url": "http://5.57.74.130:8000/play/a0df/index.m3u8",
+        "found_new_url": "",
+        "is_showing": True,
+        "_order_key": "slot:00513",
+    }
+    unikal_islek.insert(hustler_513_index, hustler_item)
 
     setirler = [f'#EXTM3U xtv-name="{pleylist_basligi}"']
     for kanal in unikal_islek:
