@@ -57,10 +57,10 @@ https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
 https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Mədəniyyət TV
 http://185.32.44.154/medeniyyet/index.m3u8
-#EXTINF:-1, NOW TV
-https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
 #EXTINF:-1, Show TV
 https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d
+#EXTINF:-1, NOW TV
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
 #EXTINF:-1 group-title="Türkiyə", Star TV
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
 #EXTINF:-1 group-title="Türkiyə", Euro Star TV
@@ -72,7 +72,7 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8
 #EXTINF:-1 group-title="Türkiyə", Kanal D
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
 #EXTINF:-1 group-title="Əlavə Azərbaycan", Ayaz TV
-https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1Fyezng.png", 360TuneBox (1080p)
 https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CnUhAlK.png", 7.TV (360p)
@@ -292,8 +292,6 @@ https://hls.savoir.media/live/stream.m3u8
 https://player.videohost.click/senillosatv/senillosatv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lJ4MLHn.png", Shalom TV (360p)
 https://media.streambrothers.com:1936/8400/8400/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1l7SCCu.png", Show TV
-https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/GTPs9Xy/9068.png", SIXO TV (360p)
 https://cloudfront44.lexanetwork.com:1344/relay01/HDE038.sdp/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CyQ472C.png", SLO County Channel 21 (360p)
@@ -324,43 +322,43 @@ http://91.235.165.117:8001/play/a08f/index.m3u8
 http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 10 (yemekteyiz/zuhal-topal-la-yemekteyiz-10-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-10-aralik-2026-177311-video.htm
-https://video-cdn.tv8.com.tr/2026/12/10/fc14ffa73dc043baca60293c2fd907b87d9ba91e.smil/playlist.m3u8?st=FzLrVWpwz5PDcxYDZMhgFA&e=1797001879
+https://video-cdn.tv8.com.tr/2026/12/10/fc14ffa73dc043baca60293c2fd907b87d9ba91e.smil/playlist.m3u8?st=QEaFCRLgq-Nzno0UhqMgYg&e=1797006442
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 11 (temizlik-benim-isim/temizlik-benim-isim-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-23-bolum-09-12-2026-177310-video.htm
-https://video-cdn.tv8.com.tr/2026/12/10/ead85d0103a2fd0f291f0c3238dd86e35fa4bf7b.smil/playlist.m3u8?st=Cv0qla2vKOiiEI9m3k5brw&e=1797004378
+https://video-cdn.tv8.com.tr/2026/12/10/ead85d0103a2fd0f291f0c3238dd86e35fa4bf7b.smil/playlist.m3u8?st=gcIzMbP6Sw0LfunpAibDHg&e=1797010390
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 12 (temizlik-benim-isim/temizlik-benim-isim-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-24-bolum-tanitimi-177309-video.htm
-https://video-cdn.tv8.com.tr/2026/12/10/9c269c215f531be043440f83f44812d618f6d9a6.smil/playlist.m3u8?st=YImUYvyg9iTo4X2g-1NH7w&e=1796998888
+https://video-cdn.tv8.com.tr/2026/12/10/9c269c215f531be043440f83f44812d618f6d9a6.smil/playlist.m3u8?st=RcRJlCCaIfa2EUDyIrzbIw&e=1797004701
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 3 (temizlik-benim-isim/temizlik-benim-isim-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=PBapyvIrFQs-06Rb2e6Cxw&e=1797002720
+https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=spWPhkGGgCALtlYWS9FeiA&e=1797010370
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 4 (temizlik-benim-isim/temizlik-benim-isim-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-24-bolum-10-12-2026-177317-video.htm
 https://video-cdn.tv8.com.tr/2026/12/11/9bb110eb4cd7a453b62b3a06c170f02e8f749795.smil/playlist.m3u8?st=n4V8_pw6iVYJ6HIRdP-RzA&e=1797002538
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 5 (gel-konusalim/gel-konusalim-10-aralik-20)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/gel-konusalim/gel-konusalim-10-aralik-2026-177316-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/04c5139a9e5d8b3ae5cb848e71ad5421b5e6e1ad.smil/playlist.m3u8?st=4N_BtRLxqGwMGvGkW5leZg&e=1797010932
+https://video-cdn.tv8.com.tr/2026/12/11/04c5139a9e5d8b3ae5cb848e71ad5421b5e6e1ad.smil/playlist.m3u8?st=uRxRTjxAJIWtwdI7NVx1VA&e=1797009199
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 6 (8-de-saglik/ebru-ile-8-de-saglik-10-aral)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/8-de-saglik/ebru-ile-8-de-saglik-10-aralik-2026-177315-video.htm
 https://video-cdn.tv8.com.tr/2026/12/11/ce6e33aca4a8a74a1c58f5119bd2e2b77676b3b7.smil/playlist.m3u8?st=UstMLTxn36dLlh8dCjp5OA&e=1797009199
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 7 (masterchef-turkiye/masterchef-turkiye-11)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-11-12-2026-tanitimi-masterchef-turkiye-177314-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=-vL1zbjmf65yvfUlSm4Xzg&e=1797004699
+https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=OTRx7s2Q4K9eKsaqMds2QQ&e=1797008913
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 8 (masterchef-turkiye/masterchef-turkiye-10)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-10-12-2026-masterchef-turkiye-177313-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/f29d60fda4c11300ce3f9c65e00313010159c464.smil/playlist.m3u8?st=9Y2XMG7cYS4HLXf7yKflOQ&e=1797009515
+https://video-cdn.tv8.com.tr/2026/12/11/f29d60fda4c11300ce3f9c65e00313010159c464.smil/playlist.m3u8?st=kZi5ntOyYBDd6zWMXloFIw&e=1797006784
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 9 (yemekteyiz/zuhal-topal-la-yemekteyiz-115)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-1150-bolum-tanitimi-zuhal-topal-la-yemekteyiz-177312-video.htm
-https://video-cdn.tv8.com.tr/2026/12/10/9f7683ca4e8f94e80d51d9b3e6b3b97061c1ed91.smil/playlist.m3u8?st=wtQjq8w8x-O8EFJqpi-WMw&e=1797004059
+https://video-cdn.tv8.com.tr/2026/12/10/9f7683ca4e8f94e80d51d9b3e6b3b97061c1ed91.smil/playlist.m3u8?st=fU9B5EuafkWJOE6H399Xhg&e=1797011796
 #EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
 #EXTVLCOPT:http-referrer=https://www.trtizle.com/
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
 #EXTVLCOPT:http-referrer=https://www.trtizle.com/
-https://tv-trthaber.medya.trt.com.tr/master.m3u8
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
 #EXTVLCOPT:http-referrer=https://www.trtizle.com/
-https://tv-e-okul01.medya.trt.com.tr/master.m3u8
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png", Triunfo 96.9 FM (360p)
 https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG", TRT (Venezuela) (410p) [Not 24/7]
@@ -634,7 +632,7 @@ https://183.giatvcdn.com/ssh101/ssh101/vivarussia/playlist.m3u8
 #EXTINF:-1 group-title="Rus", НТВ
 https://protokolldns.xyz/ntv.l.i.v.e5547892023/index.m3u8
 #EXTINF:-1 group-title="Rus", ТНТ
-http://212.5.144.156/tnt/index.m3u8
+https://turnerlive.warnermediacdn.com/hls/live/2023170/tntwest/slate/VIDEO_0_3564000.m3u8
 #EXTINF:-1 group-title="Rus", Первый канал
 https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
 #EXTINF:-1 group-title="Rus", Россия 1
@@ -1243,3 +1241,8 @@ https://nosignal1.antenaplay.ro/hls/fb-one-sd/index.m3u8
 https://nosignal1.antenaplay.ro/hls/dzi-int-hd/index.m3u8
 #EXTINF:-1 group-title="Türk Sinema" tvg-logo="https://i.imgur.com/s3Sqd4L.png", Timeless Dizi Channel (Russia)
 https://allinonereborn2.online/xc/index.php?id=293310
+#EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
+#EXTINF:-1 group-title="Türkiyə",TR Sayt www.trtizle.com
+#EXTVLCOPT:http-referrer=https://www.trtizle.com/
+https://tv-e-okul01.medya.trt.com.tr/master.m3u8
