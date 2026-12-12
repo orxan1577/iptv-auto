@@ -461,7 +461,7 @@ BOYUK_18_ACAR_SOZLERI = [
 ]
 
 M3U8_IFADESI = re.compile(
-    r"""https?://[^\s"'<>\]+\.m3u8(?:[?&/][^\s"'<>\\]*)?""",
+    r"""https?://[^\s"'<>]+\.m3u8(?:[?&/][^\s"'<>]*)?""",
     re.I,
 )
 KECID_IFADESI = re.compile(r"""href=["']([^"']+)["']""", re.I)
