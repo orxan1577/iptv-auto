@@ -495,3 +495,48 @@ jobs:
           else
             echo "Dəyişiklik yoxdur, commit atlandı."
           fi
+
+      - name: Send Telegram notification after update
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - << 'EOF'
+          import datetime, os
+          import requests
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+          if not token or not chat_id:
+              print("TELEGRAM_BOT_TOKEN və ya TELEGRAM_CHAT_ID təyin olunmayıb, Telegram bildirişi atlandı.")
+              raise SystemExit(0)
+
+          now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
+          channel_count = 0
+          if os.path.exists("playlist.m3u"):
+              with open("playlist.m3u", "r", encoding="utf-8", errors="ignore") as f:
+                  channel_count = sum(1 for line in f if line.strip().startswith("#EXTINF:"))
+
+          status_text = "✅ IPTV pleylisti uğurla yeniləndi!" if os.environ.get("GITHUB_RUN_CONCLUSION", "success") == "success" else "⚠️ Workflow tamamlandı (detalları yoxla)."
+          msg = (
+              f"{status_text}\n"
+              f"📺 Cəmi kanal sayı: {channel_count}\n"
+              f"🕒 Vaxt: {now_str}"
+          )
+
+          try:
+              resp = requests.post(
+                  f"https://api.telegram.org/bot{token}/sendMessage",
+                  json={
+                      "chat_id": chat_id,
+                      "text": msg,
+                      "disable_web_page_preview": True,
+                  },
+                  timeout=15,
+              )
+              print("Telegram cavabı:", resp.status_code, resp.text[:300])
+          except Exception as e:
+              print("Telegram göndəriş xətası:", e)
+          EOF
