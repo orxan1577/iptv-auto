@@ -25,6 +25,12 @@ jobs:
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
           pip install requests
 
+      - name: Backup current playlist before update
+        run: |
+          if [ -f playlist.m3u ]; then
+            cp playlist.m3u /tmp/prev_playlist.m3u
+          fi
+
       - name: Update IPTV playlist
         run: |
           python - << 'EOF'
@@ -205,10 +211,19 @@ jobs:
                   seen_broken.add(key)
                   unique_broken.append((name, url))
 
-          parts = [f"📡 *IPTV Yenilənmə Hesabatı* (Cəmi: {len(new_entries)} kanal)"]
+          checked_count = len(check_targets)
+          broken_count = len(unique_broken)
+          working_checked_count = max(0, checked_count - broken_count)
+
+          parts = [
+              f"📡 *IPTV Yenilənmə Hesabatı*\n"
+              f"📺 Cəmi kanal: *{len(new_entries)}*\n"
+              f"✅ İşləyən (yoxlanılan {checked_count} kanaldan): *{working_checked_count}*\n"
+              f"⚠️ İşləməyən: *{broken_count}*"
+          ]
 
           if not added_channels and not removed_channels and not unique_broken:
-              parts.append("\n✅ Hər şey normaldır, bütün kanallar işləyir.")
+              parts.append("\n✅ Hər şey normaldır, yoxlanılan bütün kanallar işləyir.")
           else:
               if added_channels:
                   lines_out = [f"• {n}\n  🔗 {u}" for n, u in added_channels[:10]]
