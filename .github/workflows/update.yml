@@ -1,8 +1,8 @@
-name: Update IPTV Playlist Every 2 Hours
+name: Update IPTV Playlist Every Hour
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -41,7 +41,7 @@ jobs:
       - name: Keep admin order, deletions, custom channels, and Now TV -> Show TV
         run: |
           python - << 'EOF'
-          import json, os, re
+          import datetime, json, os, re
 
           playlist_path = "playlist.m3u"
           backup_path = "/tmp/prev_playlist.m3u"
@@ -71,21 +71,18 @@ jobs:
               for line in lines:
                   s = line.strip()
                   if not s:
-                      if not entries and cur_extinf is None:
-                          headers.append(line)
                       continue
                   if s.startswith("#EXTM3U"):
                       if s not in headers:
                           headers.append(s)
                       continue
-                  if s.startswith("#EXTINF:"):
-                      cur_extinf = s
-                      cur_extras = []
+                  if s.startswith("#EXTVLCOPT") or s.startswith("#KODIPROP"):
+                      if cur_extinf is not None:
+                          cur_extras.append(s)
                       continue
-                  if cur_extinf is not None and s.startswith("#"):
-                      cur_extras.append(s)
+                  if s.startswith("#"):
                       continue
-                  if cur_extinf is not None and not s.startswith("#"):
+                  if cur_extinf is not None:
                       comma_idx = cur_extinf.find(",")
                       name = cur_extinf[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
                       entries.append({
@@ -96,6 +93,11 @@ jobs:
                       })
                       cur_extinf = None
                       cur_extras = []
+                  elif s.startswith("http"):
+                      pass
+                  if line.strip().startswith("#EXTINF:"):
+                      cur_extinf = line.strip()
+                      cur_extras = []
               if not headers:
                   headers = ["#EXTM3U"]
               return headers, entries
@@ -103,149 +105,161 @@ jobs:
           new_headers, new_entries = parse_entries(new_text)
           old_headers, old_entries = parse_entries(old_text) if old_text else ([], [])
 
-          if not old_entries:
-              raise SystemExit(0)
+          if old_entries:
+              deleted_data = {"names": [], "urls": []}
+              if os.path.exists(deleted_log_path):
+                  try:
+                      with open(deleted_log_path, "r", encoding="utf-8") as f:
+                          loaded = json.load(f)
+                          if isinstance(loaded, dict):
+                              deleted_data["names"] = loaded.get("names", [])
+                              deleted_data["urls"] = loaded.get("urls", [])
+                  except Exception:
+                      pass
 
-          deleted_data = {"names": [], "urls": []}
-          if os.path.exists(deleted_log_path):
-              try:
-                  with open(deleted_log_path, "r", encoding="utf-8") as f:
-                      loaded = json.load(f)
-                      if isinstance(loaded, dict):
-                          deleted_data["names"] = loaded.get("names", [])
-                          deleted_data["urls"] = loaded.get("urls", [])
-              except Exception:
-                  pass
+              seen_data = {"names": [], "urls": []}
+              if os.path.exists(prev_seen_path):
+                  try:
+                      with open(prev_seen_path, "r", encoding="utf-8") as f:
+                          loaded_seen = json.load(f)
+                          if isinstance(loaded_seen, dict):
+                              seen_data["names"] = loaded_seen.get("names", [])
+                              seen_data["urls"] = loaded_seen.get("urls", [])
+                  except Exception:
+                      pass
 
-          seen_data = {"names": [], "urls": []}
-          if os.path.exists(prev_seen_path):
-              try:
-                  with open(prev_seen_path, "r", encoding="utf-8") as f:
-                      loaded_seen = json.load(f)
-                      if isinstance(loaded_seen, dict):
-                          seen_data["names"] = loaded_seen.get("names", [])
-                          seen_data["urls"] = loaded_seen.get("urls", [])
-              except Exception:
-                  pass
+              old_names_set = {norm_name(e["name"]) for e in old_entries if norm_name(e["name"])}
+              old_urls_set = {e["url"].strip() for e in old_entries if e["url"].strip()}
 
-          old_names_set = {norm_name(e["name"]) for e in old_entries if norm_name(e["name"])}
-          old_urls_set = {e["url"].strip() for e in old_entries if e["url"].strip()}
+              for s_name in list(seen_data["names"]):
+                  if s_name not in old_names_set and s_name not in deleted_data["names"]:
+                      deleted_data["names"].append(s_name)
+              for s_url in list(seen_data["urls"]):
+                  if s_url not in old_urls_set and s_url not in deleted_data["urls"]:
+                      deleted_data["urls"].append(s_url)
 
-          for s_name in list(seen_data["names"]):
-              if s_name not in old_names_set and s_name not in deleted_data["names"]:
-                  deleted_data["names"].append(s_name)
-          for s_url in list(seen_data["urls"]):
-              if s_url not in old_urls_set and s_url not in deleted_data["urls"]:
-                  deleted_data["urls"].append(s_url)
+              deleted_names = set(deleted_data["names"])
+              deleted_urls = set(deleted_data["urls"])
 
-          deleted_names = set(deleted_data["names"])
-          deleted_urls = set(deleted_data["urls"])
+              new_by_name = {}
+              new_by_url = {}
+              for e in new_entries:
+                  nn = norm_name(e["name"])
+                  uu = e["url"].strip()
+                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                      continue
+                  if nn and nn not in new_by_name:
+                      new_by_name[nn] = e
+                  if uu and uu not in new_by_url:
+                      new_by_url[uu] = e
 
-          new_by_name = {}
-          new_by_url = {}
-          for e in new_entries:
-              nn = norm_name(e["name"])
-              uu = e["url"].strip()
-              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                  continue
-              if nn and nn not in new_by_name:
-                  new_by_name[nn] = e
-              if uu and uu not in new_by_url:
-                  new_by_url[uu] = e
+              used_new_urls = set()
+              ordered = []
 
-          used_new_urls = set()
-          ordered = []
+              for old_e in old_entries:
+                  nn = norm_name(old_e["name"])
+                  uu = old_e["url"].strip()
+                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                      continue
 
-          # 1. Admin paneldə yığılmış köhnə sıranı və düzəlişləri saxla (silmədən)
-          for old_e in old_entries:
-              nn = norm_name(old_e["name"])
-              uu = old_e["url"].strip()
-              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                  continue
+                  matched_new = new_by_name.get(nn) or new_by_url.get(uu)
+                  if matched_new and matched_new["url"].strip():
+                      used_new_urls.add(matched_new["url"].strip())
+                      merged_e = {
+                          "name": old_e["name"],
+                          "extinf": old_e["extinf"],
+                          "extras": old_e["extras"] or matched_new["extras"],
+                          "url": matched_new["url"].strip()
+                      }
+                      ordered.append(merged_e)
+                  else:
+                      ordered.append(old_e)
 
-              matched_new = new_by_name.get(nn) or new_by_url.get(uu)
-              if matched_new and matched_new["url"].strip():
-                  used_new_urls.add(matched_new["url"].strip())
-                  merged_e = {
-                      "name": old_e["name"],
-                      "extinf": old_e["extinf"],
-                      "extras": old_e["extras"] or matched_new["extras"],
-                      "url": matched_new["url"].strip()
+              for e in new_entries:
+                  nn = norm_name(e["name"])
+                  uu = e["url"].strip()
+                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
+                      continue
+                  if uu and uu not in used_new_urls:
+                      ordered.append(e)
+
+              show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
+              now_tv_entry = None
+              show_tv_entry = None
+              remaining = []
+
+              for e in ordered:
+                  n_low = e["name"].lower()
+                  u_low = e["url"].lower()
+
+                  if "now tv" in n_low or re.search(r"\bnow\b", n_low) or "nowtv" in u_low:
+                      if now_tv_entry is None:
+                          now_tv_entry = e
+                  elif "show tv" in n_low or "showtv" in u_low:
+                      if show_tv_entry is None:
+                          show_tv_entry = e
+                  else:
+                      remaining.append(e)
+
+              if show_tv_entry is None:
+                  show_tv_entry = {
+                      "name": "Show TV",
+                      "extinf": "#EXTINF:-1, Show TV",
+                      "extras": [],
+                      "url": show_tv_url
                   }
-                  ordered.append(merged_e)
-              else:
-                  ordered.append(old_e)
 
-          # 2. Silinməmiş yeni kanalları əlavə et
-          for e in new_entries:
-              nn = norm_name(e["name"])
-              uu = e["url"].strip()
-              if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                  continue
-              if uu and uu not in used_new_urls:
-                  ordered.append(e)
+              az_keywords = (
+                  "az", "atv", "xezer", "xəzər", "arb", "ictimai", "space",
+                  "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real"
+              )
+              insert_pos = 0
+              found_az = False
+              for i, e in enumerate(remaining):
+                  n = e["name"].lower()
+                  g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
+                  g = g_match.group(1).lower() if g_match else ""
+                  is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
+                  if is_az:
+                      found_az = True
+                      insert_pos = i + 1
+                  elif found_az:
+                      insert_pos = i
+                      break
 
-          # 3. Azərbaycan kanallarından dərhal sonra əvvəl NOW TV, sonra SHOW TV qoy
-          show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
-          now_tv_entry = None
-          show_tv_entry = None
-          remaining = []
+              inserted_block = []
+              if now_tv_entry is not None:
+                  inserted_block.append(now_tv_entry)
+              inserted_block.append(show_tv_entry)
 
-          for e in ordered:
-              n_low = e["name"].lower()
-              u_low = e["url"].lower()
+              final_entries = remaining[:insert_pos] + inserted_block + remaining[insert_pos:]
 
-              if "now tv" in n_low or re.search(r"\bnow\b", n_low) or "nowtv" in u_low:
-                  if now_tv_entry is None:
-                      now_tv_entry = e
-              elif "show tv" in n_low or "showtv" in u_low:
-                  if show_tv_entry is None:
-                      show_tv_entry = e
-              else:
-                  remaining.append(e)
+              seen_data["names"] = sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])})
+              seen_data["urls"] = sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
+              with open(prev_seen_path, "w", encoding="utf-8") as f:
+                  json.dump(seen_data, f)
+              with open(deleted_log_path, "w", encoding="utf-8") as f:
+                  json.dump(deleted_data, f, ensure_ascii=False, indent=2)
 
-          if show_tv_entry is None:
-              show_tv_entry = {
-                  "name": "Show TV",
-                  "extinf": "#EXTINF:-1, Show TV",
-                  "extras": [],
-                  "url": show_tv_url
-              }
+              headers_to_use = old_headers if old_headers else new_headers
+          else:
+              final_entries = new_entries
+              headers_to_use = new_headers
 
-          az_keywords = (
-              "az", "atv", "xezer", "xəzər", "arb", "ictimai", "space",
-              "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real"
-          )
-          insert_pos = 0
-          found_az = False
-          for i, e in enumerate(remaining):
-              n = e["name"].lower()
-              g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
-              g = g_match.group(1).lower() if g_match else ""
-              is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
-              if is_az:
-                  found_az = True
-                  insert_pos = i + 1
-              elif found_az:
-                  insert_pos = i
-                  break
+          # Hər saatda mütləq yenilənməni qeydə almaq üçün vaxt şərhi əlavə olunur
+          now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
+          out_lines = []
+          has_extm3u = False
+          for h in headers_to_use:
+              if h.startswith("#EXTM3U"):
+                  out_lines.append(h)
+                  has_extm3u = True
+              elif not h.startswith("# Last-Updated:"):
+                  out_lines.append(h)
+          if not has_extm3u:
+              out_lines.insert(0, "#EXTM3U")
+          out_lines.append(f"# Last-Updated: {now_str}")
 
-          inserted_block = []
-          if now_tv_entry is not None:
-              inserted_block.append(now_tv_entry)
-          inserted_block.append(show_tv_entry)
-
-          final_entries = remaining[:insert_pos] + inserted_block + remaining[insert_pos:]
-
-          seen_data["names"] = sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])})
-          seen_data["urls"] = sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
-          with open(prev_seen_path, "w", encoding="utf-8") as f:
-              json.dump(seen_data, f)
-          with open(deleted_log_path, "w", encoding="utf-8") as f:
-              json.dump(deleted_data, f, ensure_ascii=False, indent=2)
-
-          headers_to_use = old_headers if old_headers else new_headers
-          out_lines = list(headers_to_use)
           for e in final_entries:
               out_lines.append(e["extinf"])
               for ex in e["extras"]:
@@ -254,14 +268,13 @@ jobs:
 
           with open(playlist_path, "w", encoding="utf-8") as f:
               f.write("\n".join(out_lines) + "\n")
-          print(f"Tam qoruma tətbiq olundu. Ümumi kanal sayı: {len(final_entries)}")
+          print(f"Yeniləndi ({now_str}). Ümumi kanal sayı: {len(final_entries)}")
           EOF
 
       - name: Check new, missing, and broken streams and send WhatsApp alert
         env:
-          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
-          WHATSAPP_PHONE_ID: ${{ secrets.WHATSAPP_PHONE_ID }}
-          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
         run: |
           python - << 'EOF'
           import json, os, re, subprocess
@@ -322,14 +335,12 @@ jobs:
               if nn and nn not in new_by_norm:
                   new_by_norm[nn] = (name, url)
 
-          # 1. Yeni əlavə olunan kanallar (ad + link)
           added_channels = []
           if old_entries:
               for nn, (name, url) in new_by_norm.items():
                   if nn not in old_by_norm and url not in deleted_urls:
                       added_channels.append((name, url))
 
-          # 2. Əvvəl olan, amma yeni siyahıda görünməyən/dayanan kanallar (ad + link, silinmir)
           missing_channels = []
           if old_entries:
               for nn, (name, url) in old_by_norm.items():
@@ -338,7 +349,6 @@ jobs:
                   if nn not in new_by_norm:
                       missing_channels.append((name, url))
 
-          # 3. Bütün kanalların (Azərbaycan daxil) axın sağlamlığı yoxlanışı (silinmir)
           def check_stream(item):
               name, url = item
               if not url or not url.startswith(("http://", "https://")):
@@ -394,50 +404,46 @@ jobs:
               parts.append("\n✅ Hər şey normaldır, bütün kanallar işləyir.")
           else:
               if added_channels:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in added_channels[:15]]
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in added_channels[:10]]
                   parts.append("\n🆕 *Yeni əlavə olunan kanallar:*\n" + "\n".join(lines_out))
-                  if len(added_channels) > 15:
-                      parts.append(f"...və daha {len(added_channels) - 15} yeni kanal")
+                  if len(added_channels) > 10:
+                      parts.append(f"...və daha {len(added_channels) - 10} yeni kanal")
 
               if missing_channels:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in missing_channels[:15]]
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in missing_channels[:10]]
                   parts.append("\n🚫 *Görünməyən / dayanan kanallar (silinməyib):*\n" + "\n".join(lines_out))
-                  if len(missing_channels) > 15:
-                      parts.append(f"...və daha {len(missing_channels) - 15} kanal")
+                  if len(missing_channels) > 10:
+                      parts.append(f"...və daha {len(missing_channels) - 10} kanal")
 
               if unique_broken:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in unique_broken[:15]]
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in unique_broken[:10]]
                   parts.append("\n⚠️ *İşləməyən kanallar (AZ daxil, silinməyib):*\n" + "\n".join(lines_out))
-                  if len(unique_broken) > 15:
-                      parts.append(f"...və daha {len(unique_broken) - 15} işləməyən kanal")
+                  if len(unique_broken) > 10:
+                      parts.append(f"...və daha {len(unique_broken) - 10} işləməyən kanal")
 
           msg_text = "\n".join(parts)
           print(msg_text)
 
-          wa_token = os.environ.get("WHATSAPP_TOKEN", "").strip()
-          wa_phone_id = os.environ.get("WHATSAPP_PHONE_ID", "").strip()
-          wa_to = os.environ.get("WHATSAPP_TO", "").strip()
+          api_key = os.environ.get("CALLMEBOT_APIKEY", "").strip()
+          phone = os.environ.get("WHATSAPP_PHONE", "").strip() or "994508932436"
+          phone = re.sub(r"\D", "", phone)
 
-          if wa_token and wa_phone_id and wa_to:
-              api_url = f"https://graph.facebook.com/v21.0/{wa_phone_id}/messages"
-              payload = {
-                  "messaging_product": "whatsapp",
-                  "to": wa_to,
-                  "type": "text",
-                  "text": {"body": msg_text[:4000]}
-              }
-              resp = requests.post(
-                  api_url,
-                  headers={
-                      "Authorization": f"Bearer {wa_token}",
-                      "Content-Type": "application/json"
-                  },
-                  json=payload,
-                  timeout=15
-              )
-              print("WhatsApp cavabı:", resp.status_code, resp.text)
+          if api_key and phone:
+              try:
+                  resp = requests.get(
+                      "https://api.callmebot.com/whatsapp.php",
+                      params={
+                          "phone": phone,
+                          "text": msg_text[:3500],
+                          "apikey": api_key
+                      },
+                      timeout=20
+                  )
+                  print("CallMeBot cavabı:", resp.status_code, resp.text[:300])
+              except Exception as e:
+                  print("CallMeBot göndəriş xətası:", e)
           else:
-              print("WhatsApp secret-ləri hələ tam yazılmayıb (WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_TO).")
+              print("CALLMEBOT_APIKEY hələ GitHub Secrets-ə əlavə olunmayıb, mesaj göndərilmədi.")
           EOF
 
       - name: Commit and push changes safely
@@ -447,7 +453,7 @@ jobs:
           git add playlist.m3u
           [ -f deleted_channels.json ] && git add deleted_channels.json
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update playlist.m3u"
+            git commit -m "Force hourly playlist update $(date -u '+%Y-%m-%d %H:%M UTC')"
             git fetch origin main
             git rebase -X ours origin/main || (git rebase --abort && git merge -s ours origin/main --no-edit)
             git push
