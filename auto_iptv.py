@@ -8,6 +8,7 @@ import requests
 
 ESAS_QOVLUK = Path(__file__).resolve().parent
 KANALLAR_JSON_YOLU = ESAS_QOVLUK / "channels.json"
+SEXSI_KANALLAR_JSON_YOLU = ESAS_QOVLUK / "custom_channels.json"
 YADDAS_JSON_YOLU = ESAS_QOVLUK / "known_channels.json"
 
 MAX_ISCI = 48
@@ -334,7 +335,6 @@ XUSUSI_SIRALANMIS_KANALLAR = [
     },
 ]
 
-# Orijinal rus adları (xarici M3U mənbələrindən və saytlardan uyğun link tapıldıqda "Rus" qrupuna salınır)
 XUSUSI_RUS_KANALLARI = [
     {"name": "НТВ", "aliases": ["нтв", "ntv", "нтв hd"]},
     {"name": "ТНТ", "aliases": ["тнт", "tnt", "тнт hd"]},
@@ -357,7 +357,6 @@ XUSUSI_RUS_KANALLARI = [
     {"name": "Спас", "aliases": ["спас", "spas"]},
 ]
 
-# Orijinal futbol, Türk futbolu və dünya çempionatı kanalları ("Futbol" qrupuna düşür)
 XUSUSI_FUTBOL_KANALLARI = [
     {"name": "Setanta Sports", "aliases": ["setanta sports", "setanta"]},
     {"name": "Setanta Sports 1", "aliases": ["setanta sports 1", "setanta 1"]},
@@ -384,7 +383,6 @@ XUSUSI_FUTBOL_KANALLARI = [
     {"name": "World Cup / FIFA TV", "aliases": ["world cup", "fifa", "champions league", "uefa"]},
 ]
 
-# Türk sinema kanalları ("Türk Sinema" qrupuna düşür)
 XUSUSI_TURK_SINEMA_KANALLARI = [
     {"name": "Sinema TV", "aliases": ["sinema tv", "sinema"]},
     {"name": "Sinema TV HD", "aliases": ["sinema tv hd", "sinema hd"]},
@@ -463,7 +461,6 @@ BOYUK_18_ACAR_SOZLERI = [
     "penthouse", "vivid", "hentai",
 ]
 
-# Tokenli, tkn-li və parametrsiz bütün .m3u8 linkləri
 M3U8_IFADESI = re.compile(
     r"""https?://[^\s"'<>]+\.m3u8(?:[?&/][^\s"'<>]*)?""",
     re.I,
@@ -512,6 +509,39 @@ def adi_formatla(xam_ad, mecburi_ad=""):
     if mecburi_ad:
         return mecburi_ad.strip()
     return (xam_ad or "Kanal").replace("\n", " ").replace("\r", " ").strip() or "Kanal"
+
+
+def sexsi_kanallari_oxu():
+    """custom_channels.json faylindaki elave kanallari oxuyur."""
+    if not SEXSI_KANALLAR_JSON_YOLU.exists():
+        return []
+    try:
+        data = json.loads(SEXSI_KANALLAR_JSON_YOLU.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            data = data.get("channels") or []
+        if not isinstance(data, list):
+            return []
+
+        temiz_kanallar = []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or item.get("stream_url") or item.get("link") or "").strip()
+            if not unvan_duzgundurmu(url):
+                continue
+            temiz_kanallar.append({
+                "name": adi_formatla(str(item.get("name", "Şəxsi Kanal"))),
+                "group": str(item.get("group") or "Şəxsi Kanallar").replace('"', "").strip() or "Şəxsi Kanallar",
+                "logo": str(item.get("logo") or "").strip(),
+                "referer": str(item.get("referer") or "").strip(),
+                "url": url,
+                "keep_always": bool(item.get("keep_always", True)),
+            })
+        print(f"Sexsi kanallar (custom_channels.json): {len(temiz_kanallar)} kanal oxundu")
+        return temiz_kanallar
+    except Exception as xeta:
+        print(f"custom_channels.json xetasi: {xeta}")
+        return []
 
 
 def m3u_metnini_oxu(metn):
@@ -940,6 +970,8 @@ def main():
     with open(KANALLAR_JSON_YOLU, "r", encoding="utf-8") as fayl:
         konfiq = json.load(fayl)
 
+    sexsi_kanallar = sexsi_kanallari_oxu()
+
     pleylist_basligi = str(konfiq.get("Playlist_title") or STANDART_BASLIQ).strip() or STANDART_BASLIQ
     cixis_adi = str(konfiq.get("output_file") or "playlist.m3u").strip() or "playlist.m3u"
     cixis_yolu = ESAS_QOVLUK / cixis_adi
@@ -965,7 +997,7 @@ def main():
     butun_xarici.extend(rus_sayt_kanallari)
 
     movcud_unvanlar = set()
-    for k in XUSUSI_SIRALANMIS_KANALLAR + butun_xarici:
+    for k in XUSUSI_SIRALANMIS_KANALLAR + butun_xarici + sexsi_kanallar:
         if isinstance(k.get("url"), str) and k.get("url").strip():
             movcud_unvanlar.add(k.get("url").strip())
         if isinstance(k.get("links"), list):
@@ -1010,7 +1042,6 @@ def main():
                 prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
                 istifade_olunan_indeksler.add(idx)
 
-    # Xarici mənbələrdəki orijinal rus adlarına (НТВ, ТНТ, Перец və s.) uyğun namizəd linkləri "Rus" qrupuna yönləndir
     for r_idx, rus_obyekt in enumerate(XUSUSI_RUS_KANALLARI):
         rus_ad = rus_obyekt["name"]
         rus_leqebler = rus_obyekt.get("aliases", [])
@@ -1039,7 +1070,6 @@ def main():
                 False,
             ))
 
-    # Orijinal futbol, Türk futbolu və dünya çempionatı kanallarını "Futbol" qrupuna yönləndir
     for f_idx, fb_obyekt in enumerate(XUSUSI_FUTBOL_KANALLARI):
         fb_ad = fb_obyekt["name"]
         fb_leqebler = fb_obyekt.get("aliases", [])
@@ -1068,7 +1098,6 @@ def main():
                 False,
             ))
 
-    # Türk sinema kanallarını "Türk Sinema" qrupuna yönləndir
     for ts_idx, ts_obyekt in enumerate(XUSUSI_TURK_SINEMA_KANALLARI):
         ts_ad = ts_obyekt["name"]
         ts_leqebler = ts_obyekt.get("aliases", [])
@@ -1261,7 +1290,28 @@ def main():
             elave_kanal_sayi += 1
             unikal_islek.append(netice)
 
-    # Əvvəlki Hustler TV girişlərini təmizlə və 513-cü sıraya (512-ci indeksə) yerləşdir
+    # Sexsi kanallari (custom_channels.json) avtomatik yenilemede silinmemesi ucun birlesdir
+    qorunan_sexsi_kanallar = []
+    for s_idx, sk in enumerate(sexsi_kanallar):
+        if sk["url"] in gorulen_unvanlar:
+            continue
+        if sk.get("keep_always", True) or suretli_canli_yoxla(sk["url"], sk["referer"]):
+            gorulen_unvanlar.add(sk["url"])
+            qorunan_sexsi_kanallar.append({
+                "name": sk["name"],
+                "group": sk["group"],
+                "logo": sk["logo"],
+                "referer": sk["referer"],
+                "url": sk["url"],
+                "found_new_url": "",
+                "is_showing": True,
+                "_order_key": f"sexsi:{s_idx:05d}",
+            })
+
+    if qorunan_sexsi_kanallar:
+        unikal_islek = qorunan_sexsi_kanallar + unikal_islek
+
+    # Evvelki Hustler TV girislerini temizle ve 513-cu siraya (512-ci indekse) yerlesdir
     unikal_islek = [
         k for k in unikal_islek
         if metni_normallasdir(str(k.get("name", ""))) != "hustler tv"
