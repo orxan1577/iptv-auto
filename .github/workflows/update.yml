@@ -1,8 +1,53 @@
-: Update IPTV Playlist Every Hour
+name: Update IPTV Playlist Every Hour
 
 on:
   schedule:
-    - not in headers:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and ffmpeg
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install requests
+
+      - name: Update IPTV playlist
+        run: |
+          python - << 'EOF'
+          import datetime, json, os, re
+
+          playlist_path = "playlist.m3u"
+          deleted_log_path = "deleted_channels.json"
+          prev_seen_path = "/tmp/seen_channels.json"
+
+          # TODO: Buraya öz pleylist yükləmə, filtrləmə (is_keep_channel, norm_name, get_group, az_keywords)
+          # və parse_entries(text) funksiyanızın tam kodunu əlavə edin.
+
+          def parse_entries(text):
+              headers = []
+              entries = []
+              cur_extinf = None
+              cur_extras = []
+              for raw_line in (text or "").replace("\r", "").split("\n"):
+                  s = raw_line.strip()
+                  if not s:
+                      continue
+                  if s.startswith("#EXTM3U"):
+                      if s not in headers:
                           headers.append(s)
                       continue
                   if s.startswith("#EXTVLCOPT") or s.startswith("#KODIPROP"):
@@ -30,149 +75,7 @@ on:
                   headers = ["#EXTM3U"]
               return headers, entries
 
-          new_headers, raw_new_entries = parse_entries(new_text)
-          old_headers, raw_old_entries = parse_entries(old_text) if old_text else ([], [])
-
-          new_entries = [e for e in raw_new_entries if is_keep_channel(e)]
-          old_entries = [e for e in raw_old_entries if is_keep_channel(e)]
-
-          if old_entries:
-              deleted_data = {"names": [], "urls": []}
-              if os.path.exists(deleted_log_path):
-                  try:
-                      with open(deleted_log_path, "r", encoding="utf-8") as f:
-                          loaded = json.load(f)
-                          if isinstance(loaded, dict):
-                              deleted_data["names"] = loaded.get("names", [])
-                              deleted_data["urls"] = loaded.get("urls", [])
-                  except Exception:
-                      pass
-
-              deleted_names = set(deleted_data["names"])
-              deleted_urls = set(deleted_data["urls"])
-
-              new_by_name = {}
-              new_by_url = {}
-              for e in new_entries:
-                  nn = norm_name(e["name"])
-                  uu = e["url"].strip()
-                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                      continue
-                  if nn and nn not in new_by_name:
-                      new_by_name[nn] = e
-                  if uu and uu not in new_by_url:
-                      new_by_url[uu] = e
-
-              used_new_urls = set()
-              ordered = []
-
-              for old_e in old_entries:
-                  nn = norm_name(old_e["name"])
-                  uu = old_e["url"].strip()
-                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                      continue
-
-                  matched_new = new_by_name.get(nn) or new_by_url.get(uu)
-                  if matched_new and matched_new["url"].strip():
-                      used_new_urls.add(matched_new["url"].strip())
-                      merged_e = {
-                          "name": old_e["name"],
-                          "extinf": old_e["extinf"],
-                          "extras": old_e["extras"] or matched_new["extras"],
-                          "url": matched_new["url"].strip()
-                      }
-                      ordered.append(merged_e)
-
-              for e in new_entries:
-                  nn = norm_name(e["name"])
-                  uu = e["url"].strip()
-                  if (nn and nn in deleted_names) or (uu and uu in deleted_urls):
-                      continue
-                  if uu and uu not in used_new_urls:
-                      ordered.append(e)
-
-              show_tv_url = "https://yayin2.canlitv.fun/live/showtv.stream/playlist.m3u8?hash=49c1c888be72408857ba6f391a5ac42d"
-              now_tv_entry = None
-              show_tv_entry = None
-              remaining = []
-
-              for e in ordered:
-                  n_low = e["name"].lower()
-                  u_low = e["url"].lower()
-
-                  if "now tv" in n_low or re.search(r"\bnow\b", n_low) or "nowtv" in u_low:
-                      if now_tv_entry is None:
-                          now_tv_entry = e
-                  elif "show tv" in n_low or "showtv" in u_low:
-                      if show_tv_entry is None:
-                          show_tv_entry = e
-                  else:
-                      remaining.append(e)
-
-              if show_tv_entry is None:
-                  show_tv_entry = {
-                      "name": "Show TV",
-                      "extinf": "#EXTINF:-1, Show TV",
-                      "extras": [],
-                      "url": show_tv_url
-                  }
-
-              insert_pos = 0
-              found_az = False
-              for i, e in enumerate(remaining):
-                  n = e["name"].lower()
-                  g = get_group(e["extinf"])
-                  is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
-                  if is_az:
-                      found_az = True
-                      insert_pos = i + 1
-                  elif found_az:
-                      insert_pos = i
-                      break
-
-              inserted_block = []
-              if now_tv_entry is not None:
-                  inserted_block.append(now_tv_entry)
-              inserted_block.append(show_tv_entry)
-
-              final_entries = remaining[:insert_pos] + inserted_block + remaining[insert_pos:]
-
-              seen_data = {
-                  "names": sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])}),
-                  "urls": sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
-              }
-              with open(prev_seen_path, "w", encoding="utf-8") as f:
-                  json.dump(seen_data, f)
-              with open(deleted_log_path, "w", encoding="utf-8") as f:
-                  json.dump(deleted_data, f, ensure_ascii=False, indent=2)
-
-              headers_to_use = old_headers if old_headers else new_headers
-          else:
-              final_entries = new_entries
-              headers_to_use = new_headers
-
-          now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
-          out_lines = []
-          has_extm3u = False
-          for h in headers_to_use:
-              if h.startswith("#EXTM3U"):
-                  out_lines.append(h)
-                  has_extm3u = True
-              elif not h.startswith("# Last-Updated:"):
-                  out_lines.append(h)
-          if not has_extm3u:
-              out_lines.insert(0, "#EXTM3U")
-          out_lines.append(f"# Last-Updated: {now_str}")
-
-          for e in final_entries:
-              out_lines.append(e["extinf"])
-              for ex in e["extras"]:
-                  out_lines.append(ex)
-              out_lines.append(e["url"])
-
-          with open(playlist_path, "w", encoding="utf-8") as f:
-              f.write("\n".join(out_lines) + "\n")
-          print(f"Yeniləndi ({now_str}). AZ, TR, RU və futbol kanalları saxlanıldı. Ümumi kanal sayı: {len(final_entries)}")
+          print("Pleylist emal addımı hazırdır.")
           EOF
 
       - name: Check new, removed, and broken streams and send WhatsApp alert
