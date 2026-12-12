@@ -1,5 +1,5 @@
 #EXTM3U xtv-name="ORXAN USTA 0508932436"
-# Last-Updated: 2026-12-12 14:01:03 GMT+4
+# Last-Updated: 2026-12-12 14:31:01 GMT+4
 #EXTINF:-1 group-title="Azərbaycan", Space TV orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
@@ -203,8 +203,309 @@ https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/mai
 #EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
-https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://static.frequency.com/studio/itv/channels/1224-400x200.png",Space Live powered by sen (1080p)
-https://linear-1224.frequency.stream/dist/lg-uk/1224/hls/master/playlist.m3u8
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/pxFamLr.png",ADO TV (720p)
 https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə",Star TV
+https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
+#EXTINF:-1 group-title="Türkiyə",Euro Star TV
+https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/wlfyj5l.png",Kanal 7
+https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə",ATV
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8
+#EXTINF:-1 group-title="Türkiyə",Kanal D
+https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
+#EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1Fyezng.png",360TuneBox (1080p)
+https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CnUhAlK.png",7.TV (360p)
+https://stream.y5.hu/stream/stream_bekescsaba/stream.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/7ecgGIG.png",8NTV (1080p)
+https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/7Tb7CF4.jpg",Canal 21 Tachira (360p)
+https://stmv2.voxtvhd.com.br/canal21/canal21/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",Cartoon Network (Turkiye)
+http://176.65.153.40:6002/play/a013/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg",Disney Jr. Latin America North HD (1080p)
+http://181.78.14.26:4000/play/a073/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png",DMAX (Turkiye) (1080p)
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1eHNe91.png",ElyTV (360p)
+https://stmv1.srvsite.com/ely/ely/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lF0iofX.png",Euro Indie Music Chart TV (360p)
+http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://grupomediosdelnorte.com/iptv/galaxia.png",GalaxiATeVe (360p)
+https://streaming.grupomediosdelnorte.com:19360/galaxiateve/galaxiateve.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/yxjPno5.png",Gospel Cartoon (360p)
+https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fUne7FX.png",Hillsborough TV (360p)
+https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/hillsboroughcounty/G2155_002/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/M66UqPB.png",Hiru TV (360p) [Not 24/7]
+https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/VDyf36C.png",Hope Channel PROYECTO JA (360p)
+https://edge1-us-miami.picarto.tv/stream/hls/golive%2bXSTUDIOCODE/0_1/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://tv.ihypnosis.org.uk/logo.png",iHypnosis TV (360p)
+https://tv.ihypnosis.org.uk/live/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1nJl0Pv.png",INTV Australia (720p)
+http://tv1.intv.mk:1935/live/intv/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/ZiPL9ar.png",KempenTV (480p)
+http://ms7.mx-cd.net/tv/Omroep_de_Kempen.smil/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/9ZKqdQJ.png",KRT (1080p)
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/FioxUa3.png",KSCE 38.1 (360p)
+https://2-fss-2.streamhoster.com/pl_138/200226-1359204-1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/P0vZXU0.png",KSCE 38.3 (360p)
+https://2-fss-1.streamhoster.com/pl_122/200226-1427780-1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/ppn5oJy.png",KTOO 360TV KTOO-TV (1080p)
+https://api.v3.invintus.com/StreamURI/persis/2147483647/KTOO360TV.stream/media.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_lQ_vy6By43AoSdSQbFUzQePU0NWWIM-uzsAqnbbQXAql4=s512",Lake Havasu City 4 (360p)
+https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/lakehavasucity/G0643_003/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YjgYYH3.png",LatacungaTV (360p)
+https://stmv1.voxtvhd.com.br/latacungatv/latacungatv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/KSUny9D.jpeg",Libya Al Wataniya (360p)
+https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8
+#EXTINF:-1 group-title="Türkiyə",LifevisionTV (406p) [Not 24/7]
+https://tgn.bozztv.com/lifevision/lifevision/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Documentary",National Geographic (Czech Republic)
+http://88.212.15.50/live/test_ngc/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Documentary",National Geographic Wild (Czech Republic)
+http://88.212.15.50/live/test_ngw/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg",like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Kids",Disney Junior (Czech Republic)
+http://88.212.15.50/live/test_disney_junior/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Documentary",National Geographic (Hungary)
+http://88.212.7.14/live/ngc_hun/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Documentary",National Geographic Wild (Hungary)
+http://88.212.7.14/live/ngw_hun/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/aOa73uT.png",like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Kids",Disney Channel (Hungary)
+http://88.212.7.14/live/disney_channel_hun/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18" group-title="Documentary",National Geographic Wild (Romania)
+#EXTVLCOPT:http-referrer=https://cool-tv.net/
+https://flash1.bogulus1.cfd/wild/usergenr9qsi5gt.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/En2sLlW.png",like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Lifestyle",DMAX (Spain)
+http://90.163.85.113:8093/stream/51/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/KYMjRjK.png",LoveWorld Arabic (360p)
+https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/sWcwIte.png",Magic PowerRadio (288p) [Not 24/7]
+https://server-23.stream-server.nl:1936/Magic-PowerRadio/Magic-PowerRadio/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/TJvf8vd.png",Minimax (Pakistan) (360p)
+https://vodzong.mjunoon.tv:8087/streamtest/disckids-157-1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic Latin America (1080p)
+http://15.204.246.24:8080/NatGeoHD/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (Romania) HD (1080i)
+http://92.83.151.161:8808/play/a042/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (United States) (720p)
+http://212.5.144.156:8080/natgeo/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/nxY84W5.png",NBC KNTV (1080p)
+https://d368vp0qqzvkid.cloudfront.net/11603/88889711/hls/master.m3u8?ads.xumo_channelId=88889711a&ads.xumo_ifaType=&ads.xumo_providerId=3822&ads.xumo_providerName=NBCNBA
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YEUhPBv.png",NTV+
+https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/dYRJ7F0.png",NuView TV (360p)
+https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_002/Stream/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/jg0cFDd.png",Ontario Public Access Channel (360p)
+https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/ontarioca/G2446_002/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/yaCK1Mh.png",OnTV4U (1080p)
+https://ontv4u-orka.b-cdn.net/ONTV4U-ORKA/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/Bj4T9wB/logo-Orbita-fin14.png",Orbita TV (360p) [Not 24/7]
+http://ftp.orbita.dn.ua/hls/orbita.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/P5erWzm.png",PONTV (720p)
+http://122.248.43.242:1935/PONTV/_definst_/myStream/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/qgZLYDj/channels4-profile-6.jpg",Power Max Radio TV (720p)
+https://videostream.shockmedia.com.ar:19360/radio1045/radio1045.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/15gMDG0.png",PowerHD (720p)
+https://live2.tensila.com/1-1-1.power-tv/hls/master.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://puntotvdigital.net/wp-content/uploads/2024/02/logo.png",Punto TV Digital 40 (360p) [Geo-blocked]
+https://ss2.tvrdomi.com:1936/puntotvdigital/puntotvdigital/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/3nkzXup.png",Radio 350 (360p) [Not 24/7]
+https://stream.radio350.nl/hls/radio350.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/WbwIp9y.jpeg",Radio Tele Full Gospel (360p)
+https://f-tx-edge-87.christianworldmedia.com/EJCFG/mp4:EJCFG/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/970zAEn.png",RedADvenir TV KSCE (360p)
+https://2-fss-2.streamhoster.com/pl_120/200226-1449024-1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/kh3LGAP.png",Rede SPTV (360p)
+https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/pyOjdZs.png",Retro Music TV (360p)
+https://stream.mediawork.cz/retrotv/retrotvHQ1/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/I60nQuR.png",RFPtv (360p)
+https://video03.logicahost.com.br/rfptv/rfptv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/97/Savoir_m%C3%A9dia_logo_3.png",Savoir media CFTU-DT (360p)
+https://hls.savoir.media/live/stream.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://yt3.ggpht.com/ytc/AKedOLTrvk7gv0uCQ8QdGREqv6Rtzm4F6UMetdxKub6D=s400-c-k-c0x00ffffff-no-rj",Senillosa TV (360p)
+https://player.videohost.click/senillosatv/senillosatv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lJ4MLHn.png",Shalom TV (360p)
+https://media.streambrothers.com:1936/8400/8400/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CyQ472C.png",SLO County Channel 21 (360p)
+https://agp-nimble.streamguys1.com/SLOC/SLOC/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/BxpdvsG.png",Sozcu TV (1080p)
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fl8I3cg.png",SPTV (360p)
+https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/stpete/G0187_003/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/jf5C9QF.png",Stingray Flashback 70's (1080p)
+https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/XUPAYAA.png",Sudan TV (360p)
+https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/IPe4ZdL.png",Super TV Smederevo (360p)
+https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/b/b1/TLC_%282021%29.svg/revision/latest?cb=20220703193228",TLC (Czech Republic)
+http://88.212.15.50/live/test_tlc_1200_atk/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png",TLC (Hungary)
+http://88.212.7.14/live/tlc_hungary/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png",TLC Latin America (1080p)
+http://38.134.250.110:8000/play/a00n/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png",TLC Latin America Brazil (720p)
+http://79.127.238.228:14433
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png",TLC (Romania) (576i)
+http://91.235.165.117:8001/play/a08f/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YJYdHKO.png",Toronto 360 TV (720p) [Not 24/7]
+http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 11 (8-de-saglik/ebru-ile-8-de-saglik-10-aral)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/8-de-saglik/ebru-ile-8-de-saglik-10-aralik-2026-177315-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/ce6e33aca4a8a74a1c58f5119bd2e2b77676b3b7.smil/playlist.m3u8?st=o1ZahRLTc7hugloYUZ5ZuA&e=1797068231
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 12 (masterchef-turkiye/masterchef-turkiye-11)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-11-12-2026-tanitimi-masterchef-turkiye-177314-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=WuJ0C_RnFwV9_ldX1GpMPQ&e=1797072549
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 3 (masterchef-turkiye/masterchef-turkiye-12)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-12-12-2026-tanitimi-masterchef-turkiye-177323-video.htm
+https://video-cdn.tv8.com.tr/2026/12/12/04c9f0da79bb43a87b438784ab448ddf73ee2707.smil/playlist.m3u8?st=LfC7WluGoHGowt-3Sm04gw&e=1797066001
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 4 (survivor/survivor-2027-secmeler-11-12-20)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/survivor/survivor-2027-secmeler-11-12-2026-177322-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/885bf3e342f8d4ccd971a9280d8145666c903dc4.smil/playlist.m3u8?st=wTyp86d5VHT5SLRlaPMDYQ&e=1797071470
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 5 (yemekteyiz/zuhal-topal-la-yemekteyiz-231)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-231-hafta-tanitimi-zuhal-topal-la-yemekteyiz-177321-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/958252bcf0cfaa68a9c5a0031bb99aa5864de6dd.smil/playlist.m3u8?st=GXoKYVyhzj6-LJuTtvcyvQ&e=1797062717
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 6 (yemekteyiz/zuhal-topal-la-yemekteyiz-11-)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-11-aralik-2026-177320-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/3e695f78648084c859fc18c15250cb14582f5a49.smil/playlist.m3u8?st=Lcz0A--GXm_L9P0tziLSJw&e=1797071288
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 7 (survivor/survivor-secmeler-11-12-2026-ta)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/survivor/survivor-secmeler-11-12-2026-tanitimi-177319-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/485f6226405c5db40911e8dc3799f0d6d3c0870a.smil/playlist.m3u8?st=aD7EOSZ4V75pSCodYb75zA&e=1797060599
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 8 (temizlik-benim-isim/temizlik-benim-isim-)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=EjFa_IrX72vVrNSkfdf5Lw&e=1797067374
+#EXTINF:-1 group-title="Türkiyə",TR Alternativ 9 (temizlik-benim-isim/temizlik-benim-isim-)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-24-bolum-10-12-2026-177317-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/9bb110eb4cd7a453b62b3a06c170f02e8f749795.smil/playlist.m3u8?st=QWhwCVpbZcSg4qm8DRvjyg&e=1797073039
+#EXTINF:-1 group-title="Türkiyə",TR Sayt www.trtizle.com
+#EXTVLCOPT:http-referrer=https://www.trtizle.com/
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TR Sayt www.trtizle.com
+#EXTVLCOPT:http-referrer=https://www.trtizle.com/
+https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TR Sayt www.trtizle.com
+#EXTVLCOPT:http-referrer=https://www.trtizle.com/
+https://tv-e-okul01.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png",Triunfo 96.9 FM (360p)
+https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JgUzRH8.png",TRT Muzik (720p)
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG",TRT (Venezuela) (410p) [Not 24/7]
+https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",TRT World HD
+https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/uxefHY3.png",TV Comunitaria (360p)
+https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JdCKNZ4.png",TV Curuca (360p)
+https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/CRvQ6sF.png",TV4 (United States) (360p)
+https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/bullheadcity/G0860_002/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/Y3EV3DL.png",TVS Family Channel (360p)
+https://rpn.bozztv.com/gusa/gusa-TVSFamilyChannel/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-flashback-network.jpg",TVS Flashback Network (360p)
+https://rpn.bozztv.com/gusa/gusa-TVSFlashback/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-vintage-network.jpg",TVS Vintage Network (360p)
+https://rpn.bozztv.com/gusa/gusa-tvsvintage/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Logo_UniM%C3%A1s_2021.svg/960px-Logo_UniM%C3%A1s_2021.svg.png",UniMas KFTR-DT (1080p) [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/p3L2vSL.png",WeHoTV (360p)
+https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/xtbkDDN.png",World Harvest TV (360p)
+https://597865f6e4114.streamlock.net/live/leseaorigin.stream/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/15kcNRb.png",XHGV-TDT (360p) [Not 24/7]
+https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/hNuWZWe.png",Zjarr TV (360p)
+https://zjarr.future.al/hls/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/CEE9zPe.png",24 Horas (Chile) (1080p)
+http://186.33.57.100:8000/play/a2sy/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/AX25tmv.png",5Dias TV
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/13.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/TgO3Lzi.png",A2 CNN (1080p)
+https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/XWBmjBk.png",A24 Paraguay (1080p)
+https://a24-live.argosworkspace.com/a24/index.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/Fykhzxh.jpg",A2i Music (720p) [Not 24/7]
+https://stream.sen-gt.com/A2iMusic/myStream/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/54WrwyN.jpg",A2i Religion (720p) [Not 24/7]
+https://stream.sen-gt.com/A2iReligion/myStream/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://i.imgur.com/YlDFir7.jpg",A2i TV (1080p)
+https://stream.sen-gt.com/A2itv/myStream/playlist.m3u8
+#EXTINF:-1 group-title="Xarici Kanallar" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",A2TV (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/EVD0aIt.png",AMC Thrillers (1080p)
+https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png",AXN Latin America South
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/10.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/60c3472a51a2050008dad272/colorLogoPNG_1751272093012.png",Cine Thrillers by Pluto TV
+https://jmp2.uk/plu-60c3472a51a2050008dad272.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/CinecanalLA.png/960px-CinecanalLA.png",Cinecanal South
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/17.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/61c0989431084d0007eab12d/colorLogoPNG.png",Comedy Central (Sweden)
+https://jmp2.uk/plu-61c0b550e0d3a700072b6a2a.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0032BVJ8.png?lock=720x540",Epic Bhojpuri Digital (1080p)
+https://cc-8hy4a26pz2uos.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/8j2npVc.png",FilmRise Forensic Files (720p) [Geo-blocked]
+https://pb-x9qsxrudiq9d2.akamaized.net/webvtt/v1/18584c3f3a2a4df8/88886014/master.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/UCwjdtQ.png",Funny AF
+https://jmp2.uk/plu-580e87ff497c73ba2f321dd3.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/ZbOqfy4.png",Horoshee Kino (720p)
+https://live-rian.cdnvideo.ru/rian/rus-radio/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/63a2f1dda0d69700078b7cba/colorLogoPNG.png",I Love Lucy CA
+https://jmp2.uk/plu-63a2f1dda0d69700078b7cba.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/WIeZMKT.png",Kanal D Drama (1080p)
+http://190.93.224.42/KANAL-D-DRAMA/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/B02hbcV.png",like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Comedy",TV2 Comedy
+http://88.212.7.14/live/tv2_comedy/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/TTAGFHG.png",MBC Bollywood (1080p) [Geo-blocked]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/g5PWnqp.png",MBC Drama USA (1080p)
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/6728d2be529ac9000830dc15/colorLogoPNG_1732110461260.png",NonStop Kung Fu
+https://jmp2.uk/plu-6728d33f030a2c0008edf4be.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/5dfcde52d28b09000a42d7a2/colorLogoPNG.png",Pluto TV A La Mexicana
+https://jmp2.uk/plu-5dfcde52d28b09000a42d7a2.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/5f171f988ab9780007fa95ea/colorLogoPNG_1771344977802.png",Pluto TV Cine Romance LatAm
+https://jmp2.uk/plu-5dd7ea2aeab5230009986735.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/5f1ac9a2d3611d0007a844bb/colorLogoPNG_1747044085204.png",Pluto TV Cine Romantico
+https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/68d25c623175a2780d051d3a/colorLogoPNG_1758809678864.png",Pluto TV Classic TV Variety
+https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png",Pluto TV Comedy Movies
+https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GVOYX4L.png",Pluto TV Estrellas de Accion
+https://jmp2.uk/plu-5e972a21ad709d00074195ba.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/608aa20a2e7f270007c4878d/colorLogoPNG.png",Pluto TV Film Azione
+https://jmp2.uk/plu-608aa20a2e7f270007c4878d.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/64808a8c536e0c0008a276d1/colorLogoPNG_1747395859514.png",Pluto TV Legami Letali
+https://jmp2.uk/plu-64808a8c536e0c0008a276d1.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/p_pktflm.png",Pocket Films
+https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/65e9766eec9fda0008cb418a/colorLogoPNG.png",Reno 911
+https://jmp2.uk/plu-65e9781a2873090008b48d8a.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/M40b4YI.png",RetroCrush (1080p)
+https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/RQhorAG.png",Shubh Cinema TV (720p)
+https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
+#EXTINF:-1 group-title="Rus",НТВ
+https://protokolldns.xyz/ntv.l.i.v.e5547892023/index.m3u8
+#EXTINF:-1 group-title="Rus",ТНТ
+http://212.5.144.156/tnt/index.m3u8
+#EXTINF:-1 group-title="Rus",Первый канал
+https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
+#EXTINF:-1 group-title="Rus",Россия 1
+http://live-gtrk.smotrim.ru/vgtrk/maykop/russia1-hd/index.m3u8
+#EXTINF:-1 group-title="Rus",Россия 24
+https://stream.smotrim.ru/hls2/givc11_hd/playlist_4.m3u8
+#EXTINF:-1 group-title="Rus",ТВ Центр
+http://186.33.57.100:8000/play/a19k/index.m3u8
+#EXTINF:-1 group-title="Rus",МИР
+http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
