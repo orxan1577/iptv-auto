@@ -1,5 +1,5 @@
 #EXTM3U xtv-name="ORXAN USTA 0508932436"
-# Last-Updated: 2026-12-12 11:09:47 GMT+4
+# Last-Updated: 2026-12-12 11:19:58 GMT+4
 #EXTINF:-1 group-title="Azərbaycan", Space TV orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
@@ -185,7 +185,7 @@ https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
-https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
 #EXTINF:-1 group-title="Futbol",beIN Sports 1
 https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/PdhWTO6.png",Cine Premiere
@@ -200,3 +200,5 @@ https://jmp2.uk/plu-66a11a21a79dea0008aa90ca.m3u8
 https://jmp2.uk/plu-5f92b56a367e170007cd43f4.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/H3PzGZW.png",MultiPremier (1080p)
 http://168.196.127.137:6001/play/a08n/index.m3u8
+#EXTINF:-1 group-title="Əlavə Azərbaycan",Ayaz TV
+https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
