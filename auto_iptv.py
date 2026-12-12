@@ -2,17 +2,16 @@
 import json
 import re
 import shutil
-import time
 from pathlib import Path
 from datetime import datetime
-from urllib.request import Request, urlopen
-from urllib.parse import urlparse, urljoin, parse_qs
-from urllib.error import URLError, HTTPError
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse, urljoin
 
-# =====================================================
+# ======================================================
 # ƏSAS TƏNZİMLƏMƏLƏR
-# =====================================================
+# ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -23,26 +22,24 @@ BACKUP_DIR = BASE_DIR / "backups"
 
 MAX_CHANNELS = 1000
 MAX_EUROPE_CHANNELS = 20
-MAX_WORKERS = 12
+MAX_WORKERS = 10
 TIMEOUT = 8
 MAX_PORTAL_PAGES = 25
 
-# Əvvəlki kodundakı portal ünvanlarını buraya əlavə et.
-# Yalnız açıq və istifadəsinə icazə verilən səhifələr.
+CHECK_STREAMS = True
+
+# Əvvəl istifadə etdiyin portal ünvanlarını bura yaz.
+# Yalnız açıq və istifadəsinə icazə verilən portallar.
 PORTAL_URLS = [
-    # "https://portal-unvani.example/",
+    # "https://portal-adresi.example/",
 ]
 
-# Açıq ictimai M3U siyahısı.
-# Bu, yayımçıların rəsmi siyahısı deyil, icma siyahısıdır.
 PUBLIC_M3U_SOURCES = [
-    "https://iptv-org.github.io/iptv/index.m3u"
+    "https://iptv-org.github.io/iptv/index.m3u",
 ]
 
-# Yayımçıların özlərinin təqdim etdiyi açıq M3U ünvanlarını
-# bu siyahıya əlavə edə bilərsən.
 OFFICIAL_M3U_SOURCES = [
-    # "https://official-source.example/channels.m3u"
+    # Rəsmi açıq M3U ünvanlarını bura əlavə et.
 ]
 
 GROUPS = [
@@ -58,7 +55,6 @@ GROUPS = [
     "Digər"
 ]
 
-# Avropa qovluğuna yalnız bu 20 kanal adı qəbul edilir.
 EUROPE_CHANNELS = [
     "ARTE",
     "ZDF",
@@ -82,7 +78,6 @@ EUROPE_CHANNELS = [
     "SVT1"
 ]
 
-# Avropa ölkələrinin ISO kodları
 EUROPE_COUNTRIES = {
     "AT", "BE", "BG", "CH", "CY", "CZ", "DE",
     "DK", "EE", "ES", "FI", "FR", "GB", "GR",
@@ -116,22 +111,29 @@ RUS_CINEMA_WORDS = [
     "кино", "киноканал", "фильм"
 ]
 
-ARABIC_WORDS = [
-    "arabic", "arab", "العربية",
-    "السعودية", "مصر", "دبي"
-]
+ARABIC_SCRIPT = re.compile(r"[\u0600-\u06FF]")
 
-# =====================================================
+EUROPE_ALIASES = {
+    "das erste": ["ARD", "ARD Das Erste"],
+    "tve": ["La 1", "La1", "TVE La 1"],
+    "canal 24 horas": ["24 Horas", "24H"],
+    "srf info": ["SRF Zwei Info"],
+    "srf 1": ["SRF1"],
+    "svt1": ["SVT 1"],
+    "čt24": ["CT24", "CT 24"]
+}
+
+# ======================================================
 # FAYL ƏMƏLİYYATLARI
-# =====================================================
+# ======================================================
 
 def load_json(path, default):
     try:
         if path.exists():
-            with path.open("r", encoding="utf-8") as file:
-                return json.load(file)
-    except (OSError, json.JSONDecodeError):
-        print("JSON oxunmadı:", path.name)
+            with path.open("r", encoding="utf-8") as f:
+                return json.load(f)
+    except (OSError, json.JSONDecodeError) as error:
+        print("[XƏBƏRDARLIQ]", path.name, error)
 
     return default
 
@@ -139,42 +141,111 @@ def load_json(path, default):
 def save_json(path, data):
     temp = path.with_suffix(path.suffix + ".tmp")
 
-    with temp.open("w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
+    with temp.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
     temp.replace(path)
 
 
 def create_backup():
-    playlist = OUTPUT_DIR / "playlist.m3u"
-
-    if not playlist.exists():
-        return
-
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
-    shutil.copy2(
-        playlist,
-        BACKUP_DIR / f"playlist_{stamp}.m3u"
-    )
+    files = [
+        INPUT_FILE,
+        CACHE_FILE,
+        OUTPUT_DIR / "playlist.m3u"
+    ]
+
+    for path in files:
+        if path.exists():
+            try:
+                shutil.copy2(
+                    path,
+                    BACKUP_DIR / f"{path.stem}_{stamp}{path.suffix}"
+                )
+            except OSError as error:
+                print("[BACKUP XƏTASI]", error)
 
 
-# =====================================================
+# ======================================================
 # MƏTN VƏ KANAL EMALI
-# =====================================================
+# ======================================================
 
-def clean_text(value):
-    value = str(value or "").strip()
-    value = re.sub(r"[\r\n\t]", " ", value)
-    return value[:150]
+def clean_text(value, limit=180):
+    value = str(value or "")
+    value = value.replace("\r", " ")
+    value = value.replace("\n", " ")
+    value = value.replace("\t", " ")
+    value = re.sub(r"\s+", " ", value)
+    return value.strip()[:limit]
 
 
 def normalize_name(value):
     value = clean_text(value).casefold()
-    value = re.sub(r"[^a-z0-9а-яёçğıöşüčćžšáéíóúñ ]", "", value)
+    value = re.sub(
+        r"[^a-z0-9а-яёçğıöşüčćžšáéíóúñ ]",
+        "",
+        value
+    )
     return re.sub(r"\s+", " ", value).strip()
+
+
+def valid_url(url):
+    try:
+        parsed = urlparse(str(url).strip())
+
+        return (
+            parsed.scheme in ("http", "https")
+            and bool(parsed.netloc)
+        )
+
+    except Exception:
+        return False
+
+
+def normalize_group(value):
+    value = clean_text(value).casefold()
+
+    aliases = {
+        "azərbaycan": "Azərbaycan",
+        "azerbaijan": "Azərbaycan",
+        "azerbaijani": "Azərbaycan",
+        "azerbaycan": "Azərbaycan",
+        "türkiyə": "Türkiyə",
+        "turkey": "Türkiyə",
+        "turkish": "Türkiyə",
+        "rusiya": "Rusiya",
+        "russia": "Rusiya",
+        "russian": "Rusiya",
+        "football": "Futbol",
+        "sport": "Futbol",
+        "sports": "Futbol",
+        "futbol": "Futbol",
+        "europe football": "Avropa futbol",
+        "european football": "Avropa futbol",
+        "avropa futbol": "Avropa futbol",
+        "europe": "Avropa",
+        "avropa": "Avropa",
+        "animals": "Heyvanlar aləmi",
+        "nature": "Heyvanlar aləmi",
+        "heyvanlar aləmi": "Heyvanlar aləmi",
+        "turkish cinema": "Türk kino",
+        "turk kino": "Türk kino",
+        "türk kino": "Türk kino",
+        "russian cinema": "Rus kino",
+        "rus kino": "Rus kino",
+        "kino kanalları": "Digər",
+        "other": "Digər",
+        "digər": "Digər"
+    }
+
+    for group in GROUPS:
+        if value == group.casefold():
+            return group
+
+    return aliases.get(value, "Digər")
 
 
 def normalize_channel(item):
@@ -185,6 +256,7 @@ def normalize_channel(item):
         item.get("name")
         or item.get("title")
         or item.get("channel")
+        or item.get("tvg-name")
     )
 
     url = str(
@@ -194,40 +266,36 @@ def normalize_channel(item):
         or ""
     ).strip()
 
-    if not name or not url:
-        return None
-
-    if not url.startswith(("http://", "https://")):
-        return None
-
-    # Giriş və qoruma parametrləri tələb edən linkləri qəbul etmirik.
-    query = parse_qs(urlparse(url).query)
-
-    protected_params = {
-        "token", "access_token", "auth",
-        "authorization", "signature", "password"
-    }
-
-    if any(key.lower() in protected_params for key in query):
+    if not name or not valid_url(url):
         return None
 
     return {
         "name": name,
         "url": url,
-        "group": clean_text(item.get("group") or item.get("category")),
-        "country": clean_text(item.get("country") or ""),
-        "language": clean_text(item.get("language") or "")
+        "group": normalize_group(
+            item.get("group")
+            or item.get("category")
+            or item.get("group-title")
+        ),
+        "country": clean_text(
+            item.get("country")
+            or item.get("tvg-country")
+        ).upper(),
+        "language": clean_text(
+            item.get("language")
+            or item.get("tvg-language")
+        ).lower()
     }
 
 
-def read_channels():
-    data = load_json(INPUT_FILE, [])
+def read_json_channels(path):
+    data = load_json(path, [])
 
     if isinstance(data, dict):
         data = data.get("channels", [])
 
     if not isinstance(data, list):
-        print("channels.json formatı düzgün deyil.")
+        print("[XƏBƏRDARLIQ] JSON siyahı formatında deyil.")
         return []
 
     result = []
@@ -241,94 +309,126 @@ def read_channels():
     return result
 
 
-def read_cache():
-    data = load_json(CACHE_FILE, [])
-
-    if not isinstance(data, list):
-        return []
-
-    result = []
-
-    for item in data:
-        channel = normalize_channel(item)
-
-        if channel:
-            result.append(channel)
-
-    return result
-
-
-# =====================================================
+# ======================================================
 # M3U OXUMA
-# =====================================================
+# ======================================================
 
-def parse_m3u_attributes(line):
-    return dict(
-        re.findall(r'([\w-]+)="([^"]*)"', line)
-    )
+def parse_attributes(line):
+    result = {}
+
+    pattern = r'([\w-]+)=("([^"]*)"|([^\s]+))'
+
+    for match in re.finditer(pattern, line):
+        key = match.group(1).lower()
+
+        value = (
+            match.group(3)
+            if match.group(3) is not None
+            else match.group(4)
+        )
+
+        result[key] = value
+
+    return result
 
 
 def parse_m3u_text(content):
     result = []
-    lines = content.splitlines()
+    pending = None
 
-    for index, line in enumerate(lines):
-        line = line.strip()
+    for raw in content.splitlines():
+        line = raw.strip()
 
-        if not line.startswith("#EXTINF:"):
+        if not line:
             continue
 
-        if index + 1 >= len(lines):
+        if line.startswith("#EXTINF:"):
+            attrs = parse_attributes(line)
+
+            display_name = line.rsplit(",", 1)[-1].strip()
+
+            name = (
+                display_name
+                or attrs.get("tvg-name", "")
+            )
+
+            pending = {
+                "name": name,
+                "url": "",
+                "group": attrs.get("group-title", ""),
+                "country": attrs.get("tvg-country", ""),
+                "language": attrs.get("tvg-language", "")
+            }
+
             continue
 
-        url = lines[index + 1].strip()
-
-        if not url.startswith(("http://", "https://")):
+        if line.startswith("#"):
             continue
 
-        attributes = parse_m3u_attributes(line)
+        if pending and valid_url(line):
+            pending["url"] = line
 
-        name = line.rsplit(",", 1)[-1].strip()
+            channel = normalize_channel(pending)
 
-        if not name:
-            name = attributes.get("tvg-name", "")
+            if channel:
+                result.append(channel)
 
-        channel = {
-            "name": name,
-            "url": url,
-            "group": attributes.get("group-title", ""),
-            "country": attributes.get("tvg-country", ""),
-            "language": attributes.get("tvg-language", "")
-        }
-
-        channel = normalize_channel(channel)
-
-        if channel:
-            result.append(channel)
+            pending = None
 
     return result
 
 
-def fetch_m3u_source(source):
+def read_old_playlist():
+    path = OUTPUT_DIR / "playlist.m3u"
+
+    if not path.exists():
+        return []
+
     try:
-        request = Request(
-            source,
-            headers={"User-Agent": "Mozilla/5.0"}
+        content = path.read_text(
+            encoding="utf-8-sig",
+            errors="replace"
         )
 
-        with urlopen(request, timeout=15) as response:
-            content = response.read().decode(
-                "utf-8", errors="replace"
-            )
+        return parse_m3u_text(content)
+
+    except OSError as error:
+        print("[XƏBƏRDARLIQ] Köhnə playlist oxunmadı:", error)
+        return []
+
+
+# ======================================================
+# M3U MƏNBƏLƏRİ
+# ======================================================
+
+def fetch_text(url, timeout=15, max_bytes=20000000):
+    request = Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 IPTV-Playlist-Builder"
+        }
+    )
+
+    with urlopen(request, timeout=timeout) as response:
+        content = response.read(max_bytes)
+
+    return content.decode("utf-8-sig", errors="replace")
+
+
+def fetch_m3u_source(source):
+    try:
+        print("[M3U] Oxunur:", source)
+
+        content = fetch_text(source)
 
         return parse_m3u_text(content)
 
     except Exception as error:
-        print("M3U mənbəsi oxunmadı:", source)
+        print("[M3U XƏTASI]", source, error)
         return []
 
 
-def fetch_all_m3u_sources():
+def fetch_all_m3u():
     result = []
 
     sources = (
@@ -337,47 +437,38 @@ def fetch_all_m3u_sources():
     )
 
     for source in sources:
-        print("M3U mənbəsi yoxlanılır:", source)
         result.extend(fetch_m3u_source(source))
 
     return result
 
 
-# =====================================================
+# ======================================================
 # PORTAL AXTARIŞI
-# =====================================================
+# ======================================================
 
 def fetch_page(url):
     try:
-        request = Request(
+        content = fetch_text(
             url,
-            headers={"User-Agent": "Mozilla/5.0"}
+            timeout=TIMEOUT,
+            max_bytes=2000000
         )
 
-        with urlopen(request, timeout=TIMEOUT) as response:
-            content_type = response.headers.get(
-                "Content-Type", ""
-            ).lower()
-
-            if "text/html" not in content_type:
-                return ""
-
-            return response.read(2_000_000).decode(
-                "utf-8", errors="ignore"
-            )
+        return content
 
     except Exception:
         return ""
 
 
 def scan_portal(start_url):
-    found = []
+    result = []
     visited = set()
     queue = [start_url]
 
     start_host = urlparse(start_url).netloc
 
     while queue and len(visited) < MAX_PORTAL_PAGES:
+
         page_url = queue.pop(0)
 
         if page_url in visited:
@@ -393,28 +484,26 @@ def scan_portal(start_url):
         if not html:
             continue
 
-        # Açıq M3U8 ünvanları
+        # Yalnız səhifədə açıq görünən M3U8 ünvanları.
         matches = re.findall(
-            r'https?://[^\s"\'<>]+?\.m3u8(?:\?[^\s"\'<>]*)?',
+            r"""https?://[^\s"'<>]+?\.m3u8(?:\?[^\s"'<>]*)?""",
             html,
             flags=re.IGNORECASE
         )
 
-        for url in matches:
-            url = url.rstrip("),;")
+        for number, url in enumerate(matches, 1):
+            url = url.rstrip("),;]")
 
-            if "token=" in url.lower():
-                continue
+            if valid_url(url):
+                result.append({
+                    "name": f"Portal kanalı {number}",
+                    "url": url,
+                    "group": "Digər",
+                    "country": "",
+                    "language": ""
+                })
 
-            found.append({
-                "name": "Portal yayımı",
-                "url": url,
-                "group": "",
-                "country": "",
-                "language": ""
-            })
-
-        # Eyni portal daxilində səhifələr
+        # Portalın öz daxilindəki səhifələri tapır.
         links = re.findall(
             r'href=["\']([^"\']+)["\']',
             html,
@@ -433,84 +522,103 @@ def scan_portal(start_url):
             ):
                 queue.append(absolute)
 
-    return found
+    return result
 
 
 def scan_all_portals():
     result = []
 
     for portal in PORTAL_URLS:
-        print("Portal yoxlanılır:", portal)
+        print("[PORTAL] Yoxlanır:", portal)
         result.extend(scan_portal(portal))
 
     return result
 
 
-# =====================================================
+# ======================================================
 # KANALLARIN QRUPLAŞDIRILMASI
-# =====================================================
+# ======================================================
 
 def contains_any(text, words):
-    text = normalize_name(text)
+    value = normalize_name(text)
 
     return any(
-        normalize_name(word) in text
+        normalize_name(word) in value
         for word in words
     )
 
 
-def classify_channel(channel):
+def match_europe_channel(name):
+    value = normalize_name(name)
+
+    for official_name in EUROPE_CHANNELS:
+
+        if value == normalize_name(official_name):
+            return official_name
+
+        aliases = EUROPE_ALIASES.get(
+            official_name.casefold(),
+            []
+        )
+
+        for alias in aliases:
+            if value == normalize_name(alias):
+                return official_name
+
+    return None
+
+
+def infer_group(channel):
     name = channel["name"]
-    group = channel.get("group", "")
+
     country = channel.get("country", "").upper()
     language = channel.get("language", "").lower()
 
     text = (
-        name + " " + group
-    ).casefold()
+        name + " " + channel.get("group", "")
+    )
 
-    # Əvvəlcə Avropanın seçilmiş 20 ümumi kanalı
-    normalized = normalize_name(name)
+    # Avropanın seçilmiş ümumi kanalları
+    europe_name = match_europe_channel(name)
 
-    for europe_name in EUROPE_CHANNELS:
-        if normalized == normalize_name(europe_name):
-            channel["group"] = "Avropa"
-            return channel
-
-    # Ərəb ümumi kanallarını qəbul etmə
-    if contains_any(text, ARABIC_WORDS):
-        return None
-
-    # Futbol kanalları
-    if contains_any(text, SPORT_WORDS):
-        if country in EUROPE_COUNTRIES:
-            channel["group"] = "Avropa futbol"
-        elif country in {"TR", "RU"}:
-            channel["group"] = "Futbol"
-        elif any(
-            word in text
-            for word in [
-                "bein sports", "trt spor",
-                "a spor", "s sport",
-                "match tv", "match!"
-            ]
-        ):
-            channel["group"] = "Futbol"
-        else:
-            return None
-
+    if europe_name:
+        channel["name"] = europe_name
+        channel["group"] = "Avropa"
         return channel
 
-    # Heyvanlar və təbiət
+    # Futbol
+    if contains_any(text, SPORT_WORDS):
+
+        if country in EUROPE_COUNTRIES:
+            channel["group"] = "Avropa futbol"
+            return channel
+
+        if country in {"TR", "RU"}:
+            channel["group"] = "Futbol"
+            return channel
+
+        if contains_any(text, [
+            "bein sports",
+            "trt spor",
+            "a spor",
+            "s sport",
+            "match tv",
+            "match!"
+        ]):
+            channel["group"] = "Futbol"
+            return channel
+
+    # Heyvanlar
     if contains_any(text, ANIMAL_WORDS):
         channel["group"] = "Heyvanlar aləmi"
         return channel
 
-    # Kino qrupları
+    # Türk kino
     if contains_any(text, TURK_CINEMA_WORDS):
         channel["group"] = "Türk kino"
         return channel
 
+    # Rus kino
     if contains_any(text, RUS_CINEMA_WORDS):
         channel["group"] = "Rus kino"
         return channel
@@ -530,45 +638,61 @@ def classify_channel(channel):
         channel["group"] = "Rusiya"
         return channel
 
-    # Ölkə məlumdursa Avropa futbolu xaricində
-    # yalnız seçilmiş Avropa kanalları qəbul edilir.
     return None
 
 
-def classify_all(channels):
-    result = []
+def classify_new_channel(channel):
+    name = channel["name"]
+    language = channel.get("language", "").lower()
 
-    for channel in channels:
-        classified = classify_channel(channel)
+    # Ərəb yazılışlı yeni kanalları əlavə etmə.
+    if ARABIC_SCRIPT.search(name):
+        return None
 
-        if classified:
-            result.append(classified)
+    # Ümumi ingilis dilli kanalları əlavə etmə.
+    # Avropa siyahısındakı seçilmiş kanallar bu filtrdən əvvəl tanınır.
+    if language in {"ar", "ara", "en", "eng"}:
+        return None
 
-    return result
+    return infer_group(dict(channel))
 
 
-# =====================================================
+def preserve_old_channel(channel):
+    # Əvvəlki kanallara yeni dil filtri tətbiq edilmir.
+    # Mövcud qrup məlumatı qorunur.
+    channel = dict(channel)
+
+    if channel.get("group") in GROUPS:
+        return channel
+
+    inferred = infer_group(channel)
+
+    if inferred:
+        return inferred
+
+    channel["group"] = "Digər"
+
+    return channel
+
+
+# ======================================================
 # TƏKRARLAR VƏ LİMİTLƏR
-# =====================================================
+# ======================================================
 
 def remove_duplicates(channels):
     result = []
     seen_urls = set()
-    seen_names = set()
 
     for channel in channels:
-        url_key = channel["url"].strip().lower()
-        name_key = normalize_name(channel["name"])
 
-        if url_key in seen_urls:
+        # Yalnız eyni URL təkrar sayılır.
+        # Eyni adda başqa URL-li kanal silinmir.
+        key = channel["url"].strip().casefold()
+
+        if key in seen_urls:
             continue
 
-        if name_key in seen_names:
-            continue
-
-        seen_urls.add(url_key)
-        seen_names.add(name_key)
-
+        seen_urls.add(key)
         result.append(channel)
 
     return result
@@ -579,9 +703,12 @@ def apply_limits(channels):
     europe_count = 0
 
     for channel in channels:
-        group = channel["group"]
 
-        if group == "Avropa":
+        if len(result) >= MAX_CHANNELS:
+            break
+
+        if channel["group"] == "Avropa":
+
             if europe_count >= MAX_EUROPE_CHANNELS:
                 continue
 
@@ -589,46 +716,49 @@ def apply_limits(channels):
 
         result.append(channel)
 
-        if len(result) >= MAX_CHANNELS:
-            break
-
     return result
 
 
-# =====================================================
-# YAYIMLARIN YOXLAMASI
-# =====================================================
+# ======================================================
+# YAYIM YOXLAMASI
+# ======================================================
 
 def check_stream(channel):
+    """
+    Yoxlama yalnız məlumat üçündür.
+    Nəticə False olsa belə kanal silinmir.
+    """
+
     try:
         request = Request(
             channel["url"],
             headers={
                 "User-Agent": "Mozilla/5.0",
-                "Range": "bytes=0-65535"
+                "Range": "bytes=0-4095"
             }
         )
 
         with urlopen(request, timeout=TIMEOUT) as response:
-            content = response.read(65536)
+
+            content = response.read(4096)
+
             content_type = response.headers.get(
                 "Content-Type", ""
             ).lower()
 
             if response.status not in (200, 206):
-                return None
+                return False
 
             if not content:
-                return None
+                return False
 
             if (
                 ".m3u8" in channel["url"].lower()
                 or "mpegurl" in content_type
             ):
-                if b"#EXTM3U" not in content[:4096]:
-                    return None
+                return b"#EXTM3U" in content[:2048]
 
-            return channel
+            return True
 
     except (
         HTTPError,
@@ -637,60 +767,63 @@ def check_stream(channel):
         OSError,
         ValueError
     ):
-        return None
+        return False
 
 
-def validate_channels(channels):
-    working = []
+def report_stream_status(channels):
+    if not CHECK_STREAMS or not channels:
+        return
 
-    print("\nYoxlanacaq kanal sayı:", len(channels))
+    print("\nYayımlar yoxlanılır.")
+    print("Diqqət: yoxlama kanalları silməyəcək.")
+
+    success = 0
+    failed = 0
 
     with ThreadPoolExecutor(
         max_workers=MAX_WORKERS
     ) as executor:
 
-        futures = {
-            executor.submit(check_stream, channel): channel
+        futures = [
+            executor.submit(check_stream, channel)
             for channel in channels
-        }
+        ]
 
         total = len(futures)
-        finished = 0
 
-        for future in as_completed(futures):
-            finished += 1
+        for index, future in enumerate(
+            as_completed(futures), 1
+        ):
 
             try:
-                result = future.result()
-
-                if result:
-                    working.append(result)
-                    print("[İŞLƏYİR]", result["name"])
+                if future.result():
+                    success += 1
+                else:
+                    failed += 1
 
             except Exception:
-                pass
+                failed += 1
 
             print(
-                f"Yoxlanıldı: {finished}/{total}",
+                f"Yoxlama: {index}/{total}",
                 end="\r"
             )
 
     print()
+    print("Cavab verən:", success)
+    print("Təsdiqlənməyən:", failed)
+    print("Heç biri avtomatik silinməyib.")
 
-    return remove_duplicates(working)
 
-
-# =====================================================
-# M3U FAYLLARININ YARADILMASI
-# =====================================================
+# ======================================================
+# M3U YARADILMASI
+# ======================================================
 
 def m3u_escape(value):
     return (
-        str(value)
+        clean_text(value)
         .replace('"', "'")
-        .replace("\n", " ")
-        .replace("\r", " ")
-        .strip()
+        .replace(",", " ")
     )
 
 
@@ -698,6 +831,7 @@ def create_m3u(channels, path):
     lines = ["#EXTM3U"]
 
     for channel in channels:
+
         name = m3u_escape(channel["name"])
         group = m3u_escape(channel["group"])
         url = channel["url"]
@@ -708,7 +842,9 @@ def create_m3u(channels, path):
 
         lines.append(url)
 
-    temp = path.with_suffix(path.suffix + ".tmp")
+    temp = path.with_suffix(
+        path.suffix + ".tmp"
+    )
 
     temp.write_text(
         "\n".join(lines) + "\n",
@@ -724,14 +860,15 @@ def create_playlists(channels):
         exist_ok=True
     )
 
-    # Ümumi siyahı
+    # Ümumi playlist
     create_m3u(
         channels,
         OUTPUT_DIR / "playlist.m3u"
     )
 
-    # Hər qrup üçün ayrıca siyahı
+    # Ayrı qruplar
     for group in GROUPS:
+
         group_channels = [
             channel
             for channel in channels
@@ -744,81 +881,129 @@ def create_playlists(channels):
             group
         )
 
-        if group_channels:
-            create_m3u(
-                group_channels,
-                OUTPUT_DIR / f"{safe_name}.m3u"
-            )
+        create_m3u(
+            group_channels,
+            OUTPUT_DIR / f"{safe_name}.m3u"
+        )
 
         print(
             f"{group}: {len(group_channels)} kanal"
         )
 
 
-# =====================================================
+# ======================================================
 # ƏSAS PROQRAM
-# =====================================================
+# ======================================================
 
 def main():
-    print("=" * 50)
-    print("        IPTV AVTOMATİK KANAL PROQRAMI")
-    print("=" * 50)
 
-    original = read_channels()
-    cached = read_cache()
-
-    print("channels.json:", len(original))
-    print("Yaddaş:", len(cached))
-
-    public_channels = fetch_all_m3u_sources()
-    print("Açıq M3U kanalları:", len(public_channels))
-
-    portal_channels = scan_all_portals()
-    print("Portal nəticələri:", len(portal_channels))
-
-    all_candidates = remove_duplicates(
-        original
-        + public_channels
-        + portal_channels
-        + cached
-    )
-
-    print(
-        "Ümumi namizədlər:",
-        len(all_candidates)
-    )
-
-    classified = classify_all(all_candidates)
-
-    classified = remove_duplicates(classified)
-    classified = apply_limits(classified)
-
-    print(
-        "Qruplaşdırılmış kanallar:",
-        len(classified)
-    )
-
-    working = validate_channels(classified)
-
-    working = remove_duplicates(working)
-    working = apply_limits(working)
-
-    if not working:
-        print("İşlək kanal tapılmadı.")
-        return
+    print("=" * 55)
+    print("       IPTV AVTOMATİK KANAL PROQRAMI")
+    print("=" * 55)
 
     create_backup()
-    create_playlists(working)
 
-    save_json(CACHE_FILE, working)
+    original = read_json_channels(INPUT_FILE)
+    cached = read_json_channels(CACHE_FILE)
+    old_playlist = read_old_playlist()
 
-    print("\n" + "=" * 50)
+    print("channels.json:", len(original))
+    print("known_channels.json:", len(cached))
+    print("Köhnə playlist:", len(old_playlist))
+
+    # ƏVVƏLKİ KANALLAR QORUNUR
+    existing = [
+        preserve_old_channel(channel)
+        for channel in (
+            original + cached + old_playlist
+        )
+    ]
+
+    existing = remove_duplicates(existing)
+
+    print(
+        "Qorunan köhnə kanallar:",
+        len(existing)
+    )
+
+    # AÇIQ M3U MƏNBƏLƏRİ
+    public_channels = fetch_all_m3u()
+
+    print(
+        "Açıq M3U namizədləri:",
+        len(public_channels)
+    )
+
+    # PORTALLAR
+    portal_channels = scan_all_portals()
+
+    print(
+        "Portal namizədləri:",
+        len(portal_channels)
+    )
+
+    # YENİ KANALLARIN QRUPLAŞDIRILMASI
+    new_channels = []
+
+    for channel in public_channels + portal_channels:
+
+        classified = classify_new_channel(channel)
+
+        if classified:
+            new_channels.append(classified)
+
+    new_channels = remove_duplicates(new_channels)
+
+    print(
+        "Uyğun yeni kanallar:",
+        len(new_channels)
+    )
+
+    # ƏVVƏLKİ KANALLAR BİRİNCİ SAXLANIR
+    combined = remove_duplicates(
+        existing + new_channels
+    )
+
+    combined = apply_limits(combined)
+
+    if not combined:
+        print("Kanal tapılmadı. Fayllar dəyişdirilmədi.")
+        return
+
+    # YOXLAMA YALNIZ MƏLUMAT ÜÇÜNDÜR
+    report_stream_status(combined)
+
+    # BÜTÜN SAXLANAN KANALLAR PLAYLISTƏ YAZILIR
+    create_playlists(combined)
+
+    # CACHE DƏ BÜTÜN KANALLARI SAXLAYIR
+    save_json(CACHE_FILE, combined)
+
+    print("\n" + "=" * 55)
     print("PROQRAM TAMAMLANDI")
-    print("İşlək kanal:", len(working))
-    print("Ümumi limit:", MAX_CHANNELS)
-    print("Avropa limiti:", MAX_EUROPE_CHANNELS)
+    print("Ümumi kanal:", len(combined))
+    print("Maksimum limit:", MAX_CHANNELS)
+
+    print(
+        "Avropa ümumi:",
+        sum(
+            1 for c in combined
+            if c["group"] == "Avropa"
+        )
+    )
+
+    print(
+        "Avropa futbol:",
+        sum(
+            1 for c in combined
+            if c["group"] == "Avropa futbol"
+        )
+    )
+
     print("Nəticə:", OUTPUT_DIR)
-    print("=" * 50)
+    print("Backup:", BACKUP_DIR)
+
+    print("=" * 55)
 
 
 if __name__ == "__main__":
