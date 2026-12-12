@@ -51,7 +51,17 @@
     "citytv 20 santa monica (360p) [not 24/7]",
     "chosen tv english (360p)",
     "cypress channel 36 (360p)",
-    "dmax (italy) hd (720p)"
+    "dmax (italy) hd (720p)",
+    "cbc sport sd 2",
+    "cbc sport geo",
+    "now (geo)",
+    "cbc sport (geo)",
+    "cbc sport sd",
+    "idman tv ʜᴅ (geo)",
+    "idman (geo)",
+    "idman geo",
+    "atv",
+    "medeniyyet tv"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -105,6 +115,16 @@
     "https://cdn3.wowza.com/5/bGZUOHp2TnhudnM2/santamonica/G0039_002/playlist.m3u8",
     "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8",
     "https://livestream-us-east-edge-2.granicusops.com/live/cypressca/live-1-a/playlist.m3u8",
-    "http://102.129.186.182:81/dmax/index.m3u8"
+    "http://102.129.186.182:81/dmax/index.m3u8",
+    "https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8",
+    "http://drmtv.xyz:25461/qf682/2862622/1924",
+    "http://drmtv.xyz:25461/qf682/2862622/1838",
+    "http://drmtv.xyz:25461/qf682/2862622/1832",
+    "http://drmtv.xyz:25461/qf682/2862622/2241",
+    "http://drmtv.xyz:25461/qf682/2862622/1361",
+    "http://drmtv.xyz:25461/qf682/2862622/1831",
+    "http://drmtv.xyz:25461/qf682/2862622/1923",
+    "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_480p.m3u8",
+    "http://185.32.44.154/medeniyyet/index.m3u8"
   ]
 }
