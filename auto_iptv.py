@@ -334,6 +334,7 @@ XUSUSI_SIRALANMIS_KANALLAR = [
     },
 ]
 
+# Orijinal rus adları (xarici M3U mənbələrindən və saytlardan uyğun link tapıldıqda "Rus" qrupuna salınır)
 XUSUSI_RUS_KANALLARI = [
     {"name": "НТВ", "aliases": ["нтв", "ntv", "нтв hd"]},
     {"name": "ТНТ", "aliases": ["тнт", "tnt", "тнт hd"]},
@@ -356,6 +357,7 @@ XUSUSI_RUS_KANALLARI = [
     {"name": "Спас", "aliases": ["спас", "spas"]},
 ]
 
+# Orijinal futbol, Türk futbolu və dünya çempionatı kanalları ("Futbol" qrupuna düşür)
 XUSUSI_FUTBOL_KANALLARI = [
     {"name": "Setanta Sports", "aliases": ["setanta sports", "setanta"]},
     {"name": "Setanta Sports 1", "aliases": ["setanta sports 1", "setanta 1"]},
@@ -382,6 +384,7 @@ XUSUSI_FUTBOL_KANALLARI = [
     {"name": "World Cup / FIFA TV", "aliases": ["world cup", "fifa", "champions league", "uefa"]},
 ]
 
+# Türk sinema kanalları ("Türk Sinema" qrupuna düşür)
 XUSUSI_TURK_SINEMA_KANALLARI = [
     {"name": "Sinema TV", "aliases": ["sinema tv", "sinema"]},
     {"name": "Sinema TV HD", "aliases": ["sinema tv hd", "sinema hd"]},
@@ -460,6 +463,7 @@ BOYUK_18_ACAR_SOZLERI = [
     "penthouse", "vivid", "hentai",
 ]
 
+# Tokenli, tkn-li və parametrsiz bütün .m3u8 linkləri
 M3U8_IFADESI = re.compile(
     r"""https?://[^\s"'<>]+\.m3u8(?:[?&/][^\s"'<>]*)?""",
     re.I,
@@ -482,7 +486,8 @@ def unvan_duzgundurmu(unvan):
 def tkn_linkdirmi(unvan):
     if not isinstance(unvan, str):
         return False
-    return bool(re.search(r"(?:?&/[=/]|(?:^|[?&])tkn=)", unvan.lower()))
+    u = unvan.lower()
+    return ("tkn=" in u) or ("token=" in u) or ("/tkn/" in u)
 
 
 def m3u8_linkleri_cixar(metn, esas_unvan=""):
@@ -1005,6 +1010,7 @@ def main():
                 prioritet_isler.append((element, slot_adi, slot_qrupu, "", f"adult_priority:{slot_idx:05d}", True))
                 istifade_olunan_indeksler.add(idx)
 
+    # Xarici mənbələrdəki orijinal rus adlarına (НТВ, ТНТ, Перец və s.) uyğun namizəd linkləri "Rus" qrupuna yönləndir
     for r_idx, rus_obyekt in enumerate(XUSUSI_RUS_KANALLARI):
         rus_ad = rus_obyekt["name"]
         rus_leqebler = rus_obyekt.get("aliases", [])
@@ -1033,6 +1039,7 @@ def main():
                 False,
             ))
 
+    # Orijinal futbol, Türk futbolu və dünya çempionatı kanallarını "Futbol" qrupuna yönləndir
     for f_idx, fb_obyekt in enumerate(XUSUSI_FUTBOL_KANALLARI):
         fb_ad = fb_obyekt["name"]
         fb_leqebler = fb_obyekt.get("aliases", [])
@@ -1061,6 +1068,7 @@ def main():
                 False,
             ))
 
+    # Türk sinema kanallarını "Türk Sinema" qrupuna yönləndir
     for ts_idx, ts_obyekt in enumerate(XUSUSI_TURK_SINEMA_KANALLARI):
         ts_ad = ts_obyekt["name"]
         ts_leqebler = ts_obyekt.get("aliases", [])
@@ -1144,6 +1152,8 @@ def main():
         ikinci_dereceli_isler.append((element, "", "İdman", "", f"sport:{sira:05d}", False))
     for sira, element in enumerate(sorted(kino_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "Kino Kanalları", "", f"kino:{sira:05d}", False))
+    for sira, element in enumerate(sorted(xarici_xam, key=ada_gore_sirala)):
+        ikinci_dereceli_isler.append((element, "", "Xarici Kanallar", "", f"foreign:{sira:05d}", False))
     for sira, element in enumerate(sorted(boyuk_18_xam, key=ada_gore_sirala)):
         ikinci_dereceli_isler.append((element, "", "18+", "", f"adult:{sira:05d}", False))
 
@@ -1251,6 +1261,7 @@ def main():
             elave_kanal_sayi += 1
             unikal_islek.append(netice)
 
+    # Əvvəlki Hustler TV girişlərini təmizlə və 513-cü sıraya (512-ci indeksə) yerləşdir
     unikal_islek = [
         k for k in unikal_islek
         if metni_normallasdir(str(k.get("name", ""))) != "hustler tv"
