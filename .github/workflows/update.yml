@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Backup existing playlist before update
         run: |
@@ -86,11 +88,9 @@ jobs:
               u = (entry.get("url") or "").lower()
               combined = f"{n} {g} {u}"
 
-              # Futbol kanallarını silmə
               if any(k in combined for k in football_keywords):
                   return True
 
-              # Azərbaycan kanallarını silmə
               if any(re.search(r'(^|[^a-zəğıöşüç])' + re.escape(k) + r'([^a-zəğıöşüç]|$)', f"{n} {g}") for k in az_keywords):
                   return True
               if "azerbaycan" in g or "azərbaycan" in g or "azerbaijan" in g:
@@ -140,7 +140,6 @@ jobs:
           new_headers, raw_new_entries = parse_entries(new_text)
           old_headers, raw_old_entries = parse_entries(old_text) if old_text else ([], [])
 
-          # Xarici kanalları süz (futbol və AZ kanalları saxlanılır)
           new_entries = [e for e in raw_new_entries if is_keep_channel(e)]
           old_entries = [e for e in raw_old_entries if is_keep_channel(e)]
 
@@ -466,9 +465,8 @@ jobs:
           [ -f deleted_channels.json ] && git add deleted_channels.json
           if ! git diff --staged --quiet; then
             git commit -m "Force hourly playlist update $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git fetch origin main
-            git rebase -X ours origin/main || (git rebase --abort && git merge -s ours origin/main --no-edit)
-            git push
+            git pull --rebase --autostash origin main || (git rebase --abort && git merge -s ours origin/main --no-edit)
+            git push origin HEAD:main
           else
             echo "Dəyişiklik yoxdur, commit atlandı."
           fi
