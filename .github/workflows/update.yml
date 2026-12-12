@@ -38,7 +38,7 @@ jobs:
       - name: Run auto_iptv.py
         run: python auto_iptv.py
 
-      - name: Keep admin order, deletions, custom channels, and Now TV -> Show TV
+      - name: Keep football & AZ channels, remove other foreign channels, keep order & Now TV -> Show TV
         run: |
           python - << 'EOF'
           import datetime, json, os, re
@@ -62,6 +62,42 @@ jobs:
           def norm_name(s):
               return re.sub(r"\s+", " ", (s or "").lower()).strip()
 
+          def get_group(extinf):
+              m = re.search(r'group-title="([^"]*)"', extinf or "", re.I)
+              return (m.group(1) if m else "").lower()
+
+          az_keywords = (
+              "az", "azerbaycan", "azərbaycan", "atv", "xezer", "xəzər", "arb",
+              "ictimai", "space", "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət",
+              "idman", "real", "naxcivan", "naxçıvan", "kanal s", "mtv", "bakı", "baku"
+          )
+
+          football_keywords = (
+              "football", "futbol", "soccer", "la liga", "laliga", "premier",
+              "champions", "uefa", "fifa", "bundesliga", "serie a", "ligue 1",
+              "süper lig", "super lig", "1. lig", "sport", "sports", "bein",
+              "s sport", "ssport", "tivibu", "cbc sport", "idman tv", "match",
+              "goal", "arena sport", "sky sport", "bt sport", "espn", "dazn"
+          )
+
+          def is_keep_channel(entry):
+              n = (entry.get("name") or "").lower()
+              g = get_group(entry.get("extinf") or "")
+              u = (entry.get("url") or "").lower()
+              combined = f"{n} {g} {u}"
+
+              # Futbol kanallarını silmə
+              if any(k in combined for k in football_keywords):
+                  return True
+
+              # Azərbaycan kanallarını silmə
+              if any(re.search(r'(^|[^a-zəğıöşüç])' + re.escape(k) + r'([^a-zəğıöşüç]|$)', f"{n} {g}") for k in az_keywords):
+                  return True
+              if "azerbaycan" in g or "azərbaycan" in g or "azerbaijan" in g:
+                  return True
+
+              return False
+
           def parse_entries(text):
               lines = text.replace("\r", "").split("\n")
               headers = []
@@ -80,6 +116,10 @@ jobs:
                       if cur_extinf is not None:
                           cur_extras.append(s)
                       continue
+                  if s.startswith("#EXTINF:"):
+                      cur_extinf = s
+                      cur_extras = []
+                      continue
                   if s.startswith("#"):
                       continue
                   if cur_extinf is not None:
@@ -93,17 +133,16 @@ jobs:
                       })
                       cur_extinf = None
                       cur_extras = []
-                  elif s.startswith("http"):
-                      pass
-                  if line.strip().startswith("#EXTINF:"):
-                      cur_extinf = line.strip()
-                      cur_extras = []
               if not headers:
                   headers = ["#EXTM3U"]
               return headers, entries
 
-          new_headers, new_entries = parse_entries(new_text)
-          old_headers, old_entries = parse_entries(old_text) if old_text else ([], [])
+          new_headers, raw_new_entries = parse_entries(new_text)
+          old_headers, raw_old_entries = parse_entries(old_text) if old_text else ([], [])
+
+          # Xarici kanalları süz (futbol və AZ kanalları saxlanılır)
+          new_entries = [e for e in raw_new_entries if is_keep_channel(e)]
+          old_entries = [e for e in raw_old_entries if is_keep_channel(e)]
 
           if old_entries:
               deleted_data = {"names": [], "urls": []}
@@ -116,27 +155,6 @@ jobs:
                               deleted_data["urls"] = loaded.get("urls", [])
                   except Exception:
                       pass
-
-              seen_data = {"names": [], "urls": []}
-              if os.path.exists(prev_seen_path):
-                  try:
-                      with open(prev_seen_path, "r", encoding="utf-8") as f:
-                          loaded_seen = json.load(f)
-                          if isinstance(loaded_seen, dict):
-                              seen_data["names"] = loaded_seen.get("names", [])
-                              seen_data["urls"] = loaded_seen.get("urls", [])
-                  except Exception:
-                      pass
-
-              old_names_set = {norm_name(e["name"]) for e in old_entries if norm_name(e["name"])}
-              old_urls_set = {e["url"].strip() for e in old_entries if e["url"].strip()}
-
-              for s_name in list(seen_data["names"]):
-                  if s_name not in old_names_set and s_name not in deleted_data["names"]:
-                      deleted_data["names"].append(s_name)
-              for s_url in list(seen_data["urls"]):
-                  if s_url not in old_urls_set and s_url not in deleted_data["urls"]:
-                      deleted_data["urls"].append(s_url)
 
               deleted_names = set(deleted_data["names"])
               deleted_urls = set(deleted_data["urls"])
@@ -172,8 +190,6 @@ jobs:
                           "url": matched_new["url"].strip()
                       }
                       ordered.append(merged_e)
-                  else:
-                      ordered.append(old_e)
 
               for e in new_entries:
                   nn = norm_name(e["name"])
@@ -209,16 +225,11 @@ jobs:
                       "url": show_tv_url
                   }
 
-              az_keywords = (
-                  "az", "atv", "xezer", "xəzər", "arb", "ictimai", "space",
-                  "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət", "idman", "real"
-              )
               insert_pos = 0
               found_az = False
               for i, e in enumerate(remaining):
                   n = e["name"].lower()
-                  g_match = re.search(r'group-title="([^"]*)"', e["extinf"], re.I)
-                  g = g_match.group(1).lower() if g_match else ""
+                  g = get_group(e["extinf"])
                   is_az = any(k in n or k in g for k in az_keywords) or ("azerbaycan" in g or "azərbaycan" in g)
                   if is_az:
                       found_az = True
@@ -234,8 +245,10 @@ jobs:
 
               final_entries = remaining[:insert_pos] + inserted_block + remaining[insert_pos:]
 
-              seen_data["names"] = sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])})
-              seen_data["urls"] = sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
+              seen_data = {
+                  "names": sorted({norm_name(e["name"]) for e in final_entries if norm_name(e["name"])}),
+                  "urls": sorted({e["url"].strip() for e in final_entries if e["url"].strip()})
+              }
               with open(prev_seen_path, "w", encoding="utf-8") as f:
                   json.dump(seen_data, f)
               with open(deleted_log_path, "w", encoding="utf-8") as f:
@@ -246,7 +259,6 @@ jobs:
               final_entries = new_entries
               headers_to_use = new_headers
 
-          # Hər saatda mütləq yenilənməni qeydə almaq üçün vaxt şərhi əlavə olunur
           now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
           out_lines = []
           has_extm3u = False
@@ -268,10 +280,10 @@ jobs:
 
           with open(playlist_path, "w", encoding="utf-8") as f:
               f.write("\n".join(out_lines) + "\n")
-          print(f"Yeniləndi ({now_str}). Ümumi kanal sayı: {len(final_entries)}")
+          print(f"Yeniləndi ({now_str}). Xarici kanallar silindi, futbol kanalları saxlanıldı. Ümumi kanal sayı: {len(final_entries)}")
           EOF
 
-      - name: Check new, missing, and broken streams and send WhatsApp alert
+      - name: Check new, removed, and broken streams and send WhatsApp alert
         env:
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
@@ -341,13 +353,13 @@ jobs:
                   if nn not in old_by_norm and url not in deleted_urls:
                       added_channels.append((name, url))
 
-          missing_channels = []
+          removed_channels = []
           if old_entries:
               for nn, (name, url) in old_by_norm.items():
                   if nn in deleted_names or url in deleted_urls:
                       continue
                   if nn not in new_by_norm:
-                      missing_channels.append((name, url))
+                      removed_channels.append((name, url))
 
           def check_stream(item):
               name, url = item
@@ -400,7 +412,7 @@ jobs:
 
           parts = [f"📡 *IPTV Yenilənmə Hesabatı* (Cəmi: {len(new_entries)} kanal)"]
 
-          if not added_channels and not missing_channels and not unique_broken:
+          if not added_channels and not removed_channels and not unique_broken:
               parts.append("\n✅ Hər şey normaldır, bütün kanallar işləyir.")
           else:
               if added_channels:
@@ -409,15 +421,15 @@ jobs:
                   if len(added_channels) > 10:
                       parts.append(f"...və daha {len(added_channels) - 10} yeni kanal")
 
-              if missing_channels:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in missing_channels[:10]]
-                  parts.append("\n🚫 *Görünməyən / dayanan kanallar (silinməyib):*\n" + "\n".join(lines_out))
-                  if len(missing_channels) > 10:
-                      parts.append(f"...və daha {len(missing_channels) - 10} kanal")
+              if removed_channels:
+                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in removed_channels[:10]]
+                  parts.append("\n🗑️ *Silinən kanallar:*\n" + "\n".join(lines_out))
+                  if len(removed_channels) > 10:
+                      parts.append(f"...və daha {len(removed_channels) - 10} silinən kanal")
 
               if unique_broken:
                   lines_out = [f"• {n}\n  🔗 {u}" for n, u in unique_broken[:10]]
-                  parts.append("\n⚠️ *İşləməyən kanallar (AZ daxil, silinməyib):*\n" + "\n".join(lines_out))
+                  parts.append("\n⚠️ *İşləməyən kanallar (silinməyib):*\n" + "\n".join(lines_out))
                   if len(unique_broken) > 10:
                       parts.append(f"...və daha {len(unique_broken) - 10} işləməyən kanal")
 
