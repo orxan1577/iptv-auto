@@ -280,6 +280,3978 @@
         "http://45.87.172.19:85/Hustler/index.m3u8",
         "http://193.33.240.8:8080/blue_hustler/index.m3u8"
       ]
+    },
+    {
+      "name": "Medeniyyet TV",
+      "group": "Azerbaijan",
+      "logo": "https://p.rapidnas.org/img/logos/azer/medeniyyet.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/63"
+    },
+    {
+      "name": "Idman TV HD TR",
+      "group": "Sport",
+      "logo": "https://p.rapidnas.org/img/logos/azer/idman.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/76"
+    },
+    {
+      "name": "İdman TV ʜᴅ (GEO)",
+      "group": "Sport",
+      "logo": "https://p.rapidnas.org/img/logos/azer/idman.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1361"
+    },
+    {
+      "name": "Idman (Geo)",
+      "group": "IPTV_GEO",
+      "logo": "https://p.rapidnas.org/img/logos/azer/idman.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1831"
+    },
+    {
+      "name": "IDMAN GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://p.rapidnas.org/img/logos/azer/idman.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1923"
+    },
+    {
+      "name": "CBC SPORT SD",
+      "group": "Sport",
+      "logo": "https://p.rapidnas.org/img/logos/azer/cbc-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2241"
+    },
+    {
+      "name": "CBC SPORT SD 2",
+      "group": "Sport",
+      "logo": "https://p.rapidnas.org/img/logos/azer/cbc-sport.png",
+      "url": "https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8"
+    },
+    {
+      "name": "CBC SPORT ʜᴅ",
+      "group": "Sport",
+      "logo": "https://p.rapidnas.org/img/logos/azer/cbc-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2240"
+    },
+    {
+      "name": "CBC SPORT (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2636.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1832"
+    },
+    {
+      "name": "CBC SPORT GEO",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2636.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1924"
+    },
+    {
+      "name": "NOW ʜᴅ",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/now.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/101"
+    },
+    {
+      "name": "NOW",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/9801.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/297"
+    },
+    {
+      "name": "NOW (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/now.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1838"
+    },
+    {
+      "name": "TRT 1 HD",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-1-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/87"
+    },
+    {
+      "name": "TRT 1",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-1-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2220"
+    },
+    {
+      "name": "ATV ʜᴅ",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/atv.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/83"
+    },
+    {
+      "name": "ATV",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/atv.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/287"
+    },
+    {
+      "name": "STAR ʜᴅ",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/star.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/82"
+    },
+    {
+      "name": "STAR",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/star.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/286"
+    },
+    {
+      "name": "KANAL D ʜᴅ",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/kanald.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/84"
+    },
+    {
+      "name": "KANAL D",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/kanald.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/288"
+    },
+    {
+      "name": "D EURO",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3945.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1088"
+    },
+    {
+      "name": "TV 8 HD",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/tv8.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/85"
+    },
+    {
+      "name": "TV 8",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2596.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/367"
+    },
+    {
+      "name": "Show TV ʜᴅ",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/show.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/90"
+    },
+    {
+      "name": "Show TV",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2608.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/314"
+    },
+    {
+      "name": "SHOW TURK",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2608.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1351"
+    },
+    {
+      "name": "SHOWMAX",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3943.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/298"
+    },
+    {
+      "name": "Teve 2 HD",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/teve2.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/99"
+    },
+    {
+      "name": "TEVE 2",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2607.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/598"
+    },
+    {
+      "name": "A2",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/a2.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/86"
+    },
+    {
+      "name": "A2 TV HD",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3961.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/795"
+    },
+    {
+      "name": "Kanal 7 HD",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/kanal7.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/88"
+    },
+    {
+      "name": "Kanal 7",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3957.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/362"
+    },
+    {
+      "name": "Kanal 7 Avrupa",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3958.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1087"
+    },
+    {
+      "name": "Beyaz TV",
+      "group": "Turkiye",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/beyaz.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/91"
+    },
+    {
+      "name": "Beyaz TV HD",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2668.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1396"
+    },
+    {
+      "name": "360 HD",
+      "group": "Turkiye",
+      "logo": "https://i.postimg.cc/RVYnBvtv/tv360.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/92"
+    },
+    {
+      "name": "NTV TR",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/ntv-hd-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/93"
+    },
+    {
+      "name": "Haberturk HD",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3979.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/94"
+    },
+    {
+      "name": "24 TV HD",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2615.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/95"
+    },
+    {
+      "name": "Global Haber TV TR",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3980.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/96"
+    },
+    {
+      "name": "Sozcu Tv",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/8707.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/102"
+    },
+    {
+      "name": "TV 100 HD",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2622.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/100"
+    },
+    {
+      "name": "CNN TURK",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2606.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/117"
+    },
+    {
+      "name": "TRT HABER",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-haber-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/185"
+    },
+    {
+      "name": "Россия К",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/kultura.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/118"
+    },
+    {
+      "name": "СТС",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/sts.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/119"
+    },
+    {
+      "name": "НТВ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/120"
+    },
+    {
+      "name": "НТВ SD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv.png",
+      "url": "http://cdn.ntv.ru/ntv0_foreign/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "Домашний",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/domashny-int.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/121"
+    },
+    {
+      "name": "ТНТ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/tnt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/122"
+    },
+    {
+      "name": "Мир",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/mir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/123"
+    },
+    {
+      "name": "Мир TV",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/mir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1601"
+    },
+    {
+      "name": "Мир 24",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/mir24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/124"
+    },
+    {
+      "name": "Победа",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/pobeda.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/129"
+    },
+    {
+      "name": "Первый HD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/pervy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/173"
+    },
+    {
+      "name": "РБК HD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rbk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/174"
+    },
+    {
+      "name": "Euronews Россия",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/euronews.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/175"
+    },
+    {
+      "name": "Дождь",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/dozhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/176"
+    },
+    {
+      "name": "Россия 1",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rossia1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/177"
+    },
+    {
+      "name": "Россия 1 SD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rossia1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/876"
+    },
+    {
+      "name": "Россия 24",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rossia-24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/178"
+    },
+    {
+      "name": "Пятый канал",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/5kanal-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/179"
+    },
+    {
+      "name": "Рен ТВ HD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rentv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/218"
+    },
+    {
+      "name": "Пятница! HD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/piatnica.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/219"
+    },
+    {
+      "name": "ТНТ4 HD",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/tnt4.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/221"
+    },
+    {
+      "name": "Звезда",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/zvezda.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/235"
+    },
+    {
+      "name": "ТВЦ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/tvcentr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/230"
+    },
+    {
+      "name": "Ю ТВ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/yu.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/231"
+    },
+    {
+      "name": "Суббота",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/subbota.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/232"
+    },
+    {
+      "name": "Че",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/che.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/233"
+    },
+    {
+      "name": "Love Nature HD TR",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/love-nature-4k.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/80"
+    },
+    {
+      "name": "DISCOVERY TR",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/discovery-channel.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/107"
+    },
+    {
+      "name": "NAT GEO WILD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/nat-geo-wild-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/108"
+    },
+    {
+      "name": "NATIONAL GEOGRAPHIC HD TR",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/national-geographic-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/295"
+    },
+    {
+      "name": "BEIN IZ",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/6531.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/186"
+    },
+    {
+      "name": "BBC EARTH",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/bbc-earth.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/113"
+    },
+    {
+      "name": "ViASAT HiSTORY HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/viasat-history.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/294"
+    },
+    {
+      "name": "TRT BELGESEL",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/3907.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/111"
+    },
+    {
+      "name": "TRT AVAZ",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-avaz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/355"
+    },
+    {
+      "name": "YABAN TV",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/3846.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/275"
+    },
+    {
+      "name": "CIFTCI TV",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/3832.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/638"
+    },
+    {
+      "name": "DMAX",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/dmax-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/184"
+    },
+    {
+      "name": "TLC TR",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/tlc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/693"
+    },
+    {
+      "name": "TLC",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/tlc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/183"
+    },
+    {
+      "name": "MM Live Planet HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/minimax-live-planet.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/879"
+    },
+    {
+      "name": "HISTORY",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/4889.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/168"
+    },
+    {
+      "name": "Охота и рыбалка",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/oxota-i-rybalka.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/169"
+    },
+    {
+      "name": "Animal Planet",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/animal-planet-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/180"
+    },
+    {
+      "name": "Наука HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/nauka-20.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/181"
+    },
+    {
+      "name": "Живая Планета",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/zhivaya-planeta.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/188"
+    },
+    {
+      "name": "National Geographic",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/national-geographic-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/189"
+    },
+    {
+      "name": "Viju Nature",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/viasat-nature.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/190"
+    },
+    {
+      "name": "Viju History",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/viasat-history.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/191"
+    },
+    {
+      "name": "Viju+Explore",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/viasat-explore.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/192"
+    },
+    {
+      "name": "Viju+ Planet HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/viasat-nature-history-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1170"
+    },
+    {
+      "name": "Discovery Science",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/discovery-science.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/246"
+    },
+    {
+      "name": "HT SPOR",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/htsporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1025"
+    },
+    {
+      "name": "A SPOR HEVC .b",
+      "group": "Sport",
+      "logo": "http://epg.one/img/2587.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/116"
+    },
+    {
+      "name": "A SPOR SD",
+      "group": "Sport",
+      "logo": "http://epg.one/img/2587.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/690"
+    },
+    {
+      "name": "TRT SPOR HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/trt-3-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/199"
+    },
+    {
+      "name": "TRT SPOR SD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/trt-3-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1020"
+    },
+    {
+      "name": "TRT SPOR YILDIZ",
+      "group": "Sport",
+      "logo": "https://i.postimg.cc/6pxsF5cQ/YILD.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1353"
+    },
+    {
+      "name": "TV 8.5 HD",
+      "group": "Sport",
+      "logo": "http://epg.one/img/2614.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/267"
+    },
+    {
+      "name": "BEINSPORTS HABER",
+      "group": "Sport",
+      "logo": "http://epg.one/img/2618.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/115"
+    },
+    {
+      "name": "bN Sports 1 FEED MATCHTIME",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/852"
+    },
+    {
+      "name": "bN Sports 1 SD Stabil",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/212"
+    },
+    {
+      "name": "bN Sports 1 +",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/385"
+    },
+    {
+      "name": "bN Sports 1 HD",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/273"
+    },
+    {
+      "name": "BEIN SPORTS 1 (720PFEED .b)",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/384"
+    },
+    {
+      "name": "bN Sports 2 TR",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/mT6j8xW/be-IN-SPORTS-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/213"
+    },
+    {
+      "name": "bN Sports 2 HD TR",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/mT6j8xW/be-IN-SPORTS-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/387"
+    },
+    {
+      "name": "bN Sports 3 Maç Zamanı",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/0scgqD0/be-IN-SPORTS-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/851"
+    },
+    {
+      "name": "bN Sports 3 HD TR",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/0scgqD0/be-IN-SPORTS-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/214"
+    },
+    {
+      "name": "bN Sports 4 HD TR",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/J5J67Kn/be-IN-SPORTS-4.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/215"
+    },
+    {
+      "name": "bN SPORTS 5 FHD",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/RYVzby1/be-IN-SPORTS-5.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/201"
+    },
+    {
+      "name": "bN SPOR MAX 1 HD",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/gw3Hq3k/be-IN-SPORTS-Max-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/242"
+    },
+    {
+      "name": "bN SPOR MAX 2 HD",
+      "group": "Sport",
+      "logo": "https://i.ibb.co/r0mqGjG/be-IN-SPORTS-Max-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/98"
+    },
+    {
+      "name": "EXXEN SPORTS 1 ʜᴅ",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/exxen1fhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/934"
+    },
+    {
+      "name": "EXXEN SPORTS 2 ʜᴅ",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/exxen2hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1256"
+    },
+    {
+      "name": "EXXEN SPORTS 3 ʜᴅ",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/exxen3hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1257"
+    },
+    {
+      "name": "tabii Spor ʜᴅ",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1255"
+    },
+    {
+      "name": "tabii Spor 1 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/937"
+    },
+    {
+      "name": "tabii Spor 2 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/938"
+    },
+    {
+      "name": "tabii Spor 3 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/939"
+    },
+    {
+      "name": "tabii Spor 4 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/940"
+    },
+    {
+      "name": "tabii Spor 5 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/941"
+    },
+    {
+      "name": "tabii Spor 6 HD",
+      "group": "Sport",
+      "logo": "https://granada.choval.xyz/tr/spor/tabiisporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/942"
+    },
+    {
+      "name": "S Sport 1 SD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/s-sport-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/861"
+    },
+    {
+      "name": "S Sport 1 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/s-sport-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/243"
+    },
+    {
+      "name": "S SPORT 2 SD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/s-sport-2-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/254"
+    },
+    {
+      "name": "S SPORT 2 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/s-sport-2-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/292"
+    },
+    {
+      "name": "S SPORT PLUS 1 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/s-sport-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1355"
+    },
+    {
+      "name": "Sporsmart HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/spor-smart-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/203"
+    },
+    {
+      "name": "Sporsmart 2",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/spor-smart-2-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/152"
+    },
+    {
+      "name": "Tivibuspor HD TR",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/tivibu-spor.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/316"
+    },
+    {
+      "name": "Tivibuspor 1 HD TR",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/tivibu-spor-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/200"
+    },
+    {
+      "name": "Tivibuspor 2 HD TR",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/tivibu-spor-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/264"
+    },
+    {
+      "name": "Tivibuspor 3 HD TR",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/tivibu-spor-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/263"
+    },
+    {
+      "name": "FB TV",
+      "group": "Sport",
+      "logo": "https://i.postimg.cc/GhLvJBG5/fb-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/301"
+    },
+    {
+      "name": "Eurosport 1 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/eurosport1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2243"
+    },
+    {
+      "name": "Eurosport 2 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/eurosport2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2244"
+    },
+    {
+      "name": "Setanta Sports+ Ukraine HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/setanta-ua.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/207"
+    },
+    {
+      "name": "Setanta Qazaqstan",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/setanta-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1100"
+    },
+    {
+      "name": "Setanta Sports 1 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/setanta-sports1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1112"
+    },
+    {
+      "name": "Setanta Sports 2 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/setanta-sports2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1113"
+    },
+    {
+      "name": "Окко Спорт HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/okko-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1608"
+    },
+    {
+      "name": "Окко Футбол HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/okko-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1610"
+    },
+    {
+      "name": "Окко 1",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/okko-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1013"
+    },
+    {
+      "name": "Окко 2",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/okko-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1607"
+    },
+    {
+      "name": "Окко 3",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/okko-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1609"
+    },
+    {
+      "name": "Матч ТВ",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/158"
+    },
+    {
+      "name": "Матч ТВ HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/910"
+    },
+    {
+      "name": "Матч! Футбол 1",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/467"
+    },
+    {
+      "name": "Матч! Футбол 1  HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/696"
+    },
+    {
+      "name": "Матч! Футбол 2",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/468"
+    },
+    {
+      "name": "Матч! Футбол 2 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/697"
+    },
+    {
+      "name": "Матч! Футбол 3",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/469"
+    },
+    {
+      "name": "Матч! Футбол 3 HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-football-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/698"
+    },
+    {
+      "name": "МАТЧ ПРЕМЬЕР",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-premiere.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/157"
+    },
+    {
+      "name": "МАТЧ ПРЕМЬЕР HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-premiere.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/913"
+    },
+    {
+      "name": "Матч! Арена",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-arena.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/911"
+    },
+    {
+      "name": "Матч! Страна",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-nash-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/912"
+    },
+    {
+      "name": "Матч! Боец",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-boec.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/159"
+    },
+    {
+      "name": "Матч! Боец HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-boec.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1299"
+    },
+    {
+      "name": "Матч! Игра",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/match-igra.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/156"
+    },
+    {
+      "name": "Бокс ТВ",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/box-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1021"
+    },
+    {
+      "name": "KHL",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/khl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/689"
+    },
+    {
+      "name": "UDAR HD",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/ufc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1026"
+    },
+    {
+      "name": "Extreme Sports",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/extreme-sports.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/903"
+    },
+    {
+      "name": "Телеканал Футбол",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/football-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/202"
+    },
+    {
+      "name": "SİNEMA KOMEDİ HD",
+      "group": "Cinema",
+      "logo": "https://img.dsmartgo.com.tr/content/w/9a/22899/Thumbnail.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1959"
+    },
+    {
+      "name": "SINEMA KOMEDI 2 HD",
+      "group": "Cinema",
+      "logo": "https://img.dsmartgo.com.tr/content/T/QU/22894/Thumbnail.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1961"
+    },
+    {
+      "name": "SİNEMA AİLE HD",
+      "group": "Cinema",
+      "logo": "http://epg.it999.ru/img/3864.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1346"
+    },
+    {
+      "name": "SİNEMA AİLE 2 HD",
+      "group": "Cinema",
+      "logo": "https://img.dsmartgo.com.tr/content/Y/3N/22904/Thumbnail.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1962"
+    },
+    {
+      "name": "SINEMA TV 1001 HD",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/sinema1001hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/226"
+    },
+    {
+      "name": "SINEMA TV 1002 HD",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/sinema1002hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1342"
+    },
+    {
+      "name": "Sinema Yerli",
+      "group": "Cinema",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2224"
+    },
+    {
+      "name": "Sinema Yerli 2",
+      "group": "Cinema",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli2-hz-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2225"
+    },
+    {
+      "name": "SINEMA TV AKSIYON",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyonhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/105"
+    },
+    {
+      "name": "SINEMA TV AKSIYON 2",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyon2fhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/260"
+    },
+    {
+      "name": "FilmBox HD TR",
+      "group": "Cinema",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2222"
+    },
+    {
+      "name": "MOVIE SMART TURK HD",
+      "group": "Cinema",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2223"
+    },
+    {
+      "name": "DIZISMART PREMIUM HD",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/dizismartpremiumhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/103"
+    },
+    {
+      "name": "BEIN MOVIES PREMIER  HD",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/104"
+    },
+    {
+      "name": "beIN MOVIES PREMIERE 2 HD",
+      "group": "Cinema",
+      "logo": "https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/261"
+    },
+    {
+      "name": "Dizi Film TV",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/SQ2X4VLB/filmdizi.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/807"
+    },
+    {
+      "name": "SABAN TV",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1963"
+    },
+    {
+      "name": "Kemal Sunal",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1970"
+    },
+    {
+      "name": "YESILCAM",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1980"
+    },
+    {
+      "name": "САПФИР",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/sapfir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/537"
+    },
+    {
+      "name": "Bollywood",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bollywood-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/125"
+    },
+    {
+      "name": "Русский Иллюзион",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/russky-illuzion.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/130"
+    },
+    {
+      "name": "Русский бестселлер",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/russky-bestseller.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/131"
+    },
+    {
+      "name": "Русский Детектив",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/russky-detektiv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/132"
+    },
+    {
+      "name": "Наше Мужское HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/nashe-muzhskoe-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/133"
+    },
+    {
+      "name": "Родное Кино",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/rodnoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/128"
+    },
+    {
+      "name": "ИНДИЙСКОЕ КИНО",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/indijskoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/126"
+    },
+    {
+      "name": "КИНОПРЕМЬЕРА HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinopremiera.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/134"
+    },
+    {
+      "name": "Кинохит",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinoxit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/135"
+    },
+    {
+      "name": "Киносвидание",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinosvidanie.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/136"
+    },
+    {
+      "name": "Киносерия",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinoseria.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/137"
+    },
+    {
+      "name": "Кинокомедия",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinokomedia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/139"
+    },
+    {
+      "name": "Киномикс",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinomiks.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/140"
+    },
+    {
+      "name": "Киносемья",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinosemia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/141"
+    },
+    {
+      "name": "Киноужас HD",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/kinouzhas.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1413"
+    },
+    {
+      "name": "МУЖСКОЕ КИНО",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/muzhskoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/245"
+    },
+    {
+      "name": "Еврокино",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/eurokino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/194"
+    },
+    {
+      "name": "Кинопоказ",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kinopokaz.png",
+      "url": "https://stream8.cinerama.uz/1057/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "Остросюжетное HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/ostrosiuzhetnoe-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/227"
+    },
+    {
+      "name": "Блокбастер",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/blokbaster.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/240"
+    },
+    {
+      "name": "Viju TV1000 Новелла HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/viju-tv1000-novella.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1063"
+    },
+    {
+      "name": "Viju TV1000 Русское",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/tv1000-russkoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1064"
+    },
+    {
+      "name": "Viju+ Premiere HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vip-premiere.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/304"
+    },
+    {
+      "name": "Viju+ Megahit HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vip-megahit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/305"
+    },
+    {
+      "name": "Viju+ Comedy HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vip-comedy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/306"
+    },
+    {
+      "name": "Viju TV1000 Action",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/tv1000-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/144"
+    },
+    {
+      "name": "Viju TV1000 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/tv1000.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/145"
+    },
+    {
+      "name": "Viasat Serial HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vip-serial.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/909"
+    },
+    {
+      "name": "AMEDIA HIT",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/amedia-hit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/146"
+    },
+    {
+      "name": "AMEDIA 1",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/amedia1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/147"
+    },
+    {
+      "name": "Amedia Premium",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/amedia-premium.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/195"
+    },
+    {
+      "name": "Дом Кино Премиум HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/domkino-premium.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/340"
+    },
+    {
+      "name": "Кино ТВ HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/kino-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/341"
+    },
+    {
+      "name": "Страшное HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/strashnoe-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/280"
+    },
+    {
+      "name": "СТС Love",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/sts-love.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/193"
+    },
+    {
+      "name": "Мосфильм",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/mosfilm.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/699"
+    },
+    {
+      "name": "Русский роман",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/russky-roman.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/700"
+    },
+    {
+      "name": "Любимое Кино",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/lubimoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/248"
+    },
+    {
+      "name": ".sci-fi",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/sony-scifi.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/281"
+    },
+    {
+      "name": "НСТ",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/nst.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/389"
+    },
+    {
+      "name": "Индия ТВ",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/zee-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1060"
+    },
+    {
+      "name": "Kral Pop",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/634QZtn3/OASIzDe.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/217"
+    },
+    {
+      "name": "NR 1",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/nr1-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/234"
+    },
+    {
+      "name": "Power Turk",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/power-turk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/236"
+    },
+    {
+      "name": "Dream Turk HD TR",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/dream-turk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/238"
+    },
+    {
+      "name": "ЖАРА TV",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/zhara.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/148"
+    },
+    {
+      "name": "MUZ TV",
+      "group": "Music",
+      "logo": "http://epg.one/img/9147.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/149"
+    },
+    {
+      "name": "RU TV",
+      "group": "Music",
+      "logo": "http://epg.one/img/2277.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/150"
+    },
+    {
+      "name": "ТНТ Music",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/tnt-music.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/151"
+    },
+    {
+      "name": "TRT COCUK",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/trt-cocuk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/112"
+    },
+    {
+      "name": "MINIKA COCUK",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/minikacocuk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/786"
+    },
+    {
+      "name": "MinikaGO",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/minikago-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/787"
+    },
+    {
+      "name": "Cartoon Network TR",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/cartoon-network.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/581"
+    },
+    {
+      "name": "MM Tom and Jerry HD",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/minimax-tom-and-jerry.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/878"
+    },
+    {
+      "name": "VF Малыш",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/vf-malysh.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/109"
+    },
+    {
+      "name": "Детский мир",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/detsky-mir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/163"
+    },
+    {
+      "name": "DISNEY",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/disney-channel-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/164"
+    },
+    {
+      "name": "NICKELODEON",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/nickelodeon-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/165"
+    },
+    {
+      "name": "Карусель",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/karusel.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/166"
+    },
+    {
+      "name": "ANI",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/ani.png",
+      "url": "https://stream8.cinerama.uz/1033/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "Bloomberg",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2613.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/277"
+    },
+    {
+      "name": "on4",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/L6wzrVBg/9pKXBTo.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/279"
+    },
+    {
+      "name": "Dost Tv",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/FzqLX9cX/nfypAkO.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/282"
+    },
+    {
+      "name": "Hadi Tv",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/284"
+    },
+    {
+      "name": "Ocko Expres",
+      "group": "Music",
+      "logo": "https://imgur.com/HqvLJnq.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/321"
+    },
+    {
+      "name": "Шансон ТВ",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/shanson-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/322"
+    },
+    {
+      "name": "Red Bull TV HD",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/6039.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/323"
+    },
+    {
+      "name": "PLUTO DOCU",
+      "group": "Documentary",
+      "logo": "https://i.postimg.cc/8cd4mK06/hc8W2qN.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/324"
+    },
+    {
+      "name": "HuntStream",
+      "group": "Documentary",
+      "logo": "https://i.postimg.cc/7YM0sTYS/U1UjcTr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/327"
+    },
+    {
+      "name": "Мульт",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/mult.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/328"
+    },
+    {
+      "name": "ZooMoo Kids",
+      "group": "Kids",
+      "logo": "https://i.postimg.cc/x8y1tnRP/F0p50ms.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/329"
+    },
+    {
+      "name": "Кухня ТВ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/kuxnia-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/333"
+    },
+    {
+      "name": "Diyanet Tv",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/xTGFpjFF/diyanet.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/347"
+    },
+    {
+      "name": "Zehra Tv",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/1XbPWmCz/zehra.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/334"
+    },
+    {
+      "name": "TRT MUZIK",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/trt-muzik-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/354"
+    },
+    {
+      "name": "HALK TV",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/8661.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/356"
+    },
+    {
+      "name": "BBC World News",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/bbc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/358"
+    },
+    {
+      "name": "CNBC",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/cnbc-us.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/359"
+    },
+    {
+      "name": "CNN International",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/cnn.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/360"
+    },
+    {
+      "name": "Al Jazeera English",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/al-jazeera-int.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/410"
+    },
+    {
+      "name": "TRT World",
+      "group": "News",
+      "logo": "https://i.postimg.cc/XvwzLzrs/xG1xfpg.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/412"
+    },
+    {
+      "name": "DW News",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/deutsche-welle-eu.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/414"
+    },
+    {
+      "name": "euronews",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/euronews-en.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/415"
+    },
+    {
+      "name": "Известия",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/izvestia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/475"
+    },
+    {
+      "name": "БОБЕР",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/bober.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/528"
+    },
+    {
+      "name": "НТВ ПРАВО",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv-pravo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/533"
+    },
+    {
+      "name": "НТВ СЕРИАЛ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv-serial.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/534"
+    },
+    {
+      "name": "НТВ СТИЛЬ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv-style.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/535"
+    },
+    {
+      "name": "НТВ‑ХИТ",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/ntv-xit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/793"
+    },
+    {
+      "name": "АВТО 24",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/avto24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/543"
+    },
+    {
+      "name": "Красная линия",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/krasnaya-linia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/547"
+    },
+    {
+      "name": "Russia Today",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/rt-news.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/548"
+    },
+    {
+      "name": "PowerTürk Taptaze TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/5NZ4vZpK/DRS2ZXF.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/583"
+    },
+    {
+      "name": "PowerTürk Slow TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/kgcH9SVN/bBO40XN.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/584"
+    },
+    {
+      "name": "PowerTürk Akustik TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/3J3WWMSX/4TrqOLG.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/585"
+    },
+    {
+      "name": "Power Love TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/PxFpkC4S/CAPuqmU.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/586"
+    },
+    {
+      "name": "Power Dance TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/hPNLd5V2/jmiGAPP.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/587"
+    },
+    {
+      "name": "Power TV",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/power-turk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/588"
+    },
+    {
+      "name": "Nat Geo Wild HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/nat-geo-wild-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/590"
+    },
+    {
+      "name": "Мультиландия HD",
+      "group": "Kids",
+      "logo": "https://epg.iptvx.one/picons/multimania.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/622"
+    },
+    {
+      "name": "Discovery HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/discovery-channel.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/623"
+    },
+    {
+      "name": "Da Vinci Learning",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/da-vinci.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/625"
+    },
+    {
+      "name": "Kronehit TV HD",
+      "group": "Music",
+      "logo": "http://epg.one/img/4653.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/632"
+    },
+    {
+      "name": "TRT TURK",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-turk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/637"
+    },
+    {
+      "name": "Вопросы и ответы",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/voprosy-i-otvety.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/639"
+    },
+    {
+      "name": "Vilayet TV",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/qMMbkQ3m/tUk53T5.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/642"
+    },
+    {
+      "name": "Восток ТВ",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/vostok-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/645"
+    },
+    {
+      "name": "NRG",
+      "group": "Music",
+      "logo": "http://epg.one/img/2628.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/647"
+    },
+    {
+      "name": "Музыка Первого",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/muzyka-pervogo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/650"
+    },
+    {
+      "name": "Deluxe Dance",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/deluxe-music-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/651"
+    },
+    {
+      "name": "Spirit TV",
+      "group": "Music",
+      "logo": "http://epg.one/img/4657.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/652"
+    },
+    {
+      "name": "Vibee TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/tTFfK6pj/2DKaZzj.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/653"
+    },
+    {
+      "name": "KANAL 12",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/yY2BzRcH/kabe.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/759"
+    },
+    {
+      "name": "Беларусь 5 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/belarus5hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1663"
+    },
+    {
+      "name": "QAZ SPORT",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/kazsport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1711"
+    },
+    {
+      "name": "SPORT+",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sport-plus-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1712"
+    },
+    {
+      "name": "Q SPORT LEAGUE",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/q-sport-ext.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1724"
+    },
+    {
+      "name": "Q FOOTBALL",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/q-football-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1725"
+    },
+    {
+      "name": "Q Live",
+      "group": "Sport",
+      "logo": "https://i.postimg.cc/7hH1cwzM/qlive.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1714"
+    },
+    {
+      "name": "Q Live 1",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/q-live1-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1715"
+    },
+    {
+      "name": "Q Live 2",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/q-live2-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1716"
+    },
+    {
+      "name": "Q Live 3",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/q-live3-kz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1717"
+    },
+    {
+      "name": "LALEGUL TV",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/BbDpLRYN/lalegul.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/761"
+    },
+    {
+      "name": "SPT TV 1",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sporttv1-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/765"
+    },
+    {
+      "name": "SPT TV 2",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sporttv2-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2242"
+    },
+    {
+      "name": "SPT TV 3",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sporttv3-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/767"
+    },
+    {
+      "name": "SPT TV 4",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sporttv4-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/768"
+    },
+    {
+      "name": "SPT TV 5",
+      "group": "Sport",
+      "logo": "https://iptvx.one/picons/sporttv5-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/769"
+    },
+    {
+      "name": "SPT TV 6",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/sporttv6-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2113"
+    },
+    {
+      "name": "DZN 1",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/eleven-sport1-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2117"
+    },
+    {
+      "name": "DZN 2",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/eleven-sport2-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2118"
+    },
+    {
+      "name": "DZN 3",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/eleven-sport3-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2119"
+    },
+    {
+      "name": "DZN 4",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/eleven-sport4-pt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2120"
+    },
+    {
+      "name": "Москва 24",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/moskva-24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/792"
+    },
+    {
+      "name": "SEMERGEND TV",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/NFwdgFnS/gonca.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/806"
+    },
+    {
+      "name": "Kudus TV",
+      "group": "Religious",
+      "logo": "https://i.postimg.cc/K8PL4shH/kudus.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/816"
+    },
+    {
+      "name": "Kanal Avrupa",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3828.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/818"
+    },
+    {
+      "name": "Tempo TV",
+      "group": "Music",
+      "logo": "https://i.postimg.cc/xTVzKqbc/tempo.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/819"
+    },
+    {
+      "name": "РОССИЯ РТР",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/rtr-planeta-azia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/855"
+    },
+    {
+      "name": "Перец International",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/perec.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/877"
+    },
+    {
+      "name": "Investigation Discovery HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/idxtra.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/904"
+    },
+    {
+      "name": "Оружие",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/oruzhie.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/905"
+    },
+    {
+      "name": "Еда",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/eda.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/906"
+    },
+    {
+      "name": "CNBC-e",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2128.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/907"
+    },
+    {
+      "name": "FX",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/fox.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/914"
+    },
+    {
+      "name": "FX LIFE",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/foxlife.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/915"
+    },
+    {
+      "name": "Наш Кинопоказ",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/nash-kinopokaz.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/916"
+    },
+    {
+      "name": "UATV/FreeДом",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/ua-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1009"
+    },
+    {
+      "name": "Ретро",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/retro-tv.png",
+      "url": "https://stream8.cinerama.uz/1047/tracks-v1a1/mono.m3u8"
+    },
+    {
+      "name": "BOX Travel Premiere HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/box-travel.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1171"
+    },
+    {
+      "name": "BOX AutoTrend HD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/box-auttrend.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1172"
+    },
+    {
+      "name": "Дикий",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/dikiy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1081"
+    },
+    {
+      "name": "Hollywood HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/hollywood-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1082"
+    },
+    {
+      "name": "Советская киноклассика",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/sov-kinklass.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1083"
+    },
+    {
+      "name": "День Победы",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/denpobedy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1084"
+    },
+    {
+      "name": "Беларусь 24",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/belarus24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1091"
+    },
+    {
+      "name": "Outdoor Channel",
+      "group": "Documentary",
+      "logo": "http://epg.one/img/322.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1092"
+    },
+    {
+      "name": "H2",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/h2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1093"
+    },
+    {
+      "name": "ГЛАЗАМИ ТУРИСТА",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/glazami-turista.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1099"
+    },
+    {
+      "name": "Охотник и рыболов",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/oxotnik-i-rybolov-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1108"
+    },
+    {
+      "name": "English Class HD",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/english-class.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1129"
+    },
+    {
+      "name": "ОТР",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/otr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1140"
+    },
+    {
+      "name": "A Haber",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/2589.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1147"
+    },
+    {
+      "name": "TRT 2",
+      "group": "Turkiye",
+      "logo": "https://iptvx.one/picons/trt-2-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1149"
+    },
+    {
+      "name": "Ювелирочка",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/yuvelirochka.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1151"
+    },
+    {
+      "name": "Открытый мир",
+      "group": "Russia",
+      "logo": "https://iptvx.one/picons/otkryty-mir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1153"
+    },
+    {
+      "name": "Дом Кино",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/domkino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1227"
+    },
+    {
+      "name": "2x2",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/2na2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1233"
+    },
+    {
+      "name": "Смайл ТВ",
+      "group": "Kids",
+      "logo": "https://iptvx.one/picons/smaylik-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1267"
+    },
+    {
+      "name": "Моя планета",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/moya-planeta.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1268"
+    },
+    {
+      "name": "Большая Азия",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/bolshaya-azia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1273"
+    },
+    {
+      "name": "Liberty BBC FHD",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/liberty-bbc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1301"
+    },
+    {
+      "name": "EKOL TV",
+      "group": "Turkiye",
+      "logo": "https://i.postimg.cc/gjf3PzzY/Screenshot-2025-01-05-223233.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1386"
+    },
+    {
+      "name": "Akit TV",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3839.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1395"
+    },
+    {
+      "name": "MELTEM TV",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3851.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1407"
+    },
+    {
+      "name": "Горы",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00514.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch340/video.m3u8"
+    },
+    {
+      "name": "Озеро",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00515.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch341/video.m3u8"
+    },
+    {
+      "name": "Рыбалка",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00532.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch344/video.m3u8"
+    },
+    {
+      "name": "Бассейн",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00533.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch345/video.m3u8"
+    },
+    {
+      "name": "Флора",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00536.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch346/video.m3u8"
+    },
+    {
+      "name": "Сад",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00537.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch347/video.m3u8"
+    },
+    {
+      "name": "Джунгли",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00513.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch339/video.m3u8"
+    },
+    {
+      "name": "Река",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00512.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch338/video.m3u8"
+    },
+    {
+      "name": "Тропики",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00508.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch335/video.m3u8"
+    },
+    {
+      "name": "Пляж",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00505.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch332/video.m3u8"
+    },
+    {
+      "name": "Лес",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00503.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch330/video.m3u8"
+    },
+    {
+      "name": "Водопад",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00500.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch329/video.m3u8"
+    },
+    {
+      "name": "Ночь",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00555.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch349/video.m3u8"
+    },
+    {
+      "name": "Зима",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00491.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch327/video.m3u8"
+    },
+    {
+      "name": "Аквариум",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00348.png",
+      "url": "http://iptv.prosto.tv:7000/ch325/video.m3u8"
+    },
+    {
+      "name": "Stream City",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00318.png",
+      "url": "http://iptv.prosto.tv:7000/ch321/video.m3u8"
+    },
+    {
+      "name": "ЭКО система",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00302.png",
+      "url": "http://iptv.prosto.tv:7000/ch316/video.m3u8"
+    },
+    {
+      "name": "Катастрофы",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00295.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch312/video.m3u8"
+    },
+    {
+      "name": "Подводный мир",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00561.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch305/video.m3u8"
+    },
+    {
+      "name": "Дожди",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00562.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch304/video.m3u8"
+    },
+    {
+      "name": "Горная долина",
+      "group": "Relax",
+      "logo": "http://img.prosto.tv/storage/channel/logo/ch00564.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch302/video.m3u8"
+    },
+    {
+      "name": "Терраса",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00509.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch336/video.m3u8"
+    },
+    {
+      "name": "Свет вокруг",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00598.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch351/video.m3u8"
+    },
+    {
+      "name": "Зоо",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00314.png",
+      "url": "http://iptv.prosto.tv:7000/ch319/video.m3u8"
+    },
+    {
+      "name": "Space Stream",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00297.png",
+      "url": "http://iptv.prosto.tv:7000/ch314/video.m3u8"
+    },
+    {
+      "name": "Пейзаж",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00522.jpg",
+      "url": "http://iptv.prosto.tv:7000/ch343/video.m3u8"
+    },
+    {
+      "name": "Камин",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00310.png",
+      "url": "http://iptv.prosto.tv:7000/ch318/video.m3u8"
+    },
+    {
+      "name": "Relaxon",
+      "group": "Relax",
+      "logo": "https://img.prosto.tv/storage/channel/logo/ch00307.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1446"
+    },
+    {
+      "name": "France 24",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/france24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1464"
+    },
+    {
+      "name": "Das Erste (Germany)",
+      "group": "News",
+      "logo": "https://iptvx.one/picons/das-erste.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1471"
+    },
+    {
+      "name": "Дорама",
+      "group": "Cinema",
+      "logo": "http://epg.one/img/2174.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1617"
+    },
+    {
+      "name": "MUSICBOX GOLD",
+      "group": "Music",
+      "logo": "https://iptvx.one/picons/musicbox-gold.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1623"
+    },
+    {
+      "name": "ULKE TV",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3986.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1625"
+    },
+    {
+      "name": "Солнце",
+      "group": "Kids",
+      "logo": "https://epg.iptvx.one/picons/solnce.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1672"
+    },
+    {
+      "name": "Русская Комедия",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/russkaya-komedia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1678"
+    },
+    {
+      "name": "АВТО ПЛЮС",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/avto-plus.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1679"
+    },
+    {
+      "name": "TV XXI",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/tvxxi.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1682"
+    },
+    {
+      "name": "Киноман",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/hGQbMsgD/kmn.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1686"
+    },
+    {
+      "name": "START Air HD",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/start-air.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1687"
+    },
+    {
+      "name": "START World",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/start-world.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1688"
+    },
+    {
+      "name": "ЖИВАЯ ПРИРОДА",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/zhivaya-planeta.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1691"
+    },
+    {
+      "name": "Yosso TV Travel",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/yosso-travel.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1695"
+    },
+    {
+      "name": "VF Гарри Поттер",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/vf-garipoter.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1696"
+    },
+    {
+      "name": "bir TV",
+      "group": "Turkiye",
+      "logo": "https://i.postimg.cc/4x5rsJhy/birtv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1704"
+    },
+    {
+      "name": "TGRT HABER",
+      "group": "Turkiye",
+      "logo": "http://epg.one/img/3985.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1726"
+    },
+    {
+      "name": "TGRT BELGESEL",
+      "group": "Turkiye",
+      "logo": "https://i.postimg.cc/G22L1B5m/TG-BELG.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1727"
+    },
+    {
+      "name": "Мистер Бин",
+      "group": "Russia",
+      "logo": "https://i.postimg.cc/nznLbmFH/mr-Bean.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1733"
+    },
+    {
+      "name": "Retro Movies",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/zGXGwYDs/retro-Movi.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1757"
+    },
+    {
+      "name": "ННТВ",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/nntv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1764"
+    },
+    {
+      "name": "UNIVER TV",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/univer-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1765"
+    },
+    {
+      "name": "GALAXY",
+      "group": "Documentary",
+      "logo": "https://iptvx.one/picons/galaxy-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1778"
+    },
+    {
+      "name": "Terra",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/terra-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1779"
+    },
+    {
+      "name": "Время",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/vremia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1780"
+    },
+    {
+      "name": "ДОМАШНИЕ ЖИВОТНЫЕ",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/domashnie-zhivotnye.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1781"
+    },
+    {
+      "name": "ЗАГОРОДНАЯ ЖИЗНЬ",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/zagorodnaya-zhizn.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1782"
+    },
+    {
+      "name": "ЗДОРОВОЕ ТВ",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/zdorovoe-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1784"
+    },
+    {
+      "name": "ЗООПАРК",
+      "group": "Documentary",
+      "logo": "https://i.postimg.cc/s2W16Fq7/zoopa.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1785"
+    },
+    {
+      "name": "ПОЕХАЛИ!",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/poexali.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1786"
+    },
+    {
+      "name": "CINEMA",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/rpkgZjbf/cinema.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1787"
+    },
+    {
+      "name": "MEZZO",
+      "group": "Music",
+      "logo": "https://epg.iptvx.one/picons/mezzo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1788"
+    },
+    {
+      "name": ".BLACK",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/sony-turbo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1789"
+    },
+    {
+      "name": ".RED",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/sony.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1790"
+    },
+    {
+      "name": "Yosso TV Nature",
+      "group": "Documentary",
+      "logo": "https://epg.iptvx.one/picons/yosso-nature.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1795"
+    },
+    {
+      "name": "Телеканал ТОЛК",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/tolk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1811"
+    },
+    {
+      "name": "РГВК Дагестан",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/rgvk-dagestan.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1818"
+    },
+    {
+      "name": "Якутия 24",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/yakutia24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1819"
+    },
+    {
+      "name": "Kanal D(Geo)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/kanald.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1833"
+    },
+    {
+      "name": "Star (Geo)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/star.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1834"
+    },
+    {
+      "name": "Atv TR (Geo)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/atv.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1835"
+    },
+    {
+      "name": "TRT 1(GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/trt-1-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1836"
+    },
+    {
+      "name": "SHOW (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/show.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1837"
+    },
+    {
+      "name": "BEYAZ (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/beyaz.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1839"
+    },
+    {
+      "name": "TV 8 GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/tv8.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1935"
+    },
+    {
+      "name": "TV 8(GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/tv8.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1840"
+    },
+    {
+      "name": "KANAL 7 (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/kanal7.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1841"
+    },
+    {
+      "name": "360 TR (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://i.postimg.cc/RVYnBvtv/tv360.jpg",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1842"
+    },
+    {
+      "name": "TEVE 2(GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/teve2.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1843"
+    },
+    {
+      "name": "A2 (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/a2.webp",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1844"
+    },
+    {
+      "name": "SHOW MAX(GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://webtetv.github.io/tvlogo/turkey/showmax.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1845"
+    },
+    {
+      "name": "ULKE TV (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3986.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1846"
+    },
+    {
+      "name": "EKOL TV(GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://i.postimg.cc/gjf3PzzY/Screenshot-2025-01-05-223233.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1847"
+    },
+    {
+      "name": "CNBC-e (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2128.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1848"
+    },
+    {
+      "name": "Kanal Avrupa (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3828.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1849"
+    },
+    {
+      "name": "TRT TURK (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/trt-turk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1850"
+    },
+    {
+      "name": "TRT HABER (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/trt-haber-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1851"
+    },
+    {
+      "name": "TV 100 HD (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2622.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1852"
+    },
+    {
+      "name": "CNN TURK GEO",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2606.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1912"
+    },
+    {
+      "name": "Global Haber TV TR (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3980.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1853"
+    },
+    {
+      "name": "A HABER GEO",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2589.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1940"
+    },
+    {
+      "name": "24 TV HD (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/2615.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1854"
+    },
+    {
+      "name": "Haberturk HD (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3979.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1855"
+    },
+    {
+      "name": "NTV TR (GEO)",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/ntv-hd-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1856"
+    },
+    {
+      "name": "DMAX GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/dmax-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1936"
+    },
+    {
+      "name": "YABAN TV GEO",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3846.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1857"
+    },
+    {
+      "name": "TRT BELGESEL GEO",
+      "group": "IPTV_GEO",
+      "logo": "http://epg.one/img/3907.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1858"
+    },
+    {
+      "name": "Cartoon Network TR GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/cartoon-network.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1859"
+    },
+    {
+      "name": "TRT COCUK GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/trt-cocuk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1860"
+    },
+    {
+      "name": "MINIKA COCUK GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/minikacocuk-tr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1861"
+    },
+    {
+      "name": "HT SPOR GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://granada.choval.xyz/tr/spor/htsporhd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1863"
+    },
+    {
+      "name": "euronews GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/euronews-en.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1866"
+    },
+    {
+      "name": "Первый канал HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/pervy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1867"
+    },
+    {
+      "name": "РБК HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/rbk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1868"
+    },
+    {
+      "name": "Россия 1 GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/rossia1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1869"
+    },
+    {
+      "name": "Россия 24 GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/rossia-24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1870"
+    },
+    {
+      "name": "Россия К GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kultura.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1871"
+    },
+    {
+      "name": "НТВ GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/ntv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1872"
+    },
+    {
+      "name": "Че GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/che.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1873"
+    },
+    {
+      "name": "Рен ТВ HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/rentv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1874"
+    },
+    {
+      "name": "Мир GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/mir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1875"
+    },
+    {
+      "name": "Мир 24 GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/mir24.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1876"
+    },
+    {
+      "name": "ТНТ4 HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tnt4.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1877"
+    },
+    {
+      "name": "Домашний GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/domashny-int.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1934"
+    },
+    {
+      "name": "ТНТ GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tnt.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1878"
+    },
+    {
+      "name": "Пятница! HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/piatnica.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1879"
+    },
+    {
+      "name": "Пятый канал GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/5kanal-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1880"
+    },
+    {
+      "name": "ТВЦ GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tvcentr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1881"
+    },
+    {
+      "name": "Viju TV1000 Русское GEO",
+      "group": "IPTV_GEO",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1882"
+    },
+    {
+      "name": "Viju TV1000 HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tv1000.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1883"
+    },
+    {
+      "name": "Viju TV1000 Action GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tv1000-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1884"
+    },
+    {
+      "name": "Viju+ Megahit HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/vip-megahit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1885"
+    },
+    {
+      "name": "Viju+ Premiere HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/vip-premiere.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1886"
+    },
+    {
+      "name": "Viju+ Comedy HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/vip-comedy.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1887"
+    },
+    {
+      "name": "ИНДИЙСКОЕ КИНО GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/indijskoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1888"
+    },
+    {
+      "name": "Киносвидание GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinosvidanie.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1889"
+    },
+    {
+      "name": "Кинохит GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinoxit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1890"
+    },
+    {
+      "name": "Киномикс GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinomiks.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1891"
+    },
+    {
+      "name": "МУЖСКОЕ КИНО GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/muzhskoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1892"
+    },
+    {
+      "name": "Киносерия GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinoseria.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1893"
+    },
+    {
+      "name": "Киносемья GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinosemia.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1894"
+    },
+    {
+      "name": "Родное Кино GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/rodnoe-kino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1895"
+    },
+    {
+      "name": "КИНОПРЕМЬЕРА HD GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/kinopremiera.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1896"
+    },
+    {
+      "name": "Еврокино GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/eurokino.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1897"
+    },
+    {
+      "name": "AMEDIA 1 GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/amedia1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1898"
+    },
+    {
+      "name": "Amedia Premium GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/amedia-premium.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1913"
+    },
+    {
+      "name": "AMEDIA HIT GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/amedia-hit.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1914"
+    },
+    {
+      "name": "black  GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://epg.iptvx.one/picons/sony-turbo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1937"
+    },
+    {
+      "name": "САПФИР GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/sapfir.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1939"
+    },
+    {
+      "name": "Terra GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://epg.iptvx.one/picons/terra-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1899"
+    },
+    {
+      "name": "Viju Nature GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/viasat-nature.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1900"
+    },
+    {
+      "name": "Viju History GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/viasat-history.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1901"
+    },
+    {
+      "name": "Viju+Explore GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/viasat-explore.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1902"
+    },
+    {
+      "name": "ЖИВАЯ ПРИРОДА GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://epg.iptvx.one/picons/zhivaya-planeta.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1903"
+    },
+    {
+      "name": "Охота и рыбалка GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/oxota-i-rybalka.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1904"
+    },
+    {
+      "name": "ДОМАШНИЕ ЖИВОТНЫЕ GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://epg.iptvx.one/picons/domashnie-zhivotnye.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1905"
+    },
+    {
+      "name": "ГЛАЗАМИ ТУРИСТА GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/glazami-turista.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1906"
+    },
+    {
+      "name": "TLC GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/tlc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1907"
+    },
+    {
+      "name": "Discovery Science GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/discovery-science.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1908"
+    },
+    {
+      "name": "Animal Planet GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/animal-planet-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1910"
+    },
+    {
+      "name": "Моя планета geo",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/moya-planeta.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1911"
+    },
+    {
+      "name": "Музыка Первого GEO",
+      "group": "IPTV_GEO",
+      "logo": "https://iptvx.one/picons/muzyka-pervogo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1938"
+    },
+    {
+      "name": "Imam Hussain TV",
+      "group": "Religious",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1957"
+    },
+    {
+      "name": "Кино 1 International",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/Gtc0hMMQ/kino-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1978"
+    },
+    {
+      "name": "AA SPORT 1",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-sport-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2126"
+    },
+    {
+      "name": "AA SPORT 2",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-sport-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2127"
+    },
+    {
+      "name": "AA SPORT 3",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-sport-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2128"
+    },
+    {
+      "name": "AA SPORT 4",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-sport-4.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2129"
+    },
+    {
+      "name": "AA SPORT 5",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-sport-5.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2130"
+    },
+    {
+      "name": "AA Premium 1 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-premium-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2135"
+    },
+    {
+      "name": "AA Premium 2 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-premium-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2136"
+    },
+    {
+      "name": "AA Premium 3 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-premium-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2137"
+    },
+    {
+      "name": "AA Premium 4 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-premium-4-rs.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2138"
+    },
+    {
+      "name": "AA Premium 5 HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/arena-premium-5-rs.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2139"
+    },
+    {
+      "name": "Sport 1 HD IL",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/yes-sport-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1604"
+    },
+    {
+      "name": "Sport 2 HD IL",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/yes-sport-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1281"
+    },
+    {
+      "name": "Sport 3 HD IL",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/yes-sport-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1605"
+    },
+    {
+      "name": "Sport 4 FHD IL",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/yes-sport-4.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1606"
+    },
+    {
+      "name": "5Sport Live HD IL",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/yes-sport-5.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1603"
+    },
+    {
+      "name": "Твоё ТВ Юмор",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/tvoetv-humor.png",
+      "url": "https://tvoetv.space/tvoetv_humor/index.m3u8"
+    },
+    {
+      "name": "Твоё ТВ",
+      "group": "Russia",
+      "logo": "https://epg.iptvx.one/picons/tvoyo-tv-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2173"
+    },
+    {
+      "name": "VF New Year",
+      "group": "Cinema",
+      "logo": "https://epg.iptvx.one/picons/vf-newyear.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1791"
+    },
+    {
+      "name": "VF Anime",
+      "group": "Cinema",
+      "logo": "http://epg.one/img/4592.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1627"
+    },
+    {
+      "name": "VF Disney Movie",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/HxYVfwCG/disney.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/197"
+    },
+    {
+      "name": "VF Оскар",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vf-oskar.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/110"
+    },
+    {
+      "name": "VF Криминал",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/vf-kriminal.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/229"
+    },
+    {
+      "name": "BCU Кинозал Premiere 1 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-kinozal-prem-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/222"
+    },
+    {
+      "name": "BCU Кинозал Premiere 2 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-kinozal-prem-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/223"
+    },
+    {
+      "name": "BCU Кинозал Premiere 3 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-kinozal-prem-3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/224"
+    },
+    {
+      "name": "BCU Cinema HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-cinema.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/225"
+    },
+    {
+      "name": "BCU History HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-history.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/894"
+    },
+    {
+      "name": "BCU VHS HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-vhs-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/895"
+    },
+    {
+      "name": "BCU Premiere HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-premiere.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/896"
+    },
+    {
+      "name": "BCU СССР HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-sssr-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/897"
+    },
+    {
+      "name": "BCU Action HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/898"
+    },
+    {
+      "name": "BCU FilMystic HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-filmystic.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/899"
+    },
+    {
+      "name": "BCU Catastrophe HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-catastrophe.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/900"
+    },
+    {
+      "name": "BCU Kinorating HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/bcu-kinorating.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/901"
+    },
+    {
+      "name": "минимакс-newfilm 1 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-newfilm1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/802"
+    },
+    {
+      "name": "минимакс-newfilm 2 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-newfilm2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/803"
+    },
+    {
+      "name": "минимакс-newfilm 3 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-newfilm3.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/804"
+    },
+    {
+      "name": "минимакс-newfilm.ru 4 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-newfilmru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/805"
+    },
+    {
+      "name": "MM UFO",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-ufo.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/857"
+    },
+    {
+      "name": "MM Боевик",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-boevik.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/858"
+    },
+    {
+      "name": "MM Катастрофа",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-katastrofa.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/859"
+    },
+    {
+      "name": "MM Celebrity HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-celebrity.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/860"
+    },
+    {
+      "name": "MM Ужасы HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-ujasi.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/862"
+    },
+    {
+      "name": "MM Супергерои HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-supergeroi.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/863"
+    },
+    {
+      "name": "MM USSR Детектив HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-ussr-detektiv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/864"
+    },
+    {
+      "name": "MM Сваты HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-svati.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/865"
+    },
+    {
+      "name": "MM Love HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-love.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/866"
+    },
+    {
+      "name": "MM Спорт HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/867"
+    },
+    {
+      "name": "MM Семейный 1 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-family1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/926"
+    },
+    {
+      "name": "MM Семейный 2 HD",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/minimax-family2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/927"
+    },
+    {
+      "name": "Кинозал! Интерны ТВ",
+      "group": "Cinema",
+      "logo": "https://i.postimg.cc/LXrkvnVC/INTERN.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/928"
+    },
+    {
+      "name": "Yosso TV Netflix",
+      "group": "Cinema",
+      "logo": "https://iptvx.one/picons/yosso-netflix.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/228"
+    },
+    {
+      "name": "CineMan ПёС + Лихач",
+      "group": "Cinema",
+      "logo": "http://epg.one/img/6052.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/1626"
+    },
+    {
+      "name": "Tabii TV",
+      "group": "Turkiye",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2221"
+    },
+    {
+      "name": "FIX CINEMA ACTION",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2226"
+    },
+    {
+      "name": "FIX CINEMA BILM KURGU",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2227"
+    },
+    {
+      "name": "FIX CINEMA DRAM",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2228"
+    },
+    {
+      "name": "FIX CINEMA FANTASTIC",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2229"
+    },
+    {
+      "name": "FIX CINEMA KORKU",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2230"
+    },
+    {
+      "name": "FIX CINEMA NETFLIX",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2231"
+    },
+    {
+      "name": "FIX CINEMA YERLI",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2232"
+    },
+    {
+      "name": "FIX CINEMA YESILCAM",
+      "group": "Cinema",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2233"
+    },
+    {
+      "name": "Q Arena HD KZ",
+      "group": "Sport",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2234"
+    },
+    {
+      "name": "ViP Sport 1",
+      "group": "Sport",
+      "logo": "http://epg.it999.ru/img/7539.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2235"
+    },
+    {
+      "name": "ViP Sport 2",
+      "group": "Sport",
+      "logo": "http://epg.it999.ru/img/7540.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2236"
+    },
+    {
+      "name": "ViP Sport 3",
+      "group": "Sport",
+      "logo": "http://epg.it999.ru/img/7541.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2237"
+    },
+    {
+      "name": "ViP Sport 4",
+      "group": "Sport",
+      "logo": "http://epg.it999.ru/img/7542.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2238"
+    },
+    {
+      "name": "ViP Sport 5",
+      "group": "Sport",
+      "logo": "http://epg.it999.ru/img/7543.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2239"
+    },
+    {
+      "name": "NBA TV HD",
+      "group": "Sport",
+      "logo": "https://epg.iptvx.one/picons/nba-tv.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2245"
+    },
+    {
+      "name": "PEPE TV",
+      "group": "Kids",
+      "logo": "",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2246"
+    },
+    {
+      "name": "DISNEY JR",
+      "group": "Kids",
+      "logo": "https://epg.iptvx.one/picons/disney-jr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2247"
+    },
+    {
+      "name": "BBC WORLD NEWS UK",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bbc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2248"
+    },
+    {
+      "name": "BBC ONE",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bbc-1-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2249"
+    },
+    {
+      "name": "BBC TWO",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bbc-2-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2250"
+    },
+    {
+      "name": "BBC THREE",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bbc-3-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2251"
+    },
+    {
+      "name": "BBC CB",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bbc-cbeeb-pl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2252"
+    },
+    {
+      "name": "ITV 1",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-1-hd-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2253"
+    },
+    {
+      "name": "ITV 2",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-2-hd-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2254"
+    },
+    {
+      "name": "ITV 3",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-3-hd-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2255"
+    },
+    {
+      "name": "ITV 4",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-4-hd-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2256"
+    },
+    {
+      "name": "KIDS 1",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2257"
+    },
+    {
+      "name": "KIDS 2",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2258"
+    },
+    {
+      "name": "KIDS 3",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2259"
+    },
+    {
+      "name": "SKY ARTS",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-arts-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2260"
+    },
+    {
+      "name": "SKY CINEMA ACTION",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/sky-cinema-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2261"
+    },
+    {
+      "name": "SKY CINEMA ACTION & ADVENTURE",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/sky-cinema-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2262"
+    },
+    {
+      "name": "SKY NEWS",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/sky-news-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2263"
+    },
+    {
+      "name": "SKY SHOWCASE",
+      "group": "England",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/sky-showcase-hd-uk.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2264"
+    },
+    {
+      "name": "SKY SPORTS ACTION HD",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/sky-sports-action.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2265"
+    },
+    {
+      "name": "UFC FIGHT NIGHT PASS",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/ufc.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2266"
+    },
+    {
+      "name": "SKY SPORTS TENNIS",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/sky-sports-tennis.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2267"
+    },
+    {
+      "name": "BT SPORT 1",
+      "group": "England",
+      "logo": "https://epg.iptvx.one/picons/bt-sport1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2268"
+    },
+    {
+      "name": "RTL HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/rtl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2269"
+    },
+    {
+      "name": "RTL 2 HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/rtl2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2270"
+    },
+    {
+      "name": "RTL UP",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/rtl.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2271"
+    },
+    {
+      "name": "ARTE",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/arte-hd.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2272"
+    },
+    {
+      "name": "PRO 7",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/prosieben.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2273"
+    },
+    {
+      "name": "RTL CRIME HD",
+      "group": "Germany",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/germany/rtl-crime-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2274"
+    },
+    {
+      "name": "ARD ALPHA",
+      "group": "Germany",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/germany/ard-alpha-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2275"
+    },
+    {
+      "name": "DAS ERSTE",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/das-erste.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2276"
+    },
+    {
+      "name": "SAT 1 GOLD",
+      "group": "Germany",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/germany/hd/sat-1-gold-hd-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2277"
+    },
+    {
+      "name": "SAT 1 HD",
+      "group": "Germany",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/germany/hd/prosiebensat1-uhd-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2278"
+    },
+    {
+      "name": "ZDF NEO",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/zdf.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2279"
+    },
+    {
+      "name": "DW TV",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/deutsche-welle-ru.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2280"
+    },
+    {
+      "name": "KIDS FILME 1",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/4fun-kids.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2281"
+    },
+    {
+      "name": "KIDS FILME 2",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/4fun-kids.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2282"
+    },
+    {
+      "name": "ZDF",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/zdf.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2283"
+    },
+    {
+      "name": "AMAZON PRIME SPORT",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sky-sport-aus.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2284"
+    },
+    {
+      "name": "DAZN 1 HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/daznbar1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2285"
+    },
+    {
+      "name": "DAZN 2",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/daznbar2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2286"
+    },
+    {
+      "name": "SKY SPORT AUSTRIA 1 HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sky-sport-aus.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2287"
+    },
+    {
+      "name": "SKY SPORT AUSTRIA 2 HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sky-sports-austria-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2288"
+    },
+    {
+      "name": "SKY SPORT MIX",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sky-sport-mix-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2289"
+    },
+    {
+      "name": "SKY SPORT PREMIER LEAGUE HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sky-sport-pl-de.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2290"
+    },
+    {
+      "name": "SPORTDIGITAL FUSBALL HD",
+      "group": "Germany",
+      "logo": "https://epg.iptvx.one/picons/sportdigital-fussball.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2291"
+    },
+    {
+      "name": "EME RUE HD",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-outremer-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2292"
+    },
+    {
+      "name": "FRANCE INFO",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/franceinfo-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2293"
+    },
+    {
+      "name": "FRANCE 2",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/france-2-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2294"
+    },
+    {
+      "name": "A LA CARTE 1 HD",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/one-tv-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2295"
+    },
+    {
+      "name": "A+",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/cine-plus-premier-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2296"
+    },
+    {
+      "name": "AB 1",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/ab1-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2297"
+    },
+    {
+      "name": "M6",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/m6-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2298"
+    },
+    {
+      "name": "RTL 9",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/rtl9-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2299"
+    },
+    {
+      "name": "CHASSE & PECHE",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/chasse-et-peche-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2300"
+    },
+    {
+      "name": "PLANETE+ AVENTURE",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/planete-plus-aventure-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2301"
+    },
+    {
+      "name": "FRANCE 3 HD",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/france-3-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2302"
+    },
+    {
+      "name": "L EQUIPE",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/lequipe-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2303"
+    },
+    {
+      "name": "LA CHAINE METEO",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/la-chaine-meteo-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2304"
+    },
+    {
+      "name": "M6 INTERNATIONAL",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/m6-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2305"
+    },
+    {
+      "name": "MCM",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/mcm-pop.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2306"
+    },
+    {
+      "name": "TFX",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/tfx-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2307"
+    },
+    {
+      "name": "W9",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/w9-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2308"
+    },
+    {
+      "name": "RMC DECOUVERTE",
+      "group": "France",
+      "logo": "https://github.com/tv-logo/tv-logos/raw/main/countries/france/rmc-decouverte-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2309"
+    },
+    {
+      "name": "RMC SPORT 1",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/rmc-sport1-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2310"
+    },
+    {
+      "name": "RMC SPORT 2",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/rmc-sport2-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2311"
+    },
+    {
+      "name": "FOOT+",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-foot-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2312"
+    },
+    {
+      "name": "CANAL+",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-sport.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2313"
+    },
+    {
+      "name": "CANAL+ 360 FHD",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-family.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2314"
+    },
+    {
+      "name": "CANAL+ LIVE 2",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-extra-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2315"
+    },
+    {
+      "name": "CANAL+ LIVE 1",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-extra-1.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2316"
+    },
+    {
+      "name": "BEIN SPORTS 1",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/bein-sport-1-fr.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2317"
+    },
+    {
+      "name": "BEIN SPORTS 2",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/bein-sport-2.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2318"
+    },
+    {
+      "name": "CANAL+ SPORT 5",
+      "group": "France",
+      "logo": "https://epg.iptvx.one/picons/canal-pl-sport-5.png",
+      "url": "http://drmtv.xyz:25461/qf682/2862622/2319"
     }
   ]
 }
