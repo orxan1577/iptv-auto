@@ -1293,3 +1293,4 @@ print(f"Gosteren {len(unikal_islek)} Yeni linkle qayidan {berpa_olunan_say} Fayl
 
 if name == "main":
 main()
+Bu koda nə əlavə edə bilərsənki özü hər yeniləmədə
