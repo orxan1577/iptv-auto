@@ -40,7 +40,7 @@ jobs:
       - name: Run auto_iptv.py
         run: python auto_iptv.py
 
-      - name: Keep football & AZ channels, remove other foreign channels, keep order & Now TV -> Show TV
+      - name: Keep AZ, TR, RU & football channels, keep order & Now TV -> Show TV
         run: |
           python - << 'EOF'
           import datetime, json, os, re
@@ -71,15 +71,30 @@ jobs:
           az_keywords = (
               "az", "azerbaycan", "azərbaycan", "atv", "xezer", "xəzər", "arb",
               "ictimai", "space", "dunya", "dünya", "cbc", "medeniyyet", "mədəniyyət",
-              "idman", "real", "naxcivan", "naxçıvan", "kanal s", "mtv", "bakı", "baku"
+              "idman", "real", "naxcivan", "naxçıvan", "kanal s", "mtv", "bakı", "baku",
+              "əlavə azərbaycan", "elave azerbaycan", "azstar", "şirvan", "sirvan", "ftv", "ayaz"
+          )
+
+          tr_keywords = (
+              "türkiyə", "turkiye", "turkey", "türk sinema", "turk sinema",
+              "show tv", "show türk", "show turk", "kanal d", "euro d", "star tv", "euro star",
+              "now tv", "tv8", "tv2", "a2", "kanal 7", "beyaz", "trt", "a haber", "ahaber",
+              "habertürk", "haberturk", "cnn türk", "cnn turk", "halk tv", "sözcü", "sozcu",
+              "sinema tv", "yeşilçam", "yesilcam", "filmbox", "dizi", "kral", "minika"
+          )
+
+          ru_keywords = (
+              "rus", "russia", "россия", "первый", "нтв", "тнт", "перец", "peretz",
+              "стс", "рен тв", "рен", "мир", "звезда", "твц", "пятница", "суббота",
+              "карусель", "мульт", "домашний", "спас", "русское кино", "дом кино", "кино"
           )
 
           football_keywords = (
               "football", "futbol", "soccer", "la liga", "laliga", "premier",
               "champions", "uefa", "fifa", "bundesliga", "serie a", "ligue 1",
-              "süper lig", "super lig", "1. lig", "sport", "sports", "bein",
+              "süper lig", "super lig", "1. lig", "sport", "sports", "spor", "bein",
               "s sport", "ssport", "tivibu", "cbc sport", "idman tv", "match",
-              "goal", "arena sport", "sky sport", "bt sport", "espn", "dazn"
+              "goal", "arena sport", "sky sport", "bt sport", "tnt sports", "espn", "dazn", "setanta"
           )
 
           def is_keep_channel(entry):
@@ -88,11 +103,21 @@ jobs:
               u = (entry.get("url") or "").lower()
               combined = f"{n} {g} {u}"
 
+              if re.search(r"[а-яё]", n) or re.search(r"[а-яё]", g):
+                  return True
+
               if any(k in combined for k in football_keywords):
+                  return True
+
+              if any(k in combined for k in tr_keywords):
+                  return True
+
+              if any(k in combined for k in ru_keywords):
                   return True
 
               if any(re.search(r'(^|[^a-zəğıöşüç])' + re.escape(k) + r'([^a-zəğıöşüç]|$)', f"{n} {g}") for k in az_keywords):
                   return True
+
               if "azerbaycan" in g or "azərbaycan" in g or "azerbaijan" in g:
                   return True
 
@@ -279,7 +304,7 @@ jobs:
 
           with open(playlist_path, "w", encoding="utf-8") as f:
               f.write("\n".join(out_lines) + "\n")
-          print(f"Yeniləndi ({now_str}). Xarici kanallar silindi, futbol kanalları saxlanıldı. Ümumi kanal sayı: {len(final_entries)}")
+          print(f"Yeniləndi ({now_str}). AZ, TR, RU və futbol kanalları saxlanıldı. Ümumi kanal sayı: {len(final_entries)}")
           EOF
 
       - name: Check new, removed, and broken streams and send WhatsApp alert
