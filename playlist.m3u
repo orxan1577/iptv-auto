@@ -1560,12 +1560,12 @@ https://rpn.bozztv.com/gusa/gusa-TVSFlashback/index.m3u8
 https://rpn.bozztv.com/gusa/gusa-tvsvintage/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Logo_UniM%C3%A1s_2021.svg/960px-Logo_UniM%C3%A1s_2021.svg.png", UniMas KFTR-DT (1080p) [Geo-blocked]
 https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/p3L2vSL.png", WeHoTV (360p)
-https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/BT7EtfB.png", WiseHumanTv (1080p)
 https://avr.host247.net/live/WiseHumanTv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/xtbkDDN.png", World Harvest TV (360p)
 https://597865f6e4114.streamlock.net/live/leseaorigin.stream/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/p3L2vSL.png", WeHoTV (360p)
+https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/15kcNRb.png", XHGV-TDT (360p) [Not 24/7]
 https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/hNuWZWe.png", Zjarr TV (360p)
@@ -1628,10 +1628,10 @@ https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3
 http://194.213.121.1:4321/udp/228.0.0.229:1234
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/FhMQrJk.png", Fox Sports News (1080p)
 https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8
-#EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/RngmCDn.png", Futbol (1080p)
-http://185.121.1.163:8083/FootballHD/index.m3u8
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/X5X3tKC.png", like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Sports",Sport 1 (Hungary)
 http://88.212.7.14/live/sport1_hun/index.m3u8
+#EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/RngmCDn.png", Futbol (1080p)
+http://185.121.1.163:8083/FootballHD/index.m3u8
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/UxflVoU.png", like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Sports",Sport 2 (Hungary)
 http://88.212.7.14/live/sport2_hun/index.m3u8
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://i.imgur.com/X5X3tKC.png", like Gecko) Chrome/124.0.0.0 Safari/537.36" group-title="Sports",Sport1 (Czech Republic)
@@ -1734,6 +1734,8 @@ https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
 https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
 #EXTINF:-1, Wowman
 https://live.redtraffic.net/woman.m3u8
+#EXTINF:-1, Bigas
+https://cdn.adultiptv.net/bigass.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png", Pluto TV Comedy Movies
 https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GVOYX4L.png", Pluto TV Estrellas de Accion
