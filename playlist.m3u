@@ -2,10 +2,10 @@
 #EXTM3U
 # Last-Updated: 2026-12-12 22:01:25 GMT+4
 #EXTM3U
-#EXTINF:-1 group-title="Azərbaycan", İctimai TV
-https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Space TV orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
+#EXTINF:-1 group-title="Azərbaycan", İctimai TV
+https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
@@ -16,10 +16,10 @@ http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SL
 http://flussonic.izone.az:80/xezertv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ARB TV
 http://flussonic.izone.az:80/arb/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Kanal S
-https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Baku TV
 https://rtmp.baku.tv/hls/bakutv.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Kanal S
+https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ARB 24
@@ -38,14 +38,10 @@ https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/mai
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
-#EXTINF:-1 group-title="Azərbaycan", KNTV
-https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 65 Music
 https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Könül TV
-http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Son Ümid TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Max TV
