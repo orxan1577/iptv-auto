@@ -38,6 +38,8 @@ https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/mai
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
+#EXTINF:-1, MTV AZƏRBAYCAN
+http://flussonic.izone.az:80/muztvaz/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 65 Music
