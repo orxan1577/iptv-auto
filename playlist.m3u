@@ -18,12 +18,12 @@ http://flussonic.izone.az:80/xezertv/mono.m3u8
 http://flussonic.izone.az:80/arb/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Baku TV
+https://rtmp.baku.tv/hls/bakutv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ARB 24
 http://flussonic.izone.az:80/arb24/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Baku TV
-https://rtmp.baku.tv/hls/bakutv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Real TV
 http://flussonic.izone.az:80/realtv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", APA TV
@@ -1736,6 +1736,8 @@ https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
 https://live.redtraffic.net/woman.m3u8
 #EXTINF:-1, Bigas
 https://cdn.adultiptv.net/bigass.m3u8
+#EXTINF:-1, Blond
+https://cdn.adultiptv.net/blonde.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png", Pluto TV Comedy Movies
 https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GVOYX4L.png", Pluto TV Estrellas de Accion
@@ -1880,5 +1882,3 @@ https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u
 https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEW.smil/playlist.m3u8
 #EXTINF:-1 group-title="İdman" tvg-logo="https://i.imgur.com/NJsRFud.png", Belarus-5 (1080p) [Not 24/7]
 https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8
-#EXTINF:-1, Blond
-https://cdn.adultiptv.net/blonde.m3u8
