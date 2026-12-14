@@ -910,10 +910,10 @@ http://drmtv.xyz:25461/qf682/2862622/1811
 http://drmtv.xyz:25461/qf682/2862622/1818
 #EXTINF:-1 tvg-id="" tvg-name="Якутия 24" tvg-logo="https://epg.iptvx.one/picons/yakutia24.png" group-title="Russia", Якутия 24
 http://drmtv.xyz:25461/qf682/2862622/1819
-#EXTINF:-1 tvg-id="" tvg-name="Kanal D(Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="IPTV_GEO", Kanal D(Geo)
-http://drmtv.xyz:25461/qf682/2862622/1833
 #EXTINF:-1 tvg-id="" tvg-name="Star (Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/star.webp" group-title="IPTV_GEO", Star (Geo)
 http://drmtv.xyz:25461/qf682/2862622/1834
+#EXTINF:-1 tvg-id="" tvg-name="Kanal D(Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="IPTV_GEO", Kanal D(Geo)
+http://drmtv.xyz:25461/qf682/2862622/1833
 #EXTINF:-1 tvg-id="" tvg-name="Atv TR (Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="IPTV_GEO", Atv TR (Geo)
 http://drmtv.xyz:25461/qf682/2862622/1835
 #EXTINF:-1 tvg-id="" tvg-name="TRT 1(GEO)" tvg-logo="https://iptvx.one/picons/trt-1-hd.png" group-title="IPTV_GEO", TRT 1(GEO)
@@ -944,12 +944,12 @@ http://drmtv.xyz:25461/qf682/2862622/1847
 http://drmtv.xyz:25461/qf682/2862622/1848
 #EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa (GEO)" tvg-logo="http://epg.one/img/3828.png" group-title="IPTV_GEO", Kanal Avrupa (GEO)
 http://drmtv.xyz:25461/qf682/2862622/1849
+#EXTINF:-1 tvg-id="" tvg-name="TV 100 HD (GEO)" tvg-logo="http://epg.one/img/2622.png" group-title="IPTV_GEO", TV 100 HD (GEO)
+http://drmtv.xyz:25461/qf682/2862622/1852
 #EXTINF:-1 tvg-id="" tvg-name="TRT TURK (GEO)" tvg-logo="https://iptvx.one/picons/trt-turk-tr.png" group-title="IPTV_GEO", TRT TURK (GEO)
 http://drmtv.xyz:25461/qf682/2862622/1850
 #EXTINF:-1 tvg-id="" tvg-name="TRT HABER (GEO)" tvg-logo="https://iptvx.one/picons/trt-haber-hd.png" group-title="IPTV_GEO", TRT HABER (GEO)
 http://drmtv.xyz:25461/qf682/2862622/1851
-#EXTINF:-1 tvg-id="" tvg-name="TV 100 HD (GEO)" tvg-logo="http://epg.one/img/2622.png" group-title="IPTV_GEO", TV 100 HD (GEO)
-http://drmtv.xyz:25461/qf682/2862622/1852
 #EXTINF:-1 tvg-id="" tvg-name="CNN TURK GEO" tvg-logo="http://epg.one/img/2606.png" group-title="IPTV_GEO", CNN TURK GEO
 http://drmtv.xyz:25461/qf682/2862622/1912
 #EXTINF:-1 tvg-id="" tvg-name="Global Haber TV TR (GEO)" tvg-logo="http://epg.one/img/3980.png" group-title="IPTV_GEO", Global Haber TV TR (GEO)
@@ -978,12 +978,12 @@ http://drmtv.xyz:25461/qf682/2862622/1861
 http://drmtv.xyz:25461/qf682/2862622/1863
 #EXTINF:-1 tvg-id="" tvg-name="euronews GEO" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="IPTV_GEO", euronews GEO
 http://drmtv.xyz:25461/qf682/2862622/1866
-#EXTINF:-1 tvg-id="" tvg-name="Первый канал HD GEO" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="IPTV_GEO", Первый канал HD GEO
-http://drmtv.xyz:25461/qf682/2862622/1867
 #EXTINF:-1 tvg-id="" tvg-name="РБК HD GEO" tvg-logo="https://iptvx.one/picons/rbk.png" group-title="IPTV_GEO", РБК HD GEO
 http://drmtv.xyz:25461/qf682/2862622/1868
 #EXTINF:-1 tvg-id="" tvg-name="Россия 1 GEO" tvg-logo="https://iptvx.one/picons/rossia1.png" group-title="IPTV_GEO", Россия 1 GEO
 http://drmtv.xyz:25461/qf682/2862622/1869
+#EXTINF:-1 tvg-id="" tvg-name="Первый канал HD GEO" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="IPTV_GEO", Первый канал HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1867
 #EXTINF:-1 tvg-id="" tvg-name="Россия 24 GEO" tvg-logo="https://iptvx.one/picons/rossia-24.png" group-title="IPTV_GEO", Россия 24 GEO
 http://drmtv.xyz:25461/qf682/2862622/1870
 #EXTINF:-1 tvg-id="" tvg-name="Россия К GEO" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="IPTV_GEO", Россия К GEO
@@ -1392,6 +1392,8 @@ http://181.78.14.26:4000/play/a073/index.m3u8
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1eHNe91.png", ElyTV (360p)
 https://stmv1.srvsite.com/ely/ely/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fUne7FX.png", Hillsborough TV (360p)
+https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/hillsboroughcounty/G2155_002/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/QmgaPSi.png", EmanTv (1080p)
 https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/lF0iofX.png", Euro Indie Music Chart TV (360p)
@@ -1400,8 +1402,6 @@ http://178.33.224.197:1935/euroindiemusic/euroindiemusic/playlist.m3u8
 https://streaming.grupomediosdelnorte.com:19360/galaxiateve/galaxiateve.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/yxjPno5.png", Gospel Cartoon (360p)
 https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/fUne7FX.png", Hillsborough TV (360p)
-https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/hillsboroughcounty/G2155_002/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/M66UqPB.png", Hiru TV (360p) [Not 24/7]
 https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/VDyf36C.png", Hope Channel PROYECTO JA (360p)
@@ -1732,6 +1732,8 @@ https://jmp2.uk/plu-5dd7ea2aeab5230009986735.m3u8
 https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/68d25c623175a2780d051d3a/colorLogoPNG_1758809678864.png", Pluto TV Classic TV Variety
 https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
+#EXTINF:-1, Wowman
+https://live.redtraffic.net/woman.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png", Pluto TV Comedy Movies
 https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/GVOYX4L.png", Pluto TV Estrellas de Accion
@@ -1782,12 +1784,12 @@ http://190.93.224.42/ATV/index.m3u8
 https://russian-liveali.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802cd/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/k8JjFDw.png", Channel 10 (Russia) (576i)
 https://bl.rutube.ru/livestream/c9e26bf5c003fd8d477200065ca1a05f/index.m3u8?e=2072611029&s=eqlTXebDP9wSWTZgre6BwQ&scheme=https
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nUSx1jF.png", Channel 8 (Russia) (576p)
-http://45.11.139.43:8555/8kanal/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/G4niWUp.png", Daabaaru TV (1080p)
 https://tv.daabaaru.bj/hls/live.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/OSvegAq.png", DTV (Peru) (720p)
 https://live-evg7.tv360.bitel.com.pe/bitel/sabormixtvSRT/playlist.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nUSx1jF.png", Channel 8 (Russia) (576p)
+http://45.11.139.43:8555/8kanal/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8MRNFb9.png", DW Russian (1080p)
 https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8t9mdg9.png", Euronews Russian (720p)
