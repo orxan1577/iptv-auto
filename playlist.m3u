@@ -4,10 +4,10 @@
 #EXTM3U
 #EXTINF:-1 group-title="Azərbaycan", Space TV orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan", İctimai TV
-https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
+#EXTINF:-1 group-title="Azərbaycan", İctimai TV
+https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Az TV
@@ -22,6 +22,8 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
+#EXTINF:-1, Vilayət tv
+https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 group-title="Azərbaycan", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Baku TV
