@@ -1,0 +1,270 @@
+import base64
+import json
+import os
+import secrets
+import time
+from pathlib import Path
+from typing import Literal
+
+import requests
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import BaseModel
+
+BASE_DIR = Path(__file__).resolve().parent
+LOCAL_PLAYLIST_PATH = BASE_DIR / "playlist.m3u"
+LOCAL_CLIENTS_PATH = BASE_DIR / "clients.json"
+PANEL_PATH = BASE_DIR / "musteri_panel.html"
+
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "orxan2026")
+BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
+
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GITHUB_REPO = os.environ.get("GITHUB_REPO", "orxan1577/iptv-auto").strip()
+GITHUB_BRANCH = os.environ.get("GITHUB_BRANCH", "main").strip()
+
+DURATIONS_SECONDS = {
+    "1h": 1 * 3600,
+    "3h": 3 * 3600,
+    "12h": 12 * 3600,
+    "6m": 6 * 30 * 24 * 3600,
+    "12m": 12 * 30 * 24 * 3600,
+}
+
+app = FastAPI(title="ORXAN USTA IPTV Client Manager")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class CreateClientRequest(BaseModel):
+    name: str
+    duration: Literal["1h", "3h", "12h", "6m", "12m"]
+
+
+class ExtendClientRequest(BaseModel):
+    duration: Literal["1h", "3h", "12h", "6m", "12m"]
+
+
+def github_headers() -> dict:
+    h = {"Accept": "application/vnd.github+json"}
+    if GITHUB_TOKEN:
+        h["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    return h
+
+
+def github_get_file(path_in_repo: str) -> tuple[str | None, str | None]:
+    if not GITHUB_REPO:
+        return None, None
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{path_in_repo}"
+    try:
+        r = requests.get(url, headers=github_headers(), params={"ref": GITHUB_BRANCH}, timeout=10)
+        if r.status_code == 200:
+            body = r.json()
+            sha = body.get("sha")
+            b64 = body.get("content", "")
+            text = base64.b64decode(b64).decode("utf-8") if b64 else ""
+            return text, sha
+    except Exception:
+        pass
+    return None, None
+
+
+def github_put_file(path_in_repo: str, content: str, message: str) -> None:
+    if not (GITHUB_TOKEN and GITHUB_REPO):
+        return
+    _, sha = github_get_file(path_in_repo)
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{path_in_repo}"
+    payload = {
+        "message": message,
+        "content": base64.b64encode(content.encode("utf-8")).decode("ascii"),
+        "branch": GITHUB_BRANCH,
+    }
+    if sha:
+        payload["sha"] = sha
+    try:
+        requests.put(url, headers=github_headers(), json=payload, timeout=10)
+    except Exception:
+        pass
+
+
+def load_clients() -> dict:
+    gh_text, _ = github_get_file("clients.json")
+    if gh_text is not None:
+        try:
+            LOCAL_CLIENTS_PATH.write_text(gh_text, encoding="utf-8")
+            parsed = json.loads(gh_text)
+            if isinstance(parsed, dict):
+                return parsed
+        except Exception:
+            pass
+
+    if LOCAL_CLIENTS_PATH.exists():
+        try:
+            data = json.loads(LOCAL_CLIENTS_PATH.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def save_clients(data: dict) -> None:
+    serialized = json.dumps(data, ensure_ascii=False, indent=2)
+    LOCAL_CLIENTS_PATH.write_text(serialized, encoding="utf-8")
+    github_put_file("clients.json", serialized, "Update clients.json from admin panel")
+
+
+def load_playlist_text() -> str:
+    gh_text, _ = github_get_file("playlist.m3u")
+    if gh_text and gh_text.strip():
+        return gh_text
+    if LOCAL_PLAYLIST_PATH.exists():
+        return LOCAL_PLAYLIST_PATH.read_text(encoding="utf-8")
+    return ""
+
+
+def require_admin(x_admin_password: str | None) -> None:
+    if not x_admin_password or x_admin_password != ADMIN_PASSWORD:
+        raise HTTPException(status_code=401, detail="Admin parolu yanlışdır")
+
+
+def m3u_notice(title: str, tag: str) -> PlainTextResponse:
+    content = (
+        '#EXTM3U xtv-name="ORXAN USTA 0508932436"\n'
+        f'#EXTINF:-1 group-title="Bildiriş",{title}\n'
+        f"http://127.0.0.1:8080/{tag}.m3u8\n"
+    )
+    return PlainTextResponse(content=content, media_type="audio/x-mpegurl; charset=utf-8")
+
+
+@app.get("/panel")
+def open_panel():
+    if not PANEL_PATH.exists():
+        raise HTTPException(status_code=404, detail="musteri_panel.html tapılmadı")
+    return FileResponse(PANEL_PATH, media_type="text/html; charset=utf-8")
+
+
+@app.get("/api/clients")
+def list_clients(x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    now = int(time.time())
+    items = []
+    for token, c in clients.items():
+        expires_at = int(c.get("expires_at", 0))
+        blocked = bool(c.get("blocked", False))
+        remaining = max(0, expires_at - now)
+        if blocked:
+            status = "blocked"
+        elif remaining <= 0:
+            status = "expired"
+        else:
+            status = "active"
+        items.append({
+            "token": token,
+            "name": c.get("name", ""),
+            "duration": c.get("duration", ""),
+            "created_at": c.get("created_at", 0),
+            "expires_at": expires_at,
+            "remaining_seconds": remaining,
+            "blocked": blocked,
+            "status": status,
+            "path": f"/m3u/{token}.m3u",
+        })
+    items.sort(key=lambda x: x["created_at"], reverse=True)
+    return {"clients": items, "base_url": BASE_URL}
+
+
+@app.post("/api/clients")
+def create_client(req: CreateClientRequest, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clean_name = req.name.strip()
+    if not clean_name:
+        raise HTTPException(status_code=400, detail="İstifadəçinin adını yazın")
+
+    now = int(time.time())
+    token = secrets.token_urlsafe(8).replace("-", "").replace("_", "")[:10]
+    expires_at = now + DURATIONS_SECONDS[req.duration]
+
+    clients = load_clients()
+    clients[token] = {
+        "name": clean_name,
+        "duration": req.duration,
+        "created_at": now,
+        "expires_at": expires_at,
+        "blocked": False,
+    }
+    save_clients(clients)
+
+    return {
+        "token": token,
+        "name": clean_name,
+        "expires_at": expires_at,
+        "blocked": False,
+        "path": f"/m3u/{token}.m3u",
+    }
+
+
+@app.post("/api/clients/{token}/toggle-block")
+def toggle_block(token: str, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    if token not in clients:
+        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
+    clients[token]["blocked"] = not bool(clients[token].get("blocked", False))
+    save_clients(clients)
+    return {"token": token, "blocked": clients[token]["blocked"]}
+
+
+@app.post("/api/clients/{token}/extend")
+def extend_client(token: str, req: ExtendClientRequest, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    if token not in clients:
+        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
+    now = int(time.time())
+    current_exp = int(clients[token].get("expires_at", now))
+    base_time = current_exp if current_exp > now else now
+    clients[token]["expires_at"] = base_time + DURATIONS_SECONDS[req.duration]
+    clients[token]["duration"] = req.duration
+    save_clients(clients)
+    return {"token": token, "expires_at": clients[token]["expires_at"]}
+
+
+@app.delete("/api/clients/{token}")
+def delete_client(token: str, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    if token not in clients:
+        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
+    del clients[token]
+    save_clients(clients)
+    return {"deleted": token}
+
+
+@app.get("/m3u/{token}.m3u")
+def get_client_playlist(token: str):
+    clients = load_clients()
+    client = clients.get(token)
+
+    if not client or bool(client.get("blocked", False)):
+        return m3u_notice("Bloklanıb", "blocked")
+
+    now = int(time.time())
+    expires_at = int(client.get("expires_at", 0))
+    if now >= expires_at:
+        return m3u_notice(
+            "İstifadə müddəti bitib, aktivləşdirmək üçün 0508932436 Orxan usta ilə əlaqə saxlayın",
+            "expired",
+        )
+
+    raw_m3u = load_playlist_text()
+    if not raw_m3u.strip():
+        return m3u_notice("Bloklanıb", "no_playlist")
+
+    return PlainTextResponse(content=raw_m3u, media_type="audio/x-mpegurl; charset=utf-8")
