@@ -11,6 +11,6 @@
     "duration": "1h",
     "created_at": 1797417538,
     "expires_at": 1797421138,
-    "blocked": true
+    "blocked": false
   }
 }
