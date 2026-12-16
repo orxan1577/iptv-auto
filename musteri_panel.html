@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORXAN USTA — Müştəri Link Paneli</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f1f5f9; padding: 16px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 20px; margin: 0 0 14px; color: #38bdf8; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    input, select, button {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #f8fafc; font-size: 14px; margin-bottom: 10px;
+    }
+    button { cursor: pointer; font-weight: 600; background: #0284c7; border: none; }
+    button:hover { background: #0369a1; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; margin: 2px; display: inline-block; }
+    .btn-warn { background: #d97706; }
+    .btn-ok { background: #16a34a; }
+    .btn-del { background: #dc2626; }
+    .btn-copy { background: #475569; }
+    .client-item { border-top: 1px solid #334155; padding: 12px 0; }
+    .client-item:first-child { border-top: none; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .name { font-weight: 700; font-size: 15px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .active { background: #14532d; color: #86efac; }
+    .blocked { background: #7f1d1d; color: #fca5a5; }
+    .expired { background: #78350f; color: #fde68a; }
+    .link-box { font-size: 12px; color: #93c5fd; word-break: break-all; margin: 6px 0; }
+    .meta { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Yeni Müştəri M3U Paneli</h1>
+
+    <div class="card">
+      <label for="adminPass">Admin Parolu</label>
+      <input id="adminPass" type="password" placeholder="Parolu daxil edin" />
+      <button onclick="loadClients()">Siyahını Aç / Yenilə</button>
+    </div>
+
+    <div class="card">
+      <label for="clientName">İstifadəçinin Adı (linkin kimə aid olduğunu bilmək üçün)</label>
+      <input id="clientName" type="text" placeholder="Məsələn: Elvin / Masın 2" />
+
+      <label for="durationSelect">Müddət Seçin</label>
+      <select id="durationSelect">
+        <option value="1h">1 saat</option>
+        <option value="3h">3 saat</option>
+        <option value="12h">12 saat</option>
+        <option value="6m">6 ay</option>
+        <option value="12m">12 ay</option>
+      </select>
+
+      <button onclick="createClient()">Yeni Link Yarat</button>
+      <div id="createdResult" class="link-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="name" style="margin-bottom: 8px;">Müştəri Linkləri</div>
+      <div id="clientsList">Hələ siyahı yüklənməyib.</div>
+    </div>
+  </div>
+
+  <script>
+    let configuredBaseUrl = "";
+
+    function pass() {
+      return document.getElementById("adminPass").value.trim();
+    }
+
+    function fullLink(path) {
+      const origin = configuredBaseUrl || window.location.origin;
+      return origin + path;
+    }
+
+    function formatRemaining(sec) {
+      if (sec <= 0) return "Bitib";
+      const days = Math.floor(sec / 86400);
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      if (days > 0) return `${days} gün ${hours} saat`;
+      if (hours > 0) return `${hours} saat ${mins} dəq`;
+      return `${mins} dəq`;
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => alert("Link kopyalandı!"));
+    }
+
+    async function loadClients() {
+      const res = await fetch("/api/clients", {
+        headers: { "X-Admin-Password": pass() }
+      });
+      if (!res.ok) {
+        alert("Giriş alınmadı. Parolu yoxlayın.");
+        return;
+      }
+      const data = await res.json();
+      configuredBaseUrl = data.base_url || "";
+      const listEl = document.getElementById("clientsList");
+      if (!data.clients.length) {
+        listEl.innerHTML = "Heç bir müştəri linki yaradılmayıb.";
+        return;
+      }
+
+      listEl.innerHTML = data.clients.map(c => {
+        const link = fullLink(c.path);
+        const expDate = new Date(c.expires_at * 1000).toLocaleString("az-AZ");
+        const statusLabel = c.status === "blocked" ? "Bloklanıb" : (c.status === "expired" ? "Vaxtı bitib" : "Aktiv");
+        return `
+          <div class="client-item">
+            <div class="row-top">
+              <span class="name">${escapeHtml(c.name)}</span>
+              <span class="badge ${c.status}">${statusLabel}</span>
+            </div>
+            <div class="link-box">${escapeHtml(link)}</div>
+            <div class="meta">Qalan: ${formatRemaining(c.remaining_seconds)} | Bitir: ${escapeHtml(expDate)}</div>
+            <div>
+              <button class="btn-sm btn-copy" onclick="copyText('${escapeJs(link)}')">Kopyala</button>
+              <button class="btn-sm ${c.blocked ? "btn-ok" : "btn-warn"}" onclick="toggleBlock('${c.token}')">
+                ${c.blocked ? "Blokdan çıxar" : "Blokla"}
+              </button>
+              <button class="btn-sm" onclick="extendClient('${c.token}', '1h')">+1s</button>
+              <button class="btn-sm" onclick="extendClient('${c.token}', '12h')">+12s</button>
+              <button class="btn-sm" onclick="extendClient('${c.token}', '6m')">+6a</button>
+              <button class="btn-sm btn-del" onclick="deleteClient('${c.token}')">Sil</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function createClient() {
+      const name = document.getElementById("clientName").value.trim();
+      const duration = document.getElementById("durationSelect").value;
+      const res = await fetch("/api/clients", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": pass()
+        },
+        body: JSON.stringify({ name, duration })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.detail || "Xəta baş verdi");
+        return;
+      }
+      const link = fullLink(data.path);
+      document.getElementById("createdResult").innerHTML = `Yeni link: <b>${escapeHtml(link)}</b> <button class="btn-sm btn-copy" onclick="copyText('${escapeJs(link)}')">Kopyala</button>`;
+      document.getElementById("clientName").value = "";
+      loadClients();
+    }
+
+    async function toggleBlock(token) {
+      await fetch(`/api/clients/${token}/toggle-block`, {
+        method: "POST",
+        headers: { "X-Admin-Password": pass() }
+      });
+      loadClients();
+    }
+
+    async function extendClient(token, duration) {
+      await fetch(`/api/clients/${token}/extend`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": pass()
+        },
+        body: JSON.stringify({ duration })
+      });
+      loadClients();
+    }
+
+    async function deleteClient(token) {
+      if (!confirm("Bu müştəri linkini silmək istəyirsən?")) return;
+      await fetch(`/api/clients/${token}`, {
+        method: "DELETE",
+        headers: { "X-Admin-Password": pass() }
+      });
+      loadClients();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeJs(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
