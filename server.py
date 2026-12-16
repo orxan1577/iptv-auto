@@ -27,8 +27,6 @@ DURATIONS_SECONDS = {
     "1h": 1 * 3600,
     "3h": 3 * 3600,
     "12h": 12 * 3600,
-    "6m": 6 * 30 * 24 * 3600,
-    "12m": 12 * 30 * 24 * 3600,
 }
 
 app = FastAPI(title="ORXAN USTA IPTV Client Manager")
@@ -43,11 +41,11 @@ app.add_middleware(
 
 class CreateClientRequest(BaseModel):
     name: str
-    duration: Literal["1h", "3h", "12h", "6m", "12m"]
+    duration: Literal["1h", "3h", "12h"]
 
 
 class ExtendClientRequest(BaseModel):
-    duration: Literal["1h", "3h", "12h", "6m", "12m"]
+    duration: Literal["1h", "3h", "12h"]
 
 
 def github_headers() -> dict:
@@ -157,7 +155,9 @@ PANEL_HTML = """<!DOCTYPE html>
     button.warn { background: #d97706; }
     button.danger { background: #dc2626; }
     button.ok { background: #16a34a; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button.ext { background: #2563eb; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .ext-select { width: auto; min-width: 120px; margin-bottom: 0; padding: 9px; }
     .card { background: #0f172a; padding: 12px; border-radius: 10px; margin-top: 12px; border: 1px solid #334155; }
     .link-box { word-break: break-all; background: #1e293b; padding: 8px; border-radius: 6px; margin: 6px 0; font-size: 13px; color: #93c5fd; }
   </style>
@@ -177,8 +177,6 @@ PANEL_HTML = """<!DOCTYPE html>
       <option value="1h">1 saat</option>
       <option value="3h">3 saat</option>
       <option value="12h">12 saat</option>
-      <option value="6m">6 ay</option>
-      <option value="12m">12 ay</option>
     </select>
     <button class="ok" onclick="createClient()">+ Link Yarat</button>
 
@@ -210,12 +208,31 @@ PANEL_HTML = """<!DOCTYPE html>
             <div>Bitmə vaxtı: ${expDate}</div>
             <div class="link-box">${fullUrl}</div>
             <div class="row">
+              <select id="ext_${c.token}" class="ext-select">
+                <option value="1h">+1 saat</option>
+                <option value="3h">+3 saat</option>
+                <option value="12h">+12 saat</option>
+              </select>
+              <button class="ext" onclick="extendClient('${c.token}')">Müddəti Artır</button>
               <button onclick="navigator.clipboard.writeText('${fullUrl}')">Kopyala</button>
               <button class="warn" onclick="toggleBlock('${c.token}')">${c.blocked ? "Blokdan Çıxar" : "Blokla"}</button>
               <button class="danger" onclick="delClient('${c.token}')">Sil</button>
             </div>
           </div>`;
       });
+    }
+
+    async function extendClient(token) {
+      const sel = document.getElementById(`ext_${token}`);
+      const duration = sel ? sel.value : "1h";
+      const r = await fetch(`/api/clients/${token}/extend`, {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ duration })
+      });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      loadClients();
     }
 
     async function createClient() {
