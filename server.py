@@ -27,6 +27,8 @@ DURATIONS_SECONDS = {
     "1h": 1 * 3600,
     "3h": 3 * 3600,
     "12h": 12 * 3600,
+    "6m": 180 * 24 * 3600,
+    "12m": 365 * 24 * 3600,
 }
 
 app = FastAPI(title="ORXAN USTA IPTV Client Manager")
@@ -41,11 +43,11 @@ app.add_middleware(
 
 class CreateClientRequest(BaseModel):
     name: str
-    duration: Literal["1h", "3h", "12h"]
+    duration: Literal["1h", "3h", "12h", "6m", "12m"]
 
 
 class ExtendClientRequest(BaseModel):
-    duration: Literal["1h", "3h", "12h"]
+    duration: Literal["1h", "3h", "12h", "6m", "12m"]
 
 
 def github_headers() -> dict:
@@ -177,6 +179,8 @@ PANEL_HTML = """<!DOCTYPE html>
       <option value="1h">1 saat</option>
       <option value="3h">3 saat</option>
       <option value="12h">12 saat</option>
+      <option value="6m">6 ay</option>
+      <option value="12m">12 ay</option>
     </select>
     <button class="ok" onclick="createClient()">+ Link Yarat</button>
 
@@ -212,6 +216,8 @@ PANEL_HTML = """<!DOCTYPE html>
                 <option value="1h">+1 saat</option>
                 <option value="3h">+3 saat</option>
                 <option value="12h">+12 saat</option>
+                <option value="6m">+6 ay</option>
+                <option value="12m">+12 ay</option>
               </select>
               <button class="ext" onclick="extendClient('${c.token}')">Müddəti Artır</button>
               <button onclick="navigator.clipboard.writeText('${fullUrl}')">Kopyala</button>
