@@ -9,15 +9,14 @@ from typing import Literal
 import requests
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
 LOCAL_PLAYLIST_PATH = BASE_DIR / "playlist.m3u"
 LOCAL_CLIENTS_PATH = BASE_DIR / "clients.json"
-PANEL_PATH = BASE_DIR / "musteri_panel.html"
 
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "orxan2026")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Orxan1577")
 BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -142,11 +141,118 @@ def m3u_notice(title: str, tag: str) -> PlainTextResponse:
     return PlainTextResponse(content=content, media_type="audio/x-mpegurl; charset=utf-8")
 
 
-@app.get("/panel")
+PANEL_HTML = """<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORXAN USTA — Müştəri Paneli</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .box { max-width: 720px; margin: 0 auto; background: #1e293b; padding: 16px; border-radius: 12px; }
+    h2 { margin-top: 0; color: #38bdf8; }
+    input, select, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; font-size: 15px; }
+    input, select { background: #0f172a; color: #fff; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    button.warn { background: #d97706; }
+    button.danger { background: #dc2626; }
+    button.ok { background: #16a34a; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .card { background: #0f172a; padding: 12px; border-radius: 10px; margin-top: 12px; border: 1px solid #334155; }
+    .link-box { word-break: break-all; background: #1e293b; padding: 8px; border-radius: 6px; margin: 6px 0; font-size: 13px; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ORXAN USTA — Müştəri İdarəetmə Paneli</h2>
+    <label>Admin Parolu</label>
+    <input id="pwd" type="password" value="Orxan1577" />
+    <button onclick="loadClients()">Siyahını Aç / Yenilə</button>
+
+    <hr style="border-color:#334155; margin:16px 0;" />
+
+    <h3>Yeni Müştəri Linki Yarat</h3>
+    <input id="cname" type="text" placeholder="Müştərinin adı (məs: Əli)" />
+    <select id="cdur">
+      <option value="1h">1 saat</option>
+      <option value="3h">3 saat</option>
+      <option value="12h">12 saat</option>
+      <option value="6m">6 ay</option>
+      <option value="12m">12 ay</option>
+    </select>
+    <button class="ok" onclick="createClient()">+ Link Yarat</button>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    function hdr() {
+      return {
+        "Content-Type": "application/json",
+        "x-admin-password": document.getElementById("pwd").value
+      };
+    }
+
+    async function loadClients() {
+      const r = await fetch("/api/clients", { headers: hdr() });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      const base = data.base_url || window.location.origin;
+      const el = document.getElementById("list");
+      el.innerHTML = "";
+      (data.clients || []).forEach(c => {
+        const fullUrl = base + c.path;
+        const expDate = new Date(c.expires_at * 1000).toLocaleString("az-AZ");
+        const statusText = c.status === "blocked" ? "BLOKLANIB" : (c.status === "expired" ? "VAXTI BİB" : "AKTİV");
+        el.innerHTML += `
+          <div class="card">
+            <div><b>${c.name}</b> — <span>${statusText}</span></div>
+            <div>Bitmə vaxtı: ${expDate}</div>
+            <div class="link-box">${fullUrl}</div>
+            <div class="row">
+              <button onclick="navigator.clipboard.writeText('${fullUrl}')">Kopyala</button>
+              <button class="warn" onclick="toggleBlock('${c.token}')">${c.blocked ? "Blokdan Çıxar" : "Blokla"}</button>
+              <button class="danger" onclick="delClient('${c.token}')">Sil</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    async function createClient() {
+      const name = document.getElementById("cname").value;
+      const duration = document.getElementById("cdur").value;
+      const r = await fetch("/api/clients", {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ name, duration })
+      });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      document.getElementById("cname").value = "";
+      loadClients();
+    }
+
+    async function toggleBlock(token) {
+      const r = await fetch(`/api/clients/${token}/toggle-block`, { method: "POST", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    async function delClient(token) {
+      const r = await fetch(`/api/clients/${token}`, { method: "DELETE", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+  </script>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse)
+@app.get("/panel", response_class=HTMLResponse)
 def open_panel():
-    if not PANEL_PATH.exists():
-        raise HTTPException(status_code=404, detail="musteri_panel.html tapılmadı")
-    return FileResponse(PANEL_PATH, media_type="text/html; charset=utf-8")
+    return PANEL_HTML
 
 
 @app.get("/api/clients")
