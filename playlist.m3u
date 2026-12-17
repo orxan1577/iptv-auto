@@ -132,6 +132,26 @@ http://drmtv.xyz:25461/qf682/2862622/100
 http://drmtv.xyz:25461/qf682/2862622/117
 #EXTINF:-1 tvg-id="3974" tvg-name="TRT HABER" tvg-logo="https://iptvx.one/picons/trt-haber-hd.png" group-title="Turkiye", TRT HABER
 http://drmtv.xyz:25461/qf682/2862622/185
+#EXTINF:-1 tvg-id="" tvg-name="SİNEMA KOMEDİ HD" tvg-logo="https://img.dsmartgo.com.tr/content/w/9a/22899/Thumbnail.png" group-title="Cinema", SİNEMA KOMEDİ HD
+http://drmtv.xyz:25461/qf682/2862622/1959
+#EXTINF:-1 tvg-id="" tvg-name="SINEMA KOMEDI 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/T/QU/22894/Thumbnail.png" group-title="Cinema", SINEMA KOMEDI 2 HD
+http://drmtv.xyz:25461/qf682/2862622/1961
+#EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE HD" tvg-logo="http://epg.it999.ru/img/3864.png" group-title="Cinema", SİNEMA AİLE HD
+http://drmtv.xyz:25461/qf682/2862622/1346
+#EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/Y/3N/22904/Thumbnail.png" group-title="Cinema", SİNEMA AİLE 2 HD
+http://drmtv.xyz:25461/qf682/2862622/1962
+#EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV 1001 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1001hd.png" group-title="Cinema", SINEMA TV 1001 HD
+http://drmtv.xyz:25461/qf682/2862622/226
+#EXTINF:-1 tvg-id="" tvg-name="SINEMA TV 1002 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1002hd.png" group-title="Cinema", SINEMA TV 1002 HD
+http://drmtv.xyz:25461/qf682/2862622/1342
+#EXTINF:-1 tvg-id="" tvg-name="Sinema Yerli" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli-tr.png" group-title="Cinema", Sinema Yerli
+http://drmtv.xyz:25461/qf682/2862622/2224
+#EXTINF:-1 tvg-id="" tvg-name="Sinema Yerli 2" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli2-hz-tr.png" group-title="Cinema", Sinema Yerli 2
+http://drmtv.xyz:25461/qf682/2862622/2225
+#EXTINF:-1 tvg-id="" tvg-name="SINEMA TV AKSIYON" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyonhd.png" group-title="Cinema", SINEMA TV AKSIYON
+http://drmtv.xyz:25461/qf682/2862622/105
+#EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV AKSIYON 2" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyon2fhd.png" group-title="Cinema", SINEMA TV AKSIYON 2
+http://drmtv.xyz:25461/qf682/2862622/260
 #EXTINF:-1 tvg-id="3858" tvg-name="TRT AVAZ" tvg-logo="https://iptvx.one/picons/trt-avaz.png" group-title="Turkiye", TRT AVAZ
 http://drmtv.xyz:25461/qf682/2862622/355
 #EXTINF:-1 tvg-id="2613" tvg-name="Bloomberg" tvg-logo="http://epg.one/img/2613.png" group-title="Turkiye", Bloomberg
@@ -757,8 +777,6 @@ https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
 https://livestream.perucast.com/hls/stream.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/GtNkuAc.png", SolTV (Peru) (720p)
 https://5790d294af2dc.streamlock.net/streamtv/streamtv/playlist.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nM7LbmV.png", SONGTV Russia
-https://songtv.hls.iptvdc.com/web-russia/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.ibb.co/y0TcsXw/512px-VRT-Stu-Bru-logo-svg.png", StuBru (1080p)
 https://live.vrtcdn.be/groupb/live/450aa9d1-7173-47f3-aaaa-9701426f8ddd/live.isml/.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/eotfCMd.png", Super Canal (Peru) (720p)
@@ -767,8 +785,6 @@ https://live-evg7.tv360.bitel.com.pe/bitel/supercanalSRT/playlist.m3u8
 http://185.23.80.23:8080/TVBRICS/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/6io0IrX.png", TV Peru (1080p)
 http://181.224.200.5:2277/play/a0dx/index.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/TV_Per%C3%BA_Noticias_-2019_logo.png/960px-TV_Per%C3%BA_Noticias-2019_logo.png", TV Peru Noticias (1080p)
-http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/W7ste2f.png", Unknown Russia (1080p)
 https://cdn.ntv.ru/unknown_russia/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/W7ste2f.png", Unknown Russia HD (1080p)
@@ -823,26 +839,6 @@ http://drmtv.xyz:25461/qf682/2862622/192
 http://drmtv.xyz:25461/qf682/2862622/1170
 #EXTINF:-1 tvg-id="409" tvg-name="Discovery Science" tvg-logo="https://iptvx.one/picons/discovery-science.png" group-title="Documentary", Discovery Science
 http://drmtv.xyz:25461/qf682/2862622/246
-#EXTINF:-1 tvg-id="" tvg-name="SİNEMA KOMEDİ HD" tvg-logo="https://img.dsmartgo.com.tr/content/w/9a/22899/Thumbnail.png" group-title="Cinema", SİNEMA KOMEDİ HD
-http://drmtv.xyz:25461/qf682/2862622/1959
-#EXTINF:-1 tvg-id="" tvg-name="SINEMA KOMEDI 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/T/QU/22894/Thumbnail.png" group-title="Cinema", SINEMA KOMEDI 2 HD
-http://drmtv.xyz:25461/qf682/2862622/1961
-#EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE HD" tvg-logo="http://epg.it999.ru/img/3864.png" group-title="Cinema", SİNEMA AİLE HD
-http://drmtv.xyz:25461/qf682/2862622/1346
-#EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/Y/3N/22904/Thumbnail.png" group-title="Cinema", SİNEMA AİLE 2 HD
-http://drmtv.xyz:25461/qf682/2862622/1962
-#EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV 1001 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1001hd.png" group-title="Cinema", SINEMA TV 1001 HD
-http://drmtv.xyz:25461/qf682/2862622/226
-#EXTINF:-1 tvg-id="" tvg-name="SINEMA TV 1002 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1002hd.png" group-title="Cinema", SINEMA TV 1002 HD
-http://drmtv.xyz:25461/qf682/2862622/1342
-#EXTINF:-1 tvg-id="" tvg-name="Sinema Yerli" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli-tr.png" group-title="Cinema", Sinema Yerli
-http://drmtv.xyz:25461/qf682/2862622/2224
-#EXTINF:-1 tvg-id="" tvg-name="Sinema Yerli 2" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli2-hz-tr.png" group-title="Cinema", Sinema Yerli 2
-http://drmtv.xyz:25461/qf682/2862622/2225
-#EXTINF:-1 tvg-id="" tvg-name="SINEMA TV AKSIYON" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyonhd.png" group-title="Cinema", SINEMA TV AKSIYON
-http://drmtv.xyz:25461/qf682/2862622/105
-#EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV AKSIYON 2" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyon2fhd.png" group-title="Cinema", SINEMA TV AKSIYON 2
-http://drmtv.xyz:25461/qf682/2862622/260
 #EXTINF:-1 tvg-id="" tvg-name="FilmBox HD TR" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png" group-title="Cinema", FilmBox HD TR
 http://drmtv.xyz:25461/qf682/2862622/2222
 #EXTINF:-1 tvg-id="" tvg-name="MOVIE SMART TURK HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png" group-title="Cinema", MOVIE SMART TURK HD
