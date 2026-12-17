@@ -87,7 +87,9 @@
     "trt muzik",
     "tr sayt www.trtizle.com",
     "red bull tv (1080p)",
-    "real madrid tv (1080p)"
+    "real madrid tv (1080p)",
+    "sky sports premier league (1080p)",
+    "sky sports football (1080p)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -179,6 +181,8 @@
     "https://trt.daioncdn.net/trt-1/master.m3u8?app=clean",
     "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
     "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
-    "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8"
+    "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
+    "http://sky.sports.com:8080/live/premierleague/index.m3u8",
+    "http://sky.sports.com:8080/live/football/index.m3u8"
   ]
 }
