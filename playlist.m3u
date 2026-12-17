@@ -158,6 +158,8 @@ http://drmtv.xyz:25461/qf682/2862622/355
 http://drmtv.xyz:25461/qf682/2862622/277
 #EXTINF:-1 tvg-id="ch001" tvg-name="HALK TV" tvg-logo="http://epg.one/img/8661.png" group-title="Turkiye", HALK TV
 http://drmtv.xyz:25461/qf682/2862622/356
+#EXTINF:-1 tvg-id="3907" tvg-name="TRT BELGESEL" tvg-logo="http://epg.one/img/3907.png" group-title="Documentary", TRT BELGESEL
+http://drmtv.xyz:25461/qf682/2862622/111
 #EXTINF:-1 tvg-id="TR: TRT Turk HD" tvg-name="TRT TURK" tvg-logo="https://iptvx.one/picons/trt-turk-tr.png" group-title="Turkiye", TRT TURK
 http://drmtv.xyz:25461/qf682/2862622/637
 #EXTINF:-1 tvg-id="" tvg-name="FilmBox HD TR" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png" group-title="Cinema", FilmBox HD TR
@@ -446,9 +448,6 @@ https://video-cdn.tv8.com.tr/2026/12/11/485f6226405c5db40911e8dc3799f0d6d3c0870a
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 8 (temizlik-benim-isim/temizlik-benim-isim-)
 #EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
 https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=mSXdMiTRU-3SOPnbblWWbg&e=1797094114
-#EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
-#EXTVLCOPT:http-referrer=https://www.trtizle.com/
-https://tv-trthaber.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png", Triunfo 96.9 FM (360p)
 https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG", TRT (Venezuela) (410p) [Not 24/7]
@@ -483,12 +482,6 @@ https://zjarr.future.al/hls/playlist.m3u8
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/6Tw3rUp.png", Haberturk TV (720p) [Not 24/7]
 https://tv.ensonhaber.com/haberturk/haberturk.m3u8
-#EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
-#EXTVLCOPT:http-referrer=https://www.trtizle.com/
-https://trt.daioncdn.net/trt-1/master.m3u8?app=clean
-#EXTINF:-1 group-title="Türkiyə", TR Sayt www.trtizle.com
-#EXTVLCOPT:http-referrer=https://www.trtizle.com/
-https://tv-e-okul01.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="7315" tvg-name="САПФИР" tvg-logo="https://iptvx.one/picons/sapfir.png" group-title="Cinema", САПФИР
 http://drmtv.xyz:25461/qf682/2862622/537
 #EXTINF:-1 tvg-id="53" tvg-name="Русский Иллюзион" tvg-logo="https://iptvx.one/picons/russky-illuzion.png" group-title="Cinema", Русский Иллюзион
@@ -835,8 +828,6 @@ http://drmtv.xyz:25461/qf682/2862622/186
 http://drmtv.xyz:25461/qf682/2862622/113
 #EXTINF:-1 tvg-id="8940" tvg-name="ViASAT HiSTORY HD" tvg-logo="https://iptvx.one/picons/viasat-history.png" group-title="Documentary", ViASAT HiSTORY HD
 http://drmtv.xyz:25461/qf682/2862622/294
-#EXTINF:-1 tvg-id="3907" tvg-name="TRT BELGESEL" tvg-logo="http://epg.one/img/3907.png" group-title="Documentary", TRT BELGESEL
-http://drmtv.xyz:25461/qf682/2862622/111
 #EXTINF:-1 tvg-id="3846" tvg-name="YABAN TV" tvg-logo="http://epg.one/img/3846.png" group-title="Documentary", YABAN TV
 http://drmtv.xyz:25461/qf682/2862622/275
 #EXTINF:-1 tvg-id="3832" tvg-name="CIFTCI TV" tvg-logo="http://epg.one/img/3832.png" group-title="Documentary", CIFTCI TV
@@ -923,8 +914,6 @@ http://drmtv.xyz:25461/qf682/2862622/329
 http://drmtv.xyz:25461/qf682/2862622/347
 #EXTINF:-1 tvg-id="" tvg-name="Zehra Tv" tvg-logo="https://i.postimg.cc/1XbPWmCz/zehra.jpg" group-title="Religious", Zehra Tv
 http://drmtv.xyz:25461/qf682/2862622/334
-#EXTINF:-1 tvg-id="" tvg-name="TRT MUZIK" tvg-logo="https://iptvx.one/picons/trt-muzik-tr.png" group-title="Music", TRT MUZIK
-http://drmtv.xyz:25461/qf682/2862622/354
 #EXTINF:-1 tvg-id="828" tvg-name="BBC World News" tvg-logo="https://iptvx.one/picons/bbc.png" group-title="News", BBC World News
 http://drmtv.xyz:25461/qf682/2862622/358
 #EXTINF:-1 tvg-id="2128" tvg-name="CNBC" tvg-logo="https://iptvx.one/picons/cnbc-us.png" group-title="News", CNBC
@@ -933,8 +922,6 @@ http://drmtv.xyz:25461/qf682/2862622/359
 http://drmtv.xyz:25461/qf682/2862622/360
 #EXTINF:-1 tvg-id="2131" tvg-name="Al Jazeera English" tvg-logo="https://iptvx.one/picons/al-jazeera-int.png" group-title="News", Al Jazeera English
 http://drmtv.xyz:25461/qf682/2862622/410
-#EXTINF:-1 tvg-id="TR: TRT World HD" tvg-name="TRT World" tvg-logo="https://i.postimg.cc/XvwzLzrs/xG1xfpg.png" group-title="News", TRT World
-http://drmtv.xyz:25461/qf682/2862622/412
 #EXTINF:-1 tvg-id="" tvg-name="DW News" tvg-logo="https://iptvx.one/picons/deutsche-welle-eu.png" group-title="News", DW News
 http://drmtv.xyz:25461/qf682/2862622/414
 #EXTINF:-1 tvg-id="2266" tvg-name="euronews" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="News", euronews
