@@ -1598,10 +1598,6 @@ http://drmtv.xyz:25461/qf682/2862622/2311
 http://drmtv.xyz:25461/qf682/2862622/2312
 #EXTINF:-1 tvg-id="" tvg-name="CANAL+ FOOT" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-foot-fr.png" group-title="France", CANAL+ FOOT
 http://drmtv.xyz:25461/qf682/2862622/2313
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/a5s2fV2.png", DAZN 1 Bar DE (1080p)
-http://dazn.live.com:8080/live/dazn1de/index.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/a5s2fV2.png", DAZN 2 Bar DE (1080p)
-http://dazn.live.com:8080/live/dazn2de/index.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/V949d6G.png", ESPN (1080p)
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/22.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/V949d6G.png", ESPN 2 (1080p)
