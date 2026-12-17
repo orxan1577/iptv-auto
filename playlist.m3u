@@ -190,6 +190,8 @@ http://drmtv.xyz:25461/qf682/2862622/103
 http://drmtv.xyz:25461/qf682/2862622/907
 #EXTINF:-1 tvg-id="2589" tvg-name="A Haber" tvg-logo="http://epg.one/img/2589.png" group-title="Turkiye", A Haber
 http://drmtv.xyz:25461/qf682/2862622/1147
+#EXTINF:-1 tvg-id="" tvg-name="Kral Pop" tvg-logo="https://i.postimg.cc/634QZtn3/OASIzDe.jpg" group-title="Music", Kral Pop
+http://drmtv.xyz:25461/qf682/2862622/217
 #EXTINF:-1 tvg-id="3939" tvg-name="TRT 2" tvg-logo="https://iptvx.one/picons/trt-2-hd.png" group-title="Turkiye", TRT 2
 http://drmtv.xyz:25461/qf682/2862622/1149
 #EXTINF:-1 tvg-id="" tvg-name="EKOL TV" tvg-logo="https://i.postimg.cc/gjf3PzzY/Screenshot-2025-01-05-223233.png" group-title="Turkiye", EKOL TV
@@ -865,8 +867,6 @@ http://drmtv.xyz:25461/qf682/2862622/1170
 http://drmtv.xyz:25461/qf682/2862622/246
 #EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
 http://drmtv.xyz:25461/qf682/2862622/125
-#EXTINF:-1 tvg-id="" tvg-name="Kral Pop" tvg-logo="https://i.postimg.cc/634QZtn3/OASIzDe.jpg" group-title="Music", Kral Pop
-http://drmtv.xyz:25461/qf682/2862622/217
 #EXTINF:-1 tvg-id="" tvg-name="NR 1" tvg-logo="https://iptvx.one/picons/nr1-tr.png" group-title="Music", NR 1
 http://drmtv.xyz:25461/qf682/2862622/234
 #EXTINF:-1 tvg-id="" tvg-name="Power Turk" tvg-logo="https://iptvx.one/picons/power-turk-tr.png" group-title="Music", Power Turk
