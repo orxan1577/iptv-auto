@@ -1606,7 +1606,3 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/23.m3u8
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/26.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/372094A.png", Fox Sports 2 (720p)
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/27.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/4pL4h1C.png", NBA TV (1080p)
-https://nba-tv-us.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/d08wN29.png", NFL Network (1080p)
-https://nfl-network-us.amagi.tv/playlist.m3u8
