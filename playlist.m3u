@@ -172,6 +172,8 @@ http://drmtv.xyz:25461/qf682/2862622/2223
 http://drmtv.xyz:25461/qf682/2862622/104
 #EXTINF:-1 tvg-id="TR: Bein Movies Premiere 2 HD" tvg-name="beIN MOVIES PREMIERE 2 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", beIN MOVIES PREMIERE 2 HD
 http://drmtv.xyz:25461/qf682/2862622/261
+#EXTINF:-1 tvg-id="" tvg-name="PEPE TV" group-title="Kids", PEPE TV
+http://drmtv.xyz:25461/qf682/2862622/2246
 #EXTINF:-1 tvg-id="" tvg-name="Retro Movies" tvg-logo="https://i.postimg.cc/zGXGwYDs/retro-Movi.png" group-title="Cinema", Retro Movies
 http://drmtv.xyz:25461/qf682/2862622/1757
 #EXTINF:-1 tvg-id="7278" tvg-name="VF Disney Movie" tvg-logo="https://i.postimg.cc/HxYVfwCG/disney.png" group-title="Cinema", VF Disney Movie
@@ -1230,8 +1232,6 @@ http://drmtv.xyz:25461/qf682/2862622/1957
 http://drmtv.xyz:25461/qf682/2862622/1791
 #EXTINF:-1 tvg-id="" tvg-name="VF Anime" tvg-logo="http://epg.one/img/4592.png" group-title="Cinema", VF Anime
 http://drmtv.xyz:25461/qf682/2862622/1627
-#EXTINF:-1 tvg-id="" tvg-name="PEPE TV" group-title="Kids", PEPE TV
-http://drmtv.xyz:25461/qf682/2862622/2246
 #EXTINF:-1 tvg-id="" tvg-name="DISNEY JR" tvg-logo="https://epg.iptvx.one/picons/disney-jr.png" group-title="Kids", DISNEY JR
 http://drmtv.xyz:25461/qf682/2862622/2247
 #EXTINF:-1 tvg-id="" tvg-name="BBC WORLD NEWS UK" tvg-logo="https://epg.iptvx.one/picons/bbc.png" group-title="England", BBC WORLD NEWS UK
