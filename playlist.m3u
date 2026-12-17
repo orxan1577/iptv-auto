@@ -132,6 +132,8 @@ http://drmtv.xyz:25461/qf682/2862622/100
 http://drmtv.xyz:25461/qf682/2862622/117
 #EXTINF:-1 tvg-id="3858" tvg-name="TRT AVAZ" tvg-logo="https://iptvx.one/picons/trt-avaz.png" group-title="Turkiye", TRT AVAZ
 http://drmtv.xyz:25461/qf682/2862622/355
+#EXTINF:-1 tvg-id="2801" tvg-name="Love Nature HD TR" tvg-logo="https://iptvx.one/picons/love-nature-4k.png" group-title="Documentary", Love Nature HD TR
+http://drmtv.xyz:25461/qf682/2862622/80
 #EXTINF:-1 tvg-id="TR: TRT Turk HD" tvg-name="TRT TURK" tvg-logo="https://iptvx.one/picons/trt-turk-tr.png" group-title="Turkiye", TRT TURK
 http://drmtv.xyz:25461/qf682/2862622/637
 #EXTINF:-1 tvg-id="3907" tvg-name="TRT BELGESEL" tvg-logo="http://epg.one/img/3907.png" group-title="Documentary", TRT BELGESEL
@@ -152,6 +154,8 @@ http://drmtv.xyz:25461/qf682/2862622/1961
 http://drmtv.xyz:25461/qf682/2862622/1346
 #EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/Y/3N/22904/Thumbnail.png" group-title="Cinema", SİNEMA AİLE 2 HD
 http://drmtv.xyz:25461/qf682/2862622/1962
+#EXTINF:-1 tvg-id="325" tvg-name="DISCOVERY TR" tvg-logo="https://iptvx.one/picons/discovery-channel.png" group-title="Documentary", DISCOVERY TR
+http://drmtv.xyz:25461/qf682/2862622/107
 #EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV 1001 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1001hd.png" group-title="Cinema", SINEMA TV 1001 HD
 http://drmtv.xyz:25461/qf682/2862622/226
 #EXTINF:-1 tvg-id="" tvg-name="SINEMA TV 1002 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinema1002hd.png" group-title="Cinema", SINEMA TV 1002 HD
@@ -198,6 +202,33 @@ http://drmtv.xyz:25461/qf682/2862622/2230
 http://drmtv.xyz:25461/qf682/2862622/2231
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YESILCAM" group-title="Cinema", FIX CINEMA YESILCAM
 http://drmtv.xyz:25461/qf682/2862622/2233
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 5 (yemekteyiz/zuhal-topal-la-yemekteyiz-231)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-231-hafta-tanitimi-zuhal-topal-la-yemekteyiz-177321-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/958252bcf0cfaa68a9c5a0031bb99aa5864de6dd.smil/playlist.m3u8?st=RF-CzrnIGQA0TRlgnSuKGg&e=1797091446
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 6 (yemekteyiz/zuhal-topal-la-yemekteyiz-11-)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-11-aralik-2026-177320-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/3e695f78648084c859fc18c15250cb14582f5a49.smil/playlist.m3u8?st=0UJPStEFs73X058-X1yiUw&e=1797100419
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 3 (masterchef-turkiye/masterchef-turkiye-12)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-12-12-2026-tanitimi-masterchef-turkiye-177323-video.htm
+https://video-cdn.tv8.com.tr/2026/12/12/04c9f0da79bb43a87b438784ab448ddf73ee2707.smil/playlist.m3u8?st=-NNIdcobcAUAZ1lcrS0-Lw&e=1797098762
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 7 (survivor/survivor-secmeler-11-12-2026-ta)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/survivor/survivor-secmeler-11-12-2026-tanitimi-177319-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/485f6226405c5db40911e8dc3799f0d6d3c0870a.smil/playlist.m3u8?st=434vw470YVBw-CKhkMeF_g&e=1797089056
+#EXTINF:-1 tvg-id="425" tvg-name="TLC TR" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC TR
+http://drmtv.xyz:25461/qf682/2862622/693
+#EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
+http://drmtv.xyz:25461/qf682/2862622/112
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG", TRT (Venezuela) (410p) [Not 24/7]
+https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 12 (masterchef-turkiye/masterchef-turkiye-11)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-11-12-2026-tanitimi-masterchef-turkiye-177314-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=cumpXIoY61RjfnvPvXp4ww&e=1797096163
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 10 (gel-konusalim/gel-konusalim-10-aralik-20)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/gel-konusalim/gel-konusalim-10-aralik-2026-177316-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/04c5139a9e5d8b3ae5cb848e71ad5421b5e6e1ad.smil/playlist.m3u8?st=P0Ok_HgrbvGrKPpKIQHL1g&e=1797092511
+#EXTINF:-1 group-title="Türkiyə", TR Alternativ 8 (temizlik-benim-isim/temizlik-benim-isim-)
+#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
+https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=mSXdMiTRU-3SOPnbblWWbg&e=1797094114
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
 http://drmtv.xyz:25461/qf682/2862622/1963
 #EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
@@ -216,6 +247,8 @@ http://drmtv.xyz:25461/qf682/2862622/1147
 http://drmtv.xyz:25461/qf682/2862622/217
 #EXTINF:-1 tvg-id="" tvg-name="Dream Turk HD TR" tvg-logo="https://iptvx.one/picons/dream-turk-tr.png" group-title="Music", Dream Turk HD TR
 http://drmtv.xyz:25461/qf682/2862622/238
+#EXTINF:-1 tvg-id="" tvg-name="Atv TR (Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="IPTV_GEO", Atv TR (Geo)
+http://drmtv.xyz:25461/qf682/2862622/1835
 #EXTINF:-1 tvg-id="3939" tvg-name="TRT 2" tvg-logo="https://iptvx.one/picons/trt-2-hd.png" group-title="Turkiye", TRT 2
 http://drmtv.xyz:25461/qf682/2862622/1149
 #EXTINF:-1 tvg-id="" tvg-name="EKOL TV" tvg-logo="https://i.postimg.cc/gjf3PzzY/Screenshot-2025-01-05-223233.png" group-title="Turkiye", EKOL TV
@@ -238,8 +271,6 @@ http://drmtv.xyz:25461/qf682/2862622/2221
 http://drmtv.xyz:25461/qf682/2862622/1834
 #EXTINF:-1 tvg-id="" tvg-name="Kanal D(Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="IPTV_GEO", Kanal D(Geo)
 http://drmtv.xyz:25461/qf682/2862622/1833
-#EXTINF:-1 tvg-id="" tvg-name="Atv TR (Geo)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="IPTV_GEO", Atv TR (Geo)
-http://drmtv.xyz:25461/qf682/2862622/1835
 #EXTINF:-1 tvg-id="" tvg-name="TRT 1(GEO)" tvg-logo="https://iptvx.one/picons/trt-1-hd.png" group-title="IPTV_GEO", TRT 1(GEO)
 http://drmtv.xyz:25461/qf682/2862622/1836
 #EXTINF:-1 tvg-id="" tvg-name="SHOW (GEO)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="IPTV_GEO", SHOW (GEO)
@@ -431,41 +462,14 @@ https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8
 http://88.212.15.50/live/test_tlc_1200_atk/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png", TLC (Hungary)
 http://88.212.7.14/live/tlc_hungary/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png", TLC Latin America (1080p)
-http://38.134.250.110:8000/play/a00n/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png", TLC Latin America Brazil (720p)
 http://79.127.238.228:14433
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png", TLC (Romania) (576i)
 http://91.235.165.117:8001/play/a08f/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YJYdHKO.png", Toronto 360 TV (720p) [Not 24/7]
 http://cdn3.toronto360.tv:8081/toronto360/hd/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 10 (gel-konusalim/gel-konusalim-10-aralik-20)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/gel-konusalim/gel-konusalim-10-aralik-2026-177316-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/04c5139a9e5d8b3ae5cb848e71ad5421b5e6e1ad.smil/playlist.m3u8?st=P0Ok_HgrbvGrKPpKIQHL1g&e=1797092511
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 12 (masterchef-turkiye/masterchef-turkiye-11)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-11-12-2026-tanitimi-masterchef-turkiye-177314-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=cumpXIoY61RjfnvPvXp4ww&e=1797096163
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 3 (masterchef-turkiye/masterchef-turkiye-12)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-12-12-2026-tanitimi-masterchef-turkiye-177323-video.htm
-https://video-cdn.tv8.com.tr/2026/12/12/04c9f0da79bb43a87b438784ab448ddf73ee2707.smil/playlist.m3u8?st=-NNIdcobcAUAZ1lcrS0-Lw&e=1797098762
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 5 (yemekteyiz/zuhal-topal-la-yemekteyiz-231)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-231-hafta-tanitimi-zuhal-topal-la-yemekteyiz-177321-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/958252bcf0cfaa68a9c5a0031bb99aa5864de6dd.smil/playlist.m3u8?st=RF-CzrnIGQA0TRlgnSuKGg&e=1797091446
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 6 (yemekteyiz/zuhal-topal-la-yemekteyiz-11-)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-11-aralik-2026-177320-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/3e695f78648084c859fc18c15250cb14582f5a49.smil/playlist.m3u8?st=0UJPStEFs73X058-X1yiUw&e=1797100419
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 7 (survivor/survivor-secmeler-11-12-2026-ta)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/survivor/survivor-secmeler-11-12-2026-tanitimi-177319-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/485f6226405c5db40911e8dc3799f0d6d3c0870a.smil/playlist.m3u8?st=434vw470YVBw-CKhkMeF_g&e=1797089056
-#EXTINF:-1 group-title="Türkiyə", TR Alternativ 8 (temizlik-benim-isim/temizlik-benim-isim-)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=mSXdMiTRU-3SOPnbblWWbg&e=1797094114
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png", Triunfo 96.9 FM (360p)
 https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG", TRT (Venezuela) (410p) [Not 24/7]
-https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png", TRT World HD
-https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/uxefHY3.png", TV Comunitaria (360p)
 https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JdCKNZ4.png", TV Curuca (360p)
@@ -828,12 +832,6 @@ https://cdn.ntv.ru/unknown_russia/playlist.m3u8
 http://185.23.80.23:8080/NeizvestnayaRossia/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/OFhQQCD.png", VIVA Russia (1080p)
 https://183.giatvcdn.com/ssh101/ssh101/vivarussia/playlist.m3u8
-#EXTINF:-1 tvg-id="2801" tvg-name="Love Nature HD TR" tvg-logo="https://iptvx.one/picons/love-nature-4k.png" group-title="Documentary", Love Nature HD TR
-http://drmtv.xyz:25461/qf682/2862622/80
-#EXTINF:-1 tvg-id="325" tvg-name="DISCOVERY TR" tvg-logo="https://iptvx.one/picons/discovery-channel.png" group-title="Documentary", DISCOVERY TR
-http://drmtv.xyz:25461/qf682/2862622/107
-#EXTINF:-1 tvg-id="102" tvg-name="NATIONAL GEOGRAPHIC HD TR" tvg-logo="https://iptvx.one/picons/national-geographic-hd.png" group-title="Documentary", NATIONAL GEOGRAPHIC HD TR
-http://drmtv.xyz:25461/qf682/2862622/295
 #EXTINF:-1 tvg-id="6531" tvg-name="BEIN IZ" tvg-logo="http://epg.one/img/6531.png" group-title="Documentary", BEIN IZ
 http://drmtv.xyz:25461/qf682/2862622/186
 #EXTINF:-1 tvg-id="3077" tvg-name="BBC EARTH" tvg-logo="https://iptvx.one/picons/bbc-earth.png" group-title="Documentary", BBC EARTH
@@ -846,8 +844,6 @@ http://drmtv.xyz:25461/qf682/2862622/275
 http://drmtv.xyz:25461/qf682/2862622/638
 #EXTINF:-1 tvg-id="2602" tvg-name="DMAX" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="Documentary", DMAX
 http://drmtv.xyz:25461/qf682/2862622/184
-#EXTINF:-1 tvg-id="425" tvg-name="TLC TR" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC TR
-http://drmtv.xyz:25461/qf682/2862622/693
 #EXTINF:-1 tvg-id="425" tvg-name="TLC" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC
 http://drmtv.xyz:25461/qf682/2862622/183
 #EXTINF:-1 tvg-id="5208" tvg-name="MM Live Planet HD" tvg-logo="https://iptvx.one/picons/minimax-live-planet.png" group-title="Documentary", MM Live Planet HD
@@ -880,8 +876,6 @@ http://drmtv.xyz:25461/qf682/2862622/125
 http://drmtv.xyz:25461/qf682/2862622/150
 #EXTINF:-1 tvg-id="" tvg-name="ТНТ Music" tvg-logo="https://iptvx.one/picons/tnt-music.png" group-title="Music", ТНТ Music
 http://drmtv.xyz:25461/qf682/2862622/151
-#EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
-http://drmtv.xyz:25461/qf682/2862622/112
 #EXTINF:-1 tvg-id="2604" tvg-name="MINIKA COCUK" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="Kids", MINIKA COCUK
 http://drmtv.xyz:25461/qf682/2862622/786
 #EXTINF:-1 tvg-id="ch001" tvg-name="MinikaGO" tvg-logo="https://iptvx.one/picons/minikago-tr.png" group-title="Kids", MinikaGO
