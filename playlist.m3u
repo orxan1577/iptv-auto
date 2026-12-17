@@ -176,6 +176,10 @@ http://drmtv.xyz:25461/qf682/2862622/1757
 http://drmtv.xyz:25461/qf682/2862622/197
 #EXTINF:-1 tvg-id="" tvg-name="Dizi Film TV" tvg-logo="https://i.postimg.cc/SQ2X4VLB/filmdizi.jpg" group-title="Cinema", Dizi Film TV
 http://drmtv.xyz:25461/qf682/2862622/807
+#EXTINF:-1 tvg-id="" tvg-name="YESILCAM" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", YESILCAM
+http://drmtv.xyz:25461/qf682/2862622/1980
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YESILCAM" group-title="Cinema", FIX CINEMA YESILCAM
+http://drmtv.xyz:25461/qf682/2862622/2233
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
 http://drmtv.xyz:25461/qf682/2862622/1963
 #EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
@@ -859,8 +863,6 @@ http://drmtv.xyz:25461/qf682/2862622/192
 http://drmtv.xyz:25461/qf682/2862622/1170
 #EXTINF:-1 tvg-id="409" tvg-name="Discovery Science" tvg-logo="https://iptvx.one/picons/discovery-science.png" group-title="Documentary", Discovery Science
 http://drmtv.xyz:25461/qf682/2862622/246
-#EXTINF:-1 tvg-id="" tvg-name="YESILCAM" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", YESILCAM
-http://drmtv.xyz:25461/qf682/2862622/1980
 #EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
 http://drmtv.xyz:25461/qf682/2862622/125
 #EXTINF:-1 tvg-id="" tvg-name="Kral Pop" tvg-logo="https://i.postimg.cc/634QZtn3/OASIzDe.jpg" group-title="Music", Kral Pop
@@ -1245,8 +1247,6 @@ http://drmtv.xyz:25461/qf682/2862622/2230
 http://drmtv.xyz:25461/qf682/2862622/2231
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YERLI" group-title="Cinema", FIX CINEMA YERLI
 http://drmtv.xyz:25461/qf682/2862622/2232
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YESILCAM" group-title="Cinema", FIX CINEMA YESILCAM
-http://drmtv.xyz:25461/qf682/2862622/2233
 #EXTINF:-1 tvg-id="" tvg-name="PEPE TV" group-title="Kids", PEPE TV
 http://drmtv.xyz:25461/qf682/2862622/2246
 #EXTINF:-1 tvg-id="" tvg-name="DISNEY JR" tvg-logo="https://epg.iptvx.one/picons/disney-jr.png" group-title="Kids", DISNEY JR
