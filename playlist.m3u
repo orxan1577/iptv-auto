@@ -160,8 +160,24 @@ http://drmtv.xyz:25461/qf682/2862622/277
 http://drmtv.xyz:25461/qf682/2862622/356
 #EXTINF:-1 tvg-id="TR: TRT Turk HD" tvg-name="TRT TURK" tvg-logo="https://iptvx.one/picons/trt-turk-tr.png" group-title="Turkiye", TRT TURK
 http://drmtv.xyz:25461/qf682/2862622/637
+#EXTINF:-1 tvg-id="" tvg-name="FilmBox HD TR" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png" group-title="Cinema", FilmBox HD TR
+http://drmtv.xyz:25461/qf682/2862622/2222
 #EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa" tvg-logo="http://epg.one/img/3828.png" group-title="Turkiye", Kanal Avrupa
 http://drmtv.xyz:25461/qf682/2862622/818
+#EXTINF:-1 tvg-id="" tvg-name="MOVIE SMART TURK HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png" group-title="Cinema", MOVIE SMART TURK HD
+http://drmtv.xyz:25461/qf682/2862622/2223
+#EXTINF:-1 tvg-id="3935" tvg-name="BEIN MOVIES PREMIER  HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", BEIN MOVIES PREMIER  HD
+http://drmtv.xyz:25461/qf682/2862622/104
+#EXTINF:-1 tvg-id="TR: Bein Movies Premiere 2 HD" tvg-name="beIN MOVIES PREMIERE 2 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", beIN MOVIES PREMIERE 2 HD
+http://drmtv.xyz:25461/qf682/2862622/261
+#EXTINF:-1 tvg-id="" tvg-name="Retro Movies" tvg-logo="https://i.postimg.cc/zGXGwYDs/retro-Movi.png" group-title="Cinema", Retro Movies
+http://drmtv.xyz:25461/qf682/2862622/1757
+#EXTINF:-1 tvg-id="7278" tvg-name="VF Disney Movie" tvg-logo="https://i.postimg.cc/HxYVfwCG/disney.png" group-title="Cinema", VF Disney Movie
+http://drmtv.xyz:25461/qf682/2862622/197
+#EXTINF:-1 tvg-id="" tvg-name="Dizi Film TV" tvg-logo="https://i.postimg.cc/SQ2X4VLB/filmdizi.jpg" group-title="Cinema", Dizi Film TV
+http://drmtv.xyz:25461/qf682/2862622/807
+#EXTINF:-1 tvg-id="3860" tvg-name="DIZISMART PREMIUM HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/dizismartpremiumhd.png" group-title="Cinema", DIZISMART PREMIUM HD
+http://drmtv.xyz:25461/qf682/2862622/103
 #EXTINF:-1 tvg-id="ch001" tvg-name="CNBC-e" tvg-logo="http://epg.one/img/2128.png" group-title="Turkiye", CNBC-e
 http://drmtv.xyz:25461/qf682/2862622/907
 #EXTINF:-1 tvg-id="2589" tvg-name="A Haber" tvg-logo="http://epg.one/img/2589.png" group-title="Turkiye", A Haber
@@ -839,18 +855,6 @@ http://drmtv.xyz:25461/qf682/2862622/192
 http://drmtv.xyz:25461/qf682/2862622/1170
 #EXTINF:-1 tvg-id="409" tvg-name="Discovery Science" tvg-logo="https://iptvx.one/picons/discovery-science.png" group-title="Documentary", Discovery Science
 http://drmtv.xyz:25461/qf682/2862622/246
-#EXTINF:-1 tvg-id="" tvg-name="FilmBox HD TR" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png" group-title="Cinema", FilmBox HD TR
-http://drmtv.xyz:25461/qf682/2862622/2222
-#EXTINF:-1 tvg-id="" tvg-name="MOVIE SMART TURK HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png" group-title="Cinema", MOVIE SMART TURK HD
-http://drmtv.xyz:25461/qf682/2862622/2223
-#EXTINF:-1 tvg-id="3860" tvg-name="DIZISMART PREMIUM HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/dizismartpremiumhd.png" group-title="Cinema", DIZISMART PREMIUM HD
-http://drmtv.xyz:25461/qf682/2862622/103
-#EXTINF:-1 tvg-id="3935" tvg-name="BEIN MOVIES PREMIER  HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", BEIN MOVIES PREMIER  HD
-http://drmtv.xyz:25461/qf682/2862622/104
-#EXTINF:-1 tvg-id="TR: Bein Movies Premiere 2 HD" tvg-name="beIN MOVIES PREMIERE 2 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", beIN MOVIES PREMIERE 2 HD
-http://drmtv.xyz:25461/qf682/2862622/261
-#EXTINF:-1 tvg-id="" tvg-name="Dizi Film TV" tvg-logo="https://i.postimg.cc/SQ2X4VLB/filmdizi.jpg" group-title="Cinema", Dizi Film TV
-http://drmtv.xyz:25461/qf682/2862622/807
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
 http://drmtv.xyz:25461/qf682/2862622/1963
 #EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
@@ -1097,8 +1101,6 @@ http://drmtv.xyz:25461/qf682/2862622/1679
 http://drmtv.xyz:25461/qf682/2862622/1691
 #EXTINF:-1 tvg-id="8814" tvg-name="Yosso TV Travel" tvg-logo="https://epg.iptvx.one/picons/yosso-travel.png" group-title="Documentary", Yosso TV Travel
 http://drmtv.xyz:25461/qf682/2862622/1695
-#EXTINF:-1 tvg-id="" tvg-name="Retro Movies" tvg-logo="https://i.postimg.cc/zGXGwYDs/retro-Movi.png" group-title="Cinema", Retro Movies
-http://drmtv.xyz:25461/qf682/2862622/1757
 #EXTINF:-1 tvg-id="" tvg-name="UNIVER TV" tvg-logo="https://epg.iptvx.one/picons/univer-tv.png" group-title="Documentary", UNIVER TV
 http://drmtv.xyz:25461/qf682/2862622/1765
 #EXTINF:-1 tvg-id="" tvg-name="GALAXY" tvg-logo="https://iptvx.one/picons/galaxy-tv.png" group-title="Documentary", GALAXY
@@ -1229,8 +1231,6 @@ http://drmtv.xyz:25461/qf682/2862622/1957
 http://drmtv.xyz:25461/qf682/2862622/1791
 #EXTINF:-1 tvg-id="" tvg-name="VF Anime" tvg-logo="http://epg.one/img/4592.png" group-title="Cinema", VF Anime
 http://drmtv.xyz:25461/qf682/2862622/1627
-#EXTINF:-1 tvg-id="7278" tvg-name="VF Disney Movie" tvg-logo="https://i.postimg.cc/HxYVfwCG/disney.png" group-title="Cinema", VF Disney Movie
-http://drmtv.xyz:25461/qf682/2862622/197
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA ACTION" group-title="Cinema", FIX CINEMA ACTION
 http://drmtv.xyz:25461/qf682/2862622/2226
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA BILM KURGU" group-title="Cinema", FIX CINEMA BILM KURGU
