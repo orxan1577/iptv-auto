@@ -427,8 +427,6 @@ https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/stpete/G0187_003/playlist.m3u8
 https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/XUPAYAA.png", Sudan TV (360p)
 https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/IPe4ZdL.png", Super TV Smederevo (360p)
-https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/b/b1/TLC%282021%29.svg/revision/latest?cb=20220703193228", TLC (Czech Republic)
 http://88.212.15.50/live/test_tlc_1200_atk/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png", TLC (Hungary)
