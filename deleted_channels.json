@@ -68,7 +68,11 @@
     "show tv",
     "yosso tv netflix",
     "yosso tv nature",
-    "nat geo wild"
+    "nat geo wild",
+    "минимакс-newfilm.ru 4 hd",
+    "минимакс-newfilm 3 hd",
+    "минимакс-newfilm 2 hd",
+    "минимакс-newfilm 1 hd"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -139,6 +143,10 @@
     "http://drmtv.xyz:25461/qf682/2862622/314",
     "http://drmtv.xyz:25461/qf682/2862622/228",
     "http://drmtv.xyz:25461/qf682/2862622/1795",
-    "http://drmtv.xyz:25461/qf682/2862622/108"
+    "http://drmtv.xyz:25461/qf682/2862622/108",
+    "http://drmtv.xyz:25461/qf682/2862622/805",
+    "http://drmtv.xyz:25461/qf682/2862622/804",
+    "http://drmtv.xyz:25461/qf682/2862622/803",
+    "http://drmtv.xyz:25461/qf682/2862622/802"
   ]
 }
