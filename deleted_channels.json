@@ -98,7 +98,10 @@
     "nba tv (1080p)",
     "nfl network (1080p)",
     "like gecko) chrome/120.0.0.0 safari/537.36\" group-title=\"documentary\",national geographic (czech republic)",
-    "super tv smederevo (360p)"
+    "super tv smederevo (360p)",
+    "tlc latin america (1080p)",
+    "trt world hd",
+    "national geographic hd tr"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -201,6 +204,9 @@
     "https://nba-tv-us.amagi.tv/playlist.m3u8",
     "https://nfl-network-us.amagi.tv/playlist.m3u8",
     "http://88.212.15.50/live/test_ngc/playlist.m3u8",
-    "https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8"
+    "https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8",
+    "http://38.134.250.110:8000/play/a00n/index.m3u8",
+    "https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8",
+    "http://drmtv.xyz:25461/qf682/2862622/295"
   ]
 }
