@@ -85,7 +85,9 @@
     "muz tv",
     "trt world",
     "trt muzik",
-    "tr sayt www.trtizle.com"
+    "tr sayt www.trtizle.com",
+    "red bull tv (1080p)",
+    "real madrid tv (1080p)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -175,6 +177,8 @@
     "http://drmtv.xyz:25461/qf682/2862622/354",
     "https://tv-e-okul01.medya.trt.com.tr/master.m3u8",
     "https://trt.daioncdn.net/trt-1/master.m3u8?app=clean",
-    "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+    "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+    "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+    "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8"
   ]
 }
