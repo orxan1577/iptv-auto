@@ -136,6 +136,12 @@ http://drmtv.xyz:25461/qf682/2862622/355
 http://drmtv.xyz:25461/qf682/2862622/637
 #EXTINF:-1 tvg-id="3907" tvg-name="TRT BELGESEL" tvg-logo="http://epg.one/img/3907.png" group-title="Documentary", TRT BELGESEL
 http://drmtv.xyz:25461/qf682/2862622/111
+#EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa" tvg-logo="http://epg.one/img/3828.png" group-title="Turkiye", Kanal Avrupa
+http://drmtv.xyz:25461/qf682/2862622/818
+#EXTINF:-1 tvg-id="ch001" tvg-name="HALK TV" tvg-logo="http://epg.one/img/8661.png" group-title="Turkiye", HALK TV
+http://drmtv.xyz:25461/qf682/2862622/356
+#EXTINF:-1 tvg-id="2613" tvg-name="Bloomberg" tvg-logo="http://epg.one/img/2613.png" group-title="Turkiye", Bloomberg
+http://drmtv.xyz:25461/qf682/2862622/277
 #EXTINF:-1 tvg-id="3974" tvg-name="TRT HABER" tvg-logo="https://iptvx.one/picons/trt-haber-hd.png" group-title="Turkiye", TRT HABER
 http://drmtv.xyz:25461/qf682/2862622/185
 #EXTINF:-1 tvg-id="" tvg-name="SİNEMA KOMEDİ HD" tvg-logo="https://img.dsmartgo.com.tr/content/w/9a/22899/Thumbnail.png" group-title="Cinema", SİNEMA KOMEDİ HD
@@ -158,14 +164,8 @@ http://drmtv.xyz:25461/qf682/2862622/2225
 http://drmtv.xyz:25461/qf682/2862622/105
 #EXTINF:-1 tvg-id="TR: Sinema TV HD" tvg-name="SINEMA TV AKSIYON 2" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/sinemaaksiyon2fhd.png" group-title="Cinema", SINEMA TV AKSIYON 2
 http://drmtv.xyz:25461/qf682/2862622/260
-#EXTINF:-1 tvg-id="2613" tvg-name="Bloomberg" tvg-logo="http://epg.one/img/2613.png" group-title="Turkiye", Bloomberg
-http://drmtv.xyz:25461/qf682/2862622/277
-#EXTINF:-1 tvg-id="ch001" tvg-name="HALK TV" tvg-logo="http://epg.one/img/8661.png" group-title="Turkiye", HALK TV
-http://drmtv.xyz:25461/qf682/2862622/356
 #EXTINF:-1 tvg-id="" tvg-name="FilmBox HD TR" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/filmbox-hd-tr.png" group-title="Cinema", FilmBox HD TR
 http://drmtv.xyz:25461/qf682/2862622/2222
-#EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa" tvg-logo="http://epg.one/img/3828.png" group-title="Turkiye", Kanal Avrupa
-http://drmtv.xyz:25461/qf682/2862622/818
 #EXTINF:-1 tvg-id="" tvg-name="MOVIE SMART TURK HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png" group-title="Cinema", MOVIE SMART TURK HD
 http://drmtv.xyz:25461/qf682/2862622/2223
 #EXTINF:-1 tvg-id="3935" tvg-name="BEIN MOVIES PREMIER  HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", BEIN MOVIES PREMIER  HD
