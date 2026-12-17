@@ -82,7 +82,10 @@
     "songtv russia",
     "tv peru noticias (1080p)",
     "жара tv",
-    "muz tv"
+    "muz tv",
+    "trt world",
+    "trt muzik",
+    "tr sayt www.trtizle.com"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -167,6 +170,11 @@
     "https://songtv.hls.iptvdc.com/web-russia/playlist.m3u8",
     "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8",
     "http://drmtv.xyz:25461/qf682/2862622/148",
-    "http://drmtv.xyz:25461/qf682/2862622/149"
+    "http://drmtv.xyz:25461/qf682/2862622/149",
+    "http://drmtv.xyz:25461/qf682/2862622/412",
+    "http://drmtv.xyz:25461/qf682/2862622/354",
+    "https://tv-e-okul01.medya.trt.com.tr/master.m3u8",
+    "https://trt.daioncdn.net/trt-1/master.m3u8?app=clean",
+    "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
   ]
 }
