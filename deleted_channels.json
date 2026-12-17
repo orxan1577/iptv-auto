@@ -92,7 +92,9 @@
     "sky sports football (1080p)",
     "tudn (1080p)",
     "bein sports xtra (720p)",
-    "cbs sports golazo network (1080p)"
+    "cbs sports golazo network (1080p)",
+    "dazn 1 bar de (1080p)",
+    "dazn 2 bar de (1080p)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -189,6 +191,8 @@
     "http://sky.sports.com:8080/live/football/index.m3u8",
     "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/44.m3u8",
     "https://beinxtra-xumo.amagi.tv/playlist.m3u8",
-    "https://dai.google.com/ssai/event/G-s2e434Q5O-266424-3030/master.m3u8"
+    "https://dai.google.com/ssai/event/G-s2e434Q5O-266424-3030/master.m3u8",
+    "http://dazn.live.com:8080/live/dazn1de/index.m3u8",
+    "http://dazn.live.com:8080/live/dazn2de/index.m3u8"
   ]
 }
