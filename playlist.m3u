@@ -1618,9 +1618,5 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/27.m3u8
 https://nba-tv-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/d08wN29.png", NFL Network (1080p)
 https://nfl-network-us.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/P4n58aD.png", Sky Sports Football (1080p)
-http://sky.sports.com:8080/live/football/index.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/P4n58aD.png", Sky Sports Premier League (1080p)
-http://sky.sports.com:8080/live/premierleague/index.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/01z9N2F.png", TUDN (1080p)
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/44.m3u8
