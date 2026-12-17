@@ -735,8 +735,6 @@ http://190.93.224.42/GLOBAL/index.m3u8
 https://live-tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/PevmfqK.png", Huacho Peru TV
 https://tv.huachotv.com/stream.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/VOjLXJd.png", Justicia TV (Peru) (1080p)
-http://190.93.224.42/JUSTICIA-TV/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/1H3h1HL.png", like Gecko) Chrome/144.0.0.0 Safari/537.36" group-title="Cooking",Telecafe (Russia) (720p)
 https://cdn4.skygo.mn/live/disk1/Telecafe/HLSv3-FTA/Telecafe.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/gbjdiLW.jpeg", Onda TV (Peru) (1080p)
