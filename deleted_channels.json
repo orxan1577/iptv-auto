@@ -78,7 +78,9 @@
     "bollywood hd russia (576p)",
     "channel 8 (russia) (576p)",
     "justicia tv (peru) (1080p)",
-    "like gecko) chrome/144.0.0.0 safari/537.36\" group-title=\"cooking\",telecafe (russia) (720p)"
+    "like gecko) chrome/144.0.0.0 safari/537.36\" group-title=\"cooking\",telecafe (russia) (720p)",
+    "songtv russia",
+    "tv peru noticias (1080p)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -159,6 +161,8 @@
     "https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8",
     "http://45.11.139.43:8555/8kanal/index.m3u8",
     "http://190.93.224.42/JUSTICIA-TV/index.m3u8",
-    "https://cdn4.skygo.mn/live/disk1/Telecafe/HLSv3-FTA/Telecafe.m3u8"
+    "https://cdn4.skygo.mn/live/disk1/Telecafe/HLSv3-FTA/Telecafe.m3u8",
+    "https://songtv.hls.iptvdc.com/web-russia/playlist.m3u8",
+    "http://190.93.224.42/TV-PERU-NOTICIAS/index.m3u8"
   ]
 }
