@@ -176,6 +176,8 @@ http://drmtv.xyz:25461/qf682/2862622/1757
 http://drmtv.xyz:25461/qf682/2862622/197
 #EXTINF:-1 tvg-id="" tvg-name="Dizi Film TV" tvg-logo="https://i.postimg.cc/SQ2X4VLB/filmdizi.jpg" group-title="Cinema", Dizi Film TV
 http://drmtv.xyz:25461/qf682/2862622/807
+#EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
+http://drmtv.xyz:25461/qf682/2862622/1970
 #EXTINF:-1 tvg-id="3860" tvg-name="DIZISMART PREMIUM HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/dizismartpremiumhd.png" group-title="Cinema", DIZISMART PREMIUM HD
 http://drmtv.xyz:25461/qf682/2862622/103
 #EXTINF:-1 tvg-id="ch001" tvg-name="CNBC-e" tvg-logo="http://epg.one/img/2128.png" group-title="Turkiye", CNBC-e
@@ -857,8 +859,6 @@ http://drmtv.xyz:25461/qf682/2862622/1170
 http://drmtv.xyz:25461/qf682/2862622/246
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
 http://drmtv.xyz:25461/qf682/2862622/1963
-#EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
-http://drmtv.xyz:25461/qf682/2862622/1970
 #EXTINF:-1 tvg-id="" tvg-name="YESILCAM" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", YESILCAM
 http://drmtv.xyz:25461/qf682/2862622/1980
 #EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
