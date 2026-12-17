@@ -180,6 +180,20 @@ http://drmtv.xyz:25461/qf682/2862622/197
 http://drmtv.xyz:25461/qf682/2862622/807
 #EXTINF:-1 tvg-id="" tvg-name="YESILCAM" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", YESILCAM
 http://drmtv.xyz:25461/qf682/2862622/1980
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA ACTION" group-title="Cinema", FIX CINEMA ACTION
+http://drmtv.xyz:25461/qf682/2862622/2226
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA BILM KURGU" group-title="Cinema", FIX CINEMA BILM KURGU
+http://drmtv.xyz:25461/qf682/2862622/2227
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA DRAM" group-title="Cinema", FIX CINEMA DRAM
+http://drmtv.xyz:25461/qf682/2862622/2228
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YERLI" group-title="Cinema", FIX CINEMA YERLI
+http://drmtv.xyz:25461/qf682/2862622/2232
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA FANTASTIC" group-title="Cinema", FIX CINEMA FANTASTIC
+http://drmtv.xyz:25461/qf682/2862622/2229
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA KORKU" group-title="Cinema", FIX CINEMA KORKU
+http://drmtv.xyz:25461/qf682/2862622/2230
+#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA NETFLIX" group-title="Cinema", FIX CINEMA NETFLIX
+http://drmtv.xyz:25461/qf682/2862622/2231
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YESILCAM" group-title="Cinema", FIX CINEMA YESILCAM
 http://drmtv.xyz:25461/qf682/2862622/2233
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
@@ -1216,20 +1230,6 @@ http://drmtv.xyz:25461/qf682/2862622/1957
 http://drmtv.xyz:25461/qf682/2862622/1791
 #EXTINF:-1 tvg-id="" tvg-name="VF Anime" tvg-logo="http://epg.one/img/4592.png" group-title="Cinema", VF Anime
 http://drmtv.xyz:25461/qf682/2862622/1627
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA ACTION" group-title="Cinema", FIX CINEMA ACTION
-http://drmtv.xyz:25461/qf682/2862622/2226
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA BILM KURGU" group-title="Cinema", FIX CINEMA BILM KURGU
-http://drmtv.xyz:25461/qf682/2862622/2227
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA DRAM" group-title="Cinema", FIX CINEMA DRAM
-http://drmtv.xyz:25461/qf682/2862622/2228
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA FANTASTIC" group-title="Cinema", FIX CINEMA FANTASTIC
-http://drmtv.xyz:25461/qf682/2862622/2229
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA KORKU" group-title="Cinema", FIX CINEMA KORKU
-http://drmtv.xyz:25461/qf682/2862622/2230
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA NETFLIX" group-title="Cinema", FIX CINEMA NETFLIX
-http://drmtv.xyz:25461/qf682/2862622/2231
-#EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YERLI" group-title="Cinema", FIX CINEMA YERLI
-http://drmtv.xyz:25461/qf682/2862622/2232
 #EXTINF:-1 tvg-id="" tvg-name="PEPE TV" group-title="Kids", PEPE TV
 http://drmtv.xyz:25461/qf682/2862622/2246
 #EXTINF:-1 tvg-id="" tvg-name="DISNEY JR" tvg-logo="https://epg.iptvx.one/picons/disney-jr.png" group-title="Kids", DISNEY JR
