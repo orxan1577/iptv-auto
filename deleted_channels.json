@@ -65,7 +65,10 @@
     "kntv",
     "konul tv",
     "gunaz tv",
-    "show tv"
+    "show tv",
+    "yosso tv netflix",
+    "yosso tv nature",
+    "nat geo wild"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -133,6 +136,9 @@
     "https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8",
     "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
     "https://tv.gunaz.tv/hls/live.m3u8",
-    "http://drmtv.xyz:25461/qf682/2862622/314"
+    "http://drmtv.xyz:25461/qf682/2862622/314",
+    "http://drmtv.xyz:25461/qf682/2862622/228",
+    "http://drmtv.xyz:25461/qf682/2862622/1795",
+    "http://drmtv.xyz:25461/qf682/2862622/108"
   ]
 }
