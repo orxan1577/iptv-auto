@@ -96,7 +96,8 @@
     "dazn 1 bar de (1080p)",
     "dazn 2 bar de (1080p)",
     "nba tv (1080p)",
-    "nfl network (1080p)"
+    "nfl network (1080p)",
+    "like gecko) chrome/120.0.0.0 safari/537.36\" group-title=\"documentary\",national geographic (czech republic)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -197,6 +198,7 @@
     "http://dazn.live.com:8080/live/dazn1de/index.m3u8",
     "http://dazn.live.com:8080/live/dazn2de/index.m3u8",
     "https://nba-tv-us.amagi.tv/playlist.m3u8",
-    "https://nfl-network-us.amagi.tv/playlist.m3u8"
+    "https://nfl-network-us.amagi.tv/playlist.m3u8",
+    "http://88.212.15.50/live/test_ngc/playlist.m3u8"
   ]
 }
