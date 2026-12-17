@@ -1598,10 +1598,6 @@ http://drmtv.xyz:25461/qf682/2862622/2311
 http://drmtv.xyz:25461/qf682/2862622/2312
 #EXTINF:-1 tvg-id="" tvg-name="CANAL+ FOOT" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-foot-fr.png" group-title="France", CANAL+ FOOT
 http://drmtv.xyz:25461/qf682/2862622/2313
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/882D57r.png", BeIN Sports Xtra (720p)
-https://beinxtra-xumo.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/CBS_Sports_Golazo_Network.png/960px-CBS_Sports_Golazo_Network.png", CBS Sports Golazo Network (1080p)
-https://dai.google.com/ssai/event/G-s2e434Q5O-266424-3030/master.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/a5s2fV2.png", DAZN 1 Bar DE (1080p)
 http://dazn.live.com:8080/live/dazn1de/index.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/a5s2fV2.png", DAZN 2 Bar DE (1080p)
@@ -1618,5 +1614,3 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/27.m3u8
 https://nba-tv-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/d08wN29.png", NFL Network (1080p)
 https://nfl-network-us.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="İdman Kanalları" tvg-logo="https://i.imgur.com/01z9N2F.png", TUDN (1080p)
-http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/44.m3u8
