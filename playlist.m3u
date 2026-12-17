@@ -192,8 +192,6 @@ http://drmtv.xyz:25461/qf682/2862622/233
 http://drmtv.xyz:25461/qf682/2862622/80
 #EXTINF:-1 tvg-id="325" tvg-name="DISCOVERY TR" tvg-logo="https://iptvx.one/picons/discovery-channel.png" group-title="Documentary", DISCOVERY TR
 http://drmtv.xyz:25461/qf682/2862622/107
-#EXTINF:-1 tvg-id="223" tvg-name="NAT GEO WILD" tvg-logo="https://iptvx.one/picons/nat-geo-wild-pl.png" group-title="Documentary", NAT GEO WILD
-http://drmtv.xyz:25461/qf682/2862622/108
 #EXTINF:-1 tvg-id="102" tvg-name="NATIONAL GEOGRAPHIC HD TR" tvg-logo="https://iptvx.one/picons/national-geographic-hd.png" group-title="Documentary", NATIONAL GEOGRAPHIC HD TR
 http://drmtv.xyz:25461/qf682/2862622/295
 #EXTINF:-1 tvg-id="6531" tvg-name="BEIN IZ" tvg-logo="http://epg.one/img/6531.png" group-title="Documentary", BEIN IZ
@@ -902,8 +900,6 @@ http://drmtv.xyz:25461/qf682/2862622/1788
 http://drmtv.xyz:25461/qf682/2862622/1789
 #EXTINF:-1 tvg-id="" tvg-name=".RED" tvg-logo="https://epg.iptvx.one/picons/sony.png" group-title="Cinema", .RED
 http://drmtv.xyz:25461/qf682/2862622/1790
-#EXTINF:-1 tvg-id="8813" tvg-name="Yosso TV Nature" tvg-logo="https://epg.iptvx.one/picons/yosso-nature.png" group-title="Documentary", Yosso TV Nature
-http://drmtv.xyz:25461/qf682/2862622/1795
 #EXTINF:-1 tvg-id="" tvg-name="Телеканал ТОЛК " tvg-logo="https://epg.iptvx.one/picons/tolk.png" group-title="Russia", Телеканал ТОЛК
 http://drmtv.xyz:25461/qf682/2862622/1811
 #EXTINF:-1 tvg-id="" tvg-name="РГВК Дагестан" tvg-logo="https://epg.iptvx.one/picons/rgvk-dagestan.png" group-title="Russia", РГВК Дагестан
@@ -1184,8 +1180,6 @@ http://drmtv.xyz:25461/qf682/2862622/926
 http://drmtv.xyz:25461/qf682/2862622/927
 #EXTINF:-1 tvg-id="4694" tvg-name="Кинозал! Интерны ТВ" tvg-logo="https://i.postimg.cc/LXrkvnVC/INTERN.png" group-title="Cinema", Кинозал! Интерны ТВ
 http://drmtv.xyz:25461/qf682/2862622/928
-#EXTINF:-1 tvg-id="7884" tvg-name="Yosso TV Netflix" tvg-logo="https://iptvx.one/picons/yosso-netflix.png" group-title="Cinema", Yosso TV Netflix
-http://drmtv.xyz:25461/qf682/2862622/228
 #EXTINF:-1 tvg-id="" tvg-name="CineMan ПёС + Лихач" tvg-logo="http://epg.one/img/6052.png" group-title="Cinema", CineMan ПёС + Лихач
 http://drmtv.xyz:25461/qf682/2862622/1626
 #EXTINF:-1 tvg-id="" tvg-name="Tabii TV" group-title="Turkiye", Tabii TV
