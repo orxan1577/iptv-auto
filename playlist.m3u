@@ -595,8 +595,6 @@ http://drmtv.xyz:25461/qf682/2862622/867
 http://drmtv.xyz:25461/qf682/2862622/926
 #EXTINF:-1 tvg-id="5211" tvg-name="MM Семейный 2 HD" tvg-logo="https://iptvx.one/picons/minimax-family2.png" group-title="Cinema", MM Семейный 2 HD
 http://drmtv.xyz:25461/qf682/2862622/927
-#EXTINF:-1 group-title="Rus Kino" tvg-logo="https://i.imgur.com/scDKOLS.png", Bollywood HD Russia (576p)
-https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8
 #EXTINF:-1 group-title="Rus Kino" tvg-logo="https://sales.planbkino.tv//b/c/471.png", Cartoon Classics (Russia)
 http://88.218.242.237:8001/Cartoon_Classics
 #EXTINF:-1 group-title="Rus Kino" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TV1000%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B8%D0%BD%D0%BE_2014.png/1280px-TV1000_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B8%D0%BD%D0%BE_2014.png", TV1000 Russian Kino Global
@@ -725,8 +723,6 @@ https://bl.rutube.ru/livestream/c9e26bf5c003fd8d477200065ca1a05f/index.m3u8?e=20
 https://tv.daabaaru.bj/hls/live.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/OSvegAq.png", DTV (Peru) (720p)
 https://live-evg7.tv360.bitel.com.pe/bitel/sabormixtvSRT/playlist.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nUSx1jF.png", Channel 8 (Russia) (576p)
-http://45.11.139.43:8555/8kanal/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8MRNFb9.png", DW Russian (1080p)
 https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8t9mdg9.png", Euronews Russian (720p)
