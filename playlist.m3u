@@ -425,8 +425,6 @@ https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8
 https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/ontarioca/G2446_002/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/Bj4T9wB/logo-Orbita-fin14.png", Orbita TV (360p) [Not 24/7]
 http://ftp.orbita.dn.ua/hls/orbita.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/P5erWzm.png", PONTV (720p)
-http://122.248.43.242:1935/PONTV/definst/myStream/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/bkQrXjB.png", Power 101.7 FM (720p)
 https://vcp11.myplaytv.com/powerfm/powerfm/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/qgZLYDj/channels4-profile-6.jpg", Power Max Radio TV (720p)
@@ -435,8 +433,6 @@ https://videostream.shockmedia.com.ar:19360/radio1045/radio1045.m3u8
 https://live2.tensila.com/1-1-1.power-tv/hls/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/jguTO8E.png", PowerNation TV (1080p)
 https://amg01258-raycomsports-powernationau-samsungau-18bwc.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://puntotvdigital.net/wp-content/uploads/2024/02/logo.png", Punto TV Digital 40 (360p) [Geo-blocked]
-https://ss2.tvrdomi.com:1936/puntotvdigital/puntotvdigital/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/3nkzXup.png", Radio 350 (360p) [Not 24/7]
 https://stream.radio350.nl/hls/radio350.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/WbwIp9y.jpeg", Radio Tele Full Gospel (360p)
