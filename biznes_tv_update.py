@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 import subprocess
 import sys
@@ -7,6 +6,7 @@ import requests
 
 LIVE_URL = "https://www.youtube.com/live/olB4TNoVeyc"
 OUTPUT = Path("biznes-tv.m3u")
+COOKIES = Path("cookies.txt")
 
 def main():
     cmd = [
@@ -14,10 +14,14 @@ def main():
         "--no-warnings",
         "--js-runtimes", "deno",
         "--extractor-args",
-        "youtube:player_client=web_embedded",
-        "-g",
-        LIVE_URL,
+        "youtube:player_client=web",
     ]
+
+    # Əgər cookies.txt faylı mövcuddursa, avtomatik əlavə edir
+    if COOKIES.exists() and COOKIES.stat().st_size > 0:
+        cmd.extend(["--cookies", str(COOKIES)])
+
+    cmd.extend(["-g", LIVE_URL])
 
     result = subprocess.run(
         cmd,
