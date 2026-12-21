@@ -102,7 +102,9 @@
     "tlc latin america (1080p)",
     "trt world hd",
     "national geographic hd tr",
-    "qafqaz"
+    "qafqaz",
+    "punto tv digital 40 (360p) [geo-blocked]",
+    "pontv (720p)"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -210,6 +212,8 @@
     "https://dash2.antik.sk/live/test_trt_world_atktv/playlist.m3u8",
     "http://drmtv.xyz:25461/qf682/2862622/295",
     "https://streams.livetv.az/azerbaijan/qafqaztv/playlist.m3u8",
-    "https://space.tvstream.az/hls/stream8/stream.m3u8"
+    "https://space.tvstream.az/hls/stream8/stream.m3u8",
+    "https://ss2.tvrdomi.com:1936/puntotvdigital/puntotvdigital/playlist.m3u8",
+    "http://122.248.43.242:1935/PONTV/definst/myStream/playlist.m3u8"
   ]
 }
