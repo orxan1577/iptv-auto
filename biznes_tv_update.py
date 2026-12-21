@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 import requests
 
-# 1. Sabit kanallar (həmişə yoxlanacaq əsas kanallar)
+# 1. Sabit YouTube kanalları
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://www.youtube.com/live/olB4TNoVeyc"},
     {"name": "AZ | Qafqaz TV", "url": "ytsearch5:Qafqaz TV canlı"},
@@ -16,20 +16,23 @@ FIXED_CHANNELS = [
     {"name": "AZ | Real TV", "url": "ytsearch5:Real TV canlı"},
 ]
 
-# 2. Azərbaycan, Türkiyə və Rusiya canlı yayım axtarışları
+# 2. YouTube canlı yayım axtarışları (AZ, TR, RU)
 SEARCH_CATEGORIES = [
-    # Azərbaycan kanalları
     {"tag": "AZ", "query": "ytsearch20:Azərbaycan canlı yayım TV"},
     {"tag": "AZ", "query": "ytsearch20:canlı efir xeberler azerbaycan"},
-    # Türkiyə kanalları
     {"tag": "TR", "query": "ytsearch25:canlı yayın haber tv türkiye"},
     {"tag": "TR", "query": "ytsearch20:atv star tv show tv kanal d trt haber canlı yayın"},
-    # Rusiya kanalları
     {"tag": "RU", "query": "ytsearch25:прямой эфир новости тв россия"},
     {"tag": "RU", "query": "ytsearch20:россия 24 рбк мир 24 нтв прямой эфир"},
 ]
 
-# Musiqi, oyun, radio kimi lazımsız yayımları çıxarmaq üçün filtr
+# 3. Digər açıq IPTV mənbələri (AZ, TR, RU)
+EXTERNAL_M3U_SOURCES = [
+    {"tag": "AZ-WEB", "url": "https://iptv-org.github.io/iptv/countries/az.m3u", "limit": 30},
+    {"tag": "TR-WEB", "url": "https://iptv-org.github.io/iptv/countries/tr.m3u", "limit": 40},
+    {"tag": "RU-WEB", "url": "https://iptv-org.github.io/iptv/countries/ru.m3u", "limit": 40},
+]
+
 EXCLUDE_WORDS = [
     "pubg", "oyun", "game", "gta", "lofi", "relax", "sleep",
     "music", "radio", "radyo", "музыка", "радио", "сон", "стрим игр"
@@ -75,7 +78,7 @@ def base_cmd(has_cookies):
 
 def verify_m3u8(url):
     try:
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
         resp.raise_for_status()
         return "#EXTM3U" in resp.text[:500]
     except Exception:
@@ -150,43 +153,59 @@ def fast_search_live_ids(tag, query, has_cookies):
     return found
 
 
-def remove_old_auto_channels(lines):
-    """Köhnə/görsətməyən YouTube kanallarını silir, sənin əsas kanallarına isə toxunmur."""
-    cleaned = []
-    i = 0
-    prefixes = ("az |", "tr |", "ru |", "sport |", "yt |", "biznes tv", "qafqaz tv")
-    while i < len(lines):
-        line = lines[i]
-        if line.startswith("#EXTINF:"):
-            comma_idx = line.find(",")
-            ch_name = line[comma_idx + 1:].strip().lower() if comma_idx != -1 else ""
-            if ch_name.startswith(prefixes):
-                i += 1
-                while i < len(lines) and not lines[i].startswith("#EXTINF:"):
-                    i += 1
-                continue
-        cleaned.append(line)
-        i += 1
-    return cleaned
+def fetch_external_m3u_channels():
+    candidates = []
+    for src in EXTERNAL_M3U_SOURCES:
+        try:
+            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+            resp.raise_for_status()
+            lines = resp.text.splitlines()
+        except Exception:
+            continue
+
+        count = 0
+        current_name = None
+        for line in lines:
+            line = line.strip()
+            if line.startswith("#EXTINF:"):
+                comma_idx = line.find(",")
+                raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
+                raw_name = re.sub(r"\s*\(.*?\)", "", raw_name).strip()
+                current_name = f"{src['tag']} | {raw_name}" if raw_name else None
+            elif line.startswith(("http://", "https://")) and current_name:
+                candidates.append({"name": current_name, "stream_url": line})
+                current_name = None
+                count += 1
+                if count >= src["limit"]:
+                    break
+    return candidates
+
+
+def normalize_key(name):
+    """Kanal adını müqayisə üçün sadələşdirir (məsələn 'AZ | Biznes TV' -> 'biznes tv')."""
+    n = name.strip().lower()
+    for p in ("az-web |", "tr-web |", "ru-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
+        if n.startswith(p):
+            n = n[len(p):].strip()
+            break
+    return n
 
 
 def main():
     has_cookies = prepare_cookies()
     if MAIN_PLAYLIST.exists():
-        raw_lines = MAIN_PLAYLIST.read_text(encoding="utf-8", errors="ignore").splitlines()
+        lines = MAIN_PLAYLIST.read_text(encoding="utf-8", errors="ignore").splitlines()
     else:
-        raw_lines = ["#EXTM3U"]
+        lines = ["#EXTM3U"]
 
-    # Köhnə YouTube kanallarını təmizlə
-    lines = remove_old_auto_channels(raw_lines)
     if not lines or not lines[0].startswith("#EXTM3U"):
         lines.insert(0, "#EXTM3U")
 
-    success_count = 0
+    # Bütün təzə tapılan kanalları burada toplayırıq: {sadə_ad: (tam_ad, link)}
+    fresh_streams = {}
     seen_ids = set()
-    seen_names = set()
 
-    # 1. Sabit kanalları paralel yoxla
+    # 1. Sabit YouTube kanalları
     def fixed_worker(ch):
         is_search = ch["url"].startswith("ytsearch")
         s_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
@@ -197,51 +216,113 @@ def main():
         for fut in as_completed(futures):
             name, stream_url = fut.result()
             if stream_url:
-                if lines and lines[-1].strip() != "":
-                    lines.append("")
-                lines.append(f"#EXTINF:-1,{name}")
-                lines.append(stream_url)
-                seen_names.add(name.lower())
-                success_count += 1
-                print(f"[OK] Sabit: {name}")
-                if "biznes tv" in name.lower():
+                key = normalize_key(name)
+                fresh_streams[key] = (name, stream_url)
+                print(f"[OK] Sabit YT: {name}")
+                if "biznes tv" in key:
                     BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{name}\n{stream_url}\n", encoding="utf-8")
 
-    # 2. Yeni Azərbaycan, Türkiyə və Rusiya canlı yayımlarını tap
-    candidates = []
+    # 2. YouTube canlı yayım axtarışları
+    yt_candidates = []
     for cat in SEARCH_CATEGORIES:
         items = fast_search_live_ids(cat["tag"], cat["query"], has_cookies)
         for item in items:
-            if item["id"] in seen_ids or item["name"].lower() in seen_names:
+            key = normalize_key(item["name"])
+            if item["id"] in seen_ids or key in fresh_streams:
                 continue
             seen_ids.add(item["id"])
-            seen_names.add(item["name"].lower())
-            candidates.append(item)
+            yt_candidates.append(item)
 
-    print(f"Yoxlanılacaq canlı yayım sayı: {len(candidates)}")
-
-    # 3. Linkləri paralel yoxla və yalnız aktiv işləyənləri əlavə et
-    def search_worker(item):
+    def yt_worker(item):
         s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
         return item["name"], s_url
 
     with ThreadPoolExecutor(max_workers=12) as executor:
-        futures = [executor.submit(search_worker, item) for item in candidates]
+        futures = [executor.submit(yt_worker, item) for item in yt_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
             if stream_url:
-                if lines and lines[-1].strip() != "":
-                    lines.append("")
-                lines.append(f"#EXTINF:-1,{name}")
-                lines.append(stream_url)
-                success_count += 1
-                print(f"[OK] {name}")
+                key = normalize_key(name)
+                if key not in fresh_streams:
+                    fresh_streams[key] = (name, stream_url)
+                    print(f"[OK] YT: {name}")
 
-    if success_count == 0:
+    # 3. Açıq IPTV mənbələri (AZ-WEB, TR-WEB, RU-WEB)
+    ext_candidates = fetch_external_m3u_channels()
+
+    def ext_worker(item):
+        ok = verify_m3u8(item["stream_url"])
+        return item["name"], (item["stream_url"] if ok else None)
+
+    with ThreadPoolExecutor(max_workers=16) as executor:
+        futures = [executor.submit(ext_worker, item) for item in ext_candidates]
+        for fut in as_completed(futures):
+            name, stream_url = fut.result()
+            if stream_url:
+                key = normalize_key(name)
+                if key not in fresh_streams:
+                    fresh_streams[key] = (name, stream_url)
+                    print(f"[OK] WEB: {name}")
+
+    if not fresh_streams:
         return 1
 
-    MAIN_PLAYLIST.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Cəmi {success_count} aktiv kanal yeniləndi.")
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Sıra pozulmasın!)
+    auto_prefixes = ("az-web |", "tr-web |", "ru-web |", "az |", "tr |", "ru |", "sport |", "yt |")
+    updated_lines = []
+    already_in_playlist = set()
+    i = 0
+
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("#EXTINF:"):
+            comma_idx = line.find(",")
+            ch_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
+            key = normalize_key(ch_name)
+
+            # Bu kanalın URL sətrini tap
+            url_idx = i + 1
+            while url_idx < len(lines) and not lines[url_idx].strip() and not lines[url_idx].startswith("#EXTINF:"):
+                url_idx += 1
+
+            has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
+
+            if key in fresh_streams:
+                # Kanal siyahıda var: YERİNİ DƏYİŞMƏ, sadəcə linkini yenilə!
+                _, new_url = fresh_streams[key]
+                updated_lines.append(line)  # Sənin qoyduğun ad və sıra olduğu kimi qalır
+                if has_url:
+                    updated_lines.append(new_url)
+                    i = url_idx + 1
+                else:
+                    updated_lines.append(new_url)
+                    i += 1
+                already_in_playlist.add(key)
+                continue
+
+            # Əgər avtomatik əlavə olunmuş köhnə kanal artıq işləmirsə və canlı deyilsə, onu təmizlə
+            if ch_name.lower().startswith(auto_prefixes):
+                # Sabit kanalları (Biznes TV, Qafqaz TV və s.) heç vaxt silmə!
+                is_fixed = any(normalize_key(fc["name"]) == key for fc in FIXED_CHANNELS)
+                if not is_fixed:
+                    i = (url_idx + 1) if has_url else (i + 1)
+                    continue
+
+        updated_lines.append(line)
+        i += 1
+
+    # 5. Yalnız siyahıda ümumiyyətlə olmayan TAM YENİ kanalları axıra əlavə et
+    new_added = 0
+    for key, (full_name, new_url) in fresh_streams.items():
+        if key not in already_in_playlist:
+            if updated_lines and updated_lines[-1].strip() != "":
+                updated_lines.append("")
+            updated_lines.append(f"#EXTINF:-1,{full_name}")
+            updated_lines.append(new_url)
+            new_added += 1
+
+    MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+    print(f"Yeniləndi: {len(already_in_playlist)} kanal öz yerində qaldı, {new_added} yeni kanal əlavə olundu.")
     return 0
 
 
