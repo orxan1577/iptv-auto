@@ -13,12 +13,17 @@ def main():
         "yt-dlp",
         "--no-warnings",
         "--js-runtimes", "deno",
+        "--extractor-args",
+        "youtube:player_client=tv,web_safari",
         "-g",
         LIVE_URL,
     ]
 
     result = subprocess.run(
-        cmd, capture_output=True, text=True, timeout=90
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=120
     )
 
     urls = [
@@ -28,7 +33,7 @@ def main():
     ]
 
     if result.returncode != 0 or not urls:
-        print("Yeni Biznes TV linki alınmadı.")
+        print("Biznes TV üçün yeni link alınmadı.")
         print(result.stderr[-2500:])
         return 1
 
@@ -38,22 +43,28 @@ def main():
         response = requests.get(
             stream_url,
             headers={"User-Agent": "Mozilla/5.0"},
-            timeout=20,
+            timeout=25,
         )
         response.raise_for_status()
 
         if "#EXTM3U" not in response.text[:500]:
-            raise ValueError("M3U8 playlist tapılmadı.")
+            raise ValueError("M3U8 playlist təsdiqlənmədi.")
 
     except Exception as exc:
-        print(f"Yoxlama xətası: {exc}")
+        print(f"M3U8 yoxlama xətası: {exc}")
         return 1
 
-    content = f"#EXTM3U\n#EXTINF:-1,Biznes TV\n{stream_url}\n"
+    content = (
+        "#EXTM3U\n"
+        "#EXTINF:-1,Biznes TV\n"
+        f"{stream_url}\n"
+    )
+
     OUTPUT.write_text(content, encoding="utf-8")
 
-    print("Biznes TV M3U8 linki yeniləndi.")
+    print("Biznes TV M3U8 linki uğurla yeniləndi.")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
