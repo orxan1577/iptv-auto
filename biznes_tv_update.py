@@ -5,8 +5,10 @@ import sys
 from pathlib import Path
 import requests
 
+# Kanallar: "url" yerinə birbaşa link VƏ YA "ytsearch5:Kanal adı canlı" yaza bilərsən
 CHANNELS = [
     {"name": "Biznes TV", "url": "https://www.youtube.com/live/olB4TNoVeyc"},
+    {"name": "Qafqaz TV", "url": "ytsearch5:Qafqaz TV canlı"},
 ]
 
 BIZNES_OUTPUT = Path("biznes-tv.m3u")
@@ -34,16 +36,18 @@ def prepare_cookies():
     return False
 
 
-def fetch_stream_url(yt_url, has_cookies):
+def fetch_stream_url(yt_query, has_cookies):
     cmd = [
         "yt-dlp",
         "--no-warnings",
         "--js-runtimes", "deno",
         "--extractor-args", "youtube:player_client=web",
     ]
+    if yt_query.startswith("ytsearch"):
+        cmd.extend(["--match-filter", "is_live"])
     if has_cookies:
         cmd.extend(["--cookies", str(COOKIES)])
-    cmd.extend(["-g", yt_url])
+    cmd.extend(["-g", yt_query])
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     urls = [
@@ -52,7 +56,7 @@ def fetch_stream_url(yt_url, has_cookies):
         if line.strip().startswith(("https://", "http://"))
     ]
     if result.returncode != 0 or not urls:
-        return None, result.stderr[-1000:]
+        return None, result.stderr[-1000:] or "Canlı yayım tapılmadı"
 
     stream_url = urls[0]
     try:
@@ -110,15 +114,15 @@ def main():
     success_count = 0
     for ch in CHANNELS:
         name = ch["name"]
-        yt_url = ch["url"]
-        stream_url, err = fetch_stream_url(yt_url, has_cookies)
+        yt_query = ch["url"]
+        stream_url, err = fetch_stream_url(yt_query, has_cookies)
         if not stream_url:
             print(f"[XƏTA] {name}: {err}")
             continue
 
         lines = update_playlist_channel(lines, name, stream_url)
         success_count += 1
-        print(f"[OK] {name} playlist.m3u faylına yazıldı.")
+        print(f"[OK] {name} yeniləndi.")
 
         if name.lower() == "biznes tv":
             BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{name}\n{stream_url}\n", encoding="utf-8")
