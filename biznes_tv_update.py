@@ -8,6 +8,29 @@ LIVE_URL = "https://www.youtube.com/live/olB4TNoVeyc"
 OUTPUT = Path("biznes-tv.m3u")
 COOKIES = Path("cookies.txt")
 
+
+def prepare_cookies():
+    if not COOKIES.exists():
+        return False
+    raw = COOKIES.read_text(encoding="utf-8", errors="ignore").strip()
+    if not raw:
+        return False
+    # Əgər artıq Netscape formatındadırsa, toxunma
+    if raw.startswith("# Netscape") or raw.startswith("# HTTP Cookie"):
+        return True
+    # Header String (name=value;...) formatını avtomatik Netscape formatına çevir
+    lines = ["# Netscape HTTP Cookie File"]
+    for part in raw.split(";"):
+        part = part.strip()
+        if "=" in part:
+            name, val = part.split("=", 1)
+            lines.append(f".youtube.com\tTRUE\t/\tTRUE\t1800000000\t{name.strip()}\t{val.strip()}")
+    if len(lines) > 1:
+        COOKIES.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return True
+    return False
+
+
 def main():
     cmd = [
         "yt-dlp",
@@ -17,8 +40,7 @@ def main():
         "youtube:player_client=web",
     ]
 
-    # Əgər cookies.txt faylı mövcuddursa, avtomatik əlavə edir
-    if COOKIES.exists() and COOKIES.stat().st_size > 0:
+    if prepare_cookies():
         cmd.extend(["--cookies", str(COOKIES)])
 
     cmd.extend(["-g", LIVE_URL])
