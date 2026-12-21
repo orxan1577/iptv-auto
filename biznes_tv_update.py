@@ -14,7 +14,7 @@ def main():
         "--no-warnings",
         "--js-runtimes", "deno",
         "--extractor-args",
-        "youtube:player_client=tv,web_safari",
+        "youtube:player_client=web_embedded",
         "-g",
         LIVE_URL,
     ]
@@ -61,8 +61,7 @@ def main():
     )
 
     OUTPUT.write_text(content, encoding="utf-8")
-
-    print("Biznes TV M3U8 linki uğurla yeniləndi.")
+    print("Biznes TV M3U8 linki yeniləndi.")
     return 0
 
 
