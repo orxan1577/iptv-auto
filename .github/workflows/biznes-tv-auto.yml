@@ -1,4 +1,3 @@
-
 name: Biznes TV M3U8 Auto Refresh
 
 on:
@@ -37,8 +36,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "yt-dlp[default]" requests
 
+      - name: Create cookies file
+        run: printf '%s\n' "${{ secrets.YT_COOKIES }}" > cookies.txt
+
       - name: Refresh Biznes TV M3U8
         run: python biznes_tv_update.py
+
+      - name: Remove cookies file
+        if: always()
+        run: rm -f cookies.txt
 
       - name: Commit Biznes TV playlist
         run: |
