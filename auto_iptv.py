@@ -1,166 +1,141 @@
+#!/usr/bin/env python3
+import re
+import subprocess
+import sys
+from pathlib import Path
+import requests
 
-      - name: Update IPTV playlist
-        env:
-          SOURCE_URL: ${{ secrets.IPTV_SOURCE_URL }}
-        run: |
-          python - << 'EOF'
-          import datetime, json, os, re
-          import requests
+LIVE_URL = "https://www.youtube.com/live/olB4TNoVeyc"
+OUTPUT = Path("biznes-tv.m3u")
+MAIN_PLAYLIST = Path("playlist.m3u")
+COOKIES = Path("cookies.txt")
+CHANNEL_NAME = "Biznes TV"
 
-          playlist_path = "playlist.m3u"
-          deleted_log_path = "deleted_channels.json"
-          prev_seen_path = "/tmp/seen_channels.json"
-          source_url = os.environ.get("SOURCE_URL", "").strip()
 
-          def norm_name(s):
-              return re.sub(r"\s+", " ", (s or "").lower()).strip()
+def prepare_cookies():
+    if not COOKIES.exists():
+        return False
+    raw = COOKIES.read_text(encoding="utf-8", errors="ignore").strip()
+    if not raw:
+        return False
+    if raw.startswith("# Netscape") or raw.startswith("# HTTP Cookie"):
+        return True
+    lines = ["# Netscape HTTP Cookie File"]
+    for part in raw.split(";"):
+        part = part.strip()
+        if "=" in part:
+            name, val = part.split("=", 1)
+            lines.append(f".youtube.com\tTRUE\t/\tTRUE\t1800000000\t{name.strip()}\t{val.strip()}")
+    if len(lines) > 1:
+        COOKIES.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return True
+    return False
 
-          def parse_entries(text):
-              headers = []
-              entries = []
-              cur_extinf = None
-              cur_extras = []
-              for raw_line in (text or "").replace("\r", "").split("\n"):
-                  s = raw_line.strip()
-                  if not s:
-                      continue
-                  if s.startswith("#EXTM3U"):
-                      if s not in headers:
-                          headers.append(s)
-                      continue
-                  if s.startswith("#EXTVLCOPT") or s.startswith("#KODIPROP"):
-                      if cur_extinf is not None:
-                          cur_extras.append(s)
-                      continue
-                  if s.startswith("#EXTINF:"):
-                      cur_extinf = s
-                      cur_extras = []
-                      continue
-                  if s.startswith("#"):
-                      continue
-                  if cur_extinf is not None:
-                      comma_idx = cur_extinf.find(",")
-                      name = cur_extinf[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
-                      entries.append({
-                          "name": name,
-                          "extinf": cur_extinf,
-                          "extras": list(cur_extras),
-                          "url": s
-                      })
-                      cur_extinf = None
-                      cur_extras = []
-              if not headers:
-                  headers = ["#EXTM3U"]
-              return headers, entries
 
-          old_text = ""
-          if os.path.exists(playlist_path):
-              with open(playlist_path, "r", encoding="utf-8", errors="ignore") as f:
-                  old_text = f.read()
+def update_main_playlist(stream_url):
+    if not MAIN_PLAYLIST.exists():
+        MAIN_PLAYLIST.write_text(
+            f"#EXTM3U\n#EXTINF:-1,{CHANNEL_NAME}\n{stream_url}\n",
+            encoding="utf-8",
+        )
+        return
 
-          old_headers, old_entries = parse_entries(old_text)
+    lines = MAIN_PLAYLIST.read_text(encoding="utf-8", errors="ignore").splitlines()
+    new_lines = []
+    updated = False
+    i = 0
 
-          new_text = ""
-          if source_url:
-              try:
-                  resp = requests.get(source_url, timeout=20)
-                  resp.raise_for_status()
-                  new_text = resp.text
-              except Exception as e:
-                  print(f"Xəbərdarlıq: mənbə yüklənmədi ({e}). Mövcud pleylist tam saxlanılır.")
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("#EXTINF:"):
+            comma_idx = line.find(",")
+            ch_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
+            if re.sub(r"\s+", " ", ch_name.lower()) == CHANNEL_NAME.lower():
+                new_lines.append(line)
+                i += 1
+                # Arada #EXTVLCOPT və ya #KODIPROP varsa onları da qoru
+                while i < len(lines) and lines[i].startswith("#") and not lines[i].startswith("#EXTINF:"):
+                    new_lines.append(lines[i])
+                    i += 1
+                # Köhnə URL-i yeni URL ilə əvəz et
+                new_lines.append(stream_url)
+                if i < len(lines) and not lines[i].startswith("#"):
+                    i += 1
+                updated = True
+                continue
+        new_lines.append(line)
+        i += 1
 
-          new_headers, new_entries = parse_entries(new_text) if new_text.strip() else ([], [])
+    # Əgər playlist.m3u-da hələ Biznes TV yoxdursa, sona əlavə et
+    if not updated:
+        if new_lines and new_lines[-1].strip() != "":
+            new_lines.append("")
+        new_lines.append(f"#EXTINF:-1,{CHANNEL_NAME}")
+        new_lines.append(stream_url)
 
-          deleted_names = set()
-          deleted_urls = set()
-          if os.path.exists(deleted_log_path):
-              try:
-                  with open(deleted_log_path, "r", encoding="utf-8") as f:
-                      d = json.load(f)
-                      if isinstance(d, dict):
-                          deleted_names = {norm_name(x) for x in d.get("names", []) if x}
-                          deleted_urls = {str(x).strip() for x in d.get("urls", []) if x}
-              except Exception:
-                  pass
+    MAIN_PLAYLIST.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
 
-          # Yeni mənbədəki kanalları ad və URL üzrə indekslə
-          new_by_name = {}
-          new_by_url = {}
-          for e in new_entries:
-              nn = norm_name(e["name"])
-              uu = e["url"].strip()
-              if nn and nn not in new_by_name:
-                  new_by_name[nn] = e
-              if uu and uu not in new_by_url:
-                  new_by_url[uu] = e
 
-          final_entries = []
-          seen_names = set()
-          seen_urls = set()
+def main():
+    cmd = [
+        "yt-dlp",
+        "--no-warnings",
+        "--js-runtimes", "deno",
+        "--extractor-args",
+        "youtube:player_client=web",
+    ]
 
-          # 1) MÖVCUD KANALLARIN HEÇ BİRİ SİLİNMİR - hamısı öz yerində saxlanılır
-          for old_e in old_entries:
-              nn = norm_name(old_e["name"])
-              uu = old_e["url"].strip()
-              matched_new = new_by_name.get(nn) or new_by_url.get(uu)
+    if prepare_cookies():
+        cmd.extend(["--cookies", str(COOKIES)])
 
-              kept = {
-                  "name": old_e["name"],
-                  "extinf": old_e["extinf"],
-                  "extras": old_e["extras"] or (matched_new["extras"] if matched_new else []),
-                  "url": matched_new["url"].strip() if (matched_new and matched_new["url"].strip()) else uu
-              }
-              final_entries.append(kept)
-              if nn:
-                  seen_names.add(nn)
-              if kept["url"]:
-                  seen_urls.add(kept["url"])
+    cmd.extend(["-g", LIVE_URL])
 
-          # 2) Yalnız yeni əlavə olunan kanallar sona əlavə edilir (heç bir köhnə kanal silinmir)
-          for e in new_entries:
-              nn = norm_name(e["name"])
-              uu = e["url"].strip()
-              if not uu:
-                  continue
-              if (nn and nn in deleted_names) or (uu in deleted_urls):
-                  continue
-              if (nn and nn in seen_names) or (uu in seen_urls):
-                  continue
-              final_entries.append(e)
-              if nn:
-                  seen_names.add(nn)
-              seen_urls.add(uu)
+    result = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=120
+    )
 
-          headers_to_use = old_headers if old_headers else new_headers
-          now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
+    urls = [
+        line.strip()
+        for line in result.stdout.splitlines()
+        if line.strip().startswith(("https://", "http://"))
+    ]
 
-          out_lines = []
-          has_extm3u = False
-          for h in headers_to_use:
-              if h.startswith("#EXTM3U"):
-                  out_lines.append(h)
-                  has_extm3u = True
-              elif not h.startswith("# Last-Updated:"):
-                  out_lines.append(h)
-          if not has_extm3u:
-              out_lines.insert(0, "#EXTM3U")
-          out_lines.append(f"# Last-Updated: {now_str}")
+    if result.returncode != 0 or not urls:
+        print("Biznes TV üçün yeni link alınmadı.")
+        print(result.stderr[-2500:])
+        return 1
 
-          for e in final_entries:
-              out_lines.append(e["extinf"])
-              for ex in e["extras"]:
-                  out_lines.append(ex)
-              out_lines.append(e["url"])
+    stream_url = urls[0]
 
-          with open(playlist_path, "w", encoding="utf-8") as f:
-              f.write("\n".join(out_lines) + "\n")
+    try:
+        response = requests.get(
+            stream_url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=25,
+        )
+        response.raise_for_status()
 
-          seen_data = {
-              "names": sorted(seen_names),
-              "urls": sorted(seen_urls)
-          }
-          with open(prev_seen_path, "w", encoding="utf-8") as f:
-              json.dump(seen_data, f)
+        if "#EXTM3U" not in response.text[:500]:
+            raise ValueError("M3U8 playlist təsdiqlənmədi.")
 
-          print(f"Hazırdır ({now_str}). Köhnə kanalların hamısı qorundu. Ümumi kanal sayı: {len(final_entries)}")
-          EOF
+    except Exception as exc:
+        print(f"M3U8 yoxlama xətası: {exc}")
+        return 1
+
+    content = (
+        "#EXTM3U\n"
+        f"#EXTINF:-1,{CHANNEL_NAME}\n"
+        f"{stream_url}\n"
+    )
+
+    OUTPUT.write_text(content, encoding="utf-8")
+    update_main_playlist(stream_url)
+    print("Biznes TV M3U8 linki həm biznes-tv.m3u, həm də playlist.m3u daxilində yeniləndi.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
