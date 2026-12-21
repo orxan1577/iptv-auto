@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import re
 import subprocess
@@ -6,7 +7,7 @@ import sys
 from pathlib import Path
 import requests
 
-# 1. Sabit kanallar (həmişə siyahıda olmasını istədiklərin)
+# 1. Sabit kanallar
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://www.youtube.com/live/olB4TNoVeyc"},
     {"name": "AZ | Qafqaz TV", "url": "ytsearch5:Qafqaz TV canlı"},
@@ -15,21 +16,20 @@ FIXED_CHANNELS = [
 # 2. Kateqoriyalar üzrə avtomatik canlı yayım axtarışları
 SEARCH_CATEGORIES = [
     # Azərbaycan kanalları
-    {"tag": "AZ", "query": "ytsearch15:Azərbaycan canlı yayım TV"},
-    {"tag": "AZ", "query": "ytsearch15:canlı efir xeberler azerbaycan"},
+    {"tag": "AZ", "query": "ytsearch12:Azərbaycan canlı yayım TV"},
+    {"tag": "AZ", "query": "ytsearch12:canlı efir xeberler azerbaycan"},
     # Türkiyə kanalları
-    {"tag": "TR", "query": "ytsearch20:canlı yayın haber tv türkiye"},
-    {"tag": "TR", "query": "ytsearch15:ulke tv a haber cnn türk ntv trt canlı yayın"},
+    {"tag": "TR", "query": "ytsearch15:canlı yayın haber tv türkiye"},
+    {"tag": "TR", "query": "ytsearch12:ulke tv a haber cnn türk ntv trt canlı yayın"},
     # Rusiya kanalları
-    {"tag": "RU", "query": "ytsearch20:прямой эфир новости тв россия"},
-    {"tag": "RU", "query": "ytsearch15:россия 24 рбк мир 24 прямой эфир"},
+    {"tag": "RU", "query": "ytsearch15:прямой эфир новости тв россия"},
+    {"tag": "RU", "query": "ytsearch12:россия 24 рбк мир 24 прямой эфир"},
     # İdman və Futbol kanalları
-    {"tag": "SPORT", "query": "ytsearch15:canlı maç futbol spor tv yayın"},
-    {"tag": "SPORT", "query": "ytsearch15:футбол спорт прямой эфир тв"},
-    {"tag": "SPORT", "query": "ytsearch15:live sports football tv stream"},
+    {"tag": "SPORT", "query": "ytsearch12:canlı maç futbol spor tv yayın"},
+    {"tag": "SPORT", "query": "ytsearch12:футбол спорт прямой эфир тв"},
+    {"tag": "SPORT", "query": "ytsearch12:live sports football tv stream"},
 ]
 
-# Musiqi, oyun, radio kimi lazımsız yayımları süzmək üçün filtr
 EXCLUDE_WORDS = [
     "pubg", "oyun", "game", "gta", "lofi", "relax", "sleep",
     "music", "radio", "radyo", "музыка", "радио", "сон", "стрим игр"
@@ -75,20 +75,24 @@ def base_cmd(has_cookies):
 
 def verify_m3u8(url):
     try:
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
         resp.raise_for_status()
         return "#EXTM3U" in resp.text[:500]
     except Exception:
         return False
 
 
-def fetch_single_stream(yt_query, has_cookies):
+def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
     cmd = base_cmd(has_cookies)
-    if yt_query.startswith("ytsearch"):
+    if is_search:
         cmd.extend(["--match-filter", "is_live"])
-    cmd.extend(["-g", yt_query])
+    cmd.extend(["-g", yt_url])
 
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+    except subprocess.TimeoutExpired:
+        return None
+
     urls = [
         line.strip()
         for line in result.stdout.splitlines()
@@ -99,14 +103,15 @@ def fetch_single_stream(yt_query, has_cookies):
     return urls[0] if verify_m3u8(urls[0]) else None
 
 
-def discover_live_streams(tag, query, has_cookies):
+def fast_search_live_ids(tag, query, has_cookies):
+    """Sürətli axtarış: yalnız canlı yayımların ID və adlarını 2 saniyəyə çəkir."""
     cmd = base_cmd(has_cookies) + [
-        "--match-filter", "is_live",
+        "--flat-playlist",
         "--dump-json",
         query,
     ]
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
     except subprocess.TimeoutExpired:
         return []
 
@@ -120,12 +125,15 @@ def discover_live_streams(tag, query, has_cookies):
         except json.JSONDecodeError:
             continue
 
+        # Yalnız canlı yayımda olanları seç
+        if info.get("live_status") != "is_live":
+            continue
+
         vid_id = info.get("id")
         title = (info.get("title") or "").strip()
         uploader = (info.get("uploader") or info.get("channel") or "").strip()
-        stream_url = info.get("url") or ""
 
-        if not vid_id or not stream_url.startswith("http"):
+        if not vid_id:
             continue
 
         check_text = f"{title} {uploader}".lower()
@@ -139,13 +147,12 @@ def discover_live_streams(tag, query, has_cookies):
         found.append({
             "id": vid_id,
             "name": display_name,
-            "url": stream_url,
+            "url": f"https://www.youtube.com/watch?v={vid_id}",
         })
     return found
 
 
 def remove_old_auto_channels(lines):
-    """Əvvəlki avtomatik YouTube kanallarını silir ki, sönmüş yayımlar siyahıda qalmasın (öz əsas kanallarına toxunmur)."""
     cleaned = []
     i = 0
     prefixes = ("az |", "tr |", "ru |", "sport |", "yt |", "biznes tv", "qafqaz tv")
@@ -171,18 +178,18 @@ def main():
     else:
         raw_lines = ["#EXTM3U"]
 
-    # Öz əsas kanallarını qoruyub köhnə avtomatik YouTube yayımlarını təmizləyirik
     lines = remove_old_auto_channels(raw_lines)
-    if not lines or not lines[0].startswith("#EXTM3U"):
+    if not lines or lines[0].startswith("#EXTM3U"):
         lines.insert(0, "#EXTM3U")
 
     success_count = 0
     seen_ids = set()
     seen_names = set()
 
-    # 1. Sabit kanalları əlavə et
+    # 1. Sabit kanalları yenilə
     for ch in FIXED_CHANNELS:
-        stream_url = fetch_single_stream(ch["url"], has_cookies)
+        is_search = ch["url"].startswith("ytsearch")
+        stream_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
         if stream_url:
             if lines and lines[-1].strip() != "":
                 lines.append("")
@@ -194,21 +201,35 @@ def main():
             if "biznes tv" in ch["name"].lower():
                 BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{ch['name']}\n{stream_url}\n", encoding="utf-8")
 
-    # 2. Bütün kateqoriyalar üzrə canlı yayımları yığ
+    # 2. Bütün kateqoriyalardan canlı kanal siyahısını sürətlə topla
+    candidates = []
     for cat in SEARCH_CATEGORIES:
-        items = discover_live_streams(cat["tag"], cat["query"], has_cookies)
+        items = fast_search_live_ids(cat["tag"], cat["query"], has_cookies)
         for item in items:
             if item["id"] in seen_ids or item["name"].lower() in seen_names:
                 continue
             seen_ids.add(item["id"])
-            if verify_m3u8(item["url"]):
-                seen_names.add(item["name"].lower())
+            seen_names.add(item["name"].lower())
+            candidates.append(item)
+
+    print(f"Tapılan namizəd canlı yayım sayı: {len(candidates)}")
+
+    # 3. Linkləri paralel şəkildə (eyni anda 8 kanal) çıxar
+    def worker(item):
+        s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
+        return item["name"], s_url
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = [executor.submit(worker, item) for item in candidates]
+        for fut in as_completed(futures):
+            name, stream_url = fut.result()
+            if stream_url:
                 if lines and lines[-1].strip() != "":
                     lines.append("")
-                lines.append(f"#EXTINF:-1,{item['name']}")
-                lines.append(stream_url := item["url"])
+                lines.append(f"#EXTINF:-1,{name}")
+                lines.append(stream_url)
                 success_count += 1
-                print(f"[OK] {item['name']}")
+                print(f"[OK] {name}")
 
     if success_count == 0:
         return 1
