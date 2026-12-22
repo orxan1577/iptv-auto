@@ -82,7 +82,7 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="2600" tvg-name="ATV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="Turkiye", ATV ʜᴅ
 http://drmtv.xyz:25461/qf682/2862622/83
 #EXTINF:-1 tvg-id="2600" tvg-name="ATV " tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="Turkiye", ATV
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1797944962/ei/IiIqa-7MBs2JvPEPrMeckQo/ip/172.149.33.77/id/HAgaEC2CMyM.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-nx57ynsk.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChBMfr1UYKIzBCyqK9ONZ7XAwt0KtqHbh78pq7mNGnFAYe06nKZnb6Fg4CS2Llo3gQ-Ng/spc/nfZ8Zu4m2natLs1jPn8WXjxxAIKqWX9OIAJxMZklkIPAoEmWe9s2fRIr7ocl/vprv/1/ns/d3xmwkccms70Usvi-UMytEob/reg/0/playlist_type/DVR/met/1797923366,/mh/7r/mm/44/mn/sn-nx57ynsk/ms/lva/mv/u/mvi/1/pl/19/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/WVPHU3yTAheIrA/mt/1797922479/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAIZe47IwG9VaQQd0Y_vdVs5GUY3-azvB_FeGJx5RZ99hAiEAyJcOJqWmx89SSLT99Q5gKiqxHzkQdkLmDEOtX1kqbYI%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJlJfUhvtuVH9-kSAaa5XxSNicmuwD1-pmLGSquQ_mRBAiBl-k_L7_fU8yddcK4ki51HZjs1mxsoR1I9Xh_s8Wg2YA%3D%3D/playlist/index.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
 #EXTINF:-1 tvg-id="2593" tvg-name="STAR ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/star.webp" group-title="Turkiye", STAR ʜᴅ
 http://drmtv.xyz:25461/qf682/2862622/82
 #EXTINF:-1 tvg-id="2593" tvg-name="STAR " tvg-logo="https://webtetv.github.io/tvlogo/turkey/star.webp" group-title="Turkiye", STAR
@@ -1604,7 +1604,7 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1797944961/ei/
 #EXTINF:-1, TR | A Haber
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
 #EXTINF:-1, TR | atv
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1797944962/ei/IiIqa-7MBs2JvPEPrMeckQo/ip/172.149.33.77/id/HAgaEC2CMyM.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-nx57ynsk.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChBMfr1UYKIzBCyqK9ONZ7XAwt0KtqHbh78pq7mNGnFAYe06nKZnb6Fg4CS2Llo3gQ-Ng/spc/nfZ8Zu4m2natLs1jPn8WXjxxAIKqWX9OIAJxMZklkIPAoEmWe9s2fRIr7ocl/vprv/1/ns/d3xmwkccms70Usvi-UMytEob/reg/0/playlist_type/DVR/met/1797923366,/mh/7r/mm/44/mn/sn-nx57ynsk/ms/lva/mv/u/mvi/1/pl/19/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/WVPHU3yTAheIrA/mt/1797922479/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAIZe47IwG9VaQQd0Y_vdVs5GUY3-azvB_FeGJx5RZ99hAiEAyJcOJqWmx89SSLT99Q5gKiqxHzkQdkLmDEOtX1kqbYI%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJlJfUhvtuVH9-kSAaa5XxSNicmuwD1-pmLGSquQ_mRBAiBl-k_L7_fU8yddcK4ki51HZjs1mxsoR1I9Xh_s8Wg2YA%3D%3D/playlist/index.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
 #EXTINF:-1, TR-WEB | ATV Alanya
 https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
 #EXTINF:-1, TR-WEB | A2TV
@@ -1713,8 +1713,6 @@ https://fonstreams.mediacdn.ru/stream/fontvclear/playlist.m3u8
 #EXTINF:-1,RU-WEB | FashionTV
 http://fashionlive.mediacdn.ru/cdn/fashiontv/playlist.m3u8
 
-#EXTINF:-1,RU-WEB | Kongress TV
-https://live-3.otcnet.ru/congresstv/index.m3u8
 
 #EXTINF:-1,RU-WEB | Nevskiy
 https://cdn-dvr.ntv.ru/Nevskiy/index.m3u8
@@ -1754,3 +1752,6 @@ https://stream.smotrim.ru/hls2/russia1_plus2/playlist_5.m3u8
 
 #EXTINF:-1,RU-WEB | RT Balkan
 https://rt-srb.rttv.com/dvr/rtbalkan/playlist.m3u8
+
+#EXTINF:-1,RU-WEB | Ministerstvo idey
+https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8
