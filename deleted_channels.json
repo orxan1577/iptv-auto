@@ -104,7 +104,8 @@
     "national geographic hd tr",
     "qafqaz",
     "punto tv digital 40 (360p) [geo-blocked]",
-    "pontv (720p)"
+    "pontv (720p)",
+    "beyaz tv hd"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -214,6 +215,7 @@
     "https://streams.livetv.az/azerbaijan/qafqaztv/playlist.m3u8",
     "https://space.tvstream.az/hls/stream8/stream.m3u8",
     "https://ss2.tvrdomi.com:1936/puntotvdigital/puntotvdigital/playlist.m3u8",
-    "http://122.248.43.242:1935/PONTV/definst/myStream/playlist.m3u8"
+    "http://122.248.43.242:1935/PONTV/definst/myStream/playlist.m3u8",
+    "http://drmtv.xyz:25461/qf682/2862622/1396"
   ]
 }
