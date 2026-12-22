@@ -26,7 +26,7 @@
     "created_at": 1797954902,
     "expires_at": 1813510502,
     "blocked": false,
-    "max_devices": 1,
+    "max_devices": 2,
     "devices": [
       {
         "ip": "158.181.40.97",
