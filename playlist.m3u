@@ -3,6 +3,8 @@
 ​Last-Updated: 2026-12-12 22:01:25 GMT+4
 ​#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/orxan1577/iptv-auto/main/space-orxan.png", Space TV orxan usta 0508932436
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
+#EXTINF:-1, Now
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1, Space tv
 https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
@@ -19,7 +21,7 @@ http://flussonic.izone.az:80/xezertv/mono.m3u8
 http://flussonic.izone.az:80/arb/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
-#EXTINF:-1 group-title="Azərbaycan",ORXAN TV
+#EXTINF:-1 group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
@@ -119,8 +121,6 @@ http://drmtv.xyz:25461/qf682/2862622/362
 http://drmtv.xyz:25461/qf682/2862622/1087
 #EXTINF:-1 tvg-id="2668" tvg-name="Beyaz TV" tvg-logo="https://webtetv.github.io/tvlogo/turkey/beyaz.webp" group-title="Turkiye", Beyaz TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Beyaz TV HD" tvg-logo="http://epg.one/img/2668.png" group-title="Turkiye", Beyaz TV HD
-http://drmtv.xyz:25461/qf682/2862622/1396
 #EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Turkiye", 360 HD
 http://drmtv.xyz:25461/qf682/2862622/92
 #EXTINF:-1 tvg-id="2601" tvg-name="NTV TR" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="Turkiye", NTV TR
@@ -1607,145 +1607,97 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1797944961/ei/
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
 #EXTINF:-1, TR | atv
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1797944962/ei/IiIqa-7MBs2JvPEPrMeckQo/ip/172.149.33.77/id/HAgaEC2CMyM.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-nx57ynsk.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChBMfr1UYKIzBCyqK9ONZ7XAwt0KtqHbh78pq7mNGnFAYe06nKZnb6Fg4CS2Llo3gQ-Ng/spc/nfZ8Zu4m2natLs1jPn8WXjxxAIKqWX9OIAJxMZklkIPAoEmWe9s2fRIr7ocl/vprv/1/ns/d3xmwkccms70Usvi-UMytEob/reg/0/playlist_type/DVR/met/1797923366,/mh/7r/mm/44/mn/sn-nx57ynsk/ms/lva/mv/u/mvi/1/pl/19/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/WVPHU3yTAheIrA/mt/1797922479/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAIZe47IwG9VaQQd0Y_vdVs5GUY3-azvB_FeGJx5RZ99hAiEAyJcOJqWmx89SSLT99Q5gKiqxHzkQdkLmDEOtX1kqbYI%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJlJfUhvtuVH9-kSAaa5XxSNicmuwD1-pmLGSquQ_mRBAiBl-k_L7_fU8yddcK4ki51HZjs1mxsoR1I9Xh_s8Wg2YA%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,TR-WEB | A News
+#EXTINF:-1, TR-WEB | A News
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/anewshd.m3u8
-
-#EXTINF:-1,TR-WEB | 24 TV
+#EXTINF:-1, TR-WEB | 24 TV
 https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
-
-#EXTINF:-1,TR-WEB | 360
+#EXTINF:-1, TR-WEB | 360
 https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
-
-#EXTINF:-1,TR-WEB | 4U TV
+#EXTINF:-1, TR-WEB | 4U TV
 https://hls.4utv.live/hls/stream.m3u8
-
-#EXTINF:-1,TR-WEB | Agro TV
+#EXTINF:-1, TR-WEB | Agro TV
 https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8
-
-#EXTINF:-1,TR-WEB | Almahriah TV
+#EXTINF:-1, TR-WEB | Almahriah TV
 https://starmenajo.com/hls/almahriah/index.m3u8
-
-#EXTINF:-1,TR-WEB | Al-Zahra TV Turkic [Not 24/7]
+#EXTINF:-1, TR-WEB | Al-Zahra TV Turkic [Not 24/7]
 https://live.al-zahratv.com/live/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | Aras TV [Not 24/7]
+#EXTINF:-1, TR-WEB | Aras TV [Not 24/7]
 http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | A Para
+#EXTINF:-1, TR-WEB | A Para
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
-
-#EXTINF:-1,TR-WEB | ATV Alanya
+#EXTINF:-1, TR-WEB | ATV Alanya
 https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Entertainment",BBC First Turkiye
+#EXTINF:-1, TR-WEB | like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Entertainment",BBC First Turkiye
 http://88.212.7.14/live/bbc_first/index.m3u8
-
-#EXTINF:-1,TR-WEB | A2TV
+#EXTINF:-1, TR-WEB | A2TV
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
-
-#EXTINF:-1,TR-WEB | Altas TV
+#EXTINF:-1, TR-WEB | Altas TV
 https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | Bric ve Satranc TV [Not 24/7]
+#EXTINF:-1, TR-WEB | Bric ve Satranc TV [Not 24/7]
 http://139.162.182.79/live/test/index.m3u8
-
-#EXTINF:-1,TR-WEB | Cartoon Network
+#EXTINF:-1, TR-WEB | Cartoon Network
 http://176.65.153.40:6002/play/a013/index.m3u8
-
-#EXTINF:-1,TR-WEB | Benguturk TV [Not 24/7]
+#EXTINF:-1, TR-WEB | Benguturk TV [Not 24/7]
 https://tv.ensonhaber.com/benguturk/benguturk.m3u8
-
-#EXTINF:-1,TR-WEB | Bi Kanal
+#EXTINF:-1, TR-WEB | Bi Kanal
 https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8
-
-#EXTINF:-1,TR-WEB | Aksu TV
+#EXTINF:-1, TR-WEB | Aksu TV
 https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | AS TV
+#EXTINF:-1, TR-WEB | AS TV
 https://live.artidijitalmedya.com/artidijital_astv/astv/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | Bloomberg HT
+#EXTINF:-1, TR-WEB | Bloomberg HT
 https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web
-
-#EXTINF:-1,TR-WEB | Anadolu Net TV
+#EXTINF:-1, TR-WEB | Anadolu Net TV
 https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | Cay TV [Geo-blocked]
+#EXTINF:-1, TR-WEB | Cay TV [Geo-blocked]
 https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | Cine 1
+#EXTINF:-1, TR-WEB | Cine 1
 https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8
-
-#EXTINF:-1,TR-WEB | Ciftci TV [Not 24/7]
+#EXTINF:-1, TR-WEB | Ciftci TV [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
-
-#EXTINF:-1,TR-WEB | BRTV [Geo-blocked]
+#EXTINF:-1, TR-WEB | BRTV [Geo-blocked]
 https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | .red HD
+#EXTINF:-1, RU-WEB | .red HD
 http://178.134.1.158:8081/red/index.m3u8
-
-#EXTINF:-1,RU-WEB | 360°
+#EXTINF:-1, RU-WEB | 360°
 https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8
-
-
-#EXTINF:-1,RU-WEB | 86 [Not 24/7]
+#EXTINF:-1, RU-WEB | 86 [Not 24/7]
 https://sitv.ru/hls/s86.m3u8
-
-#EXTINF:-1,RU-WEB | A1
+#EXTINF:-1, RU-WEB | A1
 http://58.147.140.106:8000/play/a0ji/index.m3u8
-
-#EXTINF:-1,TR-WEB | Deniz Postasi TV [Not 24/7]
+#EXTINF:-1, TR-WEB | Deniz Postasi TV [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_denizpostasi/denizpostasi/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | AIST TV
+#EXTINF:-1, RU-WEB | AIST TV
 http://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | Angel TV Russian
+#EXTINF:-1, RU-WEB | Angel TV Russian
 https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | 360° News
+#EXTINF:-1, RU-WEB | 360° News
 https://edge-tv-ll.facecast.io/evacoder_hls_hi/UBZfFgtKB1JwTwoDERNQVGGs/index.m3u8
-
-#EXTINF:-1,RU-WEB | ART
+#EXTINF:-1, RU-WEB | ART
 http://89.104.114.24:8080/art/index.m3u8
-
-#EXTINF:-1,RU-WEB | Aris 24 [Not 24/7]
+#EXTINF:-1, RU-WEB | Aris 24 [Not 24/7]
 http://serv25.vintera.tv:8081/test/aris/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | 5 minut tishiny
+#EXTINF:-1, RU-WEB | 5 minut tishiny
 https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
-
-#EXTINF:-1,RU-WEB | Arkhyz 24
+#EXTINF:-1, RU-WEB | Arkhyz 24
 https://live.mediacdn.ru/sr1/arhis24/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | Astrahan 24
+#EXTINF:-1, RU-WEB | Astrahan 24
 https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | Baby Time
+#EXTINF:-1, RU-WEB | Baby Time
 http://178.134.1.158:8081/babytime/index.m3u8
-
-#EXTINF:-1,RU-WEB | Astrahan.Ru TV
+#EXTINF:-1, RU-WEB | Astrahan.Ru TV
 https://streaming.astrakhan.ru/astrakhanrulivehd/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | Astrahan.Ru Sport
+#EXTINF:-1, RU-WEB | Astrahan.Ru Sport
 https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
-
-#EXTINF:-1,RU-WEB | Arktika 24
+#EXTINF:-1, RU-WEB | Arktika 24
 https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
-
-#EXTINF:-1,RU-WEB | Bashkortostan 24
+#EXTINF:-1, RU-WEB | Bashkortostan 24
 https://live-gtrk.smotrim.ru/vgtrk/ufa/bashkortostan24-hd/index.m3u8
-
-#EXTINF:-1,RU-WEB | Balabol
+#EXTINF:-1, RU-WEB | Balabol
 https://cdn-dvr.ntv.ru/Balabol/index.m3u8
-
-#EXTINF:-1,RU-WEB | Bollywood HD
+#EXTINF:-1, RU-WEB | Bollywood HD
 http://185.121.1.163:8083/Bollywood/index.m3u8
-
-#EXTINF:-1,RU-WEB | Belgorod 24
+#EXTINF:-1, RU-WEB | Belgorod 24
 https://belnovosti.cdn.easyhoster.ru:8443/stream.m3u8
-
-#EXTINF:-1,RU-WEB | Big Asia
+#EXTINF:-1, RU-WEB | Big Asia
 http://live-bigasia.cdnvideo.ru/bigasia/bigasia.smil/playlist.m3u8
