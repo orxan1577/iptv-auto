@@ -1,22 +1,21 @@
-name: Update IPTV Playlist Every 3 Hours
+name: Biznes TV M3U8 Auto Refresh
 
 on:
   schedule:
-    # Hər 3 saatdan bir avtomatik yeniləmə
-    - cron: "0 */3 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: iptv-playlist-refresh
+  group: biznes-tv-m3u8-refresh
   cancel-in-progress: false
 
 jobs:
-  update:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -27,280 +26,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Deno (YouTube JS üçün)
+      - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
 
-      - name: Install dependencies and ffmpeg
+      - name: Install dependencies
         run: |
-          sudo apt-get update -y && sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           python -m pip install "yt-dlp[default]" requests
 
-      - name: Backup current playlist before update
-        run: |
-          if [ -f playlist.m3u ]; then
-            cp playlist.m3u /tmp/prev_playlist.m3u
-          fi
-
       - name: Create cookies file
-        env:
-          YT_COOKIES_SECRET: ${{ secrets.YT_COOKIES }}
-        run: |
-          if [ -f YT_COOKIES ]; then
-            cp YT_COOKIES cookies.txt
-          elif [ -n "$YT_COOKIES_SECRET" ]; then
-            printf "%s" "$YT_COOKIES_SECRET" > cookies.txt
-          fi
+        run: cp YT_COOKIES cookies.txt
 
-      - name: Update IPTV and Biznes TV playlists
+      - name: Refresh Biznes TV M3U8
         run: python biznes_tv_update.py
 
-      - name: Remove temporary cookies file
+      - name: Remove cookies file
         if: always()
         run: rm -f cookies.txt
 
-      - name: Check new, removed, and broken streams and send WhatsApp alert
-        env:
-          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
-          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+      - name: Commit Biznes TV playlist
         run: |
-          python - << 'EOF'
-          import json, os, re, subprocess
-          from concurrent.futures import ThreadPoolExecutor, as_completed
-          import requests
-
-          playlist_path = "playlist.m3u"
-          backup_path = "/tmp/prev_playlist.m3u"
-          deleted_log_path = "deleted_channels.json"
-
-          if not os.path.exists(playlist_path):
-              raise SystemExit(0)
-
-          def norm_name(s):
-              return re.sub(r"\s+", " ", (s or "").lower()).strip()
-
-          def load_entries(path):
-              if not os.path.exists(path):
-                  return []
-              with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                  lines = f.read().replace("\r", "").split("\n")
-              items = []
-              cur_name = None
-              for line in lines:
-                  s = line.strip()
-                  if s.startswith("#EXTINF:"):
-                      comma_idx = s.find(",")
-                      cur_name = s[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
-                  elif cur_name is not None and s and not s.startswith("#"):
-                      items.append((cur_name, s.strip()))
-                      cur_name = None
-              return items
-
-          old_entries = load_entries(backup_path)
-          new_entries = load_entries(playlist_path)
-
-          deleted_names = set()
-          deleted_urls = set()
-          if os.path.exists(deleted_log_path):
-              try:
-                  with open(deleted_log_path, "r", encoding="utf-8") as f:
-                      d = json.load(f)
-                      if isinstance(d, dict):
-                          deleted_names = {norm_name(x) for x in d.get("names", []) if x}
-                          deleted_urls = {str(x).strip() for x in d.get("urls", []) if x}
-              except Exception:
-                  pass
-
-          old_by_norm = {}
-          for name, url in old_entries:
-              nn = norm_name(name)
-              if nn and nn not in old_by_norm:
-                  old_by_norm[nn] = (name, url)
-
-          new_by_norm = {}
-          for name, url in new_entries:
-              nn = norm_name(name)
-              if nn and nn not in new_by_norm:
-                  new_by_norm[nn] = (name, url)
-
-          added_channels = []
-          if old_entries:
-              for nn, (name, url) in new_by_norm.items():
-                  if nn not in old_by_norm and url not in deleted_urls:
-                      added_channels.append((name, url))
-
-          removed_channels = []
-          if old_entries:
-              for nn, (name, url) in old_by_norm.items():
-                  if nn in deleted_names or url in deleted_urls:
-                      continue
-                  if nn not in new_by_norm:
-                      removed_channels.append((name, url))
-
-          def check_stream(item):
-              name, url = item
-              if not url or not url.startswith(("http://", "https://")):
-                  return (name, url), False
-              try:
-                  r = requests.get(url, timeout=6, allow_redirects=True, stream=True)
-                  status = r.status_code
-                  r.close()
-                  if status >= 400:
-                      return (name, url), False
-              except Exception:
-                  return (name, url), False
-
-              try:
-                  res = subprocess.run(
-                      [
-                          "ffprobe", "-v", "error",
-                          "-analyzeduration", "2000000",
-                          "-probesize", "2000000",
-                          "-i", url,
-                          "-show_streams", "-select_streams", "v:0",
-                          "-of", "json"
-                      ],
-                      stdout=subprocess.PIPE,
-                      stderr=subprocess.PIPE,
-                      timeout=10,
-                      text=True
-                  )
-                  return (name, url), (res.returncode == 0)
-              except Exception:
-                  return (name, url), False
-
-          broken_channels = []
-          check_targets = new_entries[:120]
-          with ThreadPoolExecutor(max_workers=8) as pool:
-              futures = [pool.submit(check_stream, item) for item in check_targets]
-              for fut in as_completed(futures):
-                  ch_item, ok = fut.result()
-                  if not ok:
-                      broken_channels.append(ch_item)
-
-          seen_broken = set()
-          unique_broken = []
-          for name, url in broken_channels:
-              key = (norm_name(name), url)
-              if key not in seen_broken:
-                  seen_broken.add(key)
-                  unique_broken.append((name, url))
-
-          checked_count = len(check_targets)
-          broken_count = len(unique_broken)
-          working_checked_count = max(0, checked_count - broken_count)
-
-          parts = [
-              f"📡 *IPTV Yenilənmə Hesabatı*\n"
-              f"📺 Cəmi kanal: *{len(new_entries)}*\n"
-              f"✅ İşləyən (yoxlanılan {checked_count} kanaldan): *{working_checked_count}*\n"
-              f"⚠️ İşləməyən: *{broken_count}*"
-          ]
-
-          if not added_channels and not removed_channels and not unique_broken:
-              parts.append("\n✅ Hər şey normaldır, yoxlanılan bütün kanallar işləyir.")
-          else:
-              if added_channels:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in added_channels[:10]]
-                  parts.append("\n🆕 *Yeni əlavə olunan kanallar:*\n" + "\n".join(lines_out))
-                  if len(added_channels) > 10:
-                      parts.append(f"...və daha {len(added_channels) - 10} yeni kanal")
-
-              if removed_channels:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in removed_channels[:10]]
-                  parts.append("\n🗑️ *Silinən kanallar:*\n" + "\n".join(lines_out))
-                  if len(removed_channels) > 10:
-                      parts.append(f"...və daha {len(removed_channels) - 10} silinən kanal")
-
-              if unique_broken:
-                  lines_out = [f"• {n}\n  🔗 {u}" for n, u in unique_broken[:10]]
-                  parts.append("\n⚠️ *İşləməyən kanallar (silinməyib):*\n" + "\n".join(lines_out))
-                  if len(unique_broken) > 10:
-                      parts.append(f"...və daha {len(unique_broken) - 10} işləməyən kanal")
-
-          msg_text = "\n".join(parts)
-          print(msg_text)
-
-          api_key = os.environ.get("CALLMEBOT_APIKEY", "").strip()
-          phone = os.environ.get("WHATSAPP_PHONE", "").strip() or "994508932436"
-          phone = re.sub(r"\D", "", phone)
-
-          if api_key and phone:
-              try:
-                  resp = requests.get(
-                      "https://api.callmebot.com/whatsapp.php",
-                      params={
-                          "phone": phone,
-                          "text": msg_text[:3500],
-                          "apikey": api_key
-                      },
-                      timeout=20
-                  )
-                  print("CallMeBot cavabı:", resp.status_code, resp.text[:300])
-              except Exception as e:
-                  print("CallMeBot göndəriş xətası:", e)
-          else:
-              print("CALLMEBOT_APIKEY hələ GitHub Secrets-ə əlavə olunmayıb, mesaj göndərilmədi.")
-          EOF
-
-      - name: Commit and push changes safely
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add playlist.m3u
-          [ -f biznes-tv.m3u ] && git add biznes-tv.m3u
-          [ -f deleted_channels.json ] && git add deleted_channels.json
-          if ! git diff --staged --quiet; then
-            git commit -m "Auto playlist update (every 3h) $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git pull --rebase --autostash origin main || (git rebase --abort && git merge -s ours origin/main --no-edit)
-            git push origin HEAD:main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add biznes-tv.m3u playlist.m3u
+          if git diff --cached --quiet; then
+            echo "Link dəyişməyib."
           else
-            echo "Dəyişiklik yoxdur, commit atlandı."
+            git commit -m "Refresh Biznes TV M3U8 link"
+            git push
           fi
-
-      - name: Send Telegram notification after update
-        if: always()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          python - << 'EOF'
-          import datetime, os
-          import requests
-
-          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-
-          if not token or not chat_id:
-              print("TELEGRAM_BOT_TOKEN və ya TELEGRAM_CHAT_ID təyin olunmayıb, Telegram bildirişi atlandı.")
-              raise SystemExit(0)
-
-          now_str = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).strftime("%Y-%m-%d %H:%M:%S GMT+4")
-          channel_count = 0
-          if os.path.exists("playlist.m3u"):
-              with open("playlist.m3u", "r", encoding="utf-8", errors="ignore") as f:
-                  channel_count = sum(1 for line in f if line.strip().startswith("#EXTINF:"))
-
-          status_text = "✅ IPTV pleylisti uğurla yeniləndi!" if os.environ.get("GITHUB_RUN_CONCLUSION", "success") == "success" else "⚠️ Workflow tamamlandı (detalları yoxla)."
-          msg = (
-              f"{status_text}\n"
-              f"📺 Cəmi kanal sayı: {channel_count}\n"
-              f"🕒 Vaxt: {now_str}"
-          )
-
-          try:
-              resp = requests.post(
-                  f"https://api.telegram.org/bot{token}/sendMessage",
-                  json={
-                      "chat_id": chat_id,
-                      "text": msg,
-                      "disable_web_page_preview": True,
-                  },
-                  timeout=15,
-              )
-              print("Telegram cavabı:", resp.status_code, resp.text[:300])
-          except Exception as e:
-              print("Telegram göndəriş xətası:", e)
-          EOF
