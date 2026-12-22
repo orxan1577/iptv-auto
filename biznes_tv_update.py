@@ -7,16 +7,27 @@ import sys
 from pathlib import Path
 import requests
 
-# 1. Sabit YouTube kanalları (ytsearch1 daha sürətlidir, ən yaxşısı isə birbaşa @KanalAdi/live linkidir)
+# 1. Sabit YouTube kanalları (Sənin seçdiyin və sıraladığın siyahı)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://www.youtube.com/live/olB4TNoVeyc"},
+    {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
+    {"name": "AZ | Müsavat TV", "url": "https://www.youtube.com/live/sS00wNnDIjQ"},
     {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
-    {"name": "AZ | Baku TV", "url": "ytsearch1:Baku TV canlı"},
     {"name": "AZ | İctimai TV", "url": "ytsearch1:İctimai TV canlı"},
     {"name": "AZ | Real TV", "url": "ytsearch1:Real TV canlı"},
+    {"name": "TR | NOW TV", "url": "https://www.youtube.com/live/Src56IfFFzQ"},
+    {"name": "TR | ATV", "url": "https://www.youtube.com/live/HAgaEC2CMyM"},
+    {"name": "TR | Kanal D", "url": "ytsearch1:Kanal D canlı yayın"},
+    {"name": "TR | STAR TV", "url": "https://www.youtube.com/live/82O6yOy_XwE"},
+    {"name": "TR | SHOW TV", "url": "https://www.youtube.com/live/WxeHEn5N1vk"},
+    {"name": "TR | SHOW TÜRK", "url": "https://www.youtube.com/live/cbgKyiqOljQ"},
+    {"name": "TR | A2", "url": "https://www.youtube.com/live/GqkJcl5S2_A"},
+    {"name": "TR | Kanal 7", "url": "https://www.youtube.com/watch?v=2ZohngcS9XA"},
+    {"name": "TR | Yeşilçam", "url": "https://www.youtube.com/live/GQ6t0cq2n2c"},
+    {"name": "TR | Şaban TV", "url": "https://www.youtube.com/live/AEwNCbcVDEY"},
 ]
 
-# 2. YouTube canlı yayım axtarışları (10 nəticə kifayətdir, sürəti 2.5 dəfə artırır)
+# 2. YouTube canlı yayım axtarışları (Sürətli 10-luq axtarışlar)
 SEARCH_CATEGORIES = [
     {"tag": "AZ", "query": "ytsearch10:Azərbaycan canlı yayım TV"},
     {"tag": "AZ", "query": "ytsearch10:canlı efir xeberler azerbaycan"},
@@ -206,24 +217,29 @@ def main():
     fresh_streams = {}
     seen_ids = set()
 
-    # 1. Sabit YouTube kanalları (max_workers=3 CPU-nu boğmur)
-    def fixed_worker(ch):
+    # 1. Sabit YouTube kanalları (Sıranı qorumaq üçün əvvəlcə nəticələri yığırıq)
+    def fixed_worker(idx, ch):
         is_search = ch["url"].startswith("ytsearch")
         s_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
-        return ch["name"], s_url
+        return idx, ch["name"], s_url
 
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        futures = [executor.submit(fixed_worker, ch) for ch in FIXED_CHANNELS]
+    fixed_results = {}
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = [executor.submit(fixed_worker, idx, ch) for idx, ch in enumerate(FIXED_CHANNELS)]
         for fut in as_completed(futures):
-            name, stream_url = fut.result()
+            idx, name, stream_url = fut.result()
             if stream_url:
-                key = normalize_key(name)
-                fresh_streams[key] = (name, stream_url)
-                print(f"[OK] Sabit YT: {name}")
-                if "biznes tv" in key:
-                    BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{name}\n{stream_url}\n", encoding="utf-8")
+                fixed_results[idx] = (name, stream_url)
 
-    # 2. YouTube canlı yayım axtarışları (paralel axtarış)
+    for idx in sorted(fixed_results.keys()):
+        name, stream_url = fixed_results[idx]
+        key = normalize_key(name)
+        fresh_streams[key] = (name, stream_url)
+        print(f"[OK] Sabit YT: {name}")
+        if "biznes tv" in key:
+            BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{name}\n{stream_url}\n", encoding="utf-8")
+
+    # 2. YouTube canlı yayım axtarışları
     yt_candidates = []
     with ThreadPoolExecutor(max_workers=3) as executor:
         search_futures = [
@@ -242,7 +258,6 @@ def main():
         s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
         return item["name"], s_url
 
-    # 4 worker GitHub serveri üçün ideal balansdır
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = [executor.submit(yt_worker, item) for item in yt_candidates]
         for fut in as_completed(futures):
@@ -313,7 +328,7 @@ def main():
         updated_lines.append(line)
         i += 1
 
-    # 5. Yeni kanalları axıra əlavə et
+    # 5. Yeni kanalları sabit kanalların sırasını qoruyaraq əlavə et
     new_added = 0
     for key, (full_name, new_url) in fresh_streams.items():
         if key not in already_in_playlist:
