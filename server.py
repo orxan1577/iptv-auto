@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 import requests
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
@@ -44,10 +44,15 @@ app.add_middleware(
 class CreateClientRequest(BaseModel):
     name: str
     duration: Literal["1h", "3h", "12h", "6m", "12m"]
+    max_devices: int = 1
 
 
 class ExtendClientRequest(BaseModel):
     duration: Literal["1h", "3h", "12h", "6m", "12m"]
+
+
+class UpdateDevicesLimitRequest(BaseModel):
+    max_devices: int
 
 
 def github_headers() -> dict:
@@ -132,6 +137,15 @@ def require_admin(x_admin_password: str | None) -> None:
         raise HTTPException(status_code=401, detail="Admin parolu yanlışdır")
 
 
+def get_client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for", "")
+    if xff:
+        return xff.split(",")[0].strip()
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
+
+
 def m3u_notice(title: str, tag: str) -> PlainTextResponse:
     content = (
         '#EXTM3U xtv-name="ORXAN USTA 0508932436"\n'
@@ -158,10 +172,12 @@ PANEL_HTML = """<!DOCTYPE html>
     button.danger { background: #dc2626; }
     button.ok { background: #16a34a; }
     button.ext { background: #2563eb; }
+    button.reset { background: #7c3aed; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
-    .ext-select { width: auto; min-width: 120px; margin-bottom: 0; padding: 9px; }
+    .ext-select { width: auto; min-width: 110px; margin-bottom: 0; padding: 9px; }
     .card { background: #0f172a; padding: 12px; border-radius: 10px; margin-top: 12px; border: 1px solid #334155; }
     .link-box { word-break: break-all; background: #1e293b; padding: 8px; border-radius: 6px; margin: 6px 0; font-size: 13px; color: #93c5fd; }
+    .dev-tag { display: inline-block; background: #0c4a6e; color: #7dd3fc; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-left: 6px; }
   </style>
 </head>
 <body>
@@ -181,6 +197,12 @@ PANEL_HTML = """<!DOCTYPE html>
       <option value="12h">12 saat</option>
       <option value="6m">6 ay</option>
       <option value="12m">12 ay</option>
+    </select>
+    <select id="cdev">
+      <option value="1" selected>1 Cihaz</option>
+      <option value="2">2 Cihaz</option>
+      <option value="3">3 Cihaz</option>
+      <option value="0">Limitsiz Cihaz</option>
     </select>
     <button class="ok" onclick="createClient()">+ Link Yarat</button>
 
@@ -206,10 +228,17 @@ PANEL_HTML = """<!DOCTYPE html>
         const fullUrl = base + c.path;
         const expDate = new Date(c.expires_at * 1000).toLocaleString("az-AZ");
         const statusText = c.status === "blocked" ? "BLOKLANIB" : (c.status === "expired" ? "VAXTI BİB" : "AKTİV");
+        const maxDev = (c.max_devices !== undefined && c.max_devices !== null) ? Number(c.max_devices) : 1;
+        const activeDev = c.active_devices || 0;
+        const devText = maxDev === 0 ? `Limitsiz (${activeDev} aktiv)` : `${activeDev} / ${maxDev} Cihaz`;
+
         el.innerHTML += `
           <div class="card">
-            <div><b>${c.name}</b> — <span>${statusText}</span></div>
-            <div>Bitmə vaxtı: ${expDate}</div>
+            <div>
+              <b>${c.name}</b> — <span>${statusText}</span>
+              <span class="dev-tag">${devText}</span>
+            </div>
+            <div style="margin-top:4px;">Bitmə vaxtı: ${expDate}</div>
             <div class="link-box">${fullUrl}</div>
             <div class="row">
               <select id="ext_${c.token}" class="ext-select">
@@ -220,6 +249,13 @@ PANEL_HTML = """<!DOCTYPE html>
                 <option value="12m">+12 ay</option>
               </select>
               <button class="ext" onclick="extendClient('${c.token}')">Müddəti Artır</button>
+              <select id="dev_${c.token}" class="ext-select" onchange="changeLimit('${c.token}')">
+                <option value="1" ${maxDev === 1 ? "selected" : ""}>1 Cihaz</option>
+                <option value="2" ${maxDev === 2 ? "selected" : ""}>2 Cihaz</option>
+                <option value="3" ${maxDev === 3 ? "selected" : ""}>3 Cihaz</option>
+                <option value="0" ${maxDev === 0 ? "selected" : ""}>Limitsiz</option>
+              </select>
+              <button class="reset" onclick="resetDevices('${c.token}')">Cihazları Sıfırla</button>
               <button onclick="navigator.clipboard.writeText('${fullUrl}')">Kopyala</button>
               <button class="warn" onclick="toggleBlock('${c.token}')">${c.blocked ? "Blokdan Çıxar" : "Blokla"}</button>
               <button class="danger" onclick="delClient('${c.token}')">Sil</button>
@@ -241,13 +277,33 @@ PANEL_HTML = """<!DOCTYPE html>
       loadClients();
     }
 
+    async function changeLimit(token) {
+      const sel = document.getElementById(`dev_${token}`);
+      const max_devices = parseInt(sel.value, 10);
+      const r = await fetch(`/api/clients/${token}/device-limit`, {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ max_devices })
+      });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    async function resetDevices(token) {
+      if (!confirm("Bu müştərinin qoşulu cihazlarını sıfırlamaq istəyirsən?")) return;
+      const r = await fetch(`/api/clients/${token}/reset-devices`, { method: "POST", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
     async function createClient() {
       const name = document.getElementById("cname").value;
       const duration = document.getElementById("cdur").value;
+      const max_devices = parseInt(document.getElementById("cdev").value, 10);
       const r = await fetch("/api/clients", {
         method: "POST",
         headers: hdr(),
-        body: JSON.stringify({ name, duration })
+        body: JSON.stringify({ name, duration, max_devices })
       });
       const data = await r.json();
       if (!r.ok) { alert(data.detail || "Xəta"); return; }
@@ -294,6 +350,8 @@ def list_clients(x_admin_password: str | None = Header(default=None)):
             status = "expired"
         else:
             status = "active"
+        devices = c.get("devices") if isinstance(c.get("devices"), list) else []
+        max_devices = int(c.get("max_devices", 1))
         items.append({
             "token": token,
             "name": c.get("name", ""),
@@ -303,6 +361,8 @@ def list_clients(x_admin_password: str | None = Header(default=None)):
             "remaining_seconds": remaining,
             "blocked": blocked,
             "status": status,
+            "max_devices": max_devices,
+            "active_devices": len(devices),
             "path": f"/m3u/{token}.m3u",
         })
     items.sort(key=lambda x: x["created_at"], reverse=True)
@@ -319,6 +379,7 @@ def create_client(req: CreateClientRequest, x_admin_password: str | None = Heade
     now = int(time.time())
     token = secrets.token_urlsafe(8).replace("-", "").replace("_", "")[:10]
     expires_at = now + DURATIONS_SECONDS[req.duration]
+    max_dev = req.max_devices if req.max_devices in (0, 1, 2, 3) else 1
 
     clients = load_clients()
     clients[token] = {
@@ -327,6 +388,8 @@ def create_client(req: CreateClientRequest, x_admin_password: str | None = Heade
         "created_at": now,
         "expires_at": expires_at,
         "blocked": False,
+        "max_devices": max_dev,
+        "devices": [],
     }
     save_clients(clients)
 
@@ -335,8 +398,32 @@ def create_client(req: CreateClientRequest, x_admin_password: str | None = Heade
         "name": clean_name,
         "expires_at": expires_at,
         "blocked": False,
+        "max_devices": max_dev,
         "path": f"/m3u/{token}.m3u",
     }
+
+
+@app.post("/api/clients/{token}/device-limit")
+def update_device_limit(token: str, req: UpdateDevicesLimitRequest, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    if token not in clients:
+        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
+    max_dev = req.max_devices if req.max_devices in (0, 1, 2, 3) else 1
+    clients[token]["max_devices"] = max_dev
+    save_clients(clients)
+    return {"token": token, "max_devices": max_dev}
+
+
+@app.post("/api/clients/{token}/reset-devices")
+def reset_devices(token: str, x_admin_password: str | None = Header(default=None)):
+    require_admin(x_admin_password)
+    clients = load_clients()
+    if token not in clients:
+        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
+    clients[token]["devices"] = []
+    save_clients(clients)
+    return {"token": token, "active_devices": 0}
 
 
 @app.post("/api/clients/{token}/toggle-block")
@@ -377,7 +464,7 @@ def delete_client(token: str, x_admin_password: str | None = Header(default=None
 
 
 @app.get("/m3u/{token}.m3u")
-def get_client_playlist(token: str):
+def get_client_playlist(token: str, request: Request):
     clients = load_clients()
     client = clients.get(token)
 
@@ -391,6 +478,44 @@ def get_client_playlist(token: str):
             "İstifadə müddəti bitib, aktivləşdirmək üçün 0508932436 Orxan usta ilə əlaqə saxlayın",
             "expired",
         )
+
+    # Ağıllı Cihaz Limiti Yoxlaması
+    max_devices = int(client.get("max_devices", 1))
+    if max_devices > 0:
+        ip = get_client_ip(request)
+        ua = (request.headers.get("user-agent") or "unknown").strip()[:200]
+        devices = client.get("devices") if isinstance(client.get("devices"), list) else []
+
+        matched_exact = False
+        for d in devices:
+            if d.get("ip") == ip and d.get("ua") == ua:
+                d["last_seen"] = now
+                matched_exact = True
+                break
+
+        if not matched_exact:
+            if len(devices) < max_devices:
+                devices.append({"ip": ip, "ua": ua, "last_seen": now})
+                client["devices"] = devices
+                save_clients(clients)
+            else:
+                # İşıq sönüb-yananda IP dəyişibsə (eyni cihaz/pleyerdən 60 san sonra gəlirsə) icazə ver
+                reclaimed = False
+                for d in devices:
+                    if d.get("ua") == ua and (now - int(d.get("last_seen", 0))) >= 60:
+                        d["ip"] = ip
+                        d["last_seen"] = now
+                        reclaimed = True
+                        break
+
+                if reclaimed:
+                    client["devices"] = devices
+                    save_clients(clients)
+                else:
+                    return m3u_notice(
+                        f"Cihaz limiti dolub (Maksimum {max_devices} cihaz). Əlavə cihaz üçün 0508932436 Orxan usta ilə əlaqə saxlayın",
+                        "device_limit",
+                    )
 
     raw_m3u = load_playlist_text()
     if not raw_m3u.strip():
