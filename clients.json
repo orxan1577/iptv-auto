@@ -4,7 +4,14 @@
     "duration": "6m",
     "created_at": 1797421580,
     "expires_at": 1813230932,
-    "blocked": false
+    "blocked": false,
+    "devices": [
+      {
+        "ip": "158.181.44.97",
+        "ua": "Mozilla/5.0 (m3u-ip.tv 3.1.6) Android",
+        "last_seen": 1797954664
+      }
+    ]
   },
   "Qh4l54BgA": {
     "name": "Səxan",
