@@ -22,11 +22,11 @@
   },
   "m7bi4EsWxh": {
     "name": "Vəli mp3pleyir",
-    "duration": "6m",
+    "duration": "1h",
     "created_at": 1797954902,
-    "expires_at": 1813510502,
+    "expires_at": 1813514102,
     "blocked": false,
-    "max_devices": 2,
+    "max_devices": 1,
     "devices": [
       {
         "ip": "158.181.40.97",
