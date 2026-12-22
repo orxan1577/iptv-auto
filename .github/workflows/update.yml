@@ -1,8 +1,9 @@
-name: Update IPTV Playlist Every Hour
+name: Update IPTV Playlist Every 3 Hours
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    # Hər 3 saatdan bir avtomatik yeniləmə
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,10 +22,15 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Deno (YouTube JS üçün)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Install dependencies and ffmpeg
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
-          pip install requests
+          pip install --upgrade yt-dlp requests
 
       - name: Backup current playlist before update
         run: |
@@ -31,58 +38,17 @@ jobs:
             cp playlist.m3u /tmp/prev_playlist.m3u
           fi
 
+      - name: Prepare YouTube cookies (if set)
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then
+            printf "%s" "$YT_COOKIES" > cookies.txt
+          fi
+
       - name: Update IPTV playlist
         run: |
-          python - << 'EOF'
-          import datetime, json, os, re
-
-          playlist_path = "playlist.m3u"
-          deleted_log_path = "deleted_channels.json"
-          prev_seen_path = "/tmp/seen_channels.json"
-
-          # TODO: Buraya öz pleylist yükləmə, filtrləmə (is_keep_channel, norm_name, get_group, az_keywords)
-          # və parse_entries(text) funksiyanızın tam kodunu əlavə edin.
-
-          def parse_entries(text):
-              headers = []
-              entries = []
-              cur_extinf = None
-              cur_extras = []
-              for raw_line in (text or "").replace("\r", "").split("\n"):
-                  s = raw_line.strip()
-                  if not s:
-                      continue
-                  if s.startswith("#EXTM3U"):
-                      if s not in headers:
-                          headers.append(s)
-                      continue
-                  if s.startswith("#EXTVLCOPT") or s.startswith("#KODIPROP"):
-                      if cur_extinf is not None:
-                          cur_extras.append(s)
-                      continue
-                  if s.startswith("#EXTINF:"):
-                      cur_extinf = s
-                      cur_extras = []
-                      continue
-                  if s.startswith("#"):
-                      continue
-                  if cur_extinf is not None:
-                      comma_idx = cur_extinf.find(",")
-                      name = cur_extinf[comma_idx + 1:].strip() if comma_idx != -1 else "Kanal"
-                      entries.append({
-                          "name": name,
-                          "extinf": cur_extinf,
-                          "extras": cur_extras,
-                          "url": s
-                      })
-                      cur_extinf = None
-                      cur_extras = []
-              if not headers:
-                  headers = ["#EXTM3U"]
-              return headers, entries
-
-          print("Pleylist emal addımı hazırdır.")
-          EOF
+          python biznes_tv_update.py
 
       - name: Check new, removed, and broken streams and send WhatsApp alert
         env:
@@ -273,9 +239,10 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add playlist.m3u
+          [ -f biznes-tv.m3u ] && git add biznes-tv.m3u
           [ -f deleted_channels.json ] && git add deleted_channels.json
           if ! git diff --staged --quiet; then
-            git commit -m "Force hourly playlist update $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git commit -m "Auto playlist update (every 3h) $(date -u '+%Y-%m-%d %H:%M UTC')"
             git pull --rebase --autostash origin main || (git rebase --abort && git merge -s ours origin/main --no-edit)
             git push origin HEAD:main
           else
