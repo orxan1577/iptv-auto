@@ -27,6 +27,12 @@
     "expires_at": 1813510502,
     "blocked": false,
     "max_devices": 1,
-    "devices": []
+    "devices": [
+      {
+        "ip": "158.181.40.97",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+        "last_seen": 1797954940
+      }
+    ]
   }
 }
