@@ -18,7 +18,9 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 
 def normalize_name(name):
     name = name.lower()
-    name = re.sub(r'\b(hd|fhd|sd|4k|tv|azerbaijan|az|tr|ru)\b', '', name)
+    # Geo, HD, FHD, SD, TR, AZ, RU və s. artıq sözləri təmizlə ki, "NOW HD" ilə "NOW" eyni sayılsın
+    name = re.sub(r'\([^)]*\)', '', name)
+    name = re.sub(r'\b(hd|fhd|sd|4k|uhd|tv|azerbaijan|turkiye|turkey|russia|az|tr|ru|web|geo|iptv)\b', '', name)
     name = re.sub(r'[^a-z0-9əğıöüçşа-яё]', '', name)
     return name.strip()
 
@@ -92,27 +94,46 @@ def main():
     header, local_entries = parse_m3u(local_text)
     print(f"Mövcud kanal sayı: {len(local_entries)}")
 
-    source_pool = fetch_sources()
-    existing_keys = {e["key"] for e in local_entries if e["key"]}
-
-    # 1. Mövcud kanalları yoxla — HEÇ BİR KANAL SİLİNMİR!
+    # 1. Mövcud kanalları paralel yoxla — HEÇ BİR KANAL SİLİNMİR!
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         alive_results = list(executor.map(lambda e: check_url(e["url"]), local_entries))
 
-    updated_count = 0
+    # İşləyən öz kanallarımızı bazaya yığ (məs: "NOW HD" işləyirsə, "now" açarı ilə saxla)
+    local_alive_map = {}
     for entry, is_alive in zip(local_entries, alive_results):
-        # İşləyən və ya qorunan (Biznes TV, Orxan) kanallara toxunmur
+        if is_alive and entry["key"] and entry["url"]:
+            local_alive_map.setdefault(entry["key"], entry["url"])
+
+    source_pool = fetch_sources()
+    existing_keys = {e["key"] for e in local_entries if e["key"]}
+
+    updated_from_local = 0
+    updated_from_github = 0
+
+    # 2. Açılmayan kanalları yenilə
+    for entry, is_alive in zip(local_entries, alive_results):
         if is_alive or is_protected(entry["name"]):
             continue
-        # Açılmayan kanal üçün alternativ işlək link varsa yerində yeniləyir
+
+        # A) Əvvəlcə öz siyahımızdakı eyni adlı işlək kanalın (məs: NOW HD -> NOW) linkini götür
+        if entry["key"] in local_alive_map:
+            new_url = local_alive_map[entry["key"]]
+            if new_url != entry["url"]:
+                entry["url"] = new_url
+                updated_from_local += 1
+                print(f"Öz siyahıdan yeniləndi: {entry['name']}")
+                continue
+
+        # B) Öz siyahımızda işlək versiyası yoxdursa, GitHub mənbələrindən axtar
         for cand in source_pool.get(entry["key"], []):
             if cand["url"] != entry["url"] and check_url(cand["url"]):
                 entry["url"] = cand["url"]
-                updated_count += 1
-                print(f"Yeniləndi: {entry['name']}")
+                local_alive_map[entry["key"]] = cand["url"]
+                updated_from_github += 1
+                print(f"GitHub-dan yeniləndi: {entry['name']}")
                 break
 
-    # 2. Siyahıda olmayan yeni kanalları 'Yeni Kanallar' papkasına at
+    # 3. Yeni kanalları 'Yeni Kanallar' papkasına əlavə et
     new_candidates = []
     for key, cand_list in source_pool.items():
         if key not in existing_keys and cand_list:
@@ -131,7 +152,7 @@ def main():
             if len(new_entries) >= MAX_NEW_CHANNELS:
                 break
 
-    # 3. Sıralamanı pozmadan yadda saxla
+    # 4. Faylı sırasını pozmadan yadda saxla
     out_lines = [header]
     for e in local_entries:
         out_lines.append(e["extinf"])
@@ -144,7 +165,8 @@ def main():
         f.write("\n".join(out_lines) + "\n")
 
     print(f"Qorunan kanal sayı: {len(local_entries)}")
-    print(f"Yeni linklə əvəz olunan: {updated_count}")
+    print(f"Öz siyahıdan yenilənən (məs: HD -> normal): {updated_from_local}")
+    print(f"GitHub-dan yenilənən: {updated_from_github}")
     print(f"Yeni Kanallar papkasına əlavə olunan: {len(new_entries)}")
 
 if __name__ == "__main__":
