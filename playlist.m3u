@@ -33,6 +33,8 @@ https://rr2---sn-p5qlsn6z.googlevideo.com/videoplayback?expire=1798063241&ei=KfA
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Yutubdan gələnlər", AZ | Baku TV
 https://rr3---sn-qjp5q5-5q.googlevideo.com/videoplayback?expire=1798063241&ei=KfAra8nSCouNr9gPp7OvmAM&ip=4.236.166.154&id=o-AHaFSD8S7inWkvFfDaEMNQNuwvvnYz1gXmzAvtZ5Y0CT&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1798041641%2C&mh=qm&mm=31%2C29&mn=sn-qjp5q5-5q%2Csn-2imern7r&ms=au%2Crdu&mv=m&mvi=3&pl=17&rms=au%2Cau&pcm2=no&initcwndbps=5397750&siu=1&bui=AZIlyCjB7otElcmxSyJrIRrQ-0b-YtGJSS27-3gUw51tATDNjLvcB65mhnUT7rc31udvqvAToA&vprv=1&svpuc=1&mime=video%2Fmp4&ns=e49RBgSI6pEzYLfJyeMagBYb&rqh=1&gir=yes&clen=2585635927&ratebypass=yes&dur=39293.062&lmt=1798020791471322&mt=1798041275&fvip=3&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5438234&n=CUaIHC54AmU7Mg&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRAIgTpt3A1yrBRBGVyLO66hRQJOGJNd7mS4BkBhtVhvPmEICIA9vHMvUoLj-31B-0-X3ih4vD-ZOSBOY8kR2qjvxVaNM&sig=AE0s2JYwRAIgU9thvOp91hfxuoVdy4Bo8VrVX_XZP_lMZoBd0IAXrWMCIFhW6uq8NON1TrdXddk2zBM6H-vTcoxqyk4t4pmMnlsB
+#EXTINF:-1, BAKU TV
+http://drmtv.xyz:25461/qf682/2862622/74
 #EXTINF:-1 group-title="Azərbaycan", ARB 24
 http://flussonic.izone.az:80/arb24/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Real TV
