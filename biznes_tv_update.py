@@ -7,9 +7,14 @@ import sys
 from pathlib import Path
 import requests
 
+# 0. QORUNAN KANALLAR (Bu kanalların əl ilə qoyduğun linkinə və yerinə skript TOXUNMAYACAQ)
+# Məsələn: {"baku tv", "qafqaz tv"} kimi yaza bilərsən.
+# Həmçinin paneldə kanalın adının sonuna "★" qoysan da avtomatik qorunacaq!
+LOCKED_CHANNELS = set()
+
 # 1. Sabit YouTube kanalları (Sənin seçdiyin və sıraladığın siyahı)
 FIXED_CHANNELS = [
-    {"name": "AZ | Biznes TV", "url": "https://www.youtube.com/live/olB4TNoVeyc"},
+    {"name": "AZ | Biznes TV", "url": "ytsearch1:Biznes TV canlı"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
     {"name": "AZ | Müsavat TV", "url": "https://www.youtube.com/live/sS00wNnDIjQ"},
     {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
@@ -27,7 +32,7 @@ FIXED_CHANNELS = [
     {"name": "TR | Şaban TV", "url": "https://www.youtube.com/live/AEwNCbcVDEY"},
 ]
 
-# 2. YouTube canlı yayım axtarışları (Sürətli 10-luq axtarışlar)
+# 2. YouTube canlı yayım axtarışları
 SEARCH_CATEGORIES = [
     {"tag": "AZ", "query": "ytsearch10:Azərbaycan canlı yayım TV"},
     {"tag": "AZ", "query": "ytsearch10:canlı efir xeberler azerbaycan"},
@@ -217,7 +222,7 @@ def main():
     fresh_streams = {}
     seen_ids = set()
 
-    # 1. Sabit YouTube kanalları (Sıranı qorumaq üçün əvvəlcə nəticələri yığırıq)
+    # 1. Sabit YouTube kanalları
     def fixed_worker(idx, ch):
         is_search = ch["url"].startswith("ytsearch")
         s_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
@@ -288,7 +293,7 @@ def main():
     if not fresh_streams:
         return 1
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Qorunan kanallara toxunma!)
     auto_prefixes = ("az-web |", "tr-web |", "ru-web |", "az |", "tr |", "ru |", "sport |", "yt |")
     updated_lines = []
     already_in_playlist = set()
@@ -307,15 +312,22 @@ def main():
 
             has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
 
+            # Əgər kanal adında ★ varsa və ya LOCKED_CHANNELS siyahısındadırsa — TOXUNMA!
+            if "★" in ch_name or key in LOCKED_CHANNELS:
+                updated_lines.append(line)
+                if has_url:
+                    updated_lines.append(lines[url_idx])
+                    i = url_idx + 1
+                else:
+                    i += 1
+                already_in_playlist.add(key.replace("★", "").strip())
+                continue
+
             if key in fresh_streams:
                 _, new_url = fresh_streams[key]
                 updated_lines.append(line)
-                if has_url:
-                    updated_lines.append(new_url)
-                    i = url_idx + 1
-                else:
-                    updated_lines.append(new_url)
-                    i += 1
+                updated_lines.append(new_url)
+                i = (url_idx + 1) if has_url else (i + 1)
                 already_in_playlist.add(key)
                 continue
 
@@ -328,7 +340,7 @@ def main():
         updated_lines.append(line)
         i += 1
 
-    # 5. Yeni kanalları sabit kanalların sırasını qoruyaraq əlavə et
+    # 5. Yeni kanalları əlavə et
     new_added = 0
     for key, (full_name, new_url) in fresh_streams.items():
         if key not in already_in_playlist:
