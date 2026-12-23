@@ -14,6 +14,7 @@ TIMEOUT = 6
 MAX_WORKERS = 40
 MAX_NEW_CHANNELS = 30
 PROTECTED_KEYWORDS = ("biznes", "orxan")
+PROTECTED_URLS = ("drmtv.xyz", "prosto.tv", "izone.az", "orxan-tv.onrender.com")
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 def normalize_name(name):
@@ -99,9 +100,10 @@ def set_group_title(extinf, group_name="Yeni Kanallar"):
         return f'{parts[0]} group-title="{group_name}",{parts[1]}'
     return extinf
 
-def is_protected(name):
+def is_protected(name, url=""):
     low = name.lower()
-    return any(k in low for k in PROTECTED_KEYWORDS)
+    url_low = url.lower()
+    return any(k in low for k in PROTECTED_KEYWORDS) or any(u in url_low for u in PROTECTED_URLS)
 
 def main():
     try:
@@ -149,7 +151,7 @@ def main():
             entry["logo"] = logo_map[entry["key"]]
             logos_added += 1
 
-        if is_alive or is_protected(entry["name"]):
+        if is_alive or is_protected(entry["name"], entry["url"]):
             continue
 
         # A) Öz siyahımızdakı işlək versiyadan link götür
