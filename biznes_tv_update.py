@@ -14,7 +14,7 @@ LOCKED_CHANNELS = set()
 
 YT_GROUP_NAME = "Yutubdan gələnlər"
 
-# 1. Sabit YouTube kanalları (Sənin seçdiyin və sıraladığın siyahı)
+# 1. Sabit YouTube kanalları (Türk kanalları çıxarıldı)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
@@ -22,24 +22,12 @@ FIXED_CHANNELS = [
     {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
     {"name": "AZ | İctimai TV", "url": "ytsearch1:İctimai TV canlı"},
     {"name": "AZ | Real TV", "url": "ytsearch1:Real TV canlı"},
-    {"name": "TR | NOW TV", "url": "https://www.youtube.com/live/Src56IfFFzQ"},
-    {"name": "TR | ATV", "url": "https://www.youtube.com/live/HAgaEC2CMyM"},
-    {"name": "TR | Kanal D", "url": "ytsearch1:Kanal D canlı yayın"},
-    {"name": "TR | STAR TV", "url": "https://www.youtube.com/live/82O6yOy_XwE"},
-    {"name": "TR | SHOW TV", "url": "https://www.youtube.com/live/WxeHEn5N1vk"},
-    {"name": "TR | SHOW TÜRK", "url": "https://www.youtube.com/live/cbgKyiqOljQ"},
-    {"name": "TR | A2", "url": "https://www.youtube.com/live/GqkJcl5S2_A"},
-    {"name": "TR | Kanal 7", "url": "https://www.youtube.com/watch?v=2ZohngcS9XA"},
-    {"name": "TR | Yeşilçam", "url": "https://www.youtube.com/live/GQ6t0cq2n2c"},
-    {"name": "TR | Şaban TV", "url": "https://www.youtube.com/live/AEwNCbcVDEY"},
 ]
 
-# 2. YouTube canlı yayım axtarışları
+# 2. YouTube canlı yayım axtarışları (Türk kanalı axtarışları çıxarıldı)
 SEARCH_CATEGORIES = [
     {"tag": "AZ", "query": "ytsearch10:Azərbaycan canlı yayım TV"},
     {"tag": "AZ", "query": "ytsearch10:canlı efir xeberler azerbaycan"},
-    {"tag": "TR", "query": "ytsearch12:canlı yayın haber tv türkiye"},
-    {"tag": "TR", "query": "ytsearch10:atv star tv show tv kanal d trt haber canlı yayın"},
     {"tag": "RU", "query": "ytsearch12:прямой эфир новости тв россия"},
     {"tag": "RU", "query": "ytsearch10:россия 24 рбк мир 24 нтв прямой эфир"},
 ]
