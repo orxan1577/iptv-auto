@@ -37,7 +37,10 @@ jobs:
           python -m pip install "yt-dlp[default]" requests
 
       - name: Create cookies file
-        run: cp YT_COOKIES cookies.txt
+        run: |
+          if [ -f YT_COOKIES ]; then
+            cp YT_COOKIES cookies.txt
+          fi
 
       - name: Refresh Biznes TV M3U8
         timeout-minutes: 10
@@ -49,7 +52,12 @@ jobs:
 
       - name: Sync AZ/TR/RU channels from GitHub
         timeout-minutes: 5
-        run: python auto_sync_iptv.py
+        run: |
+          if [ -f auto_sync_iptv.py ]; then
+            python auto_sync_iptv.py
+          else
+            echo "auto_sync_iptv.py tapılmadı, keçilir..."
+          fi
 
       - name: Kanal sayini yoxla ve qoru
         run: |
@@ -69,6 +77,6 @@ jobs:
             echo "Linklər dəyişməyib."
           else
             git commit -m "Refresh Biznes TV and sync AZ/TR/RU channels"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
