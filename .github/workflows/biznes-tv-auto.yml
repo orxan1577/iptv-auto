@@ -49,6 +49,15 @@ jobs:
         timeout-minutes: 5
         run: python auto_sync_iptv.py
 
+      - name: Kanal sayini yoxla ve qoru
+        run: |
+          SAY=$(grep -c "^#EXTINF" playlist.m3u || echo 0)
+          echo "Tapilan kanal sayi: $SAY"
+          if [ "$SAY" -lt 800 ]; then
+            echo "XETA: Kanal sayi 800-den azdir ($SAY)! Kohne siyahi qorundu, yenilenme dayandirildi."
+            exit 1
+          fi
+
       - name: Commit Biznes TV and playlist updates
         run: |
           git config user.name "github-actions[bot]"
