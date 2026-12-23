@@ -13,21 +13,7 @@ LOCKED_CHANNELS = set()
 
 YT_GROUP_NAME = "Yutubdan gələnlər"
 
-# Bloklanan kanallar (heç bir mənbədən gətirilməsin)
-BLOCKED_PATTERNS = [
-    r"\bnow\b",
-    r"\batv\b",
-    r"\bkanal\s*d\b",
-    r"\bkanald\b",
-]
-
-
-def is_blocked_channel(name):
-    n = name.strip().lower()
-    return any(re.search(pat, n) for pat in BLOCKED_PATTERNS)
-
-
-# 1. Sabit YouTube kanalları (Türk kanalları çıxarıldı)
+# 1. Sabit YouTube kanalları (Bütün bloklanmış kanallar açıldı)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
@@ -35,12 +21,24 @@ FIXED_CHANNELS = [
     {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
     {"name": "AZ | İctimai TV", "url": "ytsearch1:İctimai TV canlı"},
     {"name": "AZ | Real TV", "url": "ytsearch1:Real TV canlı"},
+    {"name": "TR | NOW TV", "url": "https://www.youtube.com/live/Src56IfFFzQ"},
+    {"name": "TR | ATV", "url": "https://www.youtube.com/live/HAgaEC2CMyM"},
+    {"name": "TR | Kanal D", "url": "ytsearch1:Kanal D canlı yayın"},
+    {"name": "TR | STAR TV", "url": "https://www.youtube.com/live/82O6yOy_XwE"},
+    {"name": "TR | SHOW TV", "url": "https://www.youtube.com/live/WxeHEn5N1vk"},
+    {"name": "TR | SHOW TÜRK", "url": "https://www.youtube.com/live/cbgKyiqOljQ"},
+    {"name": "TR | A2", "url": "https://www.youtube.com/live/GqkJcl5S2_A"},
+    {"name": "TR | Kanal 7", "url": "https://www.youtube.com/watch?v=2ZohngcS9XA"},
+    {"name": "TR | Yeşilçam", "url": "https://www.youtube.com/live/GQ6t0cq2n2c"},
+    {"name": "TR | Şaban TV", "url": "https://www.youtube.com/live/AEwNCbcVDEY"},
 ]
 
-# 2. YouTube canlı yayım axtarışları (Türk kanalı axtarışları çıxarıldı)
+# 2. YouTube canlı yayım axtarışları
 SEARCH_CATEGORIES = [
     {"tag": "AZ", "query": "ytsearch10:Azərbaycan canlı yayım TV"},
     {"tag": "AZ", "query": "ytsearch10:canlı efir xeberler azerbaycan"},
+    {"tag": "TR", "query": "ytsearch12:canlı yayın haber tv türkiye"},
+    {"tag": "TR", "query": "ytsearch10:atv star tv show tv kanal d trt haber canlı yayın"},
     {"tag": "RU", "query": "ytsearch12:прямой эфир новости тв россия"},
     {"tag": "RU", "query": "ytsearch10:россия 24 рбк мир 24 нтв прямой эфир"},
 ]
@@ -174,9 +172,6 @@ def fast_search_live_ids(tag, query, has_cookies):
 
         clean_name = uploader if uploader else title[:40]
         clean_name = re.sub(r"[,|\r\n]+", " ", clean_name).strip()
-        if is_blocked_channel(clean_name) or is_blocked_channel(title):
-            continue
-
         display_name = f"{tag} | {clean_name}"
 
         found.append({
@@ -205,9 +200,6 @@ def fetch_external_m3u_channels():
                 comma_idx = line.find(",")
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
                 raw_name = re.sub(r"\s*\(.*?\)", "", raw_name).strip()
-                if raw_name and is_blocked_channel(raw_name):
-                    current_name = None
-                    continue
                 current_name = f"{src['tag']} | {raw_name}" if raw_name else None
             elif line.startswith(("http://", "https://")) and current_name:
                 candidates.append({"name": current_name, "stream_url": line})
@@ -237,8 +229,9 @@ def main():
     if not lines or not lines[0].startswith("#EXTM3U"):
         lines.insert(0, "#EXTM3U")
 
-    fresh_streams = {}
-    yt_keys = set()
+    # YouTube və WEB kanallarını ayrı saxla ki, sənin öz kanallarının m3u8 linkinə TOXUNULMASIN
+    yt_streams = {}
+    web_streams = {}
     seen_ids = set()
 
     # 1. Sabit YouTube kanalları
@@ -257,11 +250,8 @@ def main():
 
     for idx in sorted(fixed_results.keys()):
         name, stream_url = fixed_results[idx]
-        if is_blocked_channel(name):
-            continue
         key = normalize_key(name)
-        fresh_streams[key] = (name, stream_url)
-        yt_keys.add(key)
+        yt_streams[key] = (name, stream_url)
         print(f"[OK] Sabit YT: {name}")
         if "biznes tv" in key:
             BIZNES_OUTPUT.write_text(
@@ -279,7 +269,7 @@ def main():
         for fut in as_completed(search_futures):
             for item in fut.result():
                 key = normalize_key(item["name"])
-                if item["id"] in seen_ids or key in fresh_streams:
+                if item["id"] in seen_ids or key in yt_streams:
                     continue
                 seen_ids.add(item["id"])
                 yt_candidates.append(item)
@@ -292,11 +282,10 @@ def main():
         futures = [executor.submit(yt_worker, item) for item in yt_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
-            if stream_url and not is_blocked_channel(name):
+            if stream_url:
                 key = normalize_key(name)
-                if key not in fresh_streams:
-                    fresh_streams[key] = (name, stream_url)
-                    yt_keys.add(key)
+                if key not in yt_streams:
+                    yt_streams[key] = (name, stream_url)
                     print(f"[OK] YT: {name}")
 
     # 3. Açıq IPTV mənbələri (AZ-WEB, TR-WEB, RU-WEB)
@@ -310,19 +299,24 @@ def main():
         futures = [executor.submit(ext_worker, item) for item in ext_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
-            if stream_url and not is_blocked_channel(name):
+            if stream_url:
                 key = normalize_key(name)
-                if key not in fresh_streams:
-                    fresh_streams[key] = (name, stream_url)
+                if key not in web_streams:
+                    web_streams[key] = (name, stream_url)
                     print(f"[OK] WEB: {name}")
 
-    if not fresh_streams:
+    if not yt_streams and not web_streams:
         return 1
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ (Qorunan kanallara toxunma!)
-    auto_prefixes = ("az-web |", "tr-web |", "ru-web |", "az |", "tr |", "ru |", "sport |", "yt |")
+    # 4. SİYAHINI YENİLƏ:
+    # - Sənin öz kanallarının yeri və m3u8 linki DƏYİŞMİR!
+    # - Köhnə avtomatik YouTube kanalları buradan çıxarılıb ən axıra (Yutubdan gələnlər papkasına) yığılır.
+    # - WEB kanalları yalnız öz aralarında yenilənir.
+    yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
+    web_auto_prefixes = ("az-web |", "tr-web |", "ru-web |")
     updated_lines = []
-    already_in_playlist = set()
+    kept_web_keys = set()
+    kept_user_count = 0
     i = 0
 
     while i < len(lines):
@@ -330,6 +324,7 @@ def main():
         if line.startswith("#EXTINF:"):
             comma_idx = line.find(",")
             ch_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
+            ch_lower = ch_name.lower()
             key = normalize_key(ch_name)
 
             url_idx = i + 1
@@ -346,49 +341,60 @@ def main():
                     i = url_idx + 1
                 else:
                     i += 1
-                already_in_playlist.add(key.replace("★", "").strip())
+                kept_user_count += 1
                 continue
 
-            # Bloklanan kanalı (NOW, ATV, Kanal D) siyahıdan sil
-            if is_blocked_channel(ch_name) and ch_name.lower().startswith(auto_prefixes):
+            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (aşağıda ən axıra əlavə olunacaq)
+            is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
+            if is_auto_yt:
                 i = (url_idx + 1) if has_url else (i + 1)
                 continue
 
-            if key in fresh_streams:
-                full_name, new_url = fresh_streams[key]
-                if key in yt_keys:
-                    updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
-                else:
+            # Avtomatik WEB kanallarını öz yerində yenilə
+            is_auto_web = ch_lower.startswith(web_auto_prefixes)
+            if is_auto_web:
+                if key in web_streams:
+                    _, new_url = web_streams[key]
                     updated_lines.append(line)
-                updated_lines.append(new_url)
+                    updated_lines.append(new_url)
+                    kept_web_keys.add(key)
                 i = (url_idx + 1) if has_url else (i + 1)
-                already_in_playlist.add(key)
                 continue
 
-            if ch_name.lower().startswith(auto_prefixes):
-                is_fixed = any(normalize_key(fc["name"]) == key for fc in FIXED_CHANNELS)
-                if not is_fixed:
-                    i = (url_idx + 1) if has_url else (i + 1)
-                    continue
+            # Sənin öz kanalların — HEÇ NƏYİ DƏYİŞMƏ, olduğu kimi saxla!
+            updated_lines.append(line)
+            if has_url:
+                updated_lines.append(lines[url_idx])
+                i = url_idx + 1
+            else:
+                i += 1
+            kept_user_count += 1
+            continue
 
         updated_lines.append(line)
         i += 1
 
-    # 5. Yeni kanalları əlavə et
-    new_added = 0
-    for key, (full_name, new_url) in fresh_streams.items():
-        if key not in already_in_playlist and not is_blocked_channel(full_name):
+    # 5a. Yeni WEB kanallarını əlavə et
+    new_web_added = 0
+    for key, (full_name, new_url) in web_streams.items():
+        if key not in kept_web_keys:
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
-            if key in yt_keys:
-                updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
-            else:
-                updated_lines.append(f"#EXTINF:-1,{full_name}")
+            updated_lines.append(f"#EXTINF:-1,{full_name}")
             updated_lines.append(new_url)
-            new_added += 1
+            new_web_added += 1
+
+    # 5b. BÜTÜN YouTube kanallarını ən axıra ("Yutubdan gələnlər" papkasına) əlavə et
+    yt_added = 0
+    for key, (full_name, new_url) in yt_streams.items():
+        if updated_lines and updated_lines[-1].strip() != "":
+            updated_lines.append("")
+        updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
+        updated_lines.append(new_url)
+        yt_added += 1
 
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-    print(f"Yeniləndi: {len(already_in_playlist)} kanal öz yerində qaldı, {new_added} yeni kanal əlavə olundu.")
+    print(f"Yeniləndi: {kept_user_count} şəxsi kanal qorundu, {new_web_added} yeni WEB, {yt_added} YouTube kanalı axıra əlavə olundu.")
     return 0
 
 
