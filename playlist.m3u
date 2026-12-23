@@ -1,9 +1,3 @@
-
-#EXTM3U
-#EXTM3U xtv-name="ORXAN USTA 0508932436"
-​Last-Updated: 2026-12-12 22:01:25 GMT+4
-​#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/orxan1577/iptv-auto/main/space-orxan.png", Space TV orxan usta 0508932436
-http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTM3U url-tvg="https://orxan-tv.onrender.com/epg.xml"
 #EXTINF:-1, Space tv
 https://operativmm.az/tvs/space/stream8/index.m3u8
@@ -110,7 +104,7 @@ http://drmtv.xyz:25461/qf682/2862622/99
 #EXTINF:-1 tvg-id="ch001" tvg-name="TEVE 2" tvg-logo="http://epg.one/img/2607.png" group-title="Turkiye", TEVE 2
 http://drmtv.xyz:25461/qf682/2862622/598
 #EXTINF:-1 tvg-id="3961" tvg-name="A2" tvg-logo="https://webtetv.github.io/tvlogo/turkey/a2.webp" group-title="Turkiye", A2
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034456/ei/uH8ra_T_BJXbsfIPpee8WQ/ip/172.182.224.128/id/GqkJcl5S2_A.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-aj2im9-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChPQjbg0Q8JK_kobiYykyDb3cyrHz30WlcOBT1Rd6mxnUFV_uBs6nxcHSQC3zvOPGqZvg/spc/nfZ8Zk7NIa1FQU1xPqzT6zHUp_oKfAUvDWPONBviFLlv5sLzelewUTO3Nsgf/vprv/1/ns/KtcyJoYkIJ6TfsUr89LtX0wb/reg/0/playlist_type/DVR/met/1798012859,/mh/60/mm/44/mn/sn-aj2im9-5j/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/RWB3fOHZZMWeFw/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgHe3gTWS7zW3YBcL3jySgAQsKISKjdrbIoByL7H4Wt2sCIDsxd-SLTL-hZWkEwPigjzErQzruwqwLhO9swnaZYXSe/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAPvAXy4U7ZT_pLKOmQ-Rx9iPoxcDqUqbQI7V69Re6iWNAiEA_Qe4bHZym516yTtUxWPRr-RqrT7-bdT7OgIdvSQlP9c%3D/playlist/index.m3u8
+http://58.147.140.106:8000/play/a0jj/index.m3u8
 #EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Turkiye", A2 TV HD
 http://drmtv.xyz:25461/qf682/2862622/795
 #EXTINF:-1 tvg-id="3956" tvg-name="Kanal 7 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanal7.webp" group-title="Turkiye", Kanal 7 HD
@@ -210,17 +204,13 @@ http://drmtv.xyz:25461/qf682/2862622/2231
 #EXTINF:-1 tvg-id="" tvg-name="FIX CINEMA YESILCAM" group-title="Cinema", FIX CINEMA YESILCAM
 http://drmtv.xyz:25461/qf682/2862622/2233
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 5 (yemekteyiz/zuhal-topal-la-yemekteyiz-231)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-231-hafta-tanitimi-zuhal-topal-la-yemekteyiz-177321-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/958252bcf0cfaa68a9c5a0031bb99aa5864de6dd.smil/playlist.m3u8?st=RF-CzrnIGQA0TRlgnSuKGg&e=1797091446
+
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 6 (yemekteyiz/zuhal-topal-la-yemekteyiz-11-)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/yemekteyiz/zuhal-topal-la-yemekteyiz-11-aralik-2026-177320-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/3e695f78648084c859fc18c15250cb14582f5a49.smil/playlist.m3u8?st=0UJPStEFs73X058-X1yiUw&e=1797100419
+
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 3 (masterchef-turkiye/masterchef-turkiye-12)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-12-12-2026-tanitimi-masterchef-turkiye-177323-video.htm
-https://video-cdn.tv8.com.tr/2026/12/12/04c9f0da79bb43a87b438784ab448ddf73ee2707.smil/playlist.m3u8?st=-NNIdcobcAUAZ1lcrS0-Lw&e=1797098762
+
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 7 (survivor/survivor-secmeler-11-12-2026-ta)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/survivor/survivor-secmeler-11-12-2026-tanitimi-177319-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/485f6226405c5db40911e8dc3799f0d6d3c0870a.smil/playlist.m3u8?st=434vw470YVBw-CKhkMeF_g&e=1797089056
+
 #EXTINF:-1 tvg-id="425" tvg-name="TLC TR" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC TR
 http://drmtv.xyz:25461/qf682/2862622/693
 #EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
@@ -228,14 +218,11 @@ https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/67/Canal_trt_logo.PNG", TRT (Venezuela) (410p) [Not 24/7]
 https://vcp12.myplaytv.com/trt/trt/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 12 (masterchef-turkiye/masterchef-turkiye-11)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/masterchef-turkiye/masterchef-turkiye-11-12-2026-tanitimi-masterchef-turkiye-177314-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/da6f784f4056fea388ad985f50a6ecce9b6246c9.smil/playlist.m3u8?st=cumpXIoY61RjfnvPvXp4ww&e=1797096163
+
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 10 (gel-konusalim/gel-konusalim-10-aralik-20)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/gel-konusalim/gel-konusalim-10-aralik-2026-177316-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/04c5139a9e5d8b3ae5cb848e71ad5421b5e6e1ad.smil/playlist.m3u8?st=P0Ok_HgrbvGrKPpKIQHL1g&e=1797092511
+
 #EXTINF:-1 group-title="Türkiyə", TR Alternativ 8 (temizlik-benim-isim/temizlik-benim-isim-)
-#EXTVLCOPT:http-referrer=https://www.tv8.com.tr/temizlik-benim-isim/temizlik-benim-isim-25-bolum-tanitimi-177318-video.htm
-https://video-cdn.tv8.com.tr/2026/12/11/61685dae73891bf9cb4844e978205c269d7b89d9.smil/playlist.m3u8?st=mSXdMiTRU-3SOPnbblWWbg&e=1797094114
+
 #EXTINF:-1 tvg-id="" tvg-name="SABAN TV" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", SABAN TV
 http://drmtv.xyz:25461/qf682/2862622/1963
 #EXTINF:-1 tvg-id="" tvg-name="Kemal Sunal" tvg-logo="https://i.postimg.cc/HsY46nFr/In-Shot-20251214-120450045.png" group-title="Cinema", Kemal Sunal
@@ -249,7 +236,7 @@ http://drmtv.xyz:25461/qf682/2862622/236
 #EXTINF:-1 tvg-id="" tvg-name="NR 1" tvg-logo="https://iptvx.one/picons/nr1-tr.png" group-title="Music", NR 1
 http://drmtv.xyz:25461/qf682/2862622/234
 #EXTINF:-1 tvg-id="2589" tvg-name="A Haber" tvg-logo="http://epg.one/img/2589.png" group-title="Turkiye", A Haber
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034473/ei/yH8ra7OsPPGFt7EPtr2BsAo/ip/172.182.224.128/id/6iF_WXn6hKc.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCgva04e95qe3oWygucoO6Rl21djTwNHLPdHG3XW5f2Ct-bMLgDuNvpf8IWkQ6-ApGpCNg/spc/nfZ8ZjxWR71O3rTFpph2lJqmgZyIoBdyf6IrtGYJXb13uzyN-tUKqI5qcxj3/vprv/1/ns/Om3XwZBAZ75GfW-Rgy7S174b/reg/0/playlist_type/DVR/met/1798012878,/mh/uD/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/MDOdXddt-YlGtQ/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAKP5ezkrDc0qLSadKdeLtDXUz6zXaDv3UCQcelH_n5meAiBDaS88vQv_0Y0FkfnXo7G4YSJ64ZYJBOTpCIAb8sh5xw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgAzWLJTrpnfEtUGj9BHSnli9iUd7x5Yf8OSonoLspzPsCIQDJvcayeLr3ZAwQbnz5PvQ-1C25WrfgN6fAtV74lpgdVA%3D%3D/playlist/index.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Kral Pop" tvg-logo="https://i.postimg.cc/634QZtn3/OASIzDe.jpg" group-title="Music", Kral Pop
 http://drmtv.xyz:25461/qf682/2862622/217
 #EXTINF:-1 tvg-id="" tvg-name="Dream Turk HD TR" tvg-logo="https://iptvx.one/picons/dream-turk-tr.png" group-title="Music", Dream Turk HD TR
@@ -405,8 +392,7 @@ http://88.212.7.14/live/ngw_hun/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/aOa73uT.png", like Gecko) Chrome/130.0.0.0 Safari/537.36" group-title="Kids",Disney Channel (Hungary)
 http://88.212.7.14/live/disney_channel_hun/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png", like Gecko) Chrome/130.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18" group-title="Documentary",National Geographic Wild (Romania)
-#EXTVLCOPT:http-referrer=https://cool-tv.net/
-https://flash1.bogulus1.cfd/wild/usergenr9qsi5gt.m3u8
+
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/En2sLlW.png", like Gecko) Chrome/156.0.0.0 Safari/537.36" group-title="Lifestyle",DMAX (Spain)
 http://90.163.85.113:8093/stream/51/index.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png", like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36" group-title="Animation;Kids",Cartoon Network Latin America South Pacific (1080p)
@@ -1604,7 +1590,7 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034490/ei/
 #EXTINF:-1, TR | STAR TV
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034448/ei/sH8ra5WOGYqBsfIPt-vv-AM/ip/172.182.224.128/id/82O6yOy_XwE.22/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr3---sn-2imeyn7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCj4TWRZkG1VFVnqPHnScQ6hekq1D55wpPeXV9BTJ-9ejNpKxycjbMvBkPk2NqN-dPvVsQ/spc/nfZ8ZomQWKtp4wviUnizR5zi66KnnG7TIIqWvPF_uz9uQ7Ie7xkwWRCDLmAb/vprv/1/ns/NkABtMeKfnceKVOBvXdSDQsb/reg/0/playlist_type/DVR/met/1798012852,/mh/DY/mm/44/mn/sn-2imeyn7r/ms/lva/mv/u/mvi/3/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/wCgE2Mtm-fHJcw/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAIXG-rS9un0D4FEPAoW3rX2RhirpZXhqM2wqtwmPpZrFAiEAnUCp7fM8127PGD3YeNTnjimob7dnvlj7ntPmMHRsEj8%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhANv_mCc3HVDVlBmVUfMqyCoAXgjQnNjcvJrvfcjf79h5AiBnXOzIsSBKPuDgjc-66okyvb9K1Zh-5eTMkXn3IMTN7Q%3D%3D/playlist/index.m3u8
 #EXTINF:-1, TR | A Haber
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034473/ei/yH8ra7OsPPGFt7EPtr2BsAo/ip/172.182.224.128/id/6iF_WXn6hKc.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCgva04e95qe3oWygucoO6Rl21djTwNHLPdHG3XW5f2Ct-bMLgDuNvpf8IWkQ6-ApGpCNg/spc/nfZ8ZjxWR71O3rTFpph2lJqmgZyIoBdyf6IrtGYJXb13uzyN-tUKqI5qcxj3/vprv/1/ns/Om3XwZBAZ75GfW-Rgy7S174b/reg/0/playlist_type/DVR/met/1798012878,/mh/uD/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/MDOdXddt-YlGtQ/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAKP5ezkrDc0qLSadKdeLtDXUz6zXaDv3UCQcelH_n5meAiBDaS88vQv_0Y0FkfnXo7G4YSJ64ZYJBOTpCIAb8sh5xw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgAzWLJTrpnfEtUGj9BHSnli9iUd7x5Yf8OSonoLspzPsCIQDJvcayeLr3ZAwQbnz5PvQ-1C25WrfgN6fAtV74lpgdVA%3D%3D/playlist/index.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
 #EXTINF:-1, TR | atv
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034446/ei/rn8ra7-5M5_RsfIPndCqQQ/ip/172.182.224.128/id/HAgaEC2CMyM.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgb9XIH5uKcLLFG0490rGvhccaehhcWmcfEcowxUoAhYwPeMgERA9E7x4wsxLjf1RvRsw/spc/nfZ8Zmp4KQCkriTIiYfz0j5Jv-oYYRdqcjFdapTGOfOh8xxnmOVQcGCAdNIv/vprv/1/ns/J-Rp3YUkX7viAZl6oYx8I60b/reg/0/playlist_type/DVR/met/1798012850,/mh/7r/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/-LVb1ydYh62Cvw/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgCdA3UcI2Uaq8FMopwBKooCWlxSnwfy7cygKJhg2aoUUCIQCOdW8Uqp5T8PaLua79rJAEOFA9xaOni_AEbekeUnkBlQ%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAPZgaMQCz_WKkusx6UkNAw1XS6Th50CfaBorJwXLCVDrAiEAyhQnu5mVDI8YrFv13W-GgBfzTvk7VXMgu1rNW-2dOpY%3D/playlist/index.m3u8
 #EXTINF:-1, TR-WEB | ATV Alanya
@@ -1635,181 +1621,151 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034454/ei/
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034460/ei/vH8ra4ODAcmvt7EPxp26yAY/ip/172.182.224.128/id/GQ6t0cq2n2c.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCg-TZsYFNKAbjZ3DQS8PkOJlQY6GGHQEkAifCFjkCLI2ZSSdVpFZwa-vOu2ejSolO8mlA/spc/nfZ8Zk8FkoXq12dyPpZ2nNq76jsAo38-NEglIzbnaPdbXYA10s7e3ce2W33t/vprv/1/ns/K-7IRcm-z16JsIwD4KUWIigb/reg/0/playlist_type/DVR/met/1798012863,/mh/hw/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/oAGGqiXLL-JFcA/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgD7SDExxQp3bO5gCvLeKz8zLoO-OrlxRcieXWlYxeFBwCIQCyq-mMkHy19OwShmglCpKuGk053et31tk1YxG6mFirKw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgDkHEIH2BQ01roIdHAugQX1fWMpiiYAYCdcxD__XDJzACIQDyr625qkAZ-0xKNtGYdlJcwqU0UdpPUSBJIm66yOKJvg%3D%3D/playlist/index.m3u8
 #EXTINF:-1, TR | Şaban TV
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034461/ei/vX8ra6PWA8SRsfIP8c6qiAc/ip/172.182.224.128/id/AEwNCbcVDEY.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-aj2im9-5q.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCiJ7Lmgr8AanjEy6M-hzROdAnYzkWKb47A0icGPqHJMpILpi_vmTX_chFezWuZ_jegSrg/spc/nfZ8ZpRD7wsNpEsJW99-kE1dj_uQr2ou5yAfTefiVVE-oitGmNZ1SVhY_ETC/vprv/1/ns/YJzq5OQkN5KLO1cG2m8nqdEb/reg/0/playlist_type/DVR/met/1798012864,/mh/ou/mm/44/mn/sn-aj2im9-5q/ms/lva/mv/u/mvi/2/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/0PY2nYOo_Pyytw/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgYG0KvdJcuDocL7ViQ72AJRT3z2JweZSyNLAR568vmPUCIQCvS-RWHWvx6VGaLVQx49LhphKbslVVzNlZ2lFwKhDp3Q%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgWKQgBw7buBDRKH34vEBOdFS6g-mbEN3L-wyMfV4Pu0ICIQDDwGAAJEqc38RfVBIfjg7reyM5vRHqzxGYkrzQWW5wiQ%3D%3D/playlist/index.m3u8
-
-
-
-
-
-
-
-
-
-
-
-
 #EXTINF:-1,TR-WEB | A News
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/anewshd.m3u8
-
 #EXTINF:-1,TR-WEB | 24 TV
 https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
-
 #EXTINF:-1,TR-WEB | 360
 https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
-
 #EXTINF:-1,TR-WEB | 4U TV
 https://hls.4utv.live/hls/stream.m3u8
-
 #EXTINF:-1,TR-WEB | Agro TV
 https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8
-
 #EXTINF:-1,TR-WEB | Al-Zahra TV Turkic [Not 24/7]
 https://live.al-zahratv.com/live/playlist.m3u8
-
 #EXTINF:-1,TR-WEB | Almahriah TV
 https://starmenajo.com/hls/almahriah/index.m3u8
-
 #EXTINF:-1,TR-WEB | A Para
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
-
 #EXTINF:-1,TR-WEB | like Gecko) Chrome/120.0.0.0 Safari/537.36" group-title="Entertainment",BBC First Turkiye
 http://88.212.7.14/live/bbc_first/index.m3u8
-
 #EXTINF:-1,TR-WEB | Altas TV
 https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8
-
 #EXTINF:-1,TR-WEB | Aras TV [Not 24/7]
 http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
-
 #EXTINF:-1,TR-WEB | beIN Sports 2 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
-
 #EXTINF:-1,TR-WEB | beIN Sports 3 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8
-
 #EXTINF:-1,TR-WEB | beIN Sports 1 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
-
 #EXTINF:-1,TR-WEB | beIN Sports 4 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
-
 #EXTINF:-1,TR-WEB | Benguturk TV [Not 24/7]
 https://tv.ensonhaber.com/benguturk/benguturk.m3u8
-
 #EXTINF:-1,TR-WEB | Cartoon Network
 http://176.65.153.40:6002/play/a013/index.m3u8
-
 #EXTINF:-1,TR-WEB | Bric ve Satranc TV [Not 24/7]
 http://139.162.182.79/live/test/index.m3u8
-
 #EXTINF:-1,TR-WEB | Cay TV [Geo-blocked]
 https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8
-
 #EXTINF:-1,TR-WEB | Aksu TV
 https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8
-
-
 #EXTINF:-1,TR-WEB | Bloomberg HT
 https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web
-
 #EXTINF:-1,TR-WEB | Ciftci TV [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
-
 #EXTINF:-1,TR-WEB | BRTV [Geo-blocked]
 https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | A1
 http://58.147.140.106:8000/play/a0ji/index.m3u8
-
 #EXTINF:-1,TR-WEB | Deniz Postasi TV [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_denizpostasi/denizpostasi/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | 3ABN Russia
 https://hls.tv.3angels.ru/stream.m3u8
-
 #EXTINF:-1,RU-WEB | 86 [Not 24/7]
 https://sitv.ru/hls/s86.m3u8
-
 #EXTINF:-1,RU-WEB | ART
 http://89.104.114.24:8080/art/index.m3u8
-
 #EXTINF:-1,RU-WEB | AIST TV
 http://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Aris 24 [Not 24/7]
 http://serv25.vintera.tv:8081/test/aris/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Angel TV Russian
 https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Arkhyz 24
 https://live.mediacdn.ru/sr1/arhis24/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Astrahan 24
 https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Astrahan.Ru Sport
 https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Astrahan.Ru TV
 https://streaming.astrakhan.ru/astrakhanrulivehd/playlist.m3u8
-
 #EXTINF:-1,RU-WEB | Arktika 24
 https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
-
 #EXTINF:-1,RU-WEB | Avto24
 http://185.121.1.163:8083/Avto24/index.m3u8
-
 #EXTINF:-1,RU-WEB | Baby Time
 http://178.134.1.158:8081/babytime/index.m3u8
-
 #EXTINF:-1,RU-WEB | Bollywood HD Russia
 https://xykt-fix.github.io/cinerama_edge01/hls/BOLLYWOOD_RU/Movie009.m3u8
-
 #EXTINF:-1,RU-WEB | Bashkortostan 24
 https://live-gtrk.smotrim.ru/vgtrk/ufa/bashkortostan24-hd/index.m3u8
-
 #EXTINF:-1,RU-WEB | Bollywood HD
 http://185.121.1.163:8083/Bollywood/index.m3u8
-
 #EXTINF:-1,RU-WEB | Belgorod 24
 https://belnovosti.cdn.easyhoster.ru:8443/stream.m3u8
-
 #EXTINF:-1,RU-WEB | Big Asia
 http://live-bigasia.cdnvideo.ru/bigasia/bigasia.smil/playlist.m3u8
-
-#EXTINF:-1,TR | CNN TÜRK
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034473/ei/yX8ra6C_CY-ZsfIP3cuvqQo/ip/172.182.224.128/id/6N8_r2uwLEc.221/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr4---sn-aj2im9-5q.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCjuEm9-TxfgHbfc5Xyvjw2V3QoP-6HNJc3-gO-X82oNiBGnkTw-qsisvKwLJkwg1u-IHQ/spc/nfZ8ZhOZWF6Bwd2iZ86DggQfqwprMB28A8AWuwf7_7YyBZ-wYzlSTfU5F7Nb/vprv/1/ns/2xYN5xDvSkY21zNyqo-u8xYb/reg/0/playlist_type/DVR/met/1798012878,/mh/Ky/mm/44/mn/sn-aj2im9-5q/ms/lva/mv/u/mvi/4/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/S1zCCCPNXOzrmA/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgfPTP5SoYc8EZEebxtq-cAd2n2cM27fuuiEWt0uaIMlMCIQCX3UjLMTV2CTP_R_QcWmXrAML3ifMIaczTUJljivr8Fg%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgLJcHgxP1HAo48UGQhw_XOn8GvgO5jFTnDq0pxq1Jxq8CIDDKTvsVARpckbQtBiRQ_t8q7Z5rbIpBjq6vmu0o2V_6/playlist/index.m3u8
-
-#EXTINF:-1,TR | Habertürk TV
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034472/ei/yH8ra8PANNrSsfIPkLiU2QQ/ip/172.182.224.128/id/RNVNlJSUFoE.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-2imeyn7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChQa_nXufinYDhtQE0OIfJDj6Q0XANRq_HuIJARp41PoIBjFli4X5W92Jl7Ii0TMYqmiQ/spc/nfZ8Zlt-OmhOmtq8YLBx-ZiaMZ0kfFENfSGiu-fS4jubMMnqJtdtR2QatAk6/vprv/1/ns/qkv7Fm6X4IDAJQU1FroCp9Ub/reg/0/playlist_type/DVR/met/1798012878,/mh/3R/mm/44/mn/sn-2imeyn7r/ms/lva/mv/u/mvi/1/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/M0iA6mh-1u4RMQ/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAKilEpPnXwUtBuahg28KGobt6NQ3rYZCsC5QqPVHjy8uAiArdcjrBKL1xhyvIg5bRWSaQxv5nH0VbD87uPMCkW557A%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAI1yixUK1HkTMw3sSsJgwie9Atc53zbs-4oVvOPTzr-tAiEAi_DMqlxR-6wPKiMkYQZw5jlNpJeYLUKgn08tjDgkKTU%3D/playlist/index.m3u8
-
-
-
-#EXTINF:-1,RU | Настоящее Время
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034491/ei/238ra7aJK9KKsfIP8Li-oQQ/ip/172.182.224.128/id/t9Ilev-uk4w.6/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr5---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCi-L3FJID6IDxtD7lw24BX3YFHK6Y4PUYqoGcBdqkiVfWe3wFMtonnPg0DQKlSZw8k7ew/spc/nfZ8ZkV0W_OYvJw7fQbA8MXlZzoS95kM68LuXiA4GUVX8AwBmOKaG3sOAk_H/vprv/1/ns/046157q6DLbxWVYxwrVT1Xsb/reg/0/playlist_type/DVR/met/1798012896,/mh/Lf/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/5/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/aURXFq7fJPAzGA/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAKY1YLMPOQN7lpKmct7Zgi5nzvu1RvuJ6DA84MqlZPReAiASKwrVtIpCqQYEyrDjpRQHHW2u7_aWYTNX2Lc4kDyn4Q%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAMPYXN2BviYDRxrI7Dv5QPm_YIi0z3SWM6G358j05DlnAiBlU-nweZ1G9mpSD3L3uTUU_dzhwPqy3LAmRTd0PfIN5g%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,RU | Телеканал ICTV
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034491/ei/238ra7K_E9jHsfIP2KmEqAU/ip/172.182.224.128/id/rzbfi098o5Q.230/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-aj2im9-5q.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCiVPpkK_adA-uTyB9TJx8Tz78s1zMY5JxONCPbrTln6Zf_dT8KDOcdZF0SEU95PhCIHEg/spc/nfZ8ZmXkNn8R04XI_GyqiO1GJzfoLFAY64hDnXcCp4GYdaSTPhsIEmOYAVAg/vprv/1/ns/uIvlBPUgco6K4zmJ4yskry0b/reg/0/playlist_type/DVR/met/1798012896,/mh/Q4/mm/44/mn/sn-aj2im9-5q/ms/lva/mv/u/mvi/2/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/gZw6r-pVh8TXWg/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAOVhHDWJ7GRCURgWPJGH_npOSw8MjCP1k09w5BN2DBmQAiEAqzehdnRCAiaYeuvdc2RoQVBDgyRFd7ZPt4xvwToF9jc%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgKfiPK--OjOuK0cqIDlVlRobwqwnI6DoLQb-iwO_NxtcCIQD7uOTX2AVETAMAY01ABNtn3F4IOQrvrAYao5uembuwDw%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,TR | KanalD
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034482/ei/0n8ra_vKOLiRsfIP36jx4QQ/ip/172.182.224.128/id/xITTBmPRij0.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-2imern7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCiHOGEWcEhttQThWiaxce2sG6pjKNtQMGbvy4cj6oqd_IQVmAK7JqYbivg5id0w0Dw5kA/spc/nfZ8ZvsEM2PbVs7v0_PtNHepSx4o9ANDinZjJ-1ClPpamV0CP472baNmfPeB/vprv/1/ns/8QJKxNGJZrmzM-G4fwDkOg4b/reg/0/playlist_type/DVR/met/1798012888,/mh/wJ/mm/44/mn/sn-2imern7r/ms/lva/mv/u/mvi/1/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/ctR_NfpIIEJHew/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgSQ8NxDADi1OMlGV6ej-oscftpb0PhV9zYvlTWKspl_cCIQDQa_W9-3AOyWOWc4hQuKJ0hM02O-m2mzmlxmpWA-7QFg%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgA36ItdPepZP2PkiIMplhqZYjXA2qDLcaIaMfVamb6-oCIQCwWfMmxIzT6biA5WLwKlxq-4hbEMKRwtB8EirKUn7erw%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,TR | KOZA Televizyonu
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034500/ei/5H8ra76uAfmYsfIPr8XD2AQ/ip/172.182.224.128/id/Upe7kEomEO0.14/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr2---sn-2imeyn7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyChyRG8WduPNhRXghAfdk6zP2xdLSDCXPwHYHnMiqIjQQuS-UKp1uSGRo0yFcIh7j3468g/spc/nfZ8ZnhQukS-3QDC7lqqw8LmVMkHyqEGH9fvyBBXXc7mZ3RqrBLEx2mb5W11/vprv/1/ns/i9E4P9QCAZNOj_t7sGnsaMgb/reg/0/playlist_type/LIVE/met/1798012903,/mh/1s/mm/44/mn/sn-2imeyn7r/ms/lva/mv/u/mvi/2/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/1GdajYrMCUCEqw/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIge33RVJEdPvrrLOeOAGmeRgLXoeC9W1T-_OLbtxEZA2cCIH2MMP4vHMWJRW5uu-R1Oy5ZwgrHDt5tRv0vglwdVK18/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAPNmHxfUFTjajPeTDGCzJshMDEwfaMBiBVrNaRd5xpBTAiEApVhAh6DMGdesXV5bZLsXb9WQRrcCyV0uHAWsbs37lUk%3D/playlist/index.m3u8
-
-
-#EXTINF:-1,RU | DW на русском
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034497/ei/4X8ra5qXMaSQsfIP_tiamQc/ip/172.182.224.128/id/gP7872YRFDk.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCidYowQZryOxE49muAiQfsX5aMLPkA3XlWtso4q8fzJqENpomi48lQqMxljHxPXLWhwng/spc/nfZ8ZvvlBZYm4U0z7m2b4KEUIAKChLwoy76C1AsTjqUXFVKRHc8g0anXvnPx/vprv/1/ns/gTzNC8tMeYJsmh04m-zX480b/reg/0/playlist_type/DVR/met/1798012901,/mh/M9/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/1/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/z29wa-SmxJUAVA/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAJsx1Wz3tu0J_Xd9Kp5H8TCU6qe1qeWxLkHHfo3JUJHNAiAT49fozCTpJXnQoGT80xLn8-8AibnNqDihOnC3PW_zqQ%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJ89c5xb-AHTlpO7hhVzP7WXprnMLLYRr_uV_y7-J_NNAiAkEhwm-PUr7dLnh4PUcGAfOIY-vrju8QNay6uasuv1Gw%3D%3D/playlist/index.m3u8
-
-
 #EXTINF:-1,TR-WEB | AS TV
 https://live.artidijitalmedya.com/artidijital_astv/astv/playlist.m3u8
-
-#EXTINF:-1,TR | KRT TV
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034482/ei/0n8ra-71ArW5t7EP3bG-oAw/ip/172.182.224.128/id/JPtAM-KCNck.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr5---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyCiTwEMOMFZf66Pl9_6gqLlkqOueuGBbbZqwrfPNzpeYPadCt-UOXjQi-Z_8geRN_SIWEA/spc/nfZ8ZiCPIdwm2PUJH8M9H34dqZ20fzu-fwYT32wA0IJSAdZG-KnaEauNnf64/vprv/1/ns/o0FXeS0zE8eTsdIOwAYazJob/reg/0/playlist_type/LIVE/met/1798012887,/mh/se/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/5/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/QRbc9Q7jJx7DZQ/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAI9cqWshBb5nxDJyluA0DrTnj_FHn27yOf5FHqaXiYo0AiEAwh6lJnUIN2WfOGh7cs1q9nXATGFhrGjadCBYNweiKXM%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhALJsWjnQLHHinX5ZFXGkUMcOvBoMu9m6DKcC12LrI23TAiAHYHR6eUhzTDEP0pjhtWoKHhEN_PFXsdUcbCkYPjQu2Q%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,RU | The Breakfast Show
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034491/ei/238ra6XlG-zDsfIP69-E2A4/ip/172.182.224.128/id/Dt-XBbjTXUs.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr3---sn-2imern7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyCjdUjYYdlhvXfMpcSwk3SytPo7bePiCSCJ5smliB-vWFJ1EHAGTJ9QUVcKo7PoLu-ysdg/spc/nfZ8ZlWs07m0cr3ku8SDMJiJCUXltLqE8HgezKS67139k8mvWfQb1a7gUrcd/vprv/1/ns/p3J0XtvtDj1FiURhcbEm8Swb/reg/0/playlist_type/LIVE/met/1798012896,/mh/fk/mm/44/mn/sn-2imern7r/ms/lva/mv/u/mvi/3/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/u4ZHZ1ZBMtdQNA/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgBR02bscQ5pXnaQ7vUN4Qz_27XiScfSvQ7AeJoAxXd8cCIFKtvvAR2Dux9xSv9Ueo9uxLbrvYmmUbpeLyWLk8vu8b/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJPUKCeEJ480ETSZUCo6MBgcUDkAM3A2L4Ogc9V5hB2BAiAIXTdh3fcbiDxTrnIMixPQBbBEZVy1b9EYSoHEONa84A%3D%3D/playlist/index.m3u8
-
-#EXTINF:-1,TR | TV100
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034482/ei/0n8ra6mcCcavt7EP0aXpyQs/ip/172.182.224.128/id/4WSvLRk83-c.2/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr5---sn-2o2imf-5j.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCgJLMiQPn6AkS-N2HRNtbNjMtp3JtooKS3wjNdYAQvr9TT9eVu8Z80pE4bhtLnwnWgSzA/spc/nfZ8ZuMfbFMj89KgG-pR9n6M3YGGiRMuhlvVbshc6UzbAZWLGWgks9eRzplB/vprv/1/ns/zaycMu4CtCZB4KfItVRiRR8b/reg/0/playlist_type/DVR/met/1798012887,/mh/Jb/mm/44/mn/sn-2o2imf-5j/ms/lva/mv/u/mvi/5/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/QZ9vF5w41cRb3Q/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgZFqnjQ9HVsacrkfxuHlXmyHYogk4P8DQfdEG4rBEK6cCIQCH094Ua1ZowbyCDmwaByu0096wWXBX1thufgxfjmlnQw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgPF7viiaPQpkHLQ0k0dD6Pn0q5ZR7LIkU5ZDRatx1I9oCIENOGtZUPFjtREwg2IM8BqVaqaoRQBbmcQsqn0pyREqW/playlist/index.m3u8
+#EXTINF:-1 tvg-id="4UTV.tr@SD" tvg-logo="https://i.imgur.com/PexhKwp.png" group-title="Yeni Kanallar",4U TV (720p)
+https://hls.4utv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="24TV.tr@SD" tvg-logo="https://i.imgur.com/8FO41es.png" group-title="Yeni Kanallar",24 TV (1080p)
+https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
+#EXTINF:-1 tvg-id="360.tr@SD" tvg-logo="https://i.imgur.com/agn47sQ.png" group-title="Yeni Kanallar",360 (1080p)
+https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
+#EXTINF:-1 tvg-id="A2TV.tr@SD" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" group-title="Yeni Kanallar",A2TV (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
+#EXTINF:-1 tvg-id="AHaber.tr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png" group-title="Yeni Kanallar",A Haber (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
+#EXTINF:-1 tvg-id="ANews.tr@SD" tvg-logo="https://i.imgur.com/6tWCzTp.png" group-title="Yeni Kanallar",A News (1080p)
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/anewshd.m3u8
+#EXTINF:-1 tvg-id="APara.tr@SD" tvg-logo="https://i.imgur.com/GjHnq0c.png" group-title="Yeni Kanallar",A Para (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
+#EXTINF:-1 tvg-id="ASpor.tr@SD" tvg-logo="https://i.imgur.com/ZhkZzLf.png" group-title="Yeni Kanallar",A Spor SD (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
+#EXTINF:-1 tvg-id="AgroTV.tr@SD" tvg-logo="https://i.imgur.com/ls9NLa4.png" group-title="Yeni Kanallar",Agro TV (Turkiye) (1080p)
+https://agro.fatihdemirsoy.com:8181/memfs/master.m3u8
+#EXTINF:-1 tvg-id="AksuTV.tr@SD" tvg-logo="https://i.imgur.com/mgDCKiy.png" group-title="Yeni Kanallar",Aksu TV (720p)
+https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8
+#EXTINF:-1 tvg-id="AlZahraTVTurkic.tr@SD" tvg-logo="https://i.imgur.com/QEHKGnG.png" group-title="Yeni Kanallar",Al-Zahra TV Turkic (720p) [Not 24/7]
+https://live.al-zahratv.com/live/playlist.m3u8
+#EXTINF:-1 tvg-id="AlmahriahTV.tr@SD" tvg-logo="https://i.imgur.com/GgEeTNr.png" group-title="Yeni Kanallar",Almahriah TV (576p)
+https://starmenajo.com/hls/almahriah/index.m3u8
+#EXTINF:-1 tvg-id="AltasTV.tr@SD" tvg-logo="https://i.imgur.com/XaJ7fp6.png" group-title="Yeni Kanallar",Altas TV (720p)
+https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="AnadoluNetTV.tr@SD" tvg-logo="https://www.anadolunettv.com/d/r/logo.png" group-title="Yeni Kanallar",Anadolu Net TV (1080p)
+https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8
+#EXTINF:-1 tvg-id="ArasTV.tr@SD" tvg-logo="https://i.imgur.com/JsDCyWG.png" group-title="Yeni Kanallar",Aras TV (576p) [Not 24/7]
+http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="ASTV.tr@SD" tvg-logo="https://asset.artidijitalmedya.com/image/188x188/channels/v1/logo_13.png" group-title="Yeni Kanallar",AS TV (Turkiye) (900p)
+https://live.artidijitalmedya.com/artidijital_astv/astv/playlist.m3u8
+#EXTINF:-1 tvg-id="ATV.tr@SD" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Yeni Kanallar",ATV (Turkiye) (1080p)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+#EXTINF:-1 tvg-id="ATVAlanya.tr@SD" tvg-logo="https://i.imgur.com/bUwarR0.png" group-title="Yeni Kanallar",ATV Alanya (1080p)
+https://cdn-alanyatv.yayin.com.tr/alanyatv/alanyatv/playlist.m3u8
+#EXTINF:-1 tvg-id="beINSports1Turk.tr@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457" group-title="Yeni Kanallar",beIN Sports 1 Turk (1080p)
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
+#EXTINF:-1 tvg-id="beINSports2Turk.tr@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/4/40/BeinSports2.svg/revision/latest?cb=20230910185720" group-title="Yeni Kanallar",beIN Sports 2 Turk (1080p)
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
+#EXTINF:-1 tvg-id="beINSports3Turk.tr@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/5/53/BeIN_Sports_3_2017_Rectangle.png/revision/latest/scale-to-width-down/1000?cb=20251213114000" group-title="Yeni Kanallar",beIN Sports 3 Turk (1080p)
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8
+#EXTINF:-1 tvg-id="beINSports4Turk.tr@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/9/96/Logo_bein_sports_4.png/revision/latest/scale-to-width-down/1000?cb=20251213115820" group-title="Yeni Kanallar",beIN Sports 4 Turk (1080p)
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
+#EXTINF:-1 tvg-id="BenguturkTV.tr@SD" tvg-logo="https://i.imgur.com/p3ON1oX.png" group-title="Yeni Kanallar",Benguturk TV (720p) [Not 24/7]
+https://tv.ensonhaber.com/benguturk/benguturk.m3u8
+#EXTINF:-1 tvg-id="BeyazTV.tr@SD" tvg-logo="https://i.imgur.com/uykIdML.png" group-title="Yeni Kanallar",Beyaz TV (1080p)
+https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
+#EXTINF:-1 tvg-id="BiKanal.tr@SD" tvg-logo="https://www.bikanal.com/frontend/img/logo.webp" group-title="Yeni Kanallar",Bi Kanal (1080p)
+https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8
+#EXTINF:-1 tvg-id="BloombergHT.tr@SD" tvg-logo="https://i.imgur.com/bmkXfIE.png" group-title="Yeni Kanallar",Bloomberg HT (720p)
+https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web
+#EXTINF:-1 tvg-id="BricveSatrancTV.tr@SD" tvg-logo="https://i.imgur.com/TXDV1ty.png" group-title="Yeni Kanallar",Bric ve Satranc TV (480p) [Not 24/7]
+http://139.162.182.79/live/test/index.m3u8
+#EXTINF:-1 tvg-id="BRTV.tr@SD" tvg-logo="https://i.imgur.com/U3qlEAp.png" group-title="Yeni Kanallar",BRTV (Turkiye) (720p) [Geo-blocked]
+https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8
+#EXTINF:-1 tvg-id="CayTV.tr@SD" tvg-logo="https://i.imgur.com/ndupxwu.png" group-title="Yeni Kanallar",Cay TV (720p) [Geo-blocked]
+https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="CiftciTV.tr@SD" tvg-logo="https://i.imgur.com/CLzP4vL.png" group-title="Yeni Kanallar",Ciftci TV (720p) [Not 24/7]
+https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
