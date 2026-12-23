@@ -2,7 +2,7 @@ name: Biznes TV M3U8 Auto Refresh
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,12 +10,12 @@ permissions:
 
 concurrency:
   group: biznes-tv-m3u8-refresh
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -40,6 +40,7 @@ jobs:
         run: cp YT_COOKIES cookies.txt
 
       - name: Refresh Biznes TV M3U8
+        timeout-minutes: 2
         run: python biznes_tv_update.py
 
       - name: Remove cookies file
