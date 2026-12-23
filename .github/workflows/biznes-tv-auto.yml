@@ -1,8 +1,6 @@
 name: Biznes TV M3U8 Auto Refresh
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +13,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -47,14 +45,19 @@ jobs:
         if: always()
         run: rm -f cookies.txt
 
-      - name: Commit Biznes TV playlist
+      - name: Sync AZ/TR/RU channels from GitHub
+        timeout-minutes: 5
+        run: python auto_sync_iptv.py
+
+      - name: Commit Biznes TV and playlist updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add biznes-tv.m3u playlist.m3u
           if git diff --cached --quiet; then
-            echo "Link dəyişməyib."
+            echo "Linklər dəyişməyib."
           else
-            git commit -m "Refresh Biznes TV M3U8 link"
+            git commit -m "Refresh Biznes TV and sync AZ/TR/RU channels"
+            git pull --rebase origin main
             git push
           fi
