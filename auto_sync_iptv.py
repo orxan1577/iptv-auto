@@ -18,11 +18,24 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 
 def normalize_name(name):
     name = name.lower()
-    # Geo, HD, FHD, SD, TR, AZ, RU və s. artıq sözləri təmizlə ki, "NOW HD" ilə "NOW" eyni sayılsın
     name = re.sub(r'\([^)]*\)', '', name)
     name = re.sub(r'\b(hd|fhd|sd|4k|uhd|tv|azerbaijan|turkiye|turkey|russia|az|tr|ru|web|geo|iptv)\b', '', name)
     name = re.sub(r'[^a-z0-9əğıöüçşа-яё]', '', name)
     return name.strip()
+
+def extract_logo(extinf):
+    m = re.search(r'tvg-logo="([^"]+)"', extinf)
+    return m.group(1).strip() if m else ""
+
+def add_or_replace_logo(extinf, logo_url):
+    if not logo_url:
+        return extinf
+    if 'tvg-logo="' in extinf:
+        return re.sub(r'tvg-logo="[^"]*"', f'tvg-logo="{logo_url}"', extinf)
+    parts = extinf.split(",", 1)
+    if len(parts) == 2:
+        return f'{parts[0]} tvg-logo="{logo_url}",{parts[1]}'
+    return extinf
 
 def check_url(url):
     if not url or not url.startswith("http"):
@@ -51,7 +64,13 @@ def parse_m3u(text):
             extinf = lines[i]
             url = lines[i + 1] if i + 1 < len(lines) and not lines[i + 1].startswith("#") else ""
             name = extinf.split(",")[-1].strip() if "," in extinf else "Bilinməyən"
-            entries.append({"extinf": extinf, "url": url, "name": name, "key": normalize_name(name)})
+            entries.append({
+                "extinf": extinf,
+                "url": url,
+                "name": name,
+                "key": normalize_name(name),
+                "logo": extract_logo(extinf),
+            })
             i += 2 if url else 1
         else:
             i += 1
@@ -98,24 +117,42 @@ def main():
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         alive_results = list(executor.map(lambda e: check_url(e["url"]), local_entries))
 
-    # İşləyən öz kanallarımızı bazaya yığ (məs: "NOW HD" işləyirsə, "now" açarı ilə saxla)
     local_alive_map = {}
+    logo_map = {}
+
     for entry, is_alive in zip(local_entries, alive_results):
         if is_alive and entry["key"] and entry["url"]:
             local_alive_map.setdefault(entry["key"], entry["url"])
+        if entry["key"] and entry["logo"]:
+            logo_map.setdefault(entry["key"], entry["logo"])
 
     source_pool = fetch_sources()
-    existing_keys = {e["key"] for e in local_entries if e["key"]}
 
+    # GitHub mənbələrindən də loqoları topla
+    for key, cand_list in source_pool.items():
+        if key not in logo_map:
+            for c in cand_list:
+                if c["logo"]:
+                    logo_map[key] = c["logo"]
+                    break
+
+    existing_keys = {e["key"] for e in local_entries if e["key"]}
     updated_from_local = 0
     updated_from_github = 0
+    logos_added = 0
 
-    # 2. Açılmayan kanalları yenilə
+    # 2. Açılmayan kanalları və boş loqoları yenilə
     for entry, is_alive in zip(local_entries, alive_results):
+        # Loqo yoxdursa avtomatik əlavə et
+        if not entry["logo"] and entry["key"] in logo_map:
+            entry["extinf"] = add_or_replace_logo(entry["extinf"], logo_map[entry["key"]])
+            entry["logo"] = logo_map[entry["key"]]
+            logos_added += 1
+
         if is_alive or is_protected(entry["name"]):
             continue
 
-        # A) Əvvəlcə öz siyahımızdakı eyni adlı işlək kanalın (məs: NOW HD -> NOW) linkini götür
+        # A) Öz siyahımızdakı işlək versiyadan link götür
         if entry["key"] in local_alive_map:
             new_url = local_alive_map[entry["key"]]
             if new_url != entry["url"]:
@@ -124,7 +161,7 @@ def main():
                 print(f"Öz siyahıdan yeniləndi: {entry['name']}")
                 continue
 
-        # B) Öz siyahımızda işlək versiyası yoxdursa, GitHub mənbələrindən axtar
+        # B) GitHub mənbələrindən işlək link axtar
         for cand in source_pool.get(entry["key"], []):
             if cand["url"] != entry["url"] and check_url(cand["url"]):
                 entry["url"] = cand["url"]
@@ -165,8 +202,9 @@ def main():
         f.write("\n".join(out_lines) + "\n")
 
     print(f"Qorunan kanal sayı: {len(local_entries)}")
-    print(f"Öz siyahıdan yenilənən (məs: HD -> normal): {updated_from_local}")
+    print(f"Öz siyahıdan yenilənən: {updated_from_local}")
     print(f"GitHub-dan yenilənən: {updated_from_github}")
+    print(f"Loqosu əlavə olunan kanallar: {logos_added}")
     print(f"Yeni Kanallar papkasına əlavə olunan: {len(new_entries)}")
 
 if __name__ == "__main__":
