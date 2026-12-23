@@ -12,6 +12,8 @@ import requests
 # Həmçinin paneldə kanalın adının sonuna "★" qoysan da avtomatik qorunacaq!
 LOCKED_CHANNELS = set()
 
+YT_GROUP_NAME = "Yutubdan gələnlər"
+
 # 1. Sabit YouTube kanalları (Sənin seçdiyin və sıraladığın siyahı)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
@@ -230,6 +232,7 @@ def main():
         lines.insert(0, "#EXTM3U")
 
     fresh_streams = {}
+    yt_keys = set()
     seen_ids = set()
 
     # 1. Sabit YouTube kanalları
@@ -250,9 +253,13 @@ def main():
         name, stream_url = fixed_results[idx]
         key = normalize_key(name)
         fresh_streams[key] = (name, stream_url)
+        yt_keys.add(key)
         print(f"[OK] Sabit YT: {name}")
         if "biznes tv" in key:
-            BIZNES_OUTPUT.write_text(f"#EXTM3U\n#EXTINF:-1,{name}\n{stream_url}\n", encoding="utf-8")
+            BIZNES_OUTPUT.write_text(
+                f'#EXTM3U\n#EXTINF:-1 group-title="{YT_GROUP_NAME}",{name}\n{stream_url}\n',
+                encoding="utf-8",
+            )
 
     # 2. YouTube canlı yayım axtarışları
     yt_candidates = []
@@ -281,6 +288,7 @@ def main():
                 key = normalize_key(name)
                 if key not in fresh_streams:
                     fresh_streams[key] = (name, stream_url)
+                    yt_keys.add(key)
                     print(f"[OK] YT: {name}")
 
     # 3. Açıq IPTV mənbələri (AZ-WEB, TR-WEB, RU-WEB)
@@ -334,8 +342,11 @@ def main():
                 continue
 
             if key in fresh_streams:
-                _, new_url = fresh_streams[key]
-                updated_lines.append(line)
+                full_name, new_url = fresh_streams[key]
+                if key in yt_keys:
+                    updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
+                else:
+                    updated_lines.append(line)
                 updated_lines.append(new_url)
                 i = (url_idx + 1) if has_url else (i + 1)
                 already_in_playlist.add(key)
@@ -356,7 +367,10 @@ def main():
         if key not in already_in_playlist:
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
-            updated_lines.append(f"#EXTINF:-1,{full_name}")
+            if key in yt_keys:
+                updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
+            else:
+                updated_lines.append(f"#EXTINF:-1,{full_name}")
             updated_lines.append(new_url)
             new_added += 1
 
