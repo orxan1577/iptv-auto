@@ -87,7 +87,6 @@ def base_cmd(has_cookies):
         "--no-check-certificates",
         "--socket-timeout", "10",
         "--js-runtimes", "deno",
-        "--extractor-args", "youtube:player_client=web",
     ]
     if has_cookies:
         cmd.extend(["--cookies", str(COOKIES)])
@@ -108,7 +107,8 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
     cmd = base_cmd(has_cookies)
     if is_search:
         cmd.extend(["--match-filter", "is_live"])
-    cmd.extend(["-g", yt_url])
+    # M3U8 canlı formatı və ya mövcud olan ən yaxşı tək formatı götür
+    cmd.extend(["-f", "b[protocol^=m3u8]/96/95/94/93/92/91/b", "-g", yt_url])
 
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
