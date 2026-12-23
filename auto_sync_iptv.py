@@ -13,7 +13,8 @@ SOURCES = [
 TIMEOUT = 6
 MAX_WORKERS = 40
 MAX_NEW_CHANNELS = 30
-HEADERS = {"User-Agent": "Mozilla/5.0"}
+PROTECTED_KEYWORDS = ("biznes", "orxan")
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 def normalize_name(name):
     name = name.lower()
@@ -77,6 +78,10 @@ def set_group_title(extinf, group_name="Yeni Kanallar"):
         return f'{parts[0]} group-title="{group_name}",{parts[1]}'
     return extinf
 
+def is_protected(name):
+    low = name.lower()
+    return any(k in low for k in PROTECTED_KEYWORDS)
+
 def main():
     try:
         with open(PLAYLIST_FILE, "r", encoding="utf-8") as f:
@@ -90,14 +95,16 @@ def main():
     source_pool = fetch_sources()
     existing_keys = {e["key"] for e in local_entries if e["key"]}
 
-    # Mövcud kanallar HEÇ VAXT silinmir! Yalnız alternativ işlək link tapılarsa yenilənir.
+    # 1. Mövcud kanalları yoxla — HEÇ BİR KANAL SİLİNMİR!
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         alive_results = list(executor.map(lambda e: check_url(e["url"]), local_entries))
 
     updated_count = 0
     for entry, is_alive in zip(local_entries, alive_results):
-        if is_alive:
+        # İşləyən və ya qorunan (Biznes TV, Orxan) kanallara toxunmur
+        if is_alive or is_protected(entry["name"]):
             continue
+        # Açılmayan kanal üçün alternativ işlək link varsa yerində yeniləyir
         for cand in source_pool.get(entry["key"], []):
             if cand["url"] != entry["url"] and check_url(cand["url"]):
                 entry["url"] = cand["url"]
@@ -105,7 +112,7 @@ def main():
                 print(f"Yeniləndi: {entry['name']}")
                 break
 
-    # Yeni kanallar 'Yeni Kanallar' papkasına əlavə olunur
+    # 2. Siyahıda olmayan yeni kanalları 'Yeni Kanallar' papkasına at
     new_candidates = []
     for key, cand_list in source_pool.items():
         if key not in existing_keys and cand_list:
@@ -124,6 +131,7 @@ def main():
             if len(new_entries) >= MAX_NEW_CHANNELS:
                 break
 
+    # 3. Sıralamanı pozmadan yadda saxla
     out_lines = [header]
     for e in local_entries:
         out_lines.append(e["extinf"])
