@@ -127,6 +127,8 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
         print(f"[XƏTA-YTDLP] {yt_url} -> {short_err}")
         return None
 
+    if "googlevideo.com" in urls[0] or ".m3u8" in urls[0]:
+        return urls[0]
     if not verify_m3u8(urls[0]):
         print(f"[XƏTA-M3U8] {yt_url} -> link açılmadı")
         return None
