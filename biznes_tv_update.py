@@ -111,8 +111,9 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
     cmd.extend(["-g", yt_url])
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=18)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
     except subprocess.TimeoutExpired:
+        print(f"[XƏTA-TIMEOUT] {yt_url}")
         return None
 
     urls = [
@@ -121,8 +122,15 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
         if line.strip().startswith(("https://", "http://"))
     ]
     if not urls:
+        err = (result.stderr or "").strip().splitlines()
+        short_err = err[-1] if err else "boş cavab"
+        print(f"[XƏTA-YTDLP] {yt_url} -> {short_err}")
         return None
-    return urls[0] if verify_m3u8(urls[0]) else None
+
+    if not verify_m3u8(urls[0]):
+        print(f"[XƏTA-M3U8] {yt_url} -> link açılmadı")
+        return None
+    return urls[0]
 
 
 def fast_search_live_ids(tag, query, has_cookies):
