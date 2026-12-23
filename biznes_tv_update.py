@@ -8,11 +8,24 @@ from pathlib import Path
 import requests
 
 # 0. QORUNAN KANALLAR (Bu kanalların əl ilə qoyduğun linkinə və yerinə skript TOXUNMAYACAQ)
-# Məsələn: {"baku tv", "qafqaz tv"} kimi yaza bilərsən.
 # Həmçinin paneldə kanalın adının sonuna "★" qoysan da avtomatik qorunacaq!
 LOCKED_CHANNELS = set()
 
 YT_GROUP_NAME = "Yutubdan gələnlər"
+
+# Bloklanan kanallar (heç bir mənbədən gətirilməsin)
+BLOCKED_PATTERNS = [
+    r"\bnow\b",
+    r"\batv\b",
+    r"\bkanal\s*d\b",
+    r"\bkanald\b",
+]
+
+
+def is_blocked_channel(name):
+    n = name.strip().lower()
+    return any(re.search(pat, n) for pat in BLOCKED_PATTERNS)
+
 
 # 1. Sabit YouTube kanalları (Türk kanalları çıxarıldı)
 FIXED_CHANNELS = [
@@ -97,7 +110,6 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
     cmd = base_cmd(has_cookies)
     if is_search:
         cmd.extend(["--match-filter", "is_live"])
-    # M3U8 canlı formatı və ya mövcud olan ən yaxşı tək formatı götür
     cmd.extend(["-f", "b[protocol^=m3u8]/96/95/94/93/92/91/b", "-g", yt_url])
 
     try:
@@ -162,6 +174,9 @@ def fast_search_live_ids(tag, query, has_cookies):
 
         clean_name = uploader if uploader else title[:40]
         clean_name = re.sub(r"[,|\r\n]+", " ", clean_name).strip()
+        if is_blocked_channel(clean_name) or is_blocked_channel(title):
+            continue
+
         display_name = f"{tag} | {clean_name}"
 
         found.append({
@@ -190,6 +205,9 @@ def fetch_external_m3u_channels():
                 comma_idx = line.find(",")
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
                 raw_name = re.sub(r"\s*\(.*?\)", "", raw_name).strip()
+                if raw_name and is_blocked_channel(raw_name):
+                    current_name = None
+                    continue
                 current_name = f"{src['tag']} | {raw_name}" if raw_name else None
             elif line.startswith(("http://", "https://")) and current_name:
                 candidates.append({"name": current_name, "stream_url": line})
@@ -239,6 +257,8 @@ def main():
 
     for idx in sorted(fixed_results.keys()):
         name, stream_url = fixed_results[idx]
+        if is_blocked_channel(name):
+            continue
         key = normalize_key(name)
         fresh_streams[key] = (name, stream_url)
         yt_keys.add(key)
@@ -272,7 +292,7 @@ def main():
         futures = [executor.submit(yt_worker, item) for item in yt_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
-            if stream_url:
+            if stream_url and not is_blocked_channel(name):
                 key = normalize_key(name)
                 if key not in fresh_streams:
                     fresh_streams[key] = (name, stream_url)
@@ -290,7 +310,7 @@ def main():
         futures = [executor.submit(ext_worker, item) for item in ext_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
-            if stream_url:
+            if stream_url and not is_blocked_channel(name):
                 key = normalize_key(name)
                 if key not in fresh_streams:
                     fresh_streams[key] = (name, stream_url)
@@ -329,6 +349,11 @@ def main():
                 already_in_playlist.add(key.replace("★", "").strip())
                 continue
 
+            # Bloklanan kanalı (NOW, ATV, Kanal D) siyahıdan sil
+            if is_blocked_channel(ch_name) and ch_name.lower().startswith(auto_prefixes):
+                i = (url_idx + 1) if has_url else (i + 1)
+                continue
+
             if key in fresh_streams:
                 full_name, new_url = fresh_streams[key]
                 if key in yt_keys:
@@ -352,7 +377,7 @@ def main():
     # 5. Yeni kanalları əlavə et
     new_added = 0
     for key, (full_name, new_url) in fresh_streams.items():
-        if key not in already_in_playlist:
+        if key not in already_in_playlist and not is_blocked_channel(full_name):
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
             if key in yt_keys:
