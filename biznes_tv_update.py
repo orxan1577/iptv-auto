@@ -14,7 +14,7 @@ LOCKED_CHANNELS = set()
 
 # 1. Sabit YouTube kanalları (Sənin seçdiyin və sıraladığın siyahı)
 FIXED_CHANNELS = [
-    {"name": "AZ | Biznes TV", "url": "ytsearch1:Biznes TV canlı"},
+    {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
     {"name": "AZ | Müsavat TV", "url": "https://www.youtube.com/live/sS00wNnDIjQ"},
     {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
