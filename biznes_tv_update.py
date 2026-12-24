@@ -12,9 +12,7 @@ import requests
 # Həmçinin paneldə kanalın adının sonuna "★" qoysan da avtomatik qorunacaq!
 LOCKED_CHANNELS = set()
 
-YT_GROUP_NAME = "Yutubdan gələnlər"
-
-# 1. Sabit YouTube kanalları (öz yerində qalır)
+# 1. Sabit YouTube kanalları (öz yerində qalır, amma linki hər saat yenilənir)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
@@ -69,7 +67,7 @@ def clean_branding(text):
 
 
 def normalize_url(url):
-    """M3U8 linklərini müqayisə üçün təmizləyir (http/https və ?checkedby fərqini aradan qaldırır)."""
+    """M3U8 linklərini müqayisə üçün təmizləyir."""
     if not url:
         return ""
     url = url.strip()
@@ -295,14 +293,81 @@ def build_extinf(name, logo="", group=""):
 
 def normalize_key(name):
     n = clean_branding(name).strip().lower()
-    for p in ("blive-web |", "az-web |", "tr-web |", "ru-web |", "ex-web |", "aztr-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
-        if n.startswith(p):
-            n = n[len(p):].strip()
-            break
+    # Azərbaycan / Türk hərflərini sadələşdirir (Showtürk == Showturk)
+    n = n.translate(str.maketrans("əğıöşüç", "egiosuc"))
+    # "TR:", "AZ:", "RU:", "EN:", "TR |", "AZ |" kimi ölkə prefikslərini silir
+    n = re.sub(r"^(blive-web|az-web|tr-web|ru-web|ex-web|aztr-web|az|tr|ru|uk|cz|de|us|en|sport|yt|ge|lt)\s*[:|\-]\s*", "", n)
+    # (1080p), [Geo-blocked], (GEO), ★ kimi hissələri silir
     n = re.sub(r"★|\(.*?\)|\[.*?\]", " ", n)
-    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|az|dvbc|tv|rezerv)\b", " ", n)
-    n = re.sub(r"[^a-zа-яёəğıiöşü0-9]+", " ", n)
+    # Vergül və nöqtəni rəqəmlər arasında birləşdirir (8,5 == 8.5)
+    n = re.sub(r"(\d)[,.](\d)", r"\1\2", n)
+    # Bütün lazımsız keyfiyyət və ölkə sözlərini silir
+    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|hq|az|tr|ru|ge|lt|tv|rezerv|orig|original|high|low|backup|alt|yeni|geo|plus|dvbc)\b", " ", n)
+    # Yalnız hərf və rəqəmləri saxla, boşluqları tam sil
+    n = re.sub(r"[^a-zа-яё0-9]+", "", n)
     return n.strip()
+
+
+def assign_category(name, old_group=""):
+    """Bütün köhnə papkaları silib kanalları 7 təmiz papkaya bölür."""
+    n = (name or "").lower()
+    g = (old_group or "").lower()
+    text = f"{n} {g}"
+
+    # 1. Futbol / İdman
+    if any(k in text for k in (
+        "sport", "spor", "futbol", "football", "soccer", "match", "матч",
+        "idman", "cbc sport", "bein", "tabii spor", "s sport", "tivibu spor",
+        "a spor", "trt spor", "eurospor", "eurosport", "setanta", "dazn", "fubo",
+        "sky sport", "bt sport", "tnt sport", "eleven", "arena sport", "v sport"
+    )):
+        return "Futbol"
+
+    # 2. Türk Sinema
+    tr_keywords = ("tr:", "tr |", "tr-", "türk", "turk", "türkiye", "turkiye",
+                   "sinema", "yesilcam", "yeşilçam", "saban", "şaban", "dizi")
+    is_tr_hint = any(k in text for k in tr_keywords) or any(
+        k in n for k in (
+            "atv", "show", "star tv", "kanal d", "kanal 7", "now tv", "fox",
+            "tv8", "tv 8", "trt", "beyaz", "haberturk", "habertürk", "a haber",
+            "cnn turk", "cnn türk", "ntv", "sozcu", "sözcü", "teve2", "a2",
+            "360", "tlc", "dmax", "beyaz", "tv100", "halk tv", "tele1", "krt",
+            "sinema tv", "sinema aksiyon", "sinema komedi", "sinema aile", "sinema yerli"
+        )
+    )
+    if any(k in text for k in ("sinema", "yeşilçam", "yesilcam", "şaban", "saban", "dizi", "filmbox", "movie", "cinema")) and is_tr_hint:
+        return "Türk Sinema"
+
+    # 3. Rus Kino
+    has_cyrillic = bool(re.search(r"[а-яё]", n))
+    is_ru_hint = has_cyrillic or any(k in text for k in ("ru:", "ru |", "ru-", "rus", "россия", "russia"))
+    if is_ru_hint and any(k in text for k in (
+        "кино", "фильм", "сериал", "kino", "film", "cinema", "movie", "viju",
+        "дом кино", "наше новое", "родное кино", "победа", "tv1000", "тв1000",
+        "премьера", "комедия", "хит", "боевик", "фантастика", "мелодрама", "драма", "cinema"
+    )):
+        return "Rus Kino"
+
+    # 4. Azərbaycan
+    if any(k in text for k in (
+        "az:", "az |", "az-", "azərbaycan", "azerbaycan", "azerbaijan",
+        "aztv", "ictimai", "içtimai", "itv", "xezer", "xəzər", "khazar",
+        "space", "arb", "baku tv", "real tv", "biznes tv", "musavat", "müsavat",
+        "qafqaz", "dunyatv", "dünya tv", "kanal s", "lider", "medeniyyet",
+        "mədəniyyət", "mtv az", "el tv", "apa tv", "xeber", "xəbər", "orxan"
+    )):
+        return "Azərbaycan"
+
+    # 5. Türk
+    if is_tr_hint:
+        return "Türk"
+
+    # 6. Rus
+    if is_ru_hint:
+        return "Rus"
+
+    # 7. Xarici (qalan bütün kanallar)
+    return "Xarici"
 
 
 def load_user_sources():
@@ -342,7 +407,8 @@ def fetch_user_m3u_channels(user_sources):
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
                 raw_name = clean_branding(re.sub(r"\s*\(.*?\)", "", raw_name))
                 logo = extract_attr(line, "tvg-logo")
-                group = clean_branding(extract_attr(line, "group-title")) or tag
+                raw_group = clean_branding(extract_attr(line, "group-title")) or tag
+                group = assign_category(raw_name, raw_group)
                 if raw_name and logo:
                     k = normalize_key(raw_name)
                     if k and k not in logo_map:
@@ -375,7 +441,7 @@ def main():
     web_streams = {}
     seen_ids = set()
 
-    # 1. Sabit YouTube kanalları (öz yerində qalır)
+    # 1. Sabit YouTube kanalları
     def fixed_worker(idx, ch):
         is_search = ch["url"].startswith("ytsearch")
         s_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
@@ -396,7 +462,7 @@ def main():
         print(f"[OK] Sabit YT: {name}")
         if "biznes" in key:
             BIZNES_OUTPUT.write_text(
-                f'#EXTM3U\n{build_extinf(name, group=YT_GROUP_NAME)}\n{stream_url}\n',
+                f'#EXTM3U\n{build_extinf(name, group="Azərbaycan")}\n{stream_url}\n',
                 encoding="utf-8",
             )
 
@@ -450,7 +516,6 @@ def main():
                 if not key:
                     continue
                 best_logo = item["logo"] or logo_map.get(key, "")
-                # Əsas playlist üçün hər kanaldan yalnız 1 işləyən link saxla (tokensizə üstünlük ver)
                 if key not in web_streams:
                     web_streams[key] = {
                         "name": item["name"],
@@ -484,8 +549,7 @@ def main():
         with ThreadPoolExecutor(max_workers=50) as executor:
             list(executor.map(verify_m3u8, old_urls_to_check))
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ (M3U8 və Kanal adına görə təkrarları təmizləyib backup_pool-a atır)
-    yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Təkrarları backup_pool-a atır + 7 təmiz papkaya bölür)
     updated_lines = []
     matched_keys = set()
     used_norm_urls = set()
@@ -501,8 +565,9 @@ def main():
         if line.startswith("#EXTINF:"):
             comma_idx = line.find(",")
             ch_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
-            ch_lower = ch_name.lower()
             key = normalize_key(ch_name)
+            old_group = extract_attr(line, "group-title")
+            new_group = assign_category(ch_name, old_group)
 
             url_idx = i + 1
             while url_idx < len(lines) and not lines[url_idx].strip() and not lines[url_idx].startswith("#EXTINF:"):
@@ -512,12 +577,8 @@ def main():
             old_url = lines[url_idx].strip() if has_url else ""
             old_norm_url = normalize_url(old_url)
 
-            is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
-            if is_auto_yt and "★" not in ch_name and key not in LOCKED_CHANNELS:
-                i = (url_idx + 1) if has_url else (i + 1)
-                continue
-
-            new_extinf = line
+            # Köhnə papkanı silib yeni 7 papkadan birini yazırıq
+            new_extinf = set_attr(line, "group-title", new_group)
             final_url = old_url
 
             # Loqo əlavə et
@@ -547,11 +608,22 @@ def main():
                 kept_user_count += 1
                 continue
 
+            # Biznes TV və digər YouTube kanalları artıq siyahıdadırsa, yerində saxlayıb linkini yenilə!
+            if key in yt_streams and key not in matched_keys:
+                _, yt_url = yt_streams[key]
+                updated_lines.append(new_extinf)
+                updated_lines.append(yt_url)
+                matched_keys.add(key)
+                used_norm_urls.add(normalize_url(yt_url))
+                kept_user_count += 1
+                i = (url_idx + 1) if has_url else (i + 1)
+                continue
+
             # Hər halda mövcud linki ehtiyat bazaya əlavə et
             if old_url:
-                add_to_pool(backup_pool, key, ch_name, old_url, logo=current_logo or found_logo)
+                add_to_pool(backup_pool, key, ch_name, old_url, logo=current_logo or found_logo, group=new_group)
 
-            # TƏKRAR YOXLAMASI: Eyni M3U8 linki və ya eyni kanal artıq siyahıdadırsa, bunu siyahıya qoyma (bazada qalsın)
+            # TƏKRAR YOXLAMASI: Eyni M3U8 linki və ya eyni kanal artıq siyahıdadırsa, ehtiyata at
             if (old_norm_url and old_norm_url in used_norm_urls) or (key and key in matched_keys):
                 dedup_moved_count += 1
                 i = (url_idx + 1) if has_url else (i + 1)
@@ -578,7 +650,6 @@ def main():
                     fixed_count += 1
                     print(f"[BƏRPA OLUNDU] {ch_name}")
                 elif is_token_ch:
-                    # Yalnız tokenli kanal işləmirsə və tokensiz əvəzedicisi yoxdursa siyahıdan sil!
                     removed_token_count += 1
                     print(f"[SİLİNDİ-TOKENLİ] {ch_name}")
                     i = (url_idx + 1) if has_url else (i + 1)
@@ -597,7 +668,7 @@ def main():
 
     save_backup_pool(backup_pool)
 
-    # 5a. Sənin siyahında OLMAYAN, amma yalnız sources.json mənbələrində işlək olan kanalları əlavə et
+    # 5a. Sənin siyahında OLMAYAN, amma sources.json mənbələrində işlək olan kanalları əlavə et
     new_web_added = 0
     for key, info in web_streams.items():
         n_url = normalize_url(info["url"])
@@ -610,20 +681,24 @@ def main():
             used_norm_urls.add(n_url)
             new_web_added += 1
 
-    # 5b. BÜTÜN YouTube kanallarını ən axıra ("Yutubdan gələnlər" papkasına) əlavə et
+    # 5b. Siyahıda OLMAYAN YouTube kanallarını öz uyğun papkalarına əlavə et
     yt_added = 0
     for key, (full_name, new_url) in yt_streams.items():
+        if key in matched_keys:
+            continue
         if updated_lines and updated_lines[-1].strip() != "":
             updated_lines.append("")
         yt_logo = logo_map.get(key, "")
-        updated_lines.append(build_extinf(full_name, logo=yt_logo, group=YT_GROUP_NAME))
+        yt_group = assign_category(full_name)
+        updated_lines.append(build_extinf(full_name, logo=yt_logo, group=yt_group))
         updated_lines.append(new_url)
+        matched_keys.add(key)
         yt_added += 1
 
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
     total_backup_links = sum(len(v.get("urls", [])) for v in backup_pool.values())
     print(
-        f"Yeniləndi (sources.json + YouTube): {kept_user_count} unikal kanal öz yerində "
+        f"Yeniləndi (7 təmiz papka): {kept_user_count} unikal kanal öz yerində "
         f"({dedup_moved_count} təkrar ehtiyata atıldı, {fixed_count} bərpa, "
         f"{removed_token_count} ölü tokenli silindi, {logo_added_count} loqo), "
         f"{new_web_added} yeni kanal, {yt_added} YouTube kanalı | "
