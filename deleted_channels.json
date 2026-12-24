@@ -120,7 +120,11 @@
     "az: arb tv",
     "kanal s",
     "arb 24",
-    "real tv"
+    "real tv",
+    "idman tv hd tr",
+    "arb gunesh tv",
+    "az tv",
+    "cbc sport hd"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -238,6 +242,11 @@
     "http://ru3.hls.gd/ch1692/mono.m3u8?token=gasanov.v2_oNzno75QFNchUaFfmVatwQOnmYb0Xv6UQ95LVHTb5bnMHZ6VuD81IMW67oKZH81GYojErdKH92uv",
     "http://ru3.hls.gd/ch1694/mono.m3u8?token=gasanov.v2_KfPiMp25jU94RYJqlUSoKIJxHwb_7tClIGeWkkM7_6FkDLc40NLC_eiZpYG_9IJsX05K6XMFmTLK",
     "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
-    "https://cyriustv.cc/live/arb-24-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM"
+    "https://cyriustv.cc/live/arb-24-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM",
+    "https://cyriustv.cc/live/medeniyyet-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM",
+    "https://cyriustv.cc/live/idman-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM",
+    "https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8",
+    "https://operativmm.az/tvs/az/stream9/index.m3u8",
+    "https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM"
   ]
 }
