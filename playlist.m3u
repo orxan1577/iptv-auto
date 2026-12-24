@@ -9,7 +9,7 @@ https://live.itv.az/itv.m3u8
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Az TV
 https://operativmm.az/tvs/az/stream9/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Xəzər TV
+#EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", AZ: Xezer TV
 https://operativmm.az/tvs/xezer/stream/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
@@ -2085,8 +2085,6 @@ http://ru3.hls.gd/ch2957/mono.m3u8?token=gasanov.v2_tAMtcrR8B4AAmCX3-aPQwlqyqByG
 http://ru3.hls.gd/ch1736/mono.m3u8?token=gasanov.v2_IuAyT36ZoOeCDoa4w2WRN1BdbhBajVOsXtNHkniYrtdeN16UU08UnLfYC0HRjUpOXSaKRWWwGHN9
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Muz TV
 http://ru3.hls.gd/ch1703/mono.m3u8?token=gasanov.v2_witIJ8oTPeRwKh4KJaPRU66LLHYODymy9hY8FciXEsk7lHHzN7s1Kmam9Fv9sojQ9J1Bch5fdEgN
-#EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", AZ: Xezer TV
-http://ru3.hls.gd/ch1539/mono.m3u8?token=gasanov.v2_y_xtCZztq3IRO5CYoJeBjsCk0g--Cxx_n6472y1Dx2fmGE82ncksxj0NoEBFN1fqbB8XtvJVUeJ7
 #EXTINF:-1 group-title="3. Türkiye", TR: 360 HD
 http://ru3.hls.gd/ch1353/mono.m3u8?token=gasanov.v2_3RReqdcWSgiQ0zAIafZouZ_slOrlAPJGc-YMfraJN-E8qu5gY3k6UKJIfihYNvJiN_iJbiE38JQB
 #EXTINF:-1 group-title="3. Türkiye", TR: A Haber HD
