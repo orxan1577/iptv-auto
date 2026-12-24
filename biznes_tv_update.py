@@ -158,11 +158,22 @@ def verify_m3u8(url):
         return False
 
 
-def find_working_backup(pool_entry, exclude_url=""):
+def is_tokenized_url(url):
+    if not url:
+        return False
+    return bool(re.search(
+        r"[?&](?:token|access_token|auth|wmsauthsign|sig|signature|hdnea|hdnts|exp|expires|expire|hmac|jwt|session|sid|md5|st|hash)=",
+        url.lower(),
+    ))
+
+
+def find_working_backup(pool_entry, exclude_url="", allow_tokenized=False):
     if not pool_entry:
         return None
     for candidate_url in pool_entry.get("urls", []):
         if candidate_url == exclude_url:
+            continue
+        if not allow_tokenized and is_tokenized_url(candidate_url):
             continue
         if verify_m3u8(candidate_url):
             return candidate_url
@@ -424,7 +435,7 @@ def main():
                 if not key:
                     continue
                 best_logo = item["logo"] or logo_map.get(key, "")
-                # Əsas playlist üçün hər kanaldan yalnız 1 işləyən link saxla
+                # Əsas playlist üçün hər kanaldan yalnız 1 işləyən link saxla (tokensizə üstünlük ver)
                 if key not in web_streams:
                     web_streams[key] = {
                         "name": item["name"],
@@ -433,15 +444,20 @@ def main():
                         "group": item["group"],
                     }
                     print(f"[OK] WEB ({item['group']}): {item['name']}")
-                elif not web_streams[key]["logo"] and best_logo:
-                    web_streams[key]["logo"] = best_logo
+                else:
+                    if not web_streams[key]["logo"] and best_logo:
+                        web_streams[key]["logo"] = best_logo
+                    # Əvvəlki tokenli idisə, tokensiz linklə əvəz et
+                    if is_tokenized_url(web_streams[key]["url"]) and not is_tokenized_url(item["stream_url"]):
+                        web_streams[key]["url"] = item["stream_url"]
+                        web_streams[key]["group"] = item["group"]
 
     save_backup_pool(backup_pool)
 
     if not yt_streams and not web_streams and not backup_pool:
         return 1
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ (Eyni m3u8 dublikatı olmadan + backup_pool bərpası ilə)
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Eyni m3u8 dublikatı olmadan + tokenli qoruması + backup_pool bərpası)
     yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
     updated_lines = []
     matched_keys = set()
@@ -501,17 +517,23 @@ def main():
                 kept_user_count += 1
                 continue
 
-            # Sənin mövcud kanalının linkini yoxla; işləmirsə əvvəl web_streams, sonra backup_pool-dan bərpa et!
+            # Sənin mövcud kanalının linkini yoxla; işləmirsə yalnız TOKENSİZ linklə bərpa et!
             if old_url:
                 add_to_pool(backup_pool, key, ch_name, old_url, logo=current_logo or found_logo)
 
             matched_keys.add(key)
             if not old_url or not verify_m3u8(old_url):
                 replacement = None
-                if key in web_streams and web_streams[key]["url"] != old_url:
+                if (
+                    key in web_streams
+                    and web_streams[key]["url"] != old_url
+                    and not is_tokenized_url(web_streams[key]["url"])
+                ):
                     replacement = web_streams[key]["url"]
                 if not replacement and key in backup_pool:
-                    replacement = find_working_backup(backup_pool[key], exclude_url=old_url)
+                    replacement = find_working_backup(
+                        backup_pool[key], exclude_url=old_url, allow_tokenized=False
+                    )
                 if replacement:
                     final_url = replacement
                     fixed_count += 1
