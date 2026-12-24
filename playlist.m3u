@@ -105,6 +105,8 @@ https://node2-az-baku-delta.streamy.group/stream/7ad2r7rqb6wv35fnutwczyyn99e93t7
 https://node1-az-baku-delta.streamy.group/stream/aa26xchbqk9q622627dbvsp6473htkhwcdknj7szdcb29qkih33tiaeqsueqe26if3yszk6x9yrqshffd9y4q7982587xcxiatkmur4yf5f5seztnkvesjs36cgfsptat53petdbu7qf66i7gymqxdctycpet2n8sdt5u75ee8hh3mms2n======.m3u8
 #EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Türk", A2 TV HD
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/x9rE3sDmN5tjnxniK8_jqz7ZMz926dDn3qqFka9x-YQC88MCKmdfdfT2TmZYOdUt7OLq-FG2ZVDjvDVHlPor2w7ED1xky6q9jy5Ecn0" group-title="Türk", TRT 1
+https://trt.daioncdn.net/trt-1/master.m3u8?app=web
 #EXTINF:-1 tvg-id="2668" tvg-name="Beyaz TV" tvg-logo="https://webtetv.github.io/tvlogo/turkey/beyaz.webp" group-title="Türk", Beyaz TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
 #EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Türk", 360 HD
@@ -127,8 +129,6 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798157160/ei/
 https://node2-az-baku-delta.streamy.group/stream/28jmdyv6nhwmcxkcfdre8uwnvj2f6ve8jsvgykbhmw8aygeqptk68h7eyepgbg737ri78hpp7xyta2npf329h27iuu75vszkw6ch5h9vhs2fvptd84farqmhubs7y8r7f9y58u83v2fwu3znw9z2grbnsq5sm42cpumpd2hsugwaup8e93wdx7s=.m3u8
 #EXTINF:-1 tvg-id="TR: TRT Turk HD" tvg-name="TRT TURK" tvg-logo="https://iptvx.one/picons/trt-turk-tr.png" group-title="Türk", TRT TURK
 https://node1-az-baku-delta.streamy.group/stream/55naddc3kvrrebe6se77tvqw7nghmxfhdazvce3dhba3g5gn6janmyq58swthznpgertpzqpwjqedb5xjwwadr5bma6ah48bqqfz6r3cj9fnn82zps4perj9shgfbjaen554iidpijvk2k5n97ectf3ubemvu8eijgvpiq94c4n65kv9udbj8fi=.m3u8
-#EXTINF:-1 tvg-id="3907" tvg-name="TRT BELGESEL" tvg-logo="http://epg.one/img/3907.png" group-title="Türk", TRT BELGESEL
-https://node2-az-baku-delta.streamy.group/stream/ha83pmax475ts3prarixttnankzbbbwznd4gh2rn5fk25xqikjw679hyn8sypzx78gjtdpkzbwsbqydzjzdffia5e4if3v5rj3mgn3rumnzn8c6tmfwqe8mfcwmh7nf6ni9qrnbji8aq2f4ihr37aq52xxqrwy7u5uxqgitj5m855f2tiea7xu7ccw======.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa" tvg-logo="http://epg.one/img/3828.png" group-title="Türk", Kanal Avrupa
 https://node2-az-baku-delta.streamy.group/stream/kxu3ahxy7jkhqavyryfdrek8k3ysi3j4xa27euusqbpfcfsihb23q3wd7jz8uj733gi4m8a8wur4n9w68fa5nijk4zrzfbyckk5ssvitnmr7b8puwxciyef5wcpfe77u8gvwwe6mme8euzpkzc3bjrbysmfvh7my4cj3gtf2vxet2qu3xzxe542=.m3u8
 #EXTINF:-1 tvg-id="ch001" tvg-name="HALK TV" tvg-logo="http://epg.one/img/8661.png" group-title="Türk", HALK TV
@@ -5159,8 +5159,6 @@ https://cyriustv.cc/live/kidzonemini/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/LIETUVOS_RYTAS_TV_HD/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/viasat_nature_uk-2a1ce81450fa.png" group-title="Xarici", Viasat Nature UK
 https://cyriustv.cc/live/Viasat_Nature_UK/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/x9rE3sDmN5tjnxniK8_jqz7ZMz926dDn3qqFka9x-YQC88MCKmdfdfT2TmZYOdUt7OLq-FG2ZVDjvDVHlPor2w7ED1xky6q9jy5Ecn0" group-title="Türk", TRT 1
-https://trt.daioncdn.net/trt-1/master.m3u8?app=web
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/aTRdHuF-AZPjMvZJY89-Yjo79I4f9fXkVgbPdLHrqP2xv5UOZbShcGrTexSIfS7niW3ox6QOJiFRqxgTpbtZCS2Exu1VsLh5fGIIZQ" group-title="Türk", TV8
 https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
 #EXTINF:-1 group-title="Futbol" tvg-logo="http://epg.one/img/6531.png", TR: Bein IZ HD
