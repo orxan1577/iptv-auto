@@ -55,6 +55,8 @@ SOURCES_FILE = Path("sources.json")
 BACKUP_POOL_FILE = Path("backup_pool.json")
 COOKIES = Path("cookies.txt")
 
+_VERIFY_CACHE = {}
+
 
 def clean_branding(text):
     if not text:
@@ -149,17 +151,20 @@ def base_cmd(has_cookies):
 def verify_m3u8(url):
     if not url or not url.startswith(("http://", "https://")):
         return False
+    if url in _VERIFY_CACHE:
+        return _VERIFY_CACHE[url]
+    ok = False
     try:
-        with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=3, stream=True) as resp:
-            if resp.status_code >= 400:
-                return False
-            chunk = next(resp.iter_content(chunk_size=512), b"")
-            if not chunk:
-                return False
-            text = chunk.decode("utf-8", errors="ignore")
-            return ("#EXTM3U" in text) or (resp.headers.get("content-type", "").startswith(("video/", "application/")))
+        with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=2, stream=True) as resp:
+            if resp.status_code < 400:
+                chunk = next(resp.iter_content(chunk_size=512), b"")
+                if chunk:
+                    text = chunk.decode("utf-8", errors="ignore")
+                    ok = ("#EXTM3U" in text) or (resp.headers.get("content-type", "").startswith(("video/", "application/")))
     except Exception:
-        return False
+        ok = False
+    _VERIFY_CACHE[url] = ok
+    return ok
 
 
 def is_tokenized_url(url):
@@ -424,7 +429,7 @@ def main():
                     yt_streams[key] = (name, stream_url)
                     print(f"[OK] YT: {name}")
 
-    # 3. Xarici M3U mənbələri — YALNIZ sənin sources.json faylından!
+    # 3. Xarici M3U mənbələri — 50-50 paralel yoxlama!
     ext_candidates, logo_map = fetch_user_m3u_channels(user_sources)
     for item in ext_candidates:
         key = normalize_key(item["name"])
@@ -436,7 +441,7 @@ def main():
         ok = verify_m3u8(item["stream_url"])
         return item if ok else None
 
-    with ThreadPoolExecutor(max_workers=32) as executor:
+    with ThreadPoolExecutor(max_workers=50) as executor:
         futures = [executor.submit(ext_worker, item) for item in ext_candidates]
         for fut in as_completed(futures):
             item = fut.result()
@@ -466,6 +471,18 @@ def main():
     if not yt_streams and not web_streams and not backup_pool:
         print("[DAYANDI] Heç bir işlək kanal tapılmadı. Mövcud siyahı qorundu.")
         return 1
+
+    # Köhnə siyahıdakı bütün M3U8 linklərini 50-50 paralel yoxlayıb keşə yazırıq
+    old_urls_to_check = set()
+    for l in lines:
+        ls = l.strip()
+        if ls.startswith(("http://", "https://")) and ls not in _VERIFY_CACHE:
+            old_urls_to_check.add(ls)
+
+    if old_urls_to_check:
+        print(f"[SÜRƏTLİ YOXLAMA] {len(old_urls_to_check)} köhnə link 50-50 paralel yoxlanılır...")
+        with ThreadPoolExecutor(max_workers=50) as executor:
+            list(executor.map(verify_m3u8, old_urls_to_check))
 
     # 4. SİYAHINI YERİNDƏ YENİLƏ (M3U8 və Kanal adına görə təkrarları təmizləyib backup_pool-a atır)
     yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
