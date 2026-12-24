@@ -107,7 +107,9 @@
     "pontv (720p)",
     "beyaz tv hd",
     "now",
-    "a2"
+    "a2",
+    "arb24 tv",
+    "az: arb gunes"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -220,6 +222,7 @@
     "http://122.248.43.242:1935/PONTV/definst/myStream/playlist.m3u8",
     "http://drmtv.xyz:25461/qf682/2862622/1396",
     "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
-    "https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798044732/ei/3Kcra-L2FfGFt7EPrN_5gAQ/ip/4.246.119.79/id/GqkJcl5S2_A.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-nx5e6nle.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChe4mwORAXS03aqHbWcwj0bpjuOaijl-FA_8X_lRTYjuLoKlaMsHm4cXIXI4Q5Drkve9A/spc/nfZ8ZpRMFzdUXp6cWVtm65cR6J7bnDzpIbcgzHk5SbjHo8cKSK1lWX5T5xXt/vprv/1/ns/3qwABIXvrQta_3qmTzEEAGob/reg/0/playlist_type/DVR/initcwndbps/4073000/met/1798023135,/mh/60/mm/44/mn/sn-nx5e6nle/ms/lva/mv/m/mvi/2/pl/16/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/xVS7mJSmuF2auQ/mt/1798022936/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAK6GmAok8Ol_wwNh8fFS4tRaYNjZhSn7g-KHx1GGN4KrAiACkHB7souiBdPRudl3TrVjp7hZqLiUF6uZ77A3x3ID3A%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAMjIxyp_1yCNfQEh8ewoKmll9lVBVEkO5ZAXTFDcfD4CAiEAuq01Jyf9e3Z7kU5drsXfEAT5NSzLyrQO_LfK8Y6kBGY%3D/playlist/index.m3u8"
+    "https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798044732/ei/3Kcra-L2FfGFt7EPrN_5gAQ/ip/4.246.119.79/id/GqkJcl5S2_A.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-nx5e6nle.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyChe4mwORAXS03aqHbWcwj0bpjuOaijl-FA_8X_lRTYjuLoKlaMsHm4cXIXI4Q5Drkve9A/spc/nfZ8ZpRMFzdUXp6cWVtm65cR6J7bnDzpIbcgzHk5SbjHo8cKSK1lWX5T5xXt/vprv/1/ns/3qwABIXvrQta_3qmTzEEAGob/reg/0/playlist_type/DVR/initcwndbps/4073000/met/1798023135,/mh/60/mm/44/mn/sn-nx5e6nle/ms/lva/mv/m/mvi/2/pl/16/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/xVS7mJSmuF2auQ/mt/1798022936/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAK6GmAok8Ol_wwNh8fFS4tRaYNjZhSn7g-KHx1GGN4KrAiACkHB7souiBdPRudl3TrVjp7hZqLiUF6uZ77A3x3ID3A%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAMjIxyp_1yCNfQEh8ewoKmll9lVBVEkO5ZAXTFDcfD4CAiEAuq01Jyf9e3Z7kU5drsXfEAT5NSzLyrQO_LfK8Y6kBGY%3D/playlist/index.m3u8",
+    "http://ru3.hls.gd/ch1532/mono.m3u8?token=gasanov.v2_ZIPrAOL6seL9eujCnwzqTBXSmv04n53ahsH8qs0UQazC2rvhzjPJWP7Ghn-fR7xVBy_DH7MvlXN5"
   ]
 }
