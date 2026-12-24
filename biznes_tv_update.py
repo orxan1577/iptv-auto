@@ -174,18 +174,44 @@ def is_tokenized_url(url):
     ))
 
 
-def find_working_backup(pool_entry, exclude_url="", allow_tokenized=False):
+def find_working_backup(pool_entry, exclude_url=""):
     if not pool_entry:
         return None
     excl_norm = normalize_url(exclude_url)
-    for candidate_url in pool_entry.get("urls", []):
+    urls = pool_entry.get("urls", [])
+
+    # Əvvəlcə tokensiz, sonra tokenli linkləri yoxlayırıq
+    non_tokenized = [u for u in urls if not is_tokenized_url(u)]
+    tokenized = [u for u in urls if is_tokenized_url(u)]
+
+    found = None
+    dead_tokenized = set()
+
+    # 1. Tokensizləri yoxla
+    for candidate_url in non_tokenized:
         if normalize_url(candidate_url) == excl_norm:
             continue
-        if not allow_tokenized and is_tokenized_url(candidate_url):
+        if verify_m3u8(candidate_url):
+            found = candidate_url
+            break
+
+    # 2. Tokenliləri yoxla: işləyirsə əvəz et, işləmirsə bazadan silmək üçün işarələ
+    for candidate_url in tokenized:
+        if normalize_url(candidate_url) == excl_norm:
+            if not verify_m3u8(candidate_url):
+                dead_tokenized.add(candidate_url)
             continue
         if verify_m3u8(candidate_url):
-            return candidate_url
-    return None
+            if not found:
+                found = candidate_url
+        else:
+            dead_tokenized.add(candidate_url)
+
+    # İşləməyən tokenli linkləri arxa bazadan sil
+    if dead_tokenized:
+        pool_entry["urls"] = [u for u in urls if u not in dead_tokenized]
+
+    return found
 
 
 def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
@@ -293,7 +319,7 @@ def build_extinf(name, logo="", group=""):
 
 def normalize_key(name):
     n = clean_branding(name).strip().lower()
-    # Azərbaycan / Türk hərflərini sadələşdirir (Showtürk == Showturk)
+    # Azərbaycan / Türk hərflərini sadələşdirir (Showtürk == Showturk, Türkiyə == Turkiye)
     n = n.translate(str.maketrans("əğıöşüç", "egiosuc"))
     # "TR:", "AZ:", "RU:", "EN:", "TR |", "AZ |" kimi ölkə prefikslərini silir
     n = re.sub(r"^(blive-web|az-web|tr-web|ru-web|ex-web|aztr-web|az|tr|ru|uk|cz|de|us|en|sport|yt|ge|lt)\s*[:|\-]\s*", "", n)
@@ -301,8 +327,10 @@ def normalize_key(name):
     n = re.sub(r"★|\(.*?\)|\[.*?\]", " ", n)
     # Vergül və nöqtəni rəqəmlər arasında birləşdirir (8,5 == 8.5)
     n = re.sub(r"(\d)[,.](\d)", r"\1\2", n)
+    # sinema == cinema eyniləşdirməsi (ATV CINEMA TV == AZ: ATV Sinema)
+    n = re.sub(r"\bsinema\b", "cinema", n)
     # Bütün lazımsız keyfiyyət və ölkə sözlərini silir
-    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|hq|az|tr|ru|ge|lt|tv|rezerv|orig|original|high|low|backup|alt|yeni|geo|plus|dvbc)\b", " ", n)
+    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|hq|az|tr|ru|ge|lt|tv|rezerv|orig|original|high|low|backup|alt|yeni|geo|plus|dvbc|turkiye|turkey)\b", " ", n)
     # Yalnız hərf və rəqəmləri saxla, boşluqları tam sil
     n = re.sub(r"[^a-zа-яё0-9]+", "", n)
     return n.strip()
@@ -324,6 +352,9 @@ def assign_category(name, old_group=""):
         return "Futbol"
 
     # 2. Türk Sinema
+    if "playercinema" in text:
+        return "Türk Sinema"
+
     tr_keywords = ("tr:", "tr |", "tr-", "türk", "turk", "türkiye", "turkiye",
                    "sinema", "yesilcam", "yeşilçam", "saban", "şaban", "dizi")
     is_tr_hint = any(k in text for k in tr_keywords) or any(
@@ -331,7 +362,7 @@ def assign_category(name, old_group=""):
             "atv", "show", "star tv", "kanal d", "kanal 7", "now tv", "fox",
             "tv8", "tv 8", "trt", "beyaz", "haberturk", "habertürk", "a haber",
             "cnn turk", "cnn türk", "ntv", "sozcu", "sözcü", "teve2", "a2",
-            "360", "tlc", "dmax", "beyaz", "tv100", "halk tv", "tele1", "krt",
+            "360", "tlc", "dmax", "tv100", "halk tv", "tele1", "krt",
             "sinema tv", "sinema aksiyon", "sinema komedi", "sinema aile", "sinema yerli"
         )
     )
@@ -344,7 +375,7 @@ def assign_category(name, old_group=""):
     if is_ru_hint and any(k in text for k in (
         "кино", "фильм", "сериал", "kino", "film", "cinema", "movie", "viju",
         "дом кино", "наше новое", "родное кино", "победа", "tv1000", "тв1000",
-        "премьера", "комедия", "хит", "боевик", "фантастика", "мелодрама", "драма", "cinema"
+        "премьера", "комедия", "хит", "боевик", "фантастика", "мелодрама", "драма"
     )):
         return "Rus Kino"
 
@@ -633,18 +664,22 @@ def main():
             matched_keys.add(key)
 
             if not old_url or not verify_m3u8(old_url):
+                # Əgər ölən köhnə link tokenlidirsə, arxa bazadan da sil
+                if is_token_ch and key in backup_pool:
+                    backup_pool[key]["urls"] = [
+                        u for u in backup_pool[key].get("urls", [])
+                        if normalize_url(u) != old_norm_url
+                    ]
+
                 replacement = None
                 if (
                     key in web_streams
                     and normalize_url(web_streams[key]["url"]) != old_norm_url
                     and normalize_url(web_streams[key]["url"]) not in used_norm_urls
-                    and not is_tokenized_url(web_streams[key]["url"])
                 ):
                     replacement = web_streams[key]["url"]
                 if not replacement and key in backup_pool:
-                    replacement = find_working_backup(
-                        backup_pool[key], exclude_url=old_url, allow_tokenized=False
-                    )
+                    replacement = find_working_backup(backup_pool[key], exclude_url=old_url)
                 if replacement:
                     final_url = replacement
                     fixed_count += 1
