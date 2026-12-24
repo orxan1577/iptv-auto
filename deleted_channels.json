@@ -118,7 +118,9 @@
     "ictimai tv",
     "atv azerbaycan",
     "az: arb tv",
-    "kanal s"
+    "kanal s",
+    "arb 24",
+    "real tv"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -235,6 +237,7 @@
     "http://ru3.hls.gd/ch1532/mono.m3u8?token=gasanov.v2_ZIPrAOL6seL9eujCnwzqTBXSmv04n53ahsH8qs0UQazC2rvhzjPJWP7Ghn-fR7xVBy_DH7MvlXN5",
     "http://ru3.hls.gd/ch1692/mono.m3u8?token=gasanov.v2_oNzno75QFNchUaFfmVatwQOnmYb0Xv6UQ95LVHTb5bnMHZ6VuD81IMW67oKZH81GYojErdKH92uv",
     "http://ru3.hls.gd/ch1694/mono.m3u8?token=gasanov.v2_KfPiMp25jU94RYJqlUSoKIJxHwb_7tClIGeWkkM7_6FkDLc40NLC_eiZpYG_9IJsX05K6XMFmTLK",
-    "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8"
+    "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
+    "https://cyriustv.cc/live/arb-24-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM"
   ]
 }
