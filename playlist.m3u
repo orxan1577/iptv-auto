@@ -19,6 +19,9 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/baku-tv-az-dvbc-6e6b5845b5a9.png" group-title="Azərbaycan", BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/naxcivan_tv-64235d743552.png" group-title="Azərbaycan",Naxçıvan TV
+https://cyriustv.cc/live/naxcivan_tv/index.m3u8?sid=P9HFDQPPG5HM
+
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
 https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/real-tv-dvbc-aed49bf3d383.png" group-title="Azərbaycan", Real TV
