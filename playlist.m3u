@@ -27,14 +27,6 @@ https://cyriustv.cc/live/apatvaz/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/atv-cinema-dvbcaplus/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-gunesh-hd-dvbc-0090e468bb5c.png" group-title="Azərbaycan", ARB GUNESH TV
 https://cyriustv.cc/live/arb-gunesh-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/medeniyyet.png" group-title="Azərbaycan", Medeniyyet TV
-https://cyriustv.cc/live/medeniyyet-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/idman.png" group-title="Azərbaycan", Idman TV HD TR
-https://cyriustv.cc/live/idman-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/cbc-sport-hd-9ba470078c1b.png" group-title="Azərbaycan", CBC SPORT HD
-https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 group-title="Azərbaycan", Az TV
-https://operativmm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
@@ -61,8 +53,6 @@ https://node1-az-baku-delta.streamy.group/stream/rmn7s4kqpw4ey8dwiumap7jd783jasv
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg", Hadi tv
 https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
-https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
