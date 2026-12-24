@@ -1,4 +1,38 @@
-#EXTM3U url-tvg="https://orxan-tv.onrender.com/epg.xml"
+#EXTM3U
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/space-tv-hd-dvbc-9656f7dacc66.webp" group-title="Azərbaycan",Space tv
+https://cyriustv.cc/live/space-tv-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/dunya-tv-dvbc-c8bde76c8c80.png" group-title="Azərbaycan",Dünya TV
+https://cyriustv.cc/live/dunya-tv-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/ictimai-tv.png" group-title="Azərbaycan",İctimai TV
+https://cyriustv.cc/live/ictimai-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Azərbaycan",ATV Azərbaycan
+https://cyriustv.cc/live/atv-az-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/aztv.png" group-title="Azərbaycan",Az TV
+https://cyriustv.cc/live/aztv-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-hd-dvbc-48daa7e0d573.png" group-title="Azərbaycan",AZ: ARB TV
+https://cyriustv.cc/live/arb-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kanal-s-hd-dvbc-b31d8deb5a58.png" group-title="Azərbaycan",Kanal S
+https://cyriustv.cc/live/kanal-s-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/baku-tv-az-dvbc-6e6b5845b5a9.png" group-title="Azərbaycan",BAKU TV
+https://cyriustv.cc/live/baku-tv-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-24-hd-dvbc-96165d4e0f93.png" group-title="Azərbaycan",ARB 24
+https://cyriustv.cc/live/arb-24-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/real-tv-dvbc-aed49bf3d383.png" group-title="Azərbaycan",Real TV
+https://cyriustv.cc/live/real-tv-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/apatvaz-dea8d2e0e9f5.webp" group-title="Azərbaycan",APA TV
+https://cyriustv.cc/live/apatvaz/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-cinema-dvbcaplus-f212df57cd9b.png" group-title="Azərbaycan",ATV CINEMA TV
+https://cyriustv.cc/live/atv-cinema-dvbcaplus/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-gunesh-hd-dvbc-0090e468bb5c.png" group-title="Azərbaycan",ARB GUNESH TV
+https://cyriustv.cc/live/arb-gunesh-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/medeniyyet.png" group-title="Azərbaycan",Medeniyyet TV
+https://cyriustv.cc/live/medeniyyet-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/idman.png" group-title="Azərbaycan",Idman TV HD TR
+https://cyriustv.cc/live/idman-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/cbc-sport-hd-9ba470078c1b.png" group-title="Azərbaycan",CBC SPORT HD
+https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM
+ 
+ url-tvg="https://orxan-tv.onrender.com/epg.xml"
 #EXTINF:-1 tvg-logo="data:image/jpeg;base64, Space tv
 https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
