@@ -29,6 +29,8 @@ https://nl.livekadeh.com/hls2/vilayet.m3u8
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1, BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", Haciqabul TV
+http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", NAXÇIVAN TV
 https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
@@ -2617,8 +2619,6 @@ https://node2-az-baku-delta.streamy.group/stream/sm8jqnsdgeghrj8yr7bkckm2ymm3m8v
 https://andro.fatherhasarrived.site/checklist/androstreamlivecbcs.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN", İÇTİMAİ TV
 https://node2-az-baku-delta.streamy.group/stream/d63wwyk4p7m46vw64fvqsua7yjs7ufuctrfvshtwpyc6f66c2sk8nprtwv5jije86tjhx9hm5ehpz263mhvyhdfspjqimxjfzx3gk222wainp9psrderivkwqqe4dj4xaikiq3hcw9asg6ekua77ufrvxhbic97qyeira4uhaqk6ei4dpd7tmqs=.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", Haciqabul TV
-http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", HTV Azerbaycan TV
 http://217.117.29.109/htvazerbaycan/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", FLUX TV
