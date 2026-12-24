@@ -12,7 +12,7 @@ https://operativmm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", AZ: Xezer TV
 http://ru3.hls.gd/ch1539/mono.m3u8?token=gasanov.v2_y_xtCZztq3IRO5CYoJeBjsCk0g--Cxx_n6472y1Dx2fmGE82ncksxj0NoEBFN1fqbB8XtvJVUeJ7
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-hd-dvbc-48daa7e0d573.png" group-title="Azərbaycan", AZ: ARB TV
-http://ru3.hls.gd/ch1541/mono.m3u8?token=gasanov.v2_aPGfhPIIaeB0Drld48Qg8Q9G2ZVYl30TviNCqKt_91HYhK08psDJKwJHYZVt-RDXRFYx0RVG0nsp
+https://cyriustv.cc/live/arb-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kanal-s-hd-dvbc-b31d8deb5a58.png" group-title="Azərbaycan", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kepeztv-58768aef2e75.png" group-title="Azərbaycan", Kəpəz TV
@@ -34,7 +34,7 @@ https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/biznestvaz-f918961dffc0.png" group-title="Azərbaycan", Biznes TV AZ
-https://rr5---sn-qja5m5-5h.googlevideo.com/videoplayback?expire=1798165552&ei=z38ta-OhOoSesfIP3P3QuAg&ip=20.64.223.83&id=o-AFrpMfpB6OVGus0TOtH6pW8ybLHvA6_PauPpOCeFA0bk&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=267&met=1798143951%2C&mh=vC&mm=31%2C29&mn=sn-qja5m5-5h%2Csn-q4fl6nz6&ms=au%2Crdu&mv=m&mvi=5&pl=17&rms=au%2Cau&pcm2=no&initcwndbps=1888125&siu=1&bui=AZIlyCg91WJeuqbM262RyUaFnTMb4NTmDPPoEruWQ_bKcHKymfcunULGl0I2c0UNPPBoFyu_UA&spc=nfZ8Zi8GEzWykiRCXcFRdXfvgQUZ17I7cQ0&vprv=1&svpuc=1&mime=video%2Fmp4&ns=ZYqA6EJw4OM7sPGqtxdMeM4b&rqh=1&gir=yes&clen=26126880&ratebypass=yes&dur=357.800&lmt=1798106369797705&mt=1798143516&fvip=2&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5309224&n=LbxnBHrs3K7K1A&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AE0s2JYwRQIgePWZ-_KEQHdrubtRpxumt10NHYn7cBbk0m7-2xnU1qECIQDaifvpbwm-ORuo5zh-a7v_WIc-0AFn9eqbf_nN4o6FEA%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIhANCcTW448vXPJA8DEXD8-Xs9RtwXbYazwtxJPPnpAcFIAiB41z8apieD--2aI0KvNIDt3Oavtj635tfAsAAL2ZwzMA%3D%3D
+https://rr4---sn-ojvgq5-5q.googlevideo.com/videoplayback?expire=1798166311&ei=x4Ita7rnFOya2_gPuZvP-As&ip=20.83.55.23&id=o-AHSSFFHw5YxCNG8axrASAmC3Xb4vDN6A5niwd_Oy-gyK&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=291&met=1798144711%2C&mh=vC&mm=31%2C26&mn=sn-ojvgq5-5q%2Csn-q4fl6nz6&ms=au%2Conr&mv=u&mvi=4&pl=16&rms=au%2Cau&pcm2=no&siu=1&bui=AZIlyCgdfT1mYtRMGSypHgVDVwPMK5OOR1Y6_Ilq46QY0bQneDV4BS7zqvihK65VFVCE0UlkOw&spc=nfZ8ZhkW5tu_qB0vzv4ZYT4KsleBLNKkfSA&vprv=1&svpuc=1&mime=video%2Fmp4&ns=0zhfsaY5F1Wwn_0UthJcVSsb&rqh=1&gir=yes&clen=26126880&ratebypass=yes&dur=357.800&lmt=1798106369797705&mt=1798144340&fvip=2&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5309224&n=V4Nn96BZ45xjzw&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AE0s2JYwRAIgGVdSHQCzAKMzad7fBZgyWJdsR85SWzmeHnfOeoB7JxQCIH24Yy7RyKsHO1-oNlZ58PNomHuOQRePTSV39y72TY5-&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms&lsig=APaTxxMwRQIhAIsgxJZUVl5386xHb1z_aid4PUamK2KFgRQAFLQkYY0eAiAVXWfywKxZb0jgfxJqsgvJrIwUtlfUBlT1ymPJmgXG2A%3D%3D
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/simvoltv-az-9a3e76383686.png" group-title="Azərbaycan", Simvol TV AZ
 https://ip100.radyotelekomtv.com:3274/hybrid/play.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/livetvaz1-f83ef1457f91.png" group-title="Azərbaycan", Live TV AZ
@@ -47,8 +47,6 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161644/ei/
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 group-title="Azərbaycan", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
-#EXTINF:-1 group-title="Azərbaycan", AZ: Konul TV HD
-http://ru3.hls.gd/ch1704/mono.m3u8?token=gasanov.v2_9ON2_Tv-C9pB2ScGqkYqu689lsMl1fSR0DqTItAb6rfbMMl29nBUxOdw8bfDmxYlIYH2F86Jn9v0
 #EXTINF:-1 group-title="Azərbaycan", FTV
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
@@ -76,7 +74,7 @@ https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="2557" tvg-name="Medeniyyet TV" tvg-logo="https://p.rapidnas.org/img/logos/azer/medeniyyet.png" group-title="Azərbaycan", Medeniyyet TV
 http://ru3.hls.gd/ch1537/mono.m3u8?token=gasanov.v2_uy42OnjoN262PmJMBrOqvjTmrf8MvGT47LK1eFY8_re_woXT0MGqcHlPZxraeBPN0_ql9K1jjj8J
 #EXTINF:-1 tvg-id="2379" tvg-name="Idman TV HD TR" tvg-logo="https://p.rapidnas.org/img/logos/azer/idman.png" group-title="Futbol", Idman TV HD TR
-http://ru3.hls.gd/ch1536/mono.m3u8?token=gasanov.v2_4kp4bwhmQuZhHUsP0p3w3mC1fC2lkrNx9jbAb9ZbaMK0AHbVSbXcQQQZfKivaaW9PJB82lqMUzQ2
+https://operativmm.az/tvs/idman/stream4/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CBC SPORT ʜᴅ" tvg-logo="https://p.rapidnas.org/img/logos/azer/cbc-sport.png" group-title="Futbol", CBC SPORT ʜᴅ
 http://ru3.hls.gd/ch1534/mono.m3u8?token=gasanov.v2__BCcqwDgDU37oUTLY5YnoJra2ScWVcj_l20zGEImo9anDo8uzgMJjwD3EIkLobQoYjJ2uX5waoDS
 #EXTINF:-1 group-title="Xarici" tvg-logo="https://webtetv.github.io/tvlogo/turkey/now.webp", Now
@@ -95,7 +93,7 @@ https://node2-az-baku-delta.streamy.group/stream/tyqcfsk9divb6cb9v3h7q84ezymdvfv
 https://node1-az-baku-delta.streamy.group/stream/aa26xchbqk9q622627dbvsp6473htkhwcdknj7szdcb29qkih33tiaeqsueqe26if3yszk6x9yrqshffd9y4q7982587xcxiatkmur4yf5f5seztnkvesjs36cgfsptat53petdbu7qf66i7gymqxdctycpet2n8sdt5u75ee8hh3mms2n======.m3u8
 #EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Türk", A2 TV HD
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
-#EXTINF:-1 group-title="Türk", TV 8
+#EXTINF:-1 group-title="Türk" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp", TV 8
 https://node2-az-baku-delta.streamy.group/stream/7ad2r7rqb6wv35fnutwczyyn99e93t7tgi64yk3dp29ad69cjbbybr84hb42n6whuyizd3pybj5nk6kjbcz5ecdg8d7ucdxdua9zbrbvmxb7xzs9p3c4v2fpnpyzqjz4bzp8q8vb9s6h5zef3u2f8z87h65pi8ycxq897t3gqjghn4vcn9e5m7a=.m3u8
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/kanal-7-hd-tr.png" group-title="Türk", Kanal 7
 https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
@@ -108,7 +106,7 @@ https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="2601" tvg-name="NTV TR" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="Türk", NTV TR
 https://node1-az-baku-delta.streamy.group/stream/wunyxqathutzbxikvbanuaszvtx85vwsgqhdkwnjw6rpuqibxhh3p94rnjmdwhv8p8wrs9h5isa7jup8qbqtrq8nnkdz233ffttmx3wjebaswnxc87tskrwcdiketqj8yauhayu6fbeu9r9z3xpgxut5v7hrzhxjregdmqv922e6pyz28c6rbgi=.m3u8
 #EXTINF:-1 tvg-id="3979" tvg-name="Haberturk HD" tvg-logo="http://epg.one/img/3979.png" group-title="Türk", Haberturk HD
-http://ru3.hls.gd/ch1387/mono.m3u8?token=gasanov.v2_aiP5hw-c95bKOs5vN0iiuRX2p63OZyPpWgA7u2R_2XrSIMEphop75e1zEuEzlXvmfbLDSZkTZjH7
+https://cyriustv.cc/live/haberturkhd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="24 TV HD" tvg-logo="http://epg.one/img/2615.png" group-title="Türk", 24 TV HD
 https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="3980" tvg-name="Global Haber TV TR" tvg-logo="http://epg.one/img/3980.png" group-title="Türk", Global Haber TV TR
@@ -223,8 +221,6 @@ https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/onAta5XgBYeAkucPuLnjoQ0/ip/172.214.46.188/id/OOKmEf8uiHQ.2/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr73---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCj6kSulhfUEcaNca_atXA6mbW8BamCwn5BGjk-QhqgdfeCNG1NM0hiCupUsP9cQc1-7tQ/spc/nfZ8ZglNYr5VwDsCvBKl5sdPhsZMwEi4GB07wFgbBWHbw8gGyE5ek4ohmKThzxQnV5UxeP5yzU4e/vprv/1/ns/tn_cHIbhiCmTfhvzm3AvJLcb/reg/0/playlist_type/DVR/initcwndbps/4770375/met/1798140072,/mh/oM/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/73/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/5ox6GmbCKjcUtg/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgWFLefpH6SPNfYAgwt3Gpp1WQI_JJFVPoLcAgKhC1ir0CIQClBA3LxLRdLzeANAN-TMvit63wGft03IUfC5D5Ru7uiQ%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgcQ3JDb5jkKfBPwtzxlb2agLDguWoHw1c9FmFTHbt_ZgCIADw5385xUxIyrZbY5ZuDhRkjJKYaHadZTNEC6a-M9vd/playlist/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="DMAX GEO" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="Türk", DMAX GEO
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="YABAN TV GEO" tvg-logo="http://epg.one/img/3846.png" group-title="Xarici", YABAN TV GEO
-http://ru3.hls.gd/ch1456/mono.m3u8?token=gasanov.v2_6OsXgefeYlbJkaijvfBeiyQT4KgJiiFZlZpWcjgX6K8loj_s-2e0S4qFZZz-bexZEaZW2ouIvfXY
 #EXTINF:-1 tvg-id="" tvg-name="Cartoon Network TR GEO" tvg-logo="https://iptvx.one/picons/cartoon-network.png" group-title="Xarici", Cartoon Network TR GEO
 http://ru3.hls.gd/ch2479/mono.m3u8?token=gasanov.v2_PQ334fU69mVXwn7ijprvqMpVX2N8961XLD_avqbKHaK5xGOgND_MDKTpUvOXMHZ9yutZc5tIJ9j3
 #EXTINF:-1 tvg-id="" tvg-name="MINIKA COCUK GEO" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="Xarici", MINIKA COCUK GEO
@@ -533,8 +529,6 @@ https://cyriustv.cc/live/ntv/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/domashniy/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="353" tvg-name="ТНТ" tvg-logo="https://iptvx.one/picons/tnt.png" group-title="Rus", ТНТ
 https://cyriustv.cc/live/tnt-sd/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-id="726" tvg-name="Мир" tvg-logo="https://iptvx.one/picons/mir.png" group-title="Rus", Мир
-https://cyriustv.cc/live/mir/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="2447" tvg-name="Победа" tvg-logo="https://iptvx.one/picons/pobeda.png" group-title="Rus Kino", Победа
 https://cyriustv.cc/live/pobeda_hd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="146" tvg-name="Первый HD" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="Rus", Первый HD
@@ -542,19 +536,19 @@ http://drmtv.xyz:25461/qf682/2862622/173
 #EXTINF:-1 tvg-id="2266" tvg-name="Euronews Россия" tvg-logo="https://iptvx.one/picons/euronews.png" group-title="Rus", Euronews Россия
 http://drmtv.xyz:25461/qf682/2862622/175
 #EXTINF:-1 tvg-id="711" tvg-name="Россия 1" tvg-logo="https://iptvx.one/picons/rossia1.png" group-title="Rus", Россия 1
-https://cyriustv.cc/live/rossia-1-sd/index.m3u8?sid=P9HFDQPPG5HM
+https://cyriustv.cc/live/rossia-p4/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="1683" tvg-name="Россия 24" tvg-logo="https://iptvx.one/picons/rossia-24.png" group-title="Rus", Россия 24
 https://cyriustv.cc/live/rossia24/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="2079" tvg-name="Пятый канал" tvg-logo="https://iptvx.one/picons/5kanal-ru.png" group-title="Rus", Пятый канал
 https://cyriustv.cc/live/5kanal/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="18" tvg-name="Рен ТВ HD" tvg-logo="https://iptvx.one/picons/rentv.png" group-title="Rus", Рен ТВ HD
-https://cyriustv.cc/live/ren-tv/index.m3u8?sid=P9HFDQPPG5HM
+https://cyriustv.cc/live/84006/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="1003" tvg-name="Пятница! HD" tvg-logo="https://iptvx.one/picons/piatnica.png" group-title="Rus", Пятница! HD
 https://cyriustv.cc/live/pyatnica/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="405" tvg-name="Звезда" tvg-logo="https://iptvx.one/picons/zvezda.png" group-title="Rus", Звезда
 https://cyriustv.cc/live/zvezda/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="5691" tvg-name="ТВЦ" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="Rus", ТВЦ
-https://cyriustv.cc/live/CH_TVC/index.m3u8?sid=P9HFDQPPG5HM
+https://cyriustv.cc/live/CH_TVC_2/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="898" tvg-name="Ю ТВ" tvg-logo="https://iptvx.one/picons/yu.png" group-title="Rus", Ю ТВ
 http://drmtv.xyz:25461/qf682/2862622/231
 #EXTINF:-1 tvg-id="2288" tvg-name="Суббота" tvg-logo="https://iptvx.one/picons/subbota.png" group-title="Rus", Суббота
@@ -563,8 +557,6 @@ https://cyriustv.cc/live/subbota/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/izvestija_hd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="БОБЕР" tvg-logo="https://iptvx.one/picons/bober.png" group-title="Rus", БОБЕР
 http://drmtv.xyz:25461/qf682/2862622/528
-#EXTINF:-1 tvg-id="1753" tvg-name="НТВ ПРАВО" tvg-logo="https://iptvx.one/picons/ntv-pravo.png" group-title="Rus", НТВ ПРАВО
-https://cyriustv.cc/live/ntvpravo-vok/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="1754" tvg-name="НТВ СЕРИАЛ" tvg-logo="https://iptvx.one/picons/ntv-serial.png" group-title="Rus Kino", НТВ СЕРИАЛ
 https://cyriustv.cc/live/ntvserial-vok/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="1755" tvg-name="НТВ СТИЛЬ" tvg-logo="https://iptvx.one/picons/ntv-style.png" group-title="Rus", НТВ СТИЛЬ
@@ -738,7 +730,7 @@ http://drmtv.xyz:25461/qf682/2862622/410
 #EXTINF:-1 tvg-id="" tvg-name="DW News" tvg-logo="https://iptvx.one/picons/deutsche-welle-eu.png" group-title="Xarici", DW News
 http://drmtv.xyz:25461/qf682/2862622/414
 #EXTINF:-1 tvg-id="2266" tvg-name="euronews" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="Xarici", euronews
-http://ru3.hls.gd/ch498/mono.m3u8?token=gasanov.v2_uSHy1UvSJCu7ezWSQGRWDevV4zkR8Dm-c8yausFfVGh2-u-OJpYgGNh6xf5meZNqq0p-1Rue_k4
+https://cyriustv.cc/live/euronews-ru/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="153" tvg-name="АВТО 24" tvg-logo="https://iptvx.one/picons/avto24.png" group-title="Rus", АВТО 24
 http://drmtv.xyz:25461/qf682/2862622/543
 #EXTINF:-1 tvg-id="2269" tvg-name="Russia Today" tvg-logo="https://iptvx.one/picons/rt-news.png" group-title="Rus", Russia Today
@@ -1110,7 +1102,7 @@ http://drmtv.xyz:25461/qf682/2862622/116
 #EXTINF:-1 tvg-id="2379" tvg-name="A SPOR SD" tvg-logo="http://epg.one/img/2587.png" group-title="Futbol", A SPOR SD
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="TRT SPOR HD" tvg-logo="https://iptvx.one/picons/trt-3-hd.png" group-title="Futbol", TRT SPOR HD
-http://ru3.hls.gd/ch1416/mono.m3u8?token=gasanov.v2_-zyHeDGwZjjgJGxvmlq4d4JsfDe-YipaOzC0JEoxrxgROqG2-NKFnfh2cYR1udLtO_5iPpkYTrQI
+https://cyriustv.cc/live/trtsporhd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="TRT SPOR YILDIZ" tvg-logo="https://i.postimg.cc/6pxsF5cQ/YILD.jpg" group-title="Futbol", TRT SPOR YILDIZ
 https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
 #EXTINF:-1 tvg-id="2618" tvg-name="BEINSPORTS HABER" tvg-logo="http://epg.one/img/2618.png" group-title="Futbol", BEINSPORTS HABER
@@ -1703,12 +1695,10 @@ http://ru3.hls.gd/ch499/mono.m3u8?token=gasanov.v2_Kcqxne9-QWcOobE_hc4C-X6_UejZi
 http://ru3.hls.gd/ch1943/mono.m3u8?token=gasanov.v2_c58gWZ0S0_DaNVeBdlkMGOiPF2J-H7X2_H3c2NM3YgS8s__XAIdJt6HSzLEwWqisaQMQu4i5u-p6
 #EXTINF:-1 group-title="Xarici", CNN
 http://ru3.hls.gd/ch500/mono.m3u8?token=gasanov.v2_iRMlmkjToaqw96nogkS5z83qVwx-70RLM1J_yWNWa4hBAmaU6uoKBn6MdyaRj4JMRYJZkwIO34M
-#EXTINF:-1 group-title="Xarici", Al Jazeera
-http://ru3.hls.gd/ch1945/mono.m3u8?token=gasanov.v2_rXuRsbYKNAXBBhb0HYg-QDHW8gt9MlcBgwaYy-kWBWZKEt4PtnFgRjXGHLGmX63l1N99NhZoCxtZ
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://cyriustv.cc/media/channel-logos/sptv1az-90e7bdaf4bdc.png", AZ: Sport TV HD
 http://ru3.hls.gd/ch1693/mono.m3u8?token=gasanov.v2_uIHEm0nElsa2yk0IiL1mF8WG0XzVUr0XPq9MOaMXH0B-pPfcjMeAf_UjYTo-fGw6fywkc9iQEr_6
 #EXTINF:-1 group-title="Azərbaycan", AZ: Gunaz TV
-http://ru3.hls.gd/ch1698/mono.m3u8?token=gasanov.v2_HsLn6C4Gs5-liN5KIRayn2IwPXm5-vgI3H98CI2M4xp1opaikV_NGfz7TLN-mb_KrgfM9hSB66zv
+https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 group-title="Azərbaycan", AZ: Восток TV
 http://ru3.hls.gd/ch1736/mono.m3u8?token=gasanov.v2_IuAyT36ZoOeCDoa4w2WRN1BdbhBajVOsXtNHkniYrtdeN16UU08UnLfYC0HRjUpOXSaKRWWwGHN9
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://cyriustv.cc/media/channel-logos/mtv-az-dvbc-2389021b6bc6.png", AZ: Muz TV
@@ -1766,7 +1756,7 @@ http://ru3.hls.gd/ch1383/mono.m3u8?token=gasanov.v2_hBKbIFWC-1XUkLRi2J6d5oIqIO9i
 #EXTINF:-1 group-title="Türk", TR: TRT Diyanet HD
 http://ru3.hls.gd/ch2488/mono.m3u8?token=gasanov.v2_kczfHRAqdVYFNxGJgFl_mQdPZ5PZBvY9TiuqF9N_ORTnRUVOi_vFyHKMzr_NCoTwrhzwgvI9F6ZF
 #EXTINF:-1 group-title="Türk" tvg-logo="https://iptv-epg.org/images/I-7Vf7NP4c82PzHsBtGc-9pBiMBg2xdc2u_RbGySNzrADp_wPmQnefX6fZw_C4Sg6dWKAfSL-tvR1PbJ5KiQcDWmPDjwvsC9cc-cKszv4Y3w", TR: TRT World HD
-http://ru3.hls.gd/ch1418/mono.m3u8?token=gasanov.v2_09Gw02NQ3C3mzeT3RSbbZQ5Tz6KLTBmsy7D26agpFavbfty8gzgFI1jpVsKJB1PLtX7xbH7HouXr
+https://cyriustv.cc/live/trtworld/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 group-title="Türk", TR: TRT Eba TV Ortaokul HD
 http://ru3.hls.gd/ch1374/mono.m3u8?token=gasanov.v2_Ai-AzrYEh2Dsm0U8fPhfTgYzOjJNangh7wWUsCBdrDeYTCCm9inwPrLheWA5cr813f7tQGADLTE7
 #EXTINF:-1 group-title="Türk", TR: Pijamaskeliler HD
@@ -1779,24 +1769,18 @@ http://ru3.hls.gd/ch2120/mono.m3u8?token=gasanov.v2_rLWSP0Bhebwq-D8PKcplGQvPgdAS
 https://cyriustv.cc/live/perviy-6/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/pervy-pl4.png" group-title="Rus", Первый Канал +4
 https://cyriustv.cc/live/Perviy4/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/rossia1-pl2.png" group-title="Rus", Россия 1 +2
-https://cyriustv.cc/live/rossia-2/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/pervy-pl5.png" group-title="Rus", Первый канал 5
 https://cyriustv.cc/live/perviy-5/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/pervy-kanal-eu.png" group-title="Rus", Первый Канал Европа
 https://cyriustv.cc/live/perviy-europea/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/planetartr-513e515985a4.png" group-title="Rus", Планета РТР
 https://cyriustv.cc/live/planetartr/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/rossia1-pl6.png" group-title="Rus", Россия 1 +6
-https://cyriustv.cc/live/rossia-6/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/B2yCGiLXeVIfXVvjzG1l238ZY1XG73ftsRYCzChaVUBsJCTl8pb8x2yEPT4eEhaTU4DVRLrL6uVys2xjoN6TM6sAMCnfsc30msQ4oSC6cjqisWpAaRFxLb0NT4uaMDk" group-title="Rus", НТВ +2
 https://cyriustv.cc/live/ntv-p2/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/ntv-mir.png" group-title="Rus", НТВ Мир
 https://cyriustv.cc/live/NTV_MIR/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/svoya_igra-f1857b317641.png" group-title="Rus", НТВ Своя Игра
 https://cyriustv.cc/live/svoya_igra/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/tnt-int-cis.png" group-title="Rus", ТНТ International
-https://cyriustv.cc/live/tnt-international/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/sts-pl2.png" group-title="Rus", СТС +2
 https://cyriustv.cc/live/sts-2/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/mir-pl2.png" group-title="Rus", Мир +2
@@ -3564,7 +3548,7 @@ https://cyriustv.cc/live/idmanhdorig/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/DddA-awqo8uMSYPjm06J4vCaKfzjWoB3THdGXejLjNIsPnJqwdNnLENLg5eG2Qp2M9SNLhswN_eGqX9Ll6kYo0Qu6kxZ3VqgiggjHdG_L2WfCY86" group-title="Futbol", beIN Sports 3 HD TR
 http://ru3.hls.gd/ch1426/mono.m3u8?token=gasanov.v2_eHoUolMQZb46wytSqkQp74RHCNODVp8_3ZpSroNNy_0cNm204GyWBHco2FeNvX1JF6IVHr9kLYo7
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/bein-sports-2-tr.png" group-title="Futbol", beIN Sports 2 HD TR
-http://ru3.hls.gd/ch1425/mono.m3u8?token=gasanov.v2_NdNKrSSLLK2iPZpc3db2lrqwo8xT9V5gf3Acasyf-lUb0mwF5MlOZ62dRpa_AacJjxrJ7IpTEWG6
+https://cyriustv.cc/live/beinsports-2TR/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/2-73e6226fc26a.png" group-title="Xarici", რუსთავი 2 HD
 https://cyriustv.cc/live/rustavi2hd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/gds-7bfb0c999b4f.png" group-title="Xarici", GDS
@@ -4443,8 +4427,6 @@ https://cyriustv.cc/live/Viasat_History_UK/index.m3u8?sid=P9HFDQPPG5HM
 http://ru3.hls.gd/ch2556/mono.m3u8?token=gasanov.v2_iBI1UFGKq3ZjHhmQIK5fsMfwhJC0zwjo-TlklPyWu8HKlZWdZ1Hep3tZcciWpS34uWiXGuI-IAr2
 #EXTINF:-1 group-title="Futbol", TR: Bein Series 2 HD
 http://ru3.hls.gd/ch1369/mono.m3u8?token=gasanov.v2_ypQwHiKQqUSjijS92qaPmi7T_dATz8YNxuzw2JTb7q3L7B4RDQCuxLVe9xfMmE1y9F6D_U64MmM4
-#EXTINF:-1 group-title="Futbol", TR: Bein Box Office 3 HD
-http://ru3.hls.gd/ch1447/mono.m3u8?token=gasanov.v2_qkYSJjsSffUeyQdMaZO_AEBpfuMbdUwp5f3C9-VmMc-9p--FQ2vRM4nm8qUio10ZfaZ9rjGq7eVx
 #EXTINF:-1 group-title="Futbol", Online Sport 9 HD
 https://cyriustv.cc/live/Online_Sport_9_HD/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 group-title="Futbol", Online Sport 15 HD
@@ -4693,10 +4675,6 @@ https://cyriustv.cc/live/Qyzyljar/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/Q_Live_6/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 group-title="Türk", FOX News HD
 http://ru3.hls.gd/ch2093/mono.m3u8?token=gasanov.v2_DyMn8uDLEG9dr_SsthCAU3sEhWC51PiWPa2RsxOP1rP7ap6NvjaDuIujl6_0x5W1_BSpqP5Ft2fU
-#EXTINF:-1 group-title="Xarici" tvg-logo="http://epg.one/img/2613.png", Bloomberg TV
-http://ru3.hls.gd/ch1917/mono.m3u8?token=gasanov.v2_LETw1oTNBJfHnEMuFc1tubsJybAzurydX-GKknHBtRZgWwt0tx5DLqwgzm-hCSudEpWjodaS7nXz
-#EXTINF:-1 group-title="Azərbaycan", AZ: KTV Muzik
-http://ru3.hls.gd/ch2957/mono.m3u8?token=gasanov.v2_tAMtcrR8B4AAmCX3-aPQwlqyqByG_HtCLZ_POZoHsQLlSFSqyYj6MDHYcCOFViUsfenryMZvR6JF
 #EXTINF:-1 group-title="Türk" tvg-logo="https://iptvx.one/picons/bbc-earth.png", TR: BBC Earth HD
 http://ru3.hls.gd/ch1357/mono.m3u8?token=gasanov.v2_Pw8pJ2mJk7a27CMEkjrmVySkc0NapaWPLpSKamq0VI6lQKzAckaxeLVtmLXZWHhsIkmQeP2WJ3qz
 #EXTINF:-1 group-title="Futbol", TR: Bein Movies Stars HD
@@ -4713,12 +4691,8 @@ http://ru3.hls.gd/ch2477/mono.m3u8?token=gasanov.v2_s76JtJQdyDF1Y7c_VuFp-8MrUlmm
 http://ru3.hls.gd/ch1463/mono.m3u8?token=gasanov.v2_hPYb5sF7yrXk-hqO0ycIePcixWIkGp93KZz8Pj2xIznXSntmMPdFrIGqmac-k4AIpM7y1RiaedAC
 #EXTINF:-1 group-title="Türk Sinema", TR: Sinema Aksion HD
 http://ru3.hls.gd/ch1459/mono.m3u8?token=gasanov.v2_RmXsFUsG7LCWuy-B1dzEBBwWP0XqVsNBSznCBaQyC5QDhOzd26NsR_GxykI-SpkjqV3VMOM18FlI
-#EXTINF:-1 group-title="Türk", TR: Kukuli TV HD
-http://ru3.hls.gd/ch350/mono.m3u8?token=gasanov.v2_rejidGk_iwdKe_WNvPP54o-34ugrZ5xC94y1eiv2QeWZvheibPSkGvHYaX8G_sG_5hMtCUpoJW4
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/pervy-pl8.png" group-title="Rus", Первый канал +8
 https://cyriustv.cc/live/perviy-8/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/mir-pl7.png" group-title="Rus", Мир +7
-https://cyriustv.cc/live/mir-7/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/prodvizhenie.png" group-title="Rus", Продвижение
 https://cyriustv.cc/live/prodvizhenie/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/ua-rivne.png" group-title="Rus", Суспільне Рівне
@@ -5105,8 +5079,6 @@ https://cyriustv.cc/live/Silk_Sport_HD_1/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/Silk_Sport_HD_3/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/gms-88851cbbef74.png" group-title="Xarici", GMS
 https://cyriustv.cc/live/GMS/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 group-title="Türk" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp", TV 8 Plus GE
-https://cyriustv.cc/live/y37ne6gh4yhz3vp1/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/bmg-19e9c7c871c6.png" group-title="Xarici", BMG
 https://cyriustv.cc/live/BMG/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/tv36-5c4bff80d785.png" group-title="Xarici", TV36
@@ -5187,7 +5159,7 @@ https://cyriustv.cc/live/Viasat_Nature_UK/index.m3u8?sid=P9HFDQPPG5HM
 https://trt.daioncdn.net/trt-1/master.m3u8?app=web
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/aTRdHuF-AZPjMvZJY89-Yjo79I4f9fXkVgbPdLHrqP2xv5UOZbShcGrTexSIfS7niW3ox6QOJiFRqxgTpbtZCS2Exu1VsLh5fGIIZQ" group-title="Türk", TV8
 https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
-#EXTINF:-1 group-title="Futbol", TR: Bein IZ HD
+#EXTINF:-1 group-title="Futbol" tvg-logo="http://epg.one/img/6531.png", TR: Bein IZ HD
 http://ru3.hls.gd/ch1360/mono.m3u8?token=gasanov.v2_hU4bBAx2j1agyaKMxqKTgKIV-Za_5GdZEmhEtgTtI1cTN_2N5mvigD5QEHEMEuGzwhMVq0HSPA_t
 #EXTINF:-1 group-title="Futbol", TR: Bein Gurme HD
 http://ru3.hls.gd/ch1358/mono.m3u8?token=gasanov.v2_UsBStaPUzecsepaA7l5szM1zTCjNnrt1AP1d64rsYZCoJFmK8MYz6HZBJUc3cyW5Dn94TdU7qwK2
@@ -5197,16 +5169,6 @@ http://ru3.hls.gd/ch1363/mono.m3u8?token=gasanov.v2_xIWtySErjq8z7ainNp7lJSpfa0E3
 http://ru3.hls.gd/ch347/mono.m3u8?token=gasanov.v2_5PIFvaDYLPykIZWJSllGuKqAODepeGtwhnLB2AigH0gd0om57wlfV6IqUkuCneFhGwEQCBswZPs
 #EXTINF:-1 group-title="Türk Sinema", TR: Sinema Aksion 2 HD
 http://ru3.hls.gd/ch1405/mono.m3u8?token=gasanov.v2_pcKNE3gqOHqNhV_Ttlq-5tWlRShl4nRa6KEQ4vt0FOmEDNmAHfEnuNn7Urn4nICzqb_i-zFNeEqk
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/tnt4.png" group-title="Rus", ТНТ 4 HD
-https://cyriustv.cc/live/tnt4_hd/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/mir24.png" group-title="Rus", Мир 24 HD
-https://cyriustv.cc/live/mir_24_hd/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/sts-pl7.png" group-title="Rus", СТС +7
-https://cyriustv.cc/live/sts-7/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/sts-int.png" group-title="Rus", СТС International HD
-https://cyriustv.cc/live/sts-int-hd/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/sts-pl4.png" group-title="Rus", СТС +4
-https://cyriustv.cc/live/sts-4/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/tv3-4-33ed053251a8.png" group-title="Rus", ТВ-3 +4
 https://cyriustv.cc/live/tv3-4/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/zvezda-pl2.png" group-title="Rus", Звезда +2
@@ -5267,3 +5229,99 @@ https://cyriustv.cc/live/otr_hd/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/TRK_Ekspress/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/uspex.png" group-title="Rus", Успех
 https://cyriustv.cc/live/Uspekh/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Türk",ATV Türkiyə
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
+
+#EXTINF:-1 group-title="Türk",TR: Love Nature HD
+http://ru3.hls.gd/ch1547/mono.m3u8?token=gasanov.v2_gEdPCdhOcI2LH7n2lS-9AAiVP8qiw6GXeUclvKvfhayR07UrbortrXu0_AAk6QwPQzzAD385y7dw
+
+#EXTINF:-1 group-title="Türk",TR: Masa ile Koca Ayi TV HD
+http://ru3.hls.gd/ch1346/mono.m3u8?token=gasanov.v2_BHJDKZo5FaWUaHk3OLGxtiIslaN3YHtf9KD8UIBo3pCuRod4DdxwyBXkQ7aRJscQ-iO17thWCAc7
+
+#EXTINF:-1 group-title="Türk",TR: Smart Cocuk HD
+http://ru3.hls.gd/ch1375/mono.m3u8?token=gasanov.v2_OJZKxPOXiBZ0BAhnis9nd0SIR05X2Tgc7-gNaKFUwT10WyiLbsI-eEjGnH38vuZOc-2yPHtaM-2q
+
+#EXTINF:-1 group-title="Türk",TR: TV24 HD
+http://ru3.hls.gd/ch1422/mono.m3u8?token=gasanov.v2_yRgnAGKimkEhK6pX2BfcJAUwEt6TPrSxhdg3Cf_pcPXAvyLAmLEJpiz8NDjNPkuIVRwoWLDQ0ja8
+
+#EXTINF:-1 group-title="Türk",TR: TV 8.5 HD
+http://ru3.hls.gd/ch1348/mono.m3u8?token=gasanov.v2_0BMgh2Mun0pFGpeMteoyr1M9fpCSXtSnpMN8OiSHKJGNu7-ssKg9WzB9wXgQPZHLvEG9dy4QDnLY
+
+#EXTINF:-1 group-title="Futbol",TR: Tivibu Spor 4 HD
+http://ru3.hls.gd/ch1347/mono.m3u8?token=gasanov.v2_xewviIvTcIF-ydRFjB--UpDjIHXkuiVBxqLzr0HF5ElRmA-xPJFRlyD7SvEMdiKXTbsDdYDM8d6p
+
+#EXTINF:-1 group-title="Türk",TR: Exxen 8 HD
+http://ru3.hls.gd/ch2001/mono.m3u8?token=gasanov.v2_T_6ZXw4xvCMnBH7AJqybTQKknxRuwe2AaXI9dclAWMSs-8s2ih13nABGQIrl6cvuMxHqHSjyx4GZ
+
+#EXTINF:-1 group-title="Türk",TR: Exxen 7 HD
+http://ru3.hls.gd/ch2000/mono.m3u8?token=gasanov.v2_kClV2lCeO5Rmam6B08Nb2W2Y30iDus_ieXc3CMwt9UNsj8iA77oYnu_jJp3RXdKTCLPLLAWX0xqj
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 14 Apple TV
+https://cyriustv.cc/live/74bb437ef478a52f42198c50d4241dc7/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 15
+https://cyriustv.cc/live/300560a65014ec501a25b1f79df9ad90/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 16 Anime
+https://cyriustv.cc/live/ec5267347fa50d03edba227906eba679/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 17
+https://cyriustv.cc/live/478a825bfd784e1e9de08ceceb3d2121/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 18
+https://cyriustv.cc/live/76de13007ff82a001f786f148e9fd39a/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 19 Anime 2
+https://cyriustv.cc/live/5e3edd063411550ed6b67a8c0d7c96ea/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 22 Теленовелла
+https://cyriustv.cc/live/4d06d4d152d087f3792a5b15dc729562/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 23
+https://cyriustv.cc/live/6f99d2a36810a41acc8f66af25441ae3/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 24
+https://cyriustv.cc/live/1786622e52a6864eb3fd66b83733fef5/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 26
+https://cyriustv.cc/live/1e74326173960505fb60f107e132fe6f/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 27
+https://cyriustv.cc/live/202d41c36b5ed9245216f5288be3a235/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 28
+https://cyriustv.cc/live/73cbe695b3c624629c2ff056e38ead75/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 25
+https://cyriustv.cc/live/f7c1387e288223779b2b53937843233a/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 29
+https://cyriustv.cc/live/87d8eb5aac1c9edae08717331f2adf3a/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Rus Kino",Кинозал 30
+https://cyriustv.cc/live/40fce8bc38735c864c0369228a72e59b/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/sovmultf.png" group-title="Rus Kino",Советские Мультфильмы
+https://cyriustv.cc/live/5782077/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/russkaya-komedia.png" group-title="Rus Kino",Комедия
+https://cyriustv.cc/live/Komedia/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk",ATV AVRUPA HD
+https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Xarici",RU.TV BY
+https://cyriustv.cc/live/7419940/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/hMpj8IPqjtn1rj7QuoQ0QIJL4VsoY91ZZmliPRjNyw38KgUFQSgs3BPJ6VYS4PIRq6c7IXEf_hdeDwNGpyyaSkt7ySwOeFnN8WlKc0Y" group-title="Xarici",3+ LV HD
+https://cyriustv.cc/live/3plus_LV_HD/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 group-title="Xarici",7TV HD
+https://cyriustv.cc/live/7TV_HD/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/8tv-lv.png" group-title="Xarici",8TV LV HD
+https://cyriustv.cc/live/8tvlv/index.m3u8?sid=P9HFDQPPG5HM
+
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/360-lv.png" group-title="Türk",360 TV LV
+https://cyriustv.cc/live/360lv/index.m3u8?sid=P9HFDQPPG5HM
