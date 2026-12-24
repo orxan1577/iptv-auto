@@ -35,6 +35,8 @@ http://ru3.hls.gd/ch1540/mono.m3u8?token=gasanov.v2_LvufbfaHtngroh328_0jclWI09fv
 http://ru3.hls.gd/ch1543/mono.m3u8?token=gasanov.v2_phtbvK2mfWoA-cs66LbHxxKsd6PIsxDEyagf0VH861E5fcrVrlMhJ58_2qyOCSy0SBYaWHPSwTF9
 #EXTINF:-1 group-title="Azərbaycan", APA TV
 http://stream.apa.tv/apastream/index.m3u8
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ATV CINEMA TV
+https://node1-az-baku-delta.streamy.group/stream/rmn7s4kqpw4ey8dwiumap7jd783jasvqfias7zi3trg8iwy8tchbdafkkk9dc9hych8pn9rt7ssya82n6exzmqfzqrfdczcqbvc3psa8w89wwwqrg5a96uzfxbnes58bb83e9gqrupmvb9fkcdncbudwm7sqxfuz9ivvknq4eiv66788vktgqpkc5vafkvdb.m3u8
 #EXTINF:-1 group-title="Azərbaycan", FTV
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg", Hadi tv
@@ -2653,8 +2655,6 @@ https://ip100.radyotelekomtv.com:3274/hybrid/play.m3u8
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
 https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ATV CINEMA TV
-https://node1-az-baku-delta.streamy.group/stream/rmn7s4kqpw4ey8dwiumap7jd783jasvqfias7zi3trg8iwy8tchbdafkkk9dc9hych8pn9rt7ssya82n6exzmqfzqrfdczcqbvc3psa8w89wwwqrg5a96uzfxbnes58bb83e9gqrupmvb9fkcdncbudwm7sqxfuz9ivvknq4eiv66788vktgqpkc5vafkvdb.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", SON ÜMİD TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB24 TV
