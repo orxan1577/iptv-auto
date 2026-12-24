@@ -146,7 +146,7 @@ def verify_m3u8(url):
     if not url or not url.startswith(("http://", "https://")):
         return False
     try:
-        with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=5, stream=True) as resp:
+        with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=3, stream=True) as resp:
             if resp.status_code >= 400:
                 return False
             chunk = next(resp.iter_content(chunk_size=512), b"")
@@ -176,7 +176,7 @@ def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
     cmd.extend(["-f", "b[protocol^=m3u8]/96/95/94/93/92/91/b", "-g", yt_url])
 
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
     except subprocess.TimeoutExpired:
         print(f"[XƏTA-TIMEOUT] {yt_url}")
         return None
@@ -273,11 +273,21 @@ def build_extinf(name, logo="", group=""):
 
 
 def fetch_external_m3u_channels():
+    all_sources = list(EXTERNAL_M3U_SOURCES)
+    sources_file = Path("sources.json")
+    if sources_file.exists():
+        try:
+            extra_sources = json.loads(sources_file.read_text(encoding="utf-8"))
+            if isinstance(extra_sources, list):
+                all_sources.extend(extra_sources)
+        except Exception:
+            pass
+
     candidates = []
     logo_map = {}
-    for src in EXTERNAL_M3U_SOURCES:
+    for src in all_sources:
         try:
-            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
             resp.raise_for_status()
             lines = resp.text.splitlines()
         except Exception as e:
@@ -285,6 +295,8 @@ def fetch_external_m3u_channels():
             continue
 
         count = 0
+        limit = int(src.get("limit", 150))
+        tag = src.get("tag", "WEB")
         current = None
         for line in lines:
             line = line.strip()
@@ -293,18 +305,18 @@ def fetch_external_m3u_channels():
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
                 raw_name = clean_branding(re.sub(r"\s*\(.*?\)", "", raw_name))
                 logo = extract_attr(line, "tvg-logo")
-                group = clean_branding(extract_attr(line, "group-title")) or src["tag"]
+                group = clean_branding(extract_attr(line, "group-title")) or tag
                 if raw_name and logo:
                     k = normalize_key(raw_name)
                     if k and k not in logo_map:
                         logo_map[k] = logo
-                current = {"name": raw_name, "logo": logo, "group": group, "tag": src["tag"]} if raw_name else None
+                current = {"name": raw_name, "logo": logo, "group": group, "tag": tag} if raw_name else None
             elif line.startswith(("http://", "https://")) and current:
                 current["stream_url"] = line
                 candidates.append(current)
                 current = None
                 count += 1
-                if count >= src["limit"]:
+                if count >= limit:
                     break
     return candidates, logo_map
 
@@ -344,7 +356,7 @@ def main():
         return idx, ch["name"], s_url
 
     fixed_results = {}
-    with ThreadPoolExecutor(max_workers=4) as executor:
+    with ThreadPoolExecutor(max_workers=6) as executor:
         futures = [executor.submit(fixed_worker, idx, ch) for idx, ch in enumerate(FIXED_CHANNELS)]
         for fut in as_completed(futures):
             idx, name, stream_url = fut.result()
@@ -364,7 +376,7 @@ def main():
 
     # 2. YouTube canlı yayım axtarışları
     yt_candidates = []
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    with ThreadPoolExecutor(max_workers=4) as executor:
         search_futures = [
             executor.submit(fast_search_live_ids, cat["tag"], cat["query"], has_cookies)
             for cat in SEARCH_CATEGORIES
@@ -381,7 +393,7 @@ def main():
         s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
         return item["name"], s_url
 
-    with ThreadPoolExecutor(max_workers=4) as executor:
+    with ThreadPoolExecutor(max_workers=6) as executor:
         futures = [executor.submit(yt_worker, item) for item in yt_candidates]
         for fut in as_completed(futures):
             name, stream_url = fut.result()
@@ -403,7 +415,7 @@ def main():
         ok = verify_m3u8(item["stream_url"])
         return item if ok else None
 
-    with ThreadPoolExecutor(max_workers=16) as executor:
+    with ThreadPoolExecutor(max_workers=32) as executor:
         futures = [executor.submit(ext_worker, item) for item in ext_candidates]
         for fut in as_completed(futures):
             item = fut.result()
