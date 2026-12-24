@@ -12,35 +12,13 @@ import requests
 # Həmçinin paneldə kanalın adının sonuna "★" qoysan da avtomatik qorunacaq!
 LOCKED_CHANNELS = set()
 
-# 1. Sabit YouTube kanalları (öz yerində qalır, amma linki hər saat yenilənir)
+# 1. Sabit YouTube kanalları (yalnız Biznes TV)
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
-    {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
-    {"name": "AZ | Müsavat TV", "url": "https://www.youtube.com/live/sS00wNnDIjQ"},
-    {"name": "AZ | Qafqaz TV", "url": "ytsearch1:Qafqaz TV canlı"},
-    {"name": "AZ | İctimai TV", "url": "ytsearch1:İctimai TV canlı"},
-    {"name": "AZ | Real TV", "url": "ytsearch1:Real TV canlı"},
-    {"name": "TR | NOW TV", "url": "https://www.youtube.com/live/Src56IfFFzQ"},
-    {"name": "TR | ATV", "url": "https://www.youtube.com/live/HAgaEC2CMyM"},
-    {"name": "TR | Kanal D", "url": "ytsearch1:Kanal D canlı yayın"},
-    {"name": "TR | STAR TV", "url": "https://www.youtube.com/live/82O6yOy_XwE"},
-    {"name": "TR | SHOW TV", "url": "https://www.youtube.com/live/WxeHEn5N1vk"},
-    {"name": "TR | SHOW TÜRK", "url": "https://www.youtube.com/live/cbgKyiqOljQ"},
-    {"name": "TR | A2", "url": "https://www.youtube.com/live/GqkJcl5S2_A"},
-    {"name": "TR | Kanal 7", "url": "https://www.youtube.com/watch?v=2ZohngcS9XA"},
-    {"name": "TR | Yeşilçam", "url": "https://www.youtube.com/live/GQ6t0cq2n2c"},
-    {"name": "TR | Şaban TV", "url": "https://www.youtube.com/live/AEwNCbcVDEY"},
 ]
 
-# 2. YouTube canlı yayım axtarışları
-SEARCH_CATEGORIES = [
-    {"tag": "AZ", "query": "ytsearch10:Azərbaycan canlı yayım TV"},
-    {"tag": "AZ", "query": "ytsearch10:canlı efir xeberler azerbaycan"},
-    {"tag": "TR", "query": "ytsearch12:canlı yayın haber tv türkiye"},
-    {"tag": "TR", "query": "ytsearch10:atv star tv show tv kanal d trt haber canlı yayın"},
-    {"tag": "RU", "query": "ytsearch12:прямой эфир новости тв россия"},
-    {"tag": "RU", "query": "ytsearch10:россия 24 рбк мир 24 нтв прямой эфир"},
-]
+# 2. YouTube canlı yayım axtarışları (söndürülüb — başqa kanal gətirməsin)
+SEARCH_CATEGORIES = []
 
 EXCLUDE_WORDS = [
     "pubg", "oyun", "game", "gta", "lofi", "relax", "sleep",
@@ -472,7 +450,7 @@ def main():
     web_streams = {}
     seen_ids = set()
 
-    # 1. Sabit YouTube kanalları
+    # 1. Sabit YouTube kanalları (yalnız Biznes TV)
     def fixed_worker(idx, ch):
         is_search = ch["url"].startswith("ytsearch")
         s_url = fetch_stream_by_url(ch["url"], has_cookies, is_search=is_search)
@@ -497,34 +475,35 @@ def main():
                 encoding="utf-8",
             )
 
-    # 2. YouTube canlı yayım axtarışları
-    yt_candidates = []
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        search_futures = [
-            executor.submit(fast_search_live_ids, cat["tag"], cat["query"], has_cookies)
-            for cat in SEARCH_CATEGORIES
-        ]
-        for fut in as_completed(search_futures):
-            for item in fut.result():
-                key = normalize_key(item["name"])
-                if item["id"] in seen_ids or key in yt_streams:
-                    continue
-                seen_ids.add(item["id"])
-                yt_candidates.append(item)
+    # 2. YouTube canlı yayım axtarışları (SEARCH_CATEGORIES boş olduğu üçün işləməyəcək)
+    if SEARCH_CATEGORIES:
+        yt_candidates = []
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            search_futures = [
+                executor.submit(fast_search_live_ids, cat["tag"], cat["query"], has_cookies)
+                for cat in SEARCH_CATEGORIES
+            ]
+            for fut in as_completed(search_futures):
+                for item in fut.result():
+                    key = normalize_key(item["name"])
+                    if item["id"] in seen_ids or key in yt_streams:
+                        continue
+                    seen_ids.add(item["id"])
+                    yt_candidates.append(item)
 
-    def yt_worker(item):
-        s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
-        return item["name"], s_url
+        def yt_worker(item):
+            s_url = fetch_stream_by_url(item["url"], has_cookies, is_search=False)
+            return item["name"], s_url
 
-    with ThreadPoolExecutor(max_workers=6) as executor:
-        futures = [executor.submit(yt_worker, item) for item in yt_candidates]
-        for fut in as_completed(futures):
-            name, stream_url = fut.result()
-            if stream_url:
-                key = normalize_key(name)
-                if key not in yt_streams:
-                    yt_streams[key] = (name, stream_url)
-                    print(f"[OK] YT: {name}")
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            futures = [executor.submit(yt_worker, item) for item in yt_candidates]
+            for fut in as_completed(futures):
+                name, stream_url = fut.result()
+                if stream_url:
+                    key = normalize_key(name)
+                    if key not in yt_streams:
+                        yt_streams[key] = (name, stream_url)
+                        print(f"[OK] YT: {name}")
 
     # 3. Xarici M3U mənbələri — 50-50 paralel yoxlama!
     ext_candidates, logo_map = fetch_user_m3u_channels(user_sources)
@@ -639,7 +618,7 @@ def main():
                 kept_user_count += 1
                 continue
 
-            # Biznes TV və digər YouTube kanalları artıq siyahıdadırsa, yerində saxlayıb linkini yenilə!
+            # Biznes TV artıq siyahıdadırsa, yerində saxlayıb linkini yenilə!
             if key in yt_streams and key not in matched_keys:
                 _, yt_url = yt_streams[key]
                 updated_lines.append(new_extinf)
@@ -716,7 +695,7 @@ def main():
             used_norm_urls.add(n_url)
             new_web_added += 1
 
-    # 5b. Siyahıda OLMAYAN YouTube kanallarını öz uyğun papkalarına əlavə et
+    # 5b. Biznes TV siyahıda yoxdursa, öz uyğun papkasına ("Azərbaycan") əlavə et
     yt_added = 0
     for key, (full_name, new_url) in yt_streams.items():
         if key in matched_keys:
