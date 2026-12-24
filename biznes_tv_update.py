@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse, urlunparse
 import requests
 
 # 0. QORUNAN KANALLAR (Bu kanalların əl ilə qoyduğun linkinə və yerinə skript TOXUNMAYACAQ)
@@ -65,6 +66,19 @@ def clean_branding(text):
     return t
 
 
+def normalize_url(url):
+    """M3U8 linklərini müqayisə üçün təmizləyir (http/https və ?checkedby fərqini aradan qaldırır)."""
+    if not url:
+        return ""
+    url = url.strip()
+    try:
+        p = urlparse(url)
+        query = re.sub(r"checkedby:[^&]+&?", "", p.query).strip("&")
+        return urlunparse(("", p.netloc.lower(), p.path.rstrip("/"), p.params, query, ""))
+    except Exception:
+        return url.lower().rstrip("/")
+
+
 def load_backup_pool():
     if not BACKUP_POOL_FILE.exists():
         return {}
@@ -85,6 +99,7 @@ def save_backup_pool(pool):
 def add_to_pool(pool, key, name, url, logo="", group=""):
     if not key or not url:
         return
+    n_url = normalize_url(url)
     if key not in pool:
         pool[key] = {"name": name, "logo": logo, "group": group, "urls": []}
     else:
@@ -92,7 +107,8 @@ def add_to_pool(pool, key, name, url, logo="", group=""):
             pool[key]["logo"] = logo
         if not pool[key].get("group") and group:
             pool[key]["group"] = group
-    if url not in pool[key]["urls"]:
+    existing_norm = {normalize_url(u) for u in pool[key]["urls"]}
+    if n_url not in existing_norm:
         pool[key]["urls"].append(url)
 
 
@@ -158,8 +174,9 @@ def is_tokenized_url(url):
 def find_working_backup(pool_entry, exclude_url="", allow_tokenized=False):
     if not pool_entry:
         return None
+    excl_norm = normalize_url(exclude_url)
     for candidate_url in pool_entry.get("urls", []):
-        if candidate_url == exclude_url:
+        if normalize_url(candidate_url) == excl_norm:
             continue
         if not allow_tokenized and is_tokenized_url(candidate_url):
             continue
@@ -450,15 +467,13 @@ def main():
         print("[DAYANDI] Heç bir işlək kanal tapılmadı. Mövcud siyahı qorundu.")
         return 1
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ
-    # - YouTube kanalları yenidən "Yutubdan gələnlər" bölməsinə yığılır
-    # - Tokensiz/əlavə etdiyin kanallar qalır (ölübsə yalnız tokensizlə bərpa olunur)
-    # - YALNIZ TOKENLİ kanallar (?sid=, ?token= və s.) işləmirsə və əvəzedicisi yoxdursa SİLİNİR!
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (M3U8 və Kanal adına görə təkrarları təmizləyib backup_pool-a atır)
     yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
     updated_lines = []
     matched_keys = set()
-    used_urls = set()
+    used_norm_urls = set()
     kept_user_count = 0
+    dedup_moved_count = 0
     fixed_count = 0
     removed_token_count = 0
     logo_added_count = 0
@@ -478,6 +493,7 @@ def main():
 
             has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
             old_url = lines[url_idx].strip() if has_url else ""
+            old_norm_url = normalize_url(old_url)
 
             is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
             if is_auto_yt and "★" not in ch_name and key not in LOCKED_CHANNELS:
@@ -506,7 +522,7 @@ def main():
                 updated_lines.append(new_extinf)
                 if has_url:
                     updated_lines.append(old_url)
-                    used_urls.add(old_url)
+                    used_norm_urls.add(old_norm_url)
                     i = url_idx + 1
                 else:
                     i += 1
@@ -514,8 +530,15 @@ def main():
                 kept_user_count += 1
                 continue
 
+            # Hər halda mövcud linki ehtiyat bazaya əlavə et
             if old_url:
                 add_to_pool(backup_pool, key, ch_name, old_url, logo=current_logo or found_logo)
+
+            # TƏKRAR YOXLAMASI: Eyni M3U8 linki və ya eyni kanal artıq siyahıdadırsa, bunu siyahıya qoyma (bazada qalsın)
+            if (old_norm_url and old_norm_url in used_norm_urls) or (key and key in matched_keys):
+                dedup_moved_count += 1
+                i = (url_idx + 1) if has_url else (i + 1)
+                continue
 
             is_token_ch = is_tokenized_url(old_url)
             matched_keys.add(key)
@@ -524,7 +547,8 @@ def main():
                 replacement = None
                 if (
                     key in web_streams
-                    and web_streams[key]["url"] != old_url
+                    and normalize_url(web_streams[key]["url"]) != old_norm_url
+                    and normalize_url(web_streams[key]["url"]) not in used_norm_urls
                     and not is_tokenized_url(web_streams[key]["url"])
                 ):
                     replacement = web_streams[key]["url"]
@@ -546,7 +570,7 @@ def main():
             updated_lines.append(new_extinf)
             if final_url:
                 updated_lines.append(final_url)
-                used_urls.add(final_url)
+                used_norm_urls.add(normalize_url(final_url))
             i = (url_idx + 1) if has_url else (i + 1)
             kept_user_count += 1
             continue
@@ -559,13 +583,14 @@ def main():
     # 5a. Sənin siyahında OLMAYAN, amma yalnız sources.json mənbələrində işlək olan kanalları əlavə et
     new_web_added = 0
     for key, info in web_streams.items():
-        if key not in matched_keys and info["url"] not in used_urls:
+        n_url = normalize_url(info["url"])
+        if key not in matched_keys and n_url not in used_norm_urls:
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
             updated_lines.append(build_extinf(info["name"], logo=info["logo"], group=info["group"]))
             updated_lines.append(info["url"])
             matched_keys.add(key)
-            used_urls.add(info["url"])
+            used_norm_urls.add(n_url)
             new_web_added += 1
 
     # 5b. BÜTÜN YouTube kanallarını ən axıra ("Yutubdan gələnlər" papkasına) əlavə et
@@ -581,8 +606,9 @@ def main():
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
     total_backup_links = sum(len(v.get("urls", [])) for v in backup_pool.values())
     print(
-        f"Yeniləndi (sources.json + YouTube): {kept_user_count} kanal öz yerində "
-        f"({fixed_count} bərpa, {removed_token_count} ölü tokenli silindi, {logo_added_count} loqo), "
+        f"Yeniləndi (sources.json + YouTube): {kept_user_count} unikal kanal öz yerində "
+        f"({dedup_moved_count} təkrar ehtiyata atıldı, {fixed_count} bərpa, "
+        f"{removed_token_count} ölü tokenli silindi, {logo_added_count} loqo), "
         f"{new_web_added} yeni kanal, {yt_added} YouTube kanalı | "
         f"Ehtiyat baza (backup_pool.json): {len(backup_pool)} kanal, {total_backup_links} fərqli link."
     )
