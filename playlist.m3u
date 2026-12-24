@@ -9,16 +9,18 @@ https://live.itv.az/itv.m3u8
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/aztv.png" group-title="Azərbaycan", Az TV
 https://operativmm.az/tvs/az/stream9/index.m3u8
+#EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", AZ: Xezer TV
+https://operativmm.az/tvs/xezer/stream/stream.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-hd-dvbc-48daa7e0d573.png" group-title="Azərbaycan", AZ: ARB TV
 http://ru3.hls.gd/ch1541/mono.m3u8?token=gasanov.v2_aPGfhPIIaeB0Drld48Qg8Q9G2ZVYl30TviNCqKt_91HYhK08psDJKwJHYZVt-RDXRFYx0RVG0nsp
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kanal-s-hd-dvbc-b31d8deb5a58.png" group-title="Azərbaycan", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/baku-tv-az-dvbc-6e6b5845b5a9.png" group-title="Azərbaycan", BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
-#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/arb-24-hd-dvbc-96165d4e0f93.png" group-title="Azərbaycan", ARB 24
-https://cyriustv.cc/live/arb-24-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
+https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/real-tv-dvbc-aed49bf3d383.png" group-title="Azərbaycan", Real TV
-https://cyriustv.cc/live/real-tv-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+http://ru3.hls.gd/ch1543/mono.m3u8?token=gasanov.v2_phtbvK2mfWoA-cs66LbHxxKsd6PIsxDEyagf0VH861E5fcrVrlMhJ58_2qyOCSy0SBYaWHPSwTF9
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/apatvaz-dea8d2e0e9f5.webp" group-title="Azərbaycan", APA TV
 https://cyriustv.cc/live/apatvaz/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-cinema-dvbcaplus-f212df57cd9b.png" group-title="Azərbaycan", ATV CINEMA TV
@@ -33,32 +35,24 @@ https://cyriustv.cc/live/idman-az-dvbc/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 group-title="Azərbaycan", Az TV
 https://operativmm.az/tvs/az/stream9/index.m3u8
-#EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", AZ: Xezer TV
-https://operativmm.az/tvs/xezer/stream/stream.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Şirvan TV
+https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1, AZ Live tv
 http://ru3.hls.gd/ch1737/mono.m3u8?token=gasanov.v2_kZPLcCuvLSw9x3Ptftge45jLdO_tRmJgpIQHH7rKqoVUXWGs8-fyFtl3HaFOcopLQeaX-UEIqi0C
-#EXTINF:-1 group-title="Azərbaycan", Şirvan TV
-https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1, Vilayət tv
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 group-title="Azərbaycan", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
-#EXTINF:-1, BAKU TV
-
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", NAXÇIVAN TV
 https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
-https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", KƏPƏZ TV
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Konul TV HD
 http://ru3.hls.gd/ch1704/mono.m3u8?token=gasanov.v2_9ON2_Tv-C9pB2ScGqkYqu689lsMl1fSR0DqTItAb6rfbMMl29nBUxOdw8bfDmxYlIYH2F86Jn9v0
-#EXTINF:-1 group-title="Azərbaycan", Real TV
-http://ru3.hls.gd/ch1543/mono.m3u8?token=gasanov.v2_phtbvK2mfWoA-cs66LbHxxKsd6PIsxDEyagf0VH861E5fcrVrlMhJ58_2qyOCSy0SBYaWHPSwTF9
 #EXTINF:-1 group-title="Azərbaycan", APA TV
 http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ATV CINEMA TV
