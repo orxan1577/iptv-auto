@@ -21,6 +21,8 @@ http://85.132.78.122:8050/hls/stream/index.m3u8
 http://ru3.hls.gd/ch1737/mono.m3u8?token=gasanov.v2_kZPLcCuvLSw9x3Ptftge45jLdO_tRmJgpIQHH7rKqoVUXWGs8-fyFtl3HaFOcopLQeaX-UEIqi0C
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", Haciqabul TV
+http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="Yutubdan gələnlər", AZ | Biznes TV
 https://rr5---sn-qja5m5-5h.googlevideo.com/videoplayback?expire=1798132591&ei=Dv8sa_zqOomWsfIPireQ2Qg&ip=172.184.213.241&id=o-AGwQXYj-UDkW6rNWj9Lme2P61IIA080Xq35rGfUsV_am&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=352&met=1798110990%2C&mh=vC&mm=31%2C26&mn=sn-qja5m5-5h%2Csn-2o2imf-5j&ms=au%2Conr&mv=u&mvi=5&pl=15&rms=au%2Cau&pcm2=no&siu=1&bui=AZIlyChm1zJBUQg6iEypYWM12Z_nI4XgntIR2fj0dhS62bFS4Ewudv6BsnGtvte3Jai1ipX_qw&spc=nfZ8ZqnN3FDhStPd8HlrxkDe906BtTlWte4&vprv=1&svpuc=1&mime=video%2Fmp4&ns=cKsHIEb5kkbQZFEC_sr2Pm4b&rqh=1&gir=yes&clen=26126880&ratebypass=yes&dur=357.800&lmt=1798106369797705&mt=1798110507&fvip=1&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5309224&n=Zff4-tlWg_nxHg&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AE0s2JYwRQIhAL70LC_qLon7w1hEvdaLJKKv-j7ahfdLx02qX-Orjv-eAiAdoJL42kQUleLleRC0eAA8T9h2KR1sGMWg3tuaWz7hEA%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms&lsig=APaTxxMwRgIhAIuAF8Pj8rH3ALgLssF6OoUYZIPawTggppdm2ND1eKA3AiEAm5AIWhm1iztpjcwzvJAEw_uvvcgRATve74-qNNtE-yk%3D
 #EXTINF:-1, Vilayət tv
@@ -29,12 +31,12 @@ https://nl.livekadeh.com/hls2/vilayet.m3u8
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1, BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", Haciqabul TV
-http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", NAXÇIVAN TV
 https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
 https://operativmm.az/tvs/arb24/stream/stream.m3u8
+#EXTINF:-1 group-title="2. Azerbaijan", AZ: Konul TV HD
+http://ru3.hls.gd/ch1704/mono.m3u8?token=gasanov.v2_9ON2_Tv-C9pB2ScGqkYqu689lsMl1fSR0DqTItAb6rfbMMl29nBUxOdw8bfDmxYlIYH2F86Jn9v0
 #EXTINF:-1 group-title="Azərbaycan", Real TV
 http://ru3.hls.gd/ch1543/mono.m3u8?token=gasanov.v2_phtbvK2mfWoA-cs66LbHxxKsd6PIsxDEyagf0VH861E5fcrVrlMhJ58_2qyOCSy0SBYaWHPSwTF9
 #EXTINF:-1 group-title="Azərbaycan", APA TV
@@ -2097,8 +2099,6 @@ http://ru3.hls.gd/ch2471/mono.m3u8?token=gasanov.v2_XKg8l4uqTaIHD_EzBmxg4Cj9t0dl
 http://ru3.hls.gd/ch2470/mono.m3u8?token=gasanov.v2_u0bukU4IH6_7WpbX4dO14i_K3-wvUXCXO6xoD8nR7DE2X6HIUGEJEWd42hX9nt9FjGCEp_JXOQtu
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Muzik Azerbaycan
 http://ru3.hls.gd/ch2556/mono.m3u8?token=gasanov.v2_iBI1UFGKq3ZjHhmQIK5fsMfwhJC0zwjo-TlklPyWu8HKlZWdZ1Hep3tZcciWpS34uWiXGuI-IAr2
-#EXTINF:-1 group-title="2. Azerbaijan", AZ: Konul TV HD
-http://ru3.hls.gd/ch1704/mono.m3u8?token=gasanov.v2_9ON2_Tv-C9pB2ScGqkYqu689lsMl1fSR0DqTItAb6rfbMMl29nBUxOdw8bfDmxYlIYH2F86Jn9v0
 #EXTINF:-1 group-title="3. Türkiye", TR: A Spor HD
 http://ru3.hls.gd/ch1354/mono.m3u8?token=gasanov.v2_KStwk8NFj9YpOqxkfJdiQ3G67TdHQ3in62_mPfz9wCLhEzbi4RenaoJa58zJw9y43-cVNQfy1uC2
 #EXTINF:-1 group-title="3. Türkiye", TR: ATV HD
