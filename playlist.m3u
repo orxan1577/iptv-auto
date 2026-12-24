@@ -30,7 +30,7 @@ http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1, BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
-http://ru3.hls.gd/ch1540/mono.m3u8?token=gasanov.v2_LvufbfaHtngroh328_0jclWI09fvL6MuOje0OPzG2joO5GSfPR5ED6KbOFHEq0tL4LU8vB6olHsy
+https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Real TV
 http://ru3.hls.gd/ch1543/mono.m3u8?token=gasanov.v2_phtbvK2mfWoA-cs66LbHxxKsd6PIsxDEyagf0VH861E5fcrVrlMhJ58_2qyOCSy0SBYaWHPSwTF9
 #EXTINF:-1 group-title="Azərbaycan", APA TV
@@ -2057,6 +2057,8 @@ http://ru3.hls.gd/ch500/mono.m3u8?token=gasanov.v2_iRMlmkjToaqw96nogkS5z83qVwx-7
 http://ru3.hls.gd/ch1696/mono.m3u8?token=gasanov.v2_BZv-yZZDJX6xtp_zy44R0dM7ZNQkX2FJhBBdw3BGG3EiZX2XJ_4ZpeFZrYo2JbMG1-eSgIoHTSH6
 #EXTINF:-1 group-title="1. News/Новости", RT HD
 http://ru3.hls.gd/ch127/mono.m3u8?token=gasanov.v2_zh_MgA8TZzoLQtj_sSSJSCqTrY4zCr4Lf7gjD6PJ8bh_SexJt5Lfk22nZL7N3avl6rSiGXUiszg
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
+https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: ARB Kepez
 http://ru3.hls.gd/ch1694/mono.m3u8?token=gasanov.v2_KfPiMp25jU94RYJqlUSoKIJxHwb_7tClIGeWkkM7_6FkDLc40NLC_eiZpYG_9IJsX05K6XMFmTLK
 #EXTINF:-1 group-title="1. News/Новости", Al Jazeera
@@ -2071,8 +2073,6 @@ http://ru3.hls.gd/ch1699/mono.m3u8?token=gasanov.v2_sZ5lf0to--laf9GjnGgVaq6WGzIt
 http://ru3.hls.gd/ch1692/mono.m3u8?token=gasanov.v2_oNzno75QFNchUaFfmVatwQOnmYb0Xv6UQ95LVHTb5bnMHZ6VuD81IMW67oKZH81GYojErdKH92uv
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Idman
 http://ru3.hls.gd/ch1536/mono.m3u8?token=gasanov.v2_4kp4bwhmQuZhHUsP0p3w3mC1fC2lkrNx9jbAb9ZbaMK0AHbVSbXcQQQZfKivaaW9PJB82lqMUzQ2
-#EXTINF:-1 group-title="2. Azerbaijan", AZ: ARB Gunes
-http://ru3.hls.gd/ch1532/mono.m3u8?token=gasanov.v2_ZIPrAOL6seL9eujCnwzqTBXSmv04n53ahsH8qs0UQazC2rvhzjPJWP7Ghn-fR7xVBy_DH7MvlXN5
 #EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://i.imgur.com/wVT0dwO.png", AZ: CBC
 http://ru3.hls.gd/ch1533/mono.m3u8?token=gasanov.v2_gJ73yieU1L0YenIVPBbxBlfZwy4r5vD3gNa8EaiaP9pNjVsru9PuF60BqkSeaxKiBRsB7D5aGkHP
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Gunaz TV
@@ -2653,12 +2653,8 @@ https://tv.gunaz.tv/hls/live.m3u8
 https://ip100.radyotelekomtv.com:3274/hybrid/play.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", F TV
 https://stream.ftv.az/live/ftv.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
-https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", SON ÜMİD TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB24 TV
-https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", LİVE TV
 https://tv.mobyservice.ru/livetv/index.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", VİLAYƏT TV
