@@ -43,8 +43,13 @@ SEARCH_CATEGORIES = [
     {"tag": "RU", "query": "ytsearch10:россия 24 рбк мир 24 нтв прямой эфир"},
 ]
 
-# 3. Digər açıq IPTV mənbələri (AZ, TR, RU)
+# 3. Açıq IPTV və sənin əlavə etdiyin mənbələr (Logolar və qruplar ilə)
 EXTERNAL_M3U_SOURCES = [
+    {"tag": "AZTR-WEB", "url": "http://31.57.108.245:8080/%D0%90%D0%B7%D0%B5%D1%80%D0%B1%D0%B0%D0%B9%D0%B4%D0%B6%D0%B0%D0%BD%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F_1.m3u", "limit": 200},
+    {"tag": "EX-WEB", "url": "http://cyriustv.cc/P9HFDQPPG5HM.m3u", "limit": 150},
+    {"tag": "EX-WEB", "url": "http://cyriustv.cc/JHZ52RBDKE7A.m3u", "limit": 150},
+    {"tag": "EX-WEB", "url": "http://cyriustv.cc/CXXXU8SDFXAF.m3u", "limit": 150},
+    {"tag": "EX-WEB", "url": "http://cyriustv.cc/SZYFAZKDFNKW.m3u", "limit": 150},
     {"tag": "AZ-WEB", "url": "https://iptv-org.github.io/iptv/countries/az.m3u", "limit": 30},
     {"tag": "TR-WEB", "url": "https://iptv-org.github.io/iptv/countries/tr.m3u", "limit": 40},
     {"tag": "RU-WEB", "url": "https://iptv-org.github.io/iptv/countries/ru.m3u", "limit": 40},
@@ -95,11 +100,17 @@ def base_cmd(has_cookies):
 
 
 def verify_m3u8(url):
+    if not url or not url.startswith(("http://", "https://")):
+        return False
     try:
         with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=5, stream=True) as resp:
-            resp.raise_for_status()
-            chunk = next(resp.iter_content(chunk_size=512), b"").decode("utf-8", errors="ignore")
-            return "#EXTM3U" in chunk
+            if resp.status_code >= 400:
+                return False
+            chunk = next(resp.iter_content(chunk_size=512), b"")
+            if not chunk:
+                return False
+            text = chunk.decode("utf-8", errors="ignore")
+            return ("#EXTM3U" in text) or (resp.headers.get("content-type", "").startswith(("video/", "application/")))
     except Exception:
         return False
 
@@ -182,28 +193,57 @@ def fast_search_live_ids(tag, query, has_cookies):
     return found
 
 
+def extract_attr(extinf_line, attr_name):
+    m = re.search(rf'{attr_name}="([^"]*)"', extinf_line, flags=re.IGNORECASE)
+    return m.group(1).strip() if m else ""
+
+
+def set_attr(extinf_line, attr_name, value):
+    if not value:
+        return extinf_line
+    if re.search(rf'{attr_name}="[^"]*"', extinf_line, flags=re.IGNORECASE):
+        return re.sub(rf'{attr_name}="[^"]*"', f'{attr_name}="{value}"', extinf_line, flags=re.IGNORECASE)
+    comma_idx = extinf_line.find(",")
+    if comma_idx != -1:
+        return f'{extinf_line[:comma_idx]} {attr_name}="{value}"{extinf_line[comma_idx:]}'
+    return extinf_line
+
+
+def build_extinf(name, logo="", group=""):
+    parts = ["#EXTINF:-1"]
+    if logo:
+        parts.append(f'tvg-logo="{logo}"')
+    if group:
+        parts.append(f'group-title="{group}"')
+    return f'{" ".join(parts)},{name}'
+
+
 def fetch_external_m3u_channels():
     candidates = []
     for src in EXTERNAL_M3U_SOURCES:
         try:
-            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
             resp.raise_for_status()
             lines = resp.text.splitlines()
-        except Exception:
+        except Exception as e:
+            print(f"[XƏTA-MƏNBƏ] {src['url']} -> {e}")
             continue
 
         count = 0
-        current_name = None
+        current = None
         for line in lines:
             line = line.strip()
             if line.startswith("#EXTINF:"):
                 comma_idx = line.find(",")
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
                 raw_name = re.sub(r"\s*\(.*?\)", "", raw_name).strip()
-                current_name = f"{src['tag']} | {raw_name}" if raw_name else None
-            elif line.startswith(("http://", "https://")) and current_name:
-                candidates.append({"name": current_name, "stream_url": line})
-                current_name = None
+                logo = extract_attr(line, "tvg-logo")
+                group = extract_attr(line, "group-title") or src["tag"]
+                current = {"name": raw_name, "logo": logo, "group": group, "tag": src["tag"]} if raw_name else None
+            elif line.startswith(("http://", "https://")) and current:
+                current["stream_url"] = line
+                candidates.append(current)
+                current = None
                 count += 1
                 if count >= src["limit"]:
                     break
@@ -212,11 +252,14 @@ def fetch_external_m3u_channels():
 
 def normalize_key(name):
     n = name.strip().lower()
-    for p in ("az-web |", "tr-web |", "ru-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
+    for p in ("az-web |", "tr-web |", "ru-web |", "ex-web |", "aztr-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
         if n.startswith(p):
             n = n[len(p):].strip()
             break
-    return n
+    n = re.sub(r"★|\(.*?\)|\[.*?\]", " ", n)
+    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|az|dvbc|tv)\b", " ", n)
+    n = re.sub(r"[^a-zа-яёəğıiöşü0-9]+", " ", n)
+    return n.strip()
 
 
 def main():
@@ -229,9 +272,9 @@ def main():
     if not lines or not lines[0].startswith("#EXTM3U"):
         lines.insert(0, "#EXTM3U")
 
-    # YouTube və WEB kanallarını ayrı saxla ki, sənin öz kanallarının m3u8 linkinə TOXUNULMASIN
+    # YouTube və WEB kanallarını ayrı saxla
     yt_streams = {}
-    web_streams = {}
+    web_streams = {}  # key -> {"name", "url", "logo", "group"}
     seen_ids = set()
 
     # 1. Sabit YouTube kanalları
@@ -253,9 +296,9 @@ def main():
         key = normalize_key(name)
         yt_streams[key] = (name, stream_url)
         print(f"[OK] Sabit YT: {name}")
-        if "biznes tv" in key:
+        if "biznes" in key:
             BIZNES_OUTPUT.write_text(
-                f'#EXTM3U\n#EXTINF:-1 group-title="{YT_GROUP_NAME}",{name}\n{stream_url}\n',
+                f'#EXTM3U\n{build_extinf(name, group=YT_GROUP_NAME)}\n{stream_url}\n',
                 encoding="utf-8",
             )
 
@@ -288,35 +331,37 @@ def main():
                     yt_streams[key] = (name, stream_url)
                     print(f"[OK] YT: {name}")
 
-    # 3. Açıq IPTV mənbələri (AZ-WEB, TR-WEB, RU-WEB)
+    # 3. Açıq IPTV və yeni mənbələr (logolar və qruplar ilə)
     ext_candidates = fetch_external_m3u_channels()
 
     def ext_worker(item):
         ok = verify_m3u8(item["stream_url"])
-        return item["name"], (item["stream_url"] if ok else None)
+        return item if ok else None
 
     with ThreadPoolExecutor(max_workers=16) as executor:
         futures = [executor.submit(ext_worker, item) for item in ext_candidates]
         for fut in as_completed(futures):
-            name, stream_url = fut.result()
-            if stream_url:
-                key = normalize_key(name)
-                if key not in web_streams:
-                    web_streams[key] = (name, stream_url)
-                    print(f"[OK] WEB: {name}")
+            item = fut.result()
+            if item:
+                key = normalize_key(item["name"])
+                if key and key not in web_streams:
+                    web_streams[key] = {
+                        "name": item["name"],
+                        "url": item["stream_url"],
+                        "logo": item["logo"],
+                        "group": item["group"],
+                    }
+                    print(f"[OK] WEB ({item['group']}): {item['name']}")
 
     if not yt_streams and not web_streams:
         return 1
 
-    # 4. SİYAHINI YENİLƏ:
-    # - Sənin öz kanallarının yeri və m3u8 linki DƏYİŞMİR!
-    # - Köhnə avtomatik YouTube kanalları buradan çıxarılıb ən axıra (Yutubdan gələnlər papkasına) yığılır.
-    # - WEB kanalları yalnız öz aralarında yenilənir.
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Heç bir şəxsi kanal itmir və sıralama pozulmur!)
     yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
-    web_auto_prefixes = ("az-web |", "tr-web |", "ru-web |")
     updated_lines = []
-    kept_web_keys = set()
+    matched_web_keys = set()
     kept_user_count = 0
+    fixed_count = 0
     i = 0
 
     while i < len(lines):
@@ -332,56 +377,59 @@ def main():
                 url_idx += 1
 
             has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
+            old_url = lines[url_idx].strip() if has_url else ""
 
             # Əgər kanal adında ★ varsa və ya LOCKED_CHANNELS siyahısındadırsa — TOXUNMA!
             if "★" in ch_name or key in LOCKED_CHANNELS:
                 updated_lines.append(line)
                 if has_url:
-                    updated_lines.append(lines[url_idx])
+                    updated_lines.append(old_url)
                     i = url_idx + 1
                 else:
                     i += 1
+                matched_web_keys.add(key)
                 kept_user_count += 1
                 continue
 
-            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (aşağıda ən axıra əlavə olunacaq)
+            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (ən axıra əlavə olunacaq)
             is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
             if is_auto_yt:
                 i = (url_idx + 1) if has_url else (i + 1)
                 continue
 
-            # Avtomatik WEB kanallarını öz yerində yenilə
-            is_auto_web = ch_lower.startswith(web_auto_prefixes)
-            if is_auto_web:
-                if key in web_streams:
-                    _, new_url = web_streams[key]
-                    updated_lines.append(line)
-                    updated_lines.append(new_url)
-                    kept_web_keys.add(key)
-                i = (url_idx + 1) if has_url else (i + 1)
-                continue
+            # Sənin kanalların və WEB kanalları — HEÇ BİRİ SİLİNMİR!
+            new_extinf = line
+            final_url = old_url
+            if key in web_streams:
+                matched_web_keys.add(key)
+                src_info = web_streams[key]
+                # Loqosu yoxdursa, mənbədən götürüb əlavə et
+                if not extract_attr(new_extinf, "tvg-logo") and src_info["logo"]:
+                    new_extinf = set_attr(new_extinf, "tvg-logo", src_info["logo"])
+                # Əgər köhnə link İŞLƏMİRSƏ, mənbədəki işləyən linklə bərpa et
+                if not old_url or not verify_m3u8(old_url):
+                    final_url = src_info["url"]
+                    fixed_count += 1
+                    print(f"[BƏRPA OLUNDU] {ch_name}")
 
-            # Sənin öz kanalların — HEÇ NƏYİ DƏYİŞMƏ, olduğu kimi saxla!
-            updated_lines.append(line)
-            if has_url:
-                updated_lines.append(lines[url_idx])
-                i = url_idx + 1
-            else:
-                i += 1
+            updated_lines.append(new_extinf)
+            if final_url:
+                updated_lines.append(final_url)
+            i = (url_idx + 1) if has_url else (i + 1)
             kept_user_count += 1
             continue
 
         updated_lines.append(line)
         i += 1
 
-    # 5a. Yeni WEB kanallarını əlavə et
+    # 5a. Sənin siyahında OLMAYAN, amma mənbələrdə işləyən yeni kanalları logolu əlavə et
     new_web_added = 0
-    for key, (full_name, new_url) in web_streams.items():
-        if key not in kept_web_keys:
+    for key, info in web_streams.items():
+        if key not in matched_web_keys:
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
-            updated_lines.append(f"#EXTINF:-1,{full_name}")
-            updated_lines.append(new_url)
+            updated_lines.append(build_extinf(info["name"], logo=info["logo"], group=info["group"]))
+            updated_lines.append(info["url"])
             new_web_added += 1
 
     # 5b. BÜTÜN YouTube kanallarını ən axıra ("Yutubdan gələnlər" papkasına) əlavə et
@@ -389,12 +437,12 @@ def main():
     for key, (full_name, new_url) in yt_streams.items():
         if updated_lines and updated_lines[-1].strip() != "":
             updated_lines.append("")
-        updated_lines.append(f'#EXTINF:-1 group-title="{YT_GROUP_NAME}",{full_name}')
+        updated_lines.append(build_extinf(full_name, group=YT_GROUP_NAME))
         updated_lines.append(new_url)
         yt_added += 1
 
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-    print(f"Yeniləndi: {kept_user_count} şəxsi kanal qorundu, {new_web_added} yeni WEB, {yt_added} YouTube kanalı axıra əlavə olundu.")
+    print(f"Yeniləndi: {kept_user_count} kanal öz yerində qorundu ({fixed_count} bərpa olundu), {new_web_added} yeni logolu kanal, {yt_added} YouTube kanalı axıra əlavə olundu.")
     return 0
 
 
