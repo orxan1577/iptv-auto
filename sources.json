@@ -8,5 +8,10 @@
     "tag": "09",
     "url": "http://31.57.108.245:8080/АзербайджанТурция_1.m3u",
     "limit": 190
+  },
+  {
+    "tag": "Tokenli",
+    "url": "http://cyriustv.cc/P9HFDQPPG5HM.m3u",
+    "limit": 2048
   }
 ]
