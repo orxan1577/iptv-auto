@@ -85,12 +85,12 @@
       padding: 7px;
       margin-bottom: 8px;
       display: grid;
-      gap: 5px;
+      gap: 6px;
       max-width: 820px;
       margin-left: auto;
       margin-right: auto;
     }
-    .add-box {
+    .panel-box {
       background: #090d16;
       border: 1px solid #1d4ed8;
       border-radius: 7px;
@@ -98,32 +98,55 @@
       display: grid;
       gap: 5px;
     }
+    .panel-box.sources-box { border-color: #0f766e; }
+    .panel-box.folders-box { border-color: #7c3aed; }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
     .add-title {
       font-size: 8.5px;
       font-weight: bold;
       color: #93c5fd;
+    }
+    .sources-box .add-title { color: #5eead4; }
+    .folders-box .add-title { color: #c4b5fd; }
+    .toggle-badge {
+      font-size: 8px;
+      color: #94a3b8;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
     .add-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 5px;
     }
+    .add-grid-3 {
+      display: grid;
+      grid-template-columns: 90px 1fr 65px;
+      gap: 5px;
+    }
     @media (max-width: 680px) {
-      .add-grid { grid-template-columns: 1fr; }
+      .add-grid, .add-grid-3 { grid-template-columns: 1fr; }
     }
     .logo-row {
       display: flex;
       gap: 5px;
       align-items: center;
     }
-    input, button {
+    input, button, select {
       width: 100%;
       padding: 6px 8px;
       border-radius: 6px;
       border: 1px solid #334155;
       font-size: 9px;
     }
-    input {
+    input, select {
       background: #090d16;
       color: #f8fafc;
     }
@@ -144,6 +167,7 @@
       color: #fff;
     }
     .btn-add { background: #0284c7; }
+    .btn-src-add { background: #0f766e; }
     .btn-save { background: #16a34a; }
     .btn-reload { background: #2563eb; }
     .btn-clear { background: #334155; grid-column: span 2; }
@@ -160,6 +184,65 @@
       color: #fbbf24;
       min-height: 12px;
       text-align: center;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .folder-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 3px 5px;
+      font-size: 8px;
+      color: #e2e8f0;
+    }
+    .folder-chip.active {
+      background: #4c1d95;
+      border-color: #a78bfa;
+      color: #fff;
+    }
+    .chip-name {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .chip-act {
+      width: auto;
+      padding: 1px 4px;
+      font-size: 7.5px;
+      border-radius: 3px;
+      background: #334155;
+    }
+    .chip-act.del { background: #b91c1c; }
+    .source-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 8px;
+    }
+    .source-info {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #cbd5e1;
+    }
+    .source-tag {
+      color: #5eead4;
+      font-weight: bold;
+      margin-right: 4px;
     }
     .list {
       max-width: 820px;
@@ -182,14 +265,6 @@
       background: #0c4a6e;
       border: 1.5px solid #38bdf8;
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 6px 14px rgba(2, 132, 199, 0.45);
-    }
-    .card.dragging .ch-name {
-      color: #e0f2fe;
-    }
-    .card.dragging .order-badge {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #7dd3fc;
     }
     .card.drag-over {
       background: rgba(2, 132, 199, 0.22);
@@ -219,6 +294,19 @@
       font-size: 8px;
       font-weight: bold;
       flex-shrink: 0;
+    }
+    .group-badge {
+      background: #2e1065;
+      color: #ddd6fe;
+      border: 1px solid #7c3aed;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 7.5px;
+      flex-shrink: 0;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .ch-logo {
       width: 22px;
@@ -256,48 +344,22 @@
       flex-shrink: 0;
       flex-wrap: wrap;
     }
-    .play-btn {
-      width: auto;
-      padding: 4px 7px;
-      font-size: 8.5px;
-      border-radius: 5px;
-      background: #16a34a;
-      color: #fff;
-    }
-    .mini-btn {
+    .play-btn, .mini-btn, .edit-btn, .logo-btn, .folder-btn, .del-btn, .colon-btn {
       width: auto;
       padding: 4px 6px;
       font-size: 8.5px;
       border-radius: 5px;
-      background: #334155;
     }
-    .edit-btn {
-      width: auto;
-      padding: 4px 6px;
-      font-size: 8.5px;
-      border-radius: 5px;
-      background: #7c3aed;
-    }
-    .logo-btn {
-      width: auto;
-      padding: 4px 6px;
-      font-size: 8.5px;
-      border-radius: 5px;
-      background: #0f766e;
-    }
-    .del-btn {
-      width: auto;
-      padding: 4px 6px;
-      font-size: 8.5px;
-      border-radius: 5px;
-      background: #dc2626;
-    }
+    .play-btn { background: #16a34a; }
+    .mini-btn { background: #334155; }
+    .edit-btn { background: #7c3aed; }
+    .logo-btn { background: #0f766e; }
+    .folder-btn { background: #b45309; }
+    .del-btn { background: #dc2626; }
     .colon-btn {
-      width: auto;
       padding: 4px 7px;
       font-size: 9.5px;
       font-weight: 900;
-      border-radius: 5px;
       background: #0369a1;
       border: 1px solid #38bdf8;
       color: #e0f2fe;
@@ -323,31 +385,10 @@
       border: 1px solid #475569;
       border-radius: 5px;
     }
-    .num-input {
-      width: 65px;
-      flex: 0 0 auto;
-    }
-    .ok-btn {
-      width: auto;
-      padding: 5px 8px;
-      font-size: 8.5px;
-      background: #16a34a;
-      border-radius: 5px;
-    }
-    .pick-btn {
-      width: auto;
-      padding: 5px 7px;
-      font-size: 8.5px;
-      background: #0f766e;
-      border-radius: 5px;
-    }
-    .cancel-btn {
-      width: auto;
-      padding: 5px 7px;
-      font-size: 8.5px;
-      background: #475569;
-      border-radius: 5px;
-    }
+    .num-input { width: 65px; flex: 0 0 auto; }
+    .ok-btn { width: auto; padding: 5px 8px; font-size: 8.5px; background: #16a34a; border-radius: 5px; }
+    .pick-btn { width: auto; padding: 5px 7px; font-size: 8.5px; background: #0f766e; border-radius: 5px; }
+    .cancel-btn { width: auto; padding: 5px 7px; font-size: 8.5px; background: #475569; border-radius: 5px; }
     .drag-handle {
       width: auto;
       padding: 4px 7px;
@@ -361,14 +402,8 @@
       user-select: none;
       cursor: grab;
     }
-    .card.dragging .drag-handle {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-    .hidden-file {
-      display: none;
-    }
+    .hidden-file { display: none; }
+    .collapsed { display: none; }
   </style>
 </head>
 <body>
@@ -388,18 +423,50 @@
   </div>
 
   <div id="topBar" class="top-bar">
-    <input id="search" class="search-input" oninput="renderList()" placeholder="Kanal adı yaz (məs: ATV, Show, Space)..." />
+    <input id="search" class="search-input" oninput="renderList()" placeholder="Kanal və ya papka adı yaz (məs: ATV, Show, Space)..." />
     <input id="token" type="password" autocomplete="off" placeholder="GitHub Token (1 dəfə yaz, yadda qalacaq)..." />
 
-    <div class="add-box">
-      <div class="add-title">Yeni Kanal Əlavə Et (1-ci sıraya düşür və M3U formatına yazılır)</div>
+    <!-- Mənbə İdarəetməsi -->
+    <div class="panel-box sources-box">
+      <div class="box-head" onclick="toggleSection('sourcesBody', 'sourcesToggle')">
+        <div class="add-title">🌐 Mənbələr (M3U Linkləri — sources.json)</div>
+        <span id="sourcesToggle" class="toggle-badge">Aç / Bağla</span>
+      </div>
+      <div id="sourcesBody" class="collapsed" style="display:grid; gap:5px;">
+        <div class="add-grid-3">
+          <input id="srcTag" type="text" placeholder="Etiket (AZ, TR)..." />
+          <input id="srcUrl" type="text" placeholder="https://.../list.m3u" />
+          <input id="srcLimit" type="number" min="1" value="150" placeholder="Limit" />
+        </div>
+        <button class="btn-src-add" type="button" onclick="addSource()">+ Mənbə Əlavə Et (GitHub-a yazılır)</button>
+        <div id="sourcesList" style="display:grid; gap:4px;"></div>
+      </div>
+    </div>
+
+    <!-- Papka İdarəetməsi -->
+    <div class="panel-box folders-box">
+      <div class="box-head" onclick="toggleSection('foldersBody', 'foldersToggle')">
+        <div class="add-title">📁 Papkalar (Süz, Adını Dəyiş, Sil)</div>
+        <span id="foldersToggle" class="toggle-badge">Gizlət / Göstər</span>
+      </div>
+      <div id="foldersBody" style="display:grid; gap:5px;">
+        <div id="foldersChips" class="chips-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Yeni Kanal Əlavə Et -->
+    <div class="panel-box">
+      <div class="add-title">+ Yeni Kanal Əlavə Et (1-ci sıraya düşür)</div>
       <div class="add-grid">
         <input id="newName" type="text" placeholder="Yeni kanalın adı (məs: Xəzər TV)..." />
         <input id="newUrl" type="text" placeholder="https://.../stream.m3u8" />
       </div>
-      <div class="logo-row">
-        <input id="newLogo" type="text" placeholder="Şəkil linki və ya qalereyadan seç..." />
-        <button class="btn-gallery" type="button" onclick="openGalleryForNew()">Qalereya</button>
+      <div class="add-grid">
+        <input id="newGroup" type="text" placeholder="Papka adı (məs: AZƏRBAYCAN)..." />
+        <div class="logo-row">
+          <input id="newLogo" type="text" placeholder="Şəkil linki və ya qalereya..." />
+          <button class="btn-gallery" type="button" onclick="openGalleryForNew()">Qalereya</button>
+        </div>
       </div>
       <button class="btn-add" type="button" onclick="addChannel()">+ Kanal Əlavə Et (1-ci Sıraya)</button>
     </div>
@@ -407,7 +474,7 @@
     <div class="btn-row">
       <button class="btn-reload" type="button" onclick="loadChannels()">M3U Yenilə</button>
       <button class="btn-save" type="button" onclick="saveChannels()">GitHub-a Yaz</button>
-      <button class="btn-clear" type="button" onclick="clearSearch()">Axtarışı Təmizlə (Bütün Kanallar)</button>
+      <button class="btn-clear" type="button" onclick="clearSearch()">Axtarışı və Papka Filtrini Təmizlə</button>
     </div>
     <div id="status" class="status">Yüklənir...</div>
   </div>
@@ -419,12 +486,16 @@
     const REPO = "iptv-auto";
     const M3U_PATH = "playlist.m3u";
     const DELETED_PATH = "deleted_channels.json";
+    const SOURCES_PATH = "sources.json";
 
     let headerLines = ["#EXTM3U"];
     let channels = [];
     let fileSha = "";
     let deletedData = { names: [], urls: [] };
     let deletedSha = "";
+    let sourcesData = [];
+    let sourcesSha = "";
+    let activeFolderFilter = "__ALL__";
     let touchDragIndex = null;
     let activeEditor = { idx: null, mode: null };
     let galleryTarget = null;
@@ -441,13 +512,20 @@
       else localStorage.removeItem("panel_gh_token");
     });
 
+    function toggleSection(bodyId, badgeId) {
+      const body = document.getElementById(bodyId);
+      const isHidden = body.style.display === "none" || body.classList.contains("collapsed");
+      body.classList.remove("collapsed");
+      body.style.display = isHidden ? "grid" : "none";
+      document.getElementById(badgeId).textContent = isHidden ? "Bağla" : "Aç";
+    }
+
     function playChannel(idx) {
       const ch = channels[idx];
       if (!ch || !ch.url) {
         setStatus("Bu kanalın yayım linki yoxdur.");
         return;
       }
-
       const url = ch.url.trim();
       const modal = document.getElementById("playerModal");
       const title = document.getElementById("playerTitle");
@@ -460,11 +538,7 @@
       modal.style.display = "block";
       pStatus.textContent = "Yayım yüklənir...";
 
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
-
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
       if (window.location.protocol === "https:" && url.startsWith("http://")) {
         pStatus.textContent = "HTTP linkdir — brauzer bloklaya bilər. Sağdakı düymə ilə Televizo/VLC-də aç.";
       }
@@ -475,32 +549,22 @@
         hlsInstance.attachMedia(video);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
           pStatus.textContent = "Canlı yayım aktivdir";
-          video.play().catch(() => {
-            pStatus.textContent = "Videonun üzərinə basaraq başlat.";
-          });
+          video.play().catch(() => { pStatus.textContent = "Videonun üzərinə basaraq başlat."; });
         });
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) {
-            pStatus.textContent = "Brauzerdə açılmadı. Sağdakı düymə ilə Televizo/VLC-də aç.";
-          }
+          if (data.fatal) pStatus.textContent = "Brauzerdə açılmadı. Sağdakı düymə ilə Televizo/VLC-də aç.";
         });
       } else {
         video.src = url;
-        video.play().then(() => {
-          pStatus.textContent = "Canlı yayım aktivdir";
-        }).catch(() => {
-          pStatus.textContent = "Brauzerdə açılmadı. Sağdakı düymə ilə Televizo/VLC-də aç.";
-        });
+        video.play().then(() => { pStatus.textContent = "Canlı yayım aktivdir"; })
+          .catch(() => { pStatus.textContent = "Brauzerdə açılmadı. Sağdakı düymə ilə Televizo/VLC-də aç."; });
       }
     }
 
     function closePlayer() {
       const modal = document.getElementById("playerModal");
       const video = document.getElementById("videoPlayer");
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
       video.pause();
       video.removeAttribute("src");
       video.load();
@@ -515,9 +579,7 @@
     function returnToChannelCard(idx) {
       setTimeout(() => {
         const card = document.querySelector(`.card[data-real-idx="${idx}"]`);
-        if (card) {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 80);
     }
 
@@ -526,7 +588,6 @@
       const file = e.target.files && e.target.files[0];
       galleryInput.value = "";
       if (!file || galleryTarget === null) return;
-
       setStatus("Qalereyadan şəkil hazırlanır...");
       try {
         const dataUrl = await fileToSmallDataUrl(file, 160, 0.72);
@@ -536,7 +597,7 @@
         } else if (typeof galleryTarget === "number" && channels[galleryTarget]) {
           applyLogoChange(galleryTarget, dataUrl);
         }
-      } catch (err) {
+      } catch (_) {
         setStatus("Şəkil oxunarkən xəta baş verdi.");
       }
       galleryTarget = null;
@@ -548,22 +609,15 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxSize || h > maxSize) {
-              if (w > h) {
-                h = Math.round((h * maxSize) / w);
-                w = maxSize;
-              } else {
-                w = Math.round((w * maxSize) / h);
-                h = maxSize;
-              }
+              if (w > h) { h = Math.round((h * maxSize) / w); w = maxSize; }
+              else { w = Math.round((w * maxSize) / h); h = maxSize; }
             }
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, w);
             canvas.height = Math.max(1, h);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
@@ -574,35 +628,15 @@
       });
     }
 
-    function openGalleryForNew() {
-      galleryTarget = "new";
-      clearTopPanel();
-      galleryInput.click();
-    }
-
-    function openGalleryForChannel(idx) {
-      galleryTarget = idx;
-      clearTopPanel();
-      galleryInput.click();
-    }
-
-    function setStatus(msg) {
-      document.getElementById("status").textContent = msg;
-    }
+    function openGalleryForNew() { galleryTarget = "new"; galleryInput.click(); }
+    function openGalleryForChannel(idx) { galleryTarget = idx; galleryInput.click(); }
+    function setStatus(msg) { document.getElementById("status").textContent = msg; }
 
     function norm(str) {
-      return (str || "")
-        .toLowerCase()
-        .replace(/i̇/g, "i")
-        .replace(/ı/g, "i")
-        .replace(/ə/g, "e")
-        .replace(/ğ/g, "g")
-        .replace(/ü/g, "u")
-        .replace(/ş/g, "s")
-        .replace(/ö/g, "o")
-        .replace(/ç/g, "c")
-        .replace(/\s+/g, " ")
-        .trim();
+      return (str || "").toLowerCase().replace(/i̇/g, "i").replace(/ı/g, "i")
+        .replace(/ə/g, "e").replace(/ğ/g, "g").replace(/ü/g, "u")
+        .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
+        .replace(/\s+/g, " ").trim();
     }
 
     function decodeB64(b64) {
@@ -619,27 +653,20 @@
       return btoa(bin);
     }
 
-    function escapeAttr(val) {
-      return String(val || "").replace(/"/g, "&quot;");
-    }
+    function escapeAttr(val) { return String(val || "").replace(/"/g, "&quot;"); }
 
-    function setExtinfLogo(extinfLine, logoUrl) {
-      let line = extinfLine && extinfLine.startsWith("#EXTINF:")
-        ? extinfLine
-        : "#EXTINF:-1,";
-      const cleanLogo = (logoUrl || "").trim();
+    function setExtinfAttr(extinfLine, attrName, value) {
+      let line = extinfLine && extinfLine.startsWith("#EXTINF:") ? extinfLine : "#EXTINF:-1,";
+      const cleanVal = (value || "").trim();
+      const re = new RegExp(`${attrName}="[^"]*"`, "i");
+      const reRemove = new RegExp(`\\s*${attrName}="[^"]*"`, "i");
 
-      if (/tvg-logo="[^"]*"/i.test(line)) {
-        line = cleanLogo
-          ? line.replace(/tvg-logo="[^"]*"/i, `tvg-logo="${escapeAttr(cleanLogo)}"`)
-          : line.replace(/\s*tvg-logo="[^"]*"/i, "");
-      } else if (cleanLogo) {
+      if (re.test(line)) {
+        line = cleanVal ? line.replace(re, `${attrName}="${escapeAttr(cleanVal)}"`) : line.replace(reRemove, "");
+      } else if (cleanVal) {
         const commaIdx = line.indexOf(",");
-        if (commaIdx !== -1) {
-          line = `${line.slice(0, commaIdx)} tvg-logo="${escapeAttr(cleanLogo)}"${line.slice(commaIdx)}`;
-        } else {
-          line = `${line} tvg-logo="${escapeAttr(cleanLogo)}"`;
-        }
+        if (commaIdx !== -1) line = `${line.slice(0, commaIdx)} ${attrName}="${escapeAttr(cleanVal)}"${line.slice(commaIdx)}`;
+        else line = `${line} ${attrName}="${escapeAttr(cleanVal)}"`;
       }
       return line;
     }
@@ -654,63 +681,42 @@
       for (let i = 0; i < lines.length; i++) {
         const rawLine = lines[i];
         const line = rawLine.trim();
-
         if (!line) {
           if (parsed.length === 0 && !pendingExtinf) headers.push(rawLine);
           continue;
         }
-
-        if (line.startsWith("#EXTM3U")) {
-          headers.push(line);
-          continue;
-        }
-
-        if (line.startsWith("#EXTINF:")) {
-          pendingExtinf = line;
-          pendingExtras = [];
-          continue;
-        }
-
-        if (pendingExtinf && line.startsWith("#")) {
-          pendingExtras.push(line);
-          continue;
-        }
+        if (line.startsWith("#EXTM3U")) { headers.push(line); continue; }
+        if (line.startsWith("#EXTINF:")) { pendingExtinf = line; pendingExtras = []; continue; }
+        if (pendingExtinf && line.startsWith("#")) { pendingExtras.push(line); continue; }
 
         if (pendingExtinf && !line.startsWith("#")) {
           const commaIdx = pendingExtinf.indexOf(",");
-          const chName = commaIdx !== -1
-            ? pendingExtinf.slice(commaIdx + 1).trim()
-            : `Kanal ${parsed.length + 1}`;
+          const chName = commaIdx !== -1 ? pendingExtinf.slice(commaIdx + 1).trim() : `Kanal ${parsed.length + 1}`;
           const groupMatch = pendingExtinf.match(/group-title="([^"]*)"/i);
           const logoMatch = pendingExtinf.match(/tvg-logo="([^"]*)"/i);
-
           parsed.push({
             name: chName || `Kanal ${parsed.length + 1}`,
-            group: groupMatch ? groupMatch[1] : "",
+            group: groupMatch ? groupMatch[1].trim() : "",
             logo: logoMatch ? logoMatch[1].trim() : "",
             extinf: pendingExtinf,
             extras: pendingExtras,
             url: line
           });
-
           pendingExtinf = null;
           pendingExtras = [];
         } else if (parsed.length === 0) {
           headers.push(line);
         }
       }
-
-      if (!headers.some(h => h.trim().startsWith("#EXTM3U"))) {
-        headers.unshift("#EXTM3U");
-      }
-
+      if (!headers.some(h => h.trim().startsWith("#EXTM3U"))) headers.unshift("#EXTM3U");
       return { headers, parsed };
     }
 
     function buildM3U() {
       const out = [...headerLines];
       for (const ch of channels) {
-        let baseExtinf = setExtinfLogo(ch.extinf, ch.logo);
+        let baseExtinf = setExtinfAttr(ch.extinf, "tvg-logo", ch.logo);
+        baseExtinf = setExtinfAttr(baseExtinf, "group-title", ch.group);
         const commaIdx = baseExtinf.indexOf(",");
         const updatedExtinf = commaIdx !== -1
           ? `${baseExtinf.slice(0, commaIdx + 1)} ${ch.name}`
@@ -720,6 +726,220 @@
         out.push((ch.url || "").trim());
       }
       return out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
+    }
+
+    function getFoldersMap() {
+      const map = new Map();
+      for (const ch of channels) {
+        const g = (ch.group || "").trim() || "__NONE__";
+        map.set(g, (map.get(g) || 0) + 1);
+      }
+      return map;
+    }
+
+    function renderFoldersBar() {
+      const wrap = document.getElementById("foldersChips");
+      wrap.innerHTML = "";
+      const map = getFoldersMap();
+
+      const allChip = document.createElement("div");
+      allChip.className = "folder-chip" + (activeFolderFilter === "__ALL__" ? " active" : "");
+      allChip.innerHTML = `<span class="chip-name">Hamısı (${channels.length})</span>`;
+      allChip.onclick = () => { activeFolderFilter = "__ALL__"; renderFoldersBar(); renderList(); };
+      wrap.appendChild(allChip);
+
+      for (const [folderKey, count] of map.entries()) {
+        const isNone = folderKey === "__NONE__";
+        const label = isNone ? "Papkasız" : folderKey;
+        const chip = document.createElement("div");
+        chip.className = "folder-chip" + (activeFolderFilter === folderKey ? " active" : "");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "chip-name";
+        nameSpan.textContent = `${label} (${count})`;
+        nameSpan.onclick = () => {
+          activeFolderFilter = folderKey;
+          renderFoldersBar();
+          renderList();
+        };
+        chip.appendChild(nameSpan);
+
+        if (!isNone) {
+          const renBtn = document.createElement("button");
+          renBtn.className = "chip-act";
+          renBtn.type = "button";
+          renBtn.textContent = "✎";
+          renBtn.title = "Papkanın adını dəyiş";
+          renBtn.onclick = (e) => { e.stopPropagation(); renameFolder(folderKey); };
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "chip-act del";
+          delBtn.type = "button";
+          delBtn.textContent = "🗑";
+          delBtn.title = "Papkanı sil";
+          delBtn.onclick = (e) => { e.stopPropagation(); deleteFolder(folderKey); };
+
+          chip.appendChild(renBtn);
+          chip.appendChild(delBtn);
+        }
+        wrap.appendChild(chip);
+      }
+    }
+
+    function renameFolder(oldName) {
+      const newName = prompt(`"${oldName}" papkasının yeni adını yaz:`, oldName);
+      if (newName === null) return;
+      const clean = newName.trim();
+      if (!clean || clean === oldName) return;
+      let count = 0;
+      for (const ch of channels) {
+        if ((ch.group || "").trim() === oldName) {
+          ch.group = clean;
+          ch.extinf = setExtinfAttr(ch.extinf, "group-title", clean);
+          count++;
+        }
+      }
+      if (activeFolderFilter === oldName) activeFolderFilter = clean;
+      renderFoldersBar();
+      renderList();
+      setStatus(`"${oldName}" → "${clean}" (${count} kanal). Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+    }
+
+    function deleteFolder(folderName) {
+      const inside = channels.filter(ch => (ch.group || "").trim() === folderName);
+      const deleteInsideToo = confirm(
+        `"${folderName}" papkasında ${inside.length} kanal var.\n\n` +
+        `OK — Papkanı VƏ içindəki bütün kanalları SİL.\n` +
+        `Cancel — Kanallar qalsın, yalnız papka adını sil (Papkasız et).`
+      );
+
+      if (deleteInsideToo) {
+        for (const ch of inside) {
+          const nName = norm(ch.name);
+          const nUrl = (ch.url || "").trim();
+          if (nName && !deletedData.names.includes(nName)) deletedData.names.push(nName);
+          if (nUrl && !deletedData.urls.includes(nUrl)) deletedData.urls.push(nUrl);
+        }
+        channels = channels.filter(ch => (ch.group || "").trim() !== folderName);
+        if (activeFolderFilter === folderName) activeFolderFilter = "__ALL__";
+        setStatus(`"${folderName}" və içindəki ${inside.length} kanal silindi. "GitHub-a Yaz" bas.`);
+      } else {
+        for (const ch of channels) {
+          if ((ch.group || "").trim() === folderName) {
+            ch.group = "";
+            ch.extinf = setExtinfAttr(ch.extinf, "group-title", "");
+          }
+        }
+        if (activeFolderFilter === folderName) activeFolderFilter = "__ALL__";
+        setStatus(`"${folderName}" papkası silindi, ${inside.length} kanal Papkasız edildi. "GitHub-a Yaz" bas.`);
+      }
+      renderFoldersBar();
+      renderList();
+    }
+
+    function applyGroupChange(idx, newGroupRaw) {
+      const cleanGroup = (newGroupRaw || "").trim();
+      channels[idx].group = cleanGroup;
+      channels[idx].extinf = setExtinfAttr(channels[idx].extinf, "group-title", cleanGroup);
+      activeEditor = { idx: null, mode: null };
+      renderFoldersBar();
+      renderList();
+      returnToChannelCard(idx);
+      setStatus(`"${channels[idx].name}" → "${cleanGroup || "Papkasız"}". Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+    }
+
+    function renderSourcesList() {
+      const wrap = document.getElementById("sourcesList");
+      wrap.innerHTML = "";
+      if (!sourcesData.length) {
+        wrap.innerHTML = `<div style="font-size:8px;color:#94a3b8;">Hələ sources.json-da mənbə yoxdur.</div>`;
+        return;
+      }
+      sourcesData.forEach((src, i) => {
+        const row = document.createElement("div");
+        row.className = "source-item";
+        row.innerHTML = `<div class="source-info"><span class="source-tag">[${src.tag || "WEB"}]</span>${src.url} (${src.limit || 150})</div>`;
+        const del = document.createElement("button");
+        del.className = "chip-act del";
+        del.type = "button";
+        del.textContent = "🗑";
+        del.onclick = () => removeSource(i);
+        row.appendChild(del);
+        wrap.appendChild(row);
+      });
+    }
+
+    async function loadSources(headers) {
+      sourcesData = [];
+      sourcesSha = "";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${SOURCES_PATH}`, { headers });
+        if (res.ok) {
+          const d = await res.json();
+          sourcesSha = d.sha || "";
+          const parsed = JSON.parse(decodeB64(d.content));
+          sourcesData = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (_) {}
+      renderSourcesList();
+    }
+
+    async function saveSources(token) {
+      const body = {
+        message: `Update ${SOURCES_PATH}`,
+        content: encodeB64(JSON.stringify(sourcesData, null, 2) + "\n")
+      };
+      if (sourcesSha) body.sha = sourcesSha;
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${SOURCES_PATH}`, {
+        method: "PUT",
+        headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) {
+        const out = await res.json();
+        sourcesSha = out.content.sha;
+        return true;
+      }
+      return false;
+    }
+
+    async function addSource() {
+      const token = tokenEl.value.trim();
+      if (!token) { setStatus("Mənbə əlavə etmək üçün GitHub Token yaz."); return; }
+      const tag = document.getElementById("srcTag").value.trim() || "WEB";
+      const url = document.getElementById("srcUrl").value.trim();
+      const limit = parseInt(document.getElementById("srcLimit").value, 10) || 150;
+      if (!url.startsWith("http")) { setStatus("Düzgün http/https mənbə linki yaz."); return; }
+      if (sourcesData.some(s => s.url === url)) { setStatus("Bu mənbə artıq siyahıda var."); return; }
+
+      sourcesData.push({ tag, url, limit });
+      setStatus("Mənbə GitHub-a yazılır...");
+      const ok = await saveSources(token);
+      if (ok) {
+        document.getElementById("srcTag").value = "";
+        document.getElementById("srcUrl").value = "";
+        renderSourcesList();
+        setStatus("Yeni mənbə sources.json faylına əlavə olundu!");
+      } else {
+        sourcesData.pop();
+        setStatus("Mənbə yazılarkən xəta baş verdi.");
+      }
+    }
+
+    async function removeSource(i) {
+      const token = tokenEl.value.trim();
+      if (!token) { setStatus("Mənbə silmək üçün GitHub Token yaz."); return; }
+      if (!confirm("Bu mənbəni silmək istəyirsən?")) return;
+      const backup = sourcesData[i];
+      sourcesData.splice(i, 1);
+      const ok = await saveSources(token);
+      if (ok) {
+        renderSourcesList();
+        setStatus("Mənbə silindi!");
+      } else {
+        sourcesData.splice(i, 0, backup);
+        setStatus("Mənbə silinərkən xəta baş verdi.");
+      }
     }
 
     async function loadDeletedList(headers) {
@@ -744,90 +964,59 @@
       const token = tokenEl.value.trim();
       const headers = token ? { Authorization: `token ${token}` } : {};
       const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${M3U_PATH}`, { headers });
-      if (!res.ok) {
-        setStatus(`Yükləmə xətası (${M3U_PATH}): ${res.status}`);
-        return;
-      }
+      if (!res.ok) { setStatus(`Yükləmə xətası (${M3U_PATH}): ${res.status}`); return; }
       const data = await res.json();
       fileSha = data.sha;
-      const m3uText = decodeB64(data.content);
-      const result = parseM3U(m3uText);
+      const result = parseM3U(decodeB64(data.content));
       headerLines = result.headers;
       channels = result.parsed;
-      await loadDeletedList(headers);
+      await Promise.all([loadDeletedList(headers), loadSources(headers)]);
       activeEditor = { idx: null, mode: null };
+      renderFoldersBar();
       renderList();
       setStatus(`Hazırdır: ${channels.length} kanal (${M3U_PATH})`);
     }
 
     function addChannel() {
-      const nameInput = document.getElementById("newName");
-      const urlInput = document.getElementById("newUrl");
-      const logoInput = document.getElementById("newLogo");
+      const name = document.getElementById("newName").value.trim();
+      const url = document.getElementById("newUrl").value.trim();
+      const group = document.getElementById("newGroup").value.trim();
+      const logo = document.getElementById("newLogo").value.trim();
+      if (!name || !url) { setStatus("Yeni kanal üçün həm adı, həm də .m3u8 linkini yaz."); return; }
 
-      const name = nameInput.value.trim();
-      const url = urlInput.value.trim();
-      const logo = logoInput.value.trim();
+      deletedData.names = deletedData.names.filter(x => x !== norm(name));
+      deletedData.urls = deletedData.urls.filter(x => x !== url);
+      let extinf = setExtinfAttr(`#EXTINF:-1,${name}`, "tvg-logo", logo);
+      extinf = setExtinfAttr(extinf, "group-title", group);
 
-      if (!name || !url) {
-        setStatus("Yeni kanal üçün həm adı, həm də .m3u8 linkini yaz.");
-        return;
-      }
-
-      const nName = norm(name);
-      const nUrl = url.trim();
-      deletedData.names = deletedData.names.filter(x => x !== nName);
-      deletedData.urls = deletedData.urls.filter(x => x !== nUrl);
-
-      const extinf = setExtinfLogo(`#EXTINF:-1,${name}`, logo);
-
-      channels.unshift({
-        name,
-        group: "",
-        logo,
-        extinf,
-        extras: [],
-        url
-      });
-
-      nameInput.value = "";
-      urlInput.value = "";
-      logoInput.value = "";
+      channels.unshift({ name, group, logo, extinf, extras: [], url });
+      document.getElementById("newName").value = "";
+      document.getElementById("newUrl").value = "";
+      document.getElementById("newGroup").value = "";
+      document.getElementById("newLogo").value = "";
       activeEditor = { idx: null, mode: null };
+      renderFoldersBar();
       renderList();
       returnToChannelCard(0);
-      setStatus(`"${name}" #1 sırasına əlavə olundu. M3U-ya yazmaq üçün "GitHub-a Yaz" bas.`);
+      setStatus(`"${name}" #1 sırasına əlavə olundu. "GitHub-a Yaz" bas.`);
     }
 
     function deleteChannel(idx) {
       const ch = channels[idx];
       if (!ch) return;
-
-      if (!confirm(`"${ch.name || "Kanal"}" kanalını silmək istəyirsən? Yeniləmə zamanı geri qayıtmayacaq.`)) {
-        return;
-      }
-
-      const nName = norm(ch.name);
-      const nUrl = (ch.url || "").trim();
-
-      if (nName && !deletedData.names.includes(nName)) {
-        deletedData.names.push(nName);
-      }
-      if (nUrl && !deletedData.urls.includes(nUrl)) {
-        deletedData.urls.push(nUrl);
-      }
-
+      if (!confirm(`"${ch.name || "Kanal"}" kanalını silmək istəyirsən? Yeniləmə zamanı geri qayıtmayacaq.`)) return;
+      const nName = norm(ch.name), nUrl = (ch.url || "").trim();
+      if (nName && !deletedData.names.includes(nName)) deletedData.names.push(nName);
+      if (nUrl && !deletedData.urls.includes(nUrl)) deletedData.urls.push(nUrl);
       channels.splice(idx, 1);
-      if (activeEditor.idx === idx) {
-        activeEditor = { idx: null, mode: null };
-      }
-
+      if (activeEditor.idx === idx) activeEditor = { idx: null, mode: null };
+      renderFoldersBar();
       renderList();
-      setStatus(`"${ch.name}" silindi. GitHub-da qalıcı saxlamaq üçün "GitHub-a Yaz" bas.`);
+      setStatus(`"${ch.name}" silindi. Qalıcı saxlamaq üçün "GitHub-a Yaz" bas.`);
     }
 
     function moveChannel(fromIdx, toIdx) {
-      if (channels.length === 0) return;
+      if (!channels.length) return;
       const clampedTo = Math.max(0, Math.min(channels.length - 1, toIdx));
       if (fromIdx === clampedTo || fromIdx < 0 || fromIdx >= channels.length) return;
       const [moved] = channels.splice(fromIdx, 1);
@@ -835,39 +1024,33 @@
       activeEditor = { idx: null, mode: null };
       renderList();
       returnToChannelCard(clampedTo);
-      setStatus(`"${moved.name}" #${clampedTo + 1} sırasına atıldı. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+      setStatus(`"${moved.name}" #${clampedTo + 1} sırasına atıldı. "GitHub-a Yaz" bas.`);
     }
 
     function applyJump(fromIdx, targetNumStr) {
       const targetNum = parseInt(targetNumStr, 10);
-      if (Number.isNaN(targetNum) || targetNum < 1) {
-        setStatus("Düzgün sıra rəqəmi yaz (məsələn: 1, 25, 609).");
-        return;
-      }
+      if (Number.isNaN(targetNum) || targetNum < 1) { setStatus("Düzgün sıra rəqəmi yaz."); return; }
       moveChannel(fromIdx, targetNum - 1);
     }
 
     function applyNameChange(idx, newNameRaw) {
       const cleanName = (newNameRaw || "").trim();
-      if (!cleanName) {
-        setStatus("Kanal adı boş ola bilməz.");
-        return;
-      }
+      if (!cleanName) { setStatus("Kanal adı boş ola bilməz."); return; }
       channels[idx].name = cleanName;
       activeEditor = { idx: null, mode: null };
       renderList();
       returnToChannelCard(idx);
-      setStatus(`Kanal adı "${cleanName}" olaraq dəyişdirildi. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+      setStatus(`Kanal adı "${cleanName}" olaraq dəyişdirildi. "GitHub-a Yaz" bas.`);
     }
 
     function applyLogoChange(idx, newLogoRaw) {
       const cleanLogo = (newLogoRaw || "").trim();
       channels[idx].logo = cleanLogo;
-      channels[idx].extinf = setExtinfLogo(channels[idx].extinf, cleanLogo);
+      channels[idx].extinf = setExtinfAttr(channels[idx].extinf, "tvg-logo", cleanLogo);
       activeEditor = { idx: null, mode: null };
       renderList();
       returnToChannelCard(idx);
-      setStatus(`"${channels[idx].name}" kanalının şəkli yeniləndi. Yadda saxlamaq üçün "GitHub-a Yaz" bas.`);
+      setStatus(`"${channels[idx].name}" loqosu yeniləndi. "GitHub-a Yaz" bas.`);
     }
 
     function toggleEditor(idx, mode) {
@@ -878,7 +1061,6 @@
       } else {
         activeEditor = { idx, mode };
         renderList(idx);
-        clearTopPanel();
       }
     }
 
@@ -888,15 +1070,21 @@
       listEl.innerHTML = "";
 
       const entries = channels.map((ch, realIdx) => ({ ch, realIdx }));
-      const filtered = q
-        ? entries.filter(({ ch }) => norm(ch.name).includes(q) || norm(ch.group).includes(q))
-        : entries;
+      const filtered = entries.filter(({ ch }) => {
+        if (activeFolderFilter !== "__ALL__") {
+          const g = (ch.group || "").trim() || "__NONE__";
+          if (g !== activeFolderFilter) return false;
+        }
+        if (q) return norm(ch.name).includes(q) || norm(ch.group).includes(q);
+        return true;
+      });
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="card"><div class="ch-name">Bu adda kanal tapılmadı</div></div>`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card"><div class="ch-name">Bu adda/papkada kanal tapılmadı</div></div>`;
         return;
       }
 
+      const existingFolders = Array.from(getFoldersMap().keys()).filter(k => k !== "__NONE__");
       let editorInputToFocus = null;
 
       filtered.forEach(({ ch, realIdx }) => {
@@ -913,17 +1101,13 @@
         const badge = document.createElement("span");
         badge.className = "order-badge";
         badge.textContent = `#${realIdx + 1}`;
-
         titleWrap.appendChild(badge);
 
         if (ch.logo) {
           const img = document.createElement("img");
           img.className = "ch-logo";
           img.src = ch.logo;
-          img.alt = ch.name || "Logo";
-          img.onerror = () => {
-            img.style.display = "none";
-          };
+          img.onerror = () => { img.style.display = "none"; };
           titleWrap.appendChild(img);
         } else {
           const emptyLogo = document.createElement("span");
@@ -937,309 +1121,185 @@
         nameEl.textContent = ch.name || `Kanal ${realIdx + 1}`;
         titleWrap.appendChild(nameEl);
 
+        if (ch.group) {
+          const gBadge = document.createElement("span");
+          gBadge.className = "group-badge";
+          gBadge.textContent = ch.group;
+          titleWrap.appendChild(gBadge);
+        }
+
         const controls = document.createElement("div");
         controls.className = "controls";
 
         const playBtn = document.createElement("button");
-        playBtn.className = "play-btn";
-        playBtn.type = "button";
-        playBtn.textContent = "▶";
-        playBtn.title = "Kanalı izlə";
+        playBtn.className = "play-btn"; playBtn.type = "button"; playBtn.textContent = "▶";
         playBtn.onclick = () => playChannel(realIdx);
 
         const editNameBtn = document.createElement("button");
-        editNameBtn.className = "edit-btn";
-        editNameBtn.type = "button";
-        editNameBtn.textContent = "✎";
-        editNameBtn.title = "Kanalın adını dəyiş";
+        editNameBtn.className = "edit-btn"; editNameBtn.type = "button"; editNameBtn.textContent = "✎";
         editNameBtn.onclick = () => toggleEditor(realIdx, "name");
 
         const logoBtn = document.createElement("button");
-        logoBtn.className = "logo-btn";
-        logoBtn.type = "button";
-        logoBtn.textContent = "🖼";
-        logoBtn.title = "Kanalın şəklini/loqosunu əlavə et və ya dəyiş";
+        logoBtn.className = "logo-btn"; logoBtn.type = "button"; logoBtn.textContent = "🖼";
         logoBtn.onclick = () => toggleEditor(realIdx, "logo");
 
+        const folderBtn = document.createElement("button");
+        folderBtn.className = "folder-btn"; folderBtn.type = "button"; folderBtn.textContent = "📁";
+        folderBtn.title = "Papkanı dəyiş";
+        folderBtn.onclick = () => toggleEditor(realIdx, "group");
+
         const delBtn = document.createElement("button");
-        delBtn.className = "del-btn";
-        delBtn.type = "button";
-        delBtn.textContent = "🗑";
-        delBtn.title = "Kanalı sil (yeniləmədə geri qayıtmasın)";
+        delBtn.className = "del-btn"; delBtn.type = "button"; delBtn.textContent = "🗑";
         delBtn.onclick = () => deleteChannel(realIdx);
 
         const upBtn = document.createElement("button");
-        upBtn.className = "mini-btn";
-        upBtn.type = "button";
-        upBtn.textContent = "↑";
+        upBtn.className = "mini-btn"; upBtn.type = "button"; upBtn.textContent = "↑";
         upBtn.onclick = () => moveChannel(realIdx, realIdx - 1);
 
         const downBtn = document.createElement("button");
-        downBtn.className = "mini-btn";
-        downBtn.type = "button";
-        downBtn.textContent = "↓";
+        downBtn.className = "mini-btn"; downBtn.type = "button"; downBtn.textContent = "↓";
         downBtn.onclick = () => moveChannel(realIdx, realIdx + 1);
 
         const colonBtn = document.createElement("button");
-        colonBtn.className = "colon-btn";
-        colonBtn.type = "button";
-        colonBtn.textContent = ":";
-        colonBtn.title = "İstədiyin sıra nömrəsinə at";
+        colonBtn.className = "colon-btn"; colonBtn.type = "button"; colonBtn.textContent = ":";
         colonBtn.onclick = () => toggleEditor(realIdx, "jump");
 
         const handle = document.createElement("button");
-        handle.className = "drag-handle";
-        handle.type = "button";
-        handle.textContent = "⋮⋮";
-        handle.title = "Basıb saxla və sürüşdür";
-
+        handle.className = "drag-handle"; handle.type = "button"; handle.textContent = "⋮⋮";
         handle.addEventListener("touchstart", () => {
           touchDragIndex = realIdx;
           document.querySelectorAll(".card.dragging").forEach(c => c.classList.remove("dragging"));
           card.classList.add("dragging");
-          setStatus(`"${nameEl.textContent}" göyərdildi — istədiyin yerə sürüşdür.`);
         }, { passive: true });
-
         handle.addEventListener("touchmove", (e) => {
           if (touchDragIndex === null) return;
           e.preventDefault();
-          const touch = e.touches[0];
-          const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
-          const targetCard = targetEl ? targetEl.closest(".card") : null;
+          const t = e.touches[0];
+          const el = document.elementFromPoint(t.clientX, t.clientY);
+          const tc = el ? el.closest(".card") : null;
           document.querySelectorAll(".card.drag-over").forEach(c => c.classList.remove("drag-over"));
-          if (targetCard && targetCard.dataset.realIdx !== undefined && Number(targetCard.dataset.realIdx) !== touchDragIndex) {
-            targetCard.classList.add("drag-over");
-          }
+          if (tc && tc.dataset.realIdx !== undefined && Number(tc.dataset.realIdx) !== touchDragIndex) tc.classList.add("drag-over");
         }, { passive: false });
-
         handle.addEventListener("touchend", (e) => {
           if (touchDragIndex === null) return;
-          const touch = e.changedTouches[0];
-          const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
-          const targetCard = targetEl ? targetEl.closest(".card") : null;
+          const t = e.changedTouches[0];
+          const el = document.elementFromPoint(t.clientX, t.clientY);
+          const tc = el ? el.closest(".card") : null;
           document.querySelectorAll(".card").forEach(c => c.classList.remove("dragging", "drag-over"));
-
-          if (targetCard && targetCard.dataset.realIdx !== undefined) {
-            const dropIdx = Number(targetCard.dataset.realIdx);
-            if (!Number.isNaN(dropIdx) && dropIdx !== touchDragIndex) {
-              moveChannel(touchDragIndex, dropIdx);
-            }
+          if (tc && tc.dataset.realIdx !== undefined) {
+            const dropIdx = Number(tc.dataset.realIdx);
+            if (!Number.isNaN(dropIdx) && dropIdx !== touchDragIndex) moveChannel(touchDragIndex, dropIdx);
           }
           touchDragIndex = null;
         });
 
-        controls.appendChild(playBtn);
-        controls.appendChild(editNameBtn);
-        controls.appendChild(logoBtn);
-        controls.appendChild(delBtn);
-        controls.appendChild(upBtn);
-        controls.appendChild(downBtn);
-        controls.appendChild(colonBtn);
-        controls.appendChild(handle);
-
-        head.appendChild(titleWrap);
-        head.appendChild(controls);
+        controls.append(playBtn, editNameBtn, logoBtn, folderBtn, delBtn, upBtn, downBtn, colonBtn, handle);
+        head.append(titleWrap, controls);
         card.appendChild(head);
 
         if (activeEditor.idx === realIdx && activeEditor.mode === "name") {
-          const editor = document.createElement("div");
-          editor.className = "inline-editor";
-
-          const nameInput = document.createElement("input");
-          nameInput.className = "inline-input";
-          nameInput.type = "text";
-          nameInput.placeholder = "Yeni kanal adı...";
-          nameInput.value = ch.name || "";
-          nameInput.onkeydown = (e) => {
-            if (e.key === "Enter") applyNameChange(realIdx, nameInput.value);
-          };
-
-          const okBtn = document.createElement("button");
-          okBtn.className = "ok-btn";
-          okBtn.type = "button";
-          okBtn.textContent = "Adı Dəyiş";
-          okBtn.onclick = () => applyNameChange(realIdx, nameInput.value);
-
-          const cancelBtn = document.createElement("button");
-          cancelBtn.className = "cancel-btn";
-          cancelBtn.type = "button";
-          cancelBtn.textContent = "×";
-          cancelBtn.onclick = () => {
-            activeEditor = { idx: null, mode: null };
-            renderList();
-            returnToChannelCard(realIdx);
-          };
-
-          editor.appendChild(nameInput);
-          editor.appendChild(okBtn);
-          editor.appendChild(cancelBtn);
-          card.appendChild(editor);
-          if (focusIdx === realIdx) editorInputToFocus = nameInput;
+          const ed = document.createElement("div"); ed.className = "inline-editor";
+          const inp = document.createElement("input"); inp.className = "inline-input"; inp.value = ch.name || "";
+          inp.onkeydown = (e) => { if (e.key === "Enter") applyNameChange(realIdx, inp.value); };
+          const ok = document.createElement("button"); ok.className = "ok-btn"; ok.type = "button"; ok.textContent = "Adı Dəyiş";
+          ok.onclick = () => applyNameChange(realIdx, inp.value);
+          const c = document.createElement("button"); c.className = "cancel-btn"; c.type = "button"; c.textContent = "×";
+          c.onclick = () => { activeEditor = { idx: null, mode: null }; renderList(); };
+          ed.append(inp, ok, c); card.appendChild(ed);
+          if (focusIdx === realIdx) editorInputToFocus = inp;
         }
 
         if (activeEditor.idx === realIdx && activeEditor.mode === "logo") {
-          const editor = document.createElement("div");
-          editor.className = "inline-editor";
+          const ed = document.createElement("div"); ed.className = "inline-editor";
+          const inp = document.createElement("input"); inp.className = "inline-input"; inp.value = ch.logo || "";
+          const pick = document.createElement("button"); pick.className = "pick-btn"; pick.type = "button"; pick.textContent = "Qalereya";
+          pick.onclick = () => openGalleryForChannel(realIdx);
+          const ok = document.createElement("button"); ok.className = "ok-btn"; ok.type = "button"; ok.textContent = "Şəkli Yaz";
+          ok.onclick = () => applyLogoChange(realIdx, inp.value);
+          const c = document.createElement("button"); c.className = "cancel-btn"; c.type = "button"; c.textContent = "×";
+          c.onclick = () => { activeEditor = { idx: null, mode: null }; renderList(); };
+          ed.append(inp, pick, ok, c); card.appendChild(ed);
+          if (focusIdx === realIdx) editorInputToFocus = inp;
+        }
 
-          const logoInput = document.createElement("input");
-          logoInput.className = "inline-input";
-          logoInput.type = "text";
-          logoInput.placeholder = "Şəkil linki və ya qalereya...";
-          logoInput.value = ch.logo || "";
-          logoInput.onkeydown = (e) => {
-            if (e.key === "Enter") applyLogoChange(realIdx, logoInput.value);
-          };
-
-          const pickBtn = document.createElement("button");
-          pickBtn.className = "pick-btn";
-          pickBtn.type = "button";
-          pickBtn.textContent = "Qalereya";
-          pickBtn.onclick = () => openGalleryForChannel(realIdx);
-
-          const okBtn = document.createElement("button");
-          okBtn.className = "ok-btn";
-          okBtn.type = "button";
-          okBtn.textContent = "Şəkli Yaz";
-          okBtn.onclick = () => applyLogoChange(realIdx, logoInput.value);
-
-          const cancelBtn = document.createElement("button");
-          cancelBtn.className = "cancel-btn";
-          cancelBtn.type = "button";
-          cancelBtn.textContent = "×";
-          cancelBtn.onclick = () => {
-            activeEditor = { idx: null, mode: null };
-            renderList();
-            returnToChannelCard(realIdx);
-          };
-
-          editor.appendChild(logoInput);
-          editor.appendChild(pickBtn);
-          editor.appendChild(okBtn);
-          editor.appendChild(cancelBtn);
-          card.appendChild(editor);
-          if (focusIdx === realIdx) editorInputToFocus = logoInput;
+        if (activeEditor.idx === realIdx && activeEditor.mode === "group") {
+          const ed = document.createElement("div"); ed.className = "inline-editor";
+          const sel = document.createElement("select"); sel.className = "inline-input";
+          sel.innerHTML = `<option value="">-- Papka seç --</option>` +
+            existingFolders.map(f => `<option value="${escapeAttr(f)}" ${f === ch.group ? "selected" : ""}>${f}</option>`).join("");
+          const inp = document.createElement("input"); inp.className = "inline-input"; inp.placeholder = "Və ya yeni papka adı yaz...";
+          inp.value = ch.group || "";
+          sel.onchange = () => { inp.value = sel.value; };
+          const ok = document.createElement("button"); ok.className = "ok-btn"; ok.type = "button"; ok.textContent = "Papkaya At";
+          ok.onclick = () => applyGroupChange(realIdx, inp.value);
+          const c = document.createElement("button"); c.className = "cancel-btn"; c.type = "button"; c.textContent = "×";
+          c.onclick = () => { activeEditor = { idx: null, mode: null }; renderList(); };
+          ed.append(sel, inp, ok, c); card.appendChild(ed);
+          if (focusIdx === realIdx) editorInputToFocus = inp;
         }
 
         if (activeEditor.idx === realIdx && activeEditor.mode === "jump") {
-          const editor = document.createElement("div");
-          editor.className = "inline-editor";
-
-          const jumpInput = document.createElement("input");
-          jumpInput.className = "inline-input num-input";
-          jumpInput.type = "number";
-          jumpInput.min = "1";
-          jumpInput.placeholder = "Sıra №";
-          jumpInput.value = String(realIdx + 1);
-          jumpInput.onkeydown = (e) => {
-            if (e.key === "Enter") applyJump(realIdx, jumpInput.value);
-          };
-
-          const okBtn = document.createElement("button");
-          okBtn.className = "ok-btn";
-          okBtn.type = "button";
-          okBtn.textContent = "At";
-          okBtn.onclick = () => applyJump(realIdx, jumpInput.value);
-
-          const cancelBtn = document.createElement("button");
-          cancelBtn.className = "cancel-btn";
-          cancelBtn.type = "button";
-          cancelBtn.textContent = "×";
-          cancelBtn.onclick = () => {
-            activeEditor = { idx: null, mode: null };
-            renderList();
-            returnToChannelCard(realIdx);
-          };
-
-          editor.appendChild(jumpInput);
-          editor.appendChild(okBtn);
-          editor.appendChild(cancelBtn);
-          card.appendChild(editor);
-          if (focusIdx === realIdx) editorInputToFocus = jumpInput;
+          const ed = document.createElement("div"); ed.className = "inline-editor";
+          const inp = document.createElement("input"); inp.className = "inline-input num-input"; inp.type = "number"; inp.min = "1"; inp.value = String(realIdx + 1);
+          inp.onkeydown = (e) => { if (e.key === "Enter") applyJump(realIdx, inp.value); };
+          const ok = document.createElement("button"); ok.className = "ok-btn"; ok.type = "button"; ok.textContent = "At";
+          ok.onclick = () => applyJump(realIdx, inp.value);
+          const c = document.createElement("button"); c.className = "cancel-btn"; c.type = "button"; c.textContent = "×";
+          c.onclick = () => { activeEditor = { idx: null, mode: null }; renderList(); };
+          ed.append(inp, ok, c); card.appendChild(ed);
+          if (focusIdx === realIdx) editorInputToFocus = inp;
         }
 
         const urlInput = document.createElement("input");
         urlInput.value = ch.url || "";
         urlInput.placeholder = "https://.../playlist.m3u8";
-        urlInput.oninput = () => {
-          ch.url = urlInput.value.trim();
-        };
-
+        urlInput.oninput = () => { ch.url = urlInput.value.trim(); };
         card.appendChild(urlInput);
         listEl.appendChild(card);
       });
 
-      if (editorInputToFocus) {
-        setTimeout(() => {
-          editorInputToFocus.focus({ preventScroll: true });
-        }, 120);
-      }
+      if (editorInputToFocus) setTimeout(() => editorInputToFocus.focus({ preventScroll: true }), 120);
     }
 
     function clearSearch() {
       document.getElementById("search").value = "";
+      activeFolderFilter = "__ALL__";
+      renderFoldersBar();
       renderList();
       document.getElementById("search").focus();
     }
 
     async function saveDeletedList(token) {
-      const body = {
-        message: `Update ${DELETED_PATH}`,
-        content: encodeB64(JSON.stringify(deletedData, null, 2) + "\n")
-      };
+      const body = { message: `Update ${DELETED_PATH}`, content: encodeB64(JSON.stringify(deletedData, null, 2) + "\n") };
       if (deletedSha) body.sha = deletedSha;
-
       const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${DELETED_PATH}`, {
         method: "PUT",
-        headers: {
-          Authorization: `token ${token}`,
-          "Content-Type": "application/json"
-        },
+        headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
-      if (res.ok) {
-        const out = await res.json();
-        deletedSha = out.content.sha;
-      }
+      if (res.ok) deletedSha = (await res.json()).content.sha;
     }
 
     async function saveChannels() {
       const token = tokenEl.value.trim();
-      if (!token) {
-        setStatus("Yazmaq üçün GitHub Token-i xanaya yaz.");
-        return;
-      }
+      if (!token) { setStatus("Yazmaq üçün GitHub Token-i xanaya yaz."); return; }
       localStorage.setItem("panel_gh_token", token);
-
-      if (!fileSha) {
-        setStatus("Əvvəl M3U faylı yüklənməlidir.");
-        return;
-      }
+      if (!fileSha) { setStatus("Əvvəl M3U faylı yüklənməlidir."); return; }
 
       setStatus(`${M3U_PATH} faylına yazılır...`);
-      const updatedM3U = buildM3U();
-
       const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${M3U_PATH}`, {
         method: "PUT",
-        headers: {
-          Authorization: `token ${token}`,
-          "Content-Type": "application/json"
-        },
+        headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: `Update ${M3U_PATH} channels, logos and order`,
-          content: encodeB64(updatedM3U),
+          message: `Update ${M3U_PATH} channels, folders, logos and order`,
+          content: encodeB64(buildM3U()),
           sha: fileSha
         })
       });
-
-      if (!res.ok) {
-        setStatus(`Yazma xətası: ${res.status}`);
-        return;
-      }
-      const out = await res.json();
-      fileSha = out.content.sha;
-
+      if (!res.ok) { setStatus(`Yazma xətası: ${res.status}`); return; }
+      fileSha = (await res.json()).content.sha;
       await saveDeletedList(token);
-      setStatus(`Bütün dəyişikliklər (silinənlər daxil) ${M3U_PATH} faylında yadda saxlanıldı!`);
+      setStatus(`Bütün dəyişikliklər (papkalar və silinənlər daxil) ${M3U_PATH} faylında yadda saxlanıldı!`);
     }
 
     loadChannels();
