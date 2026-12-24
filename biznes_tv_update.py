@@ -63,6 +63,7 @@ EXCLUDE_WORDS = [
 
 BIZNES_OUTPUT = Path("biznes-tv.m3u")
 MAIN_PLAYLIST = Path("playlist.m3u")
+BACKUP_POOL_FILE = Path("backup_pool.json")
 COOKIES = Path("cookies.txt")
 
 
@@ -74,6 +75,37 @@ def clean_branding(text):
     t = re.sub(r"\(\s*test\s*\)", "", t, flags=re.IGNORECASE)
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
+
+def load_backup_pool():
+    if not BACKUP_POOL_FILE.exists():
+        return {}
+    try:
+        data = json.loads(BACKUP_POOL_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_backup_pool(pool):
+    BACKUP_POOL_FILE.write_text(
+        json.dumps(pool, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def add_to_pool(pool, key, name, url, logo="", group=""):
+    if not key or not url:
+        return
+    if key not in pool:
+        pool[key] = {"name": name, "logo": logo, "group": group, "urls": []}
+    else:
+        if not pool[key].get("logo") and logo:
+            pool[key]["logo"] = logo
+        if not pool[key].get("group") and group:
+            pool[key]["group"] = group
+    if url not in pool[key]["urls"]:
+        pool[key]["urls"].append(url)
 
 
 def prepare_cookies():
@@ -124,6 +156,17 @@ def verify_m3u8(url):
             return ("#EXTM3U" in text) or (resp.headers.get("content-type", "").startswith(("video/", "application/")))
     except Exception:
         return False
+
+
+def find_working_backup(pool_entry, exclude_url=""):
+    if not pool_entry:
+        return None
+    for candidate_url in pool_entry.get("urls", []):
+        if candidate_url == exclude_url:
+            continue
+        if verify_m3u8(candidate_url):
+            return candidate_url
+    return None
 
 
 def fetch_stream_by_url(yt_url, has_cookies, is_search=False):
@@ -231,7 +274,7 @@ def build_extinf(name, logo="", group=""):
 
 def fetch_external_m3u_channels():
     candidates = []
-    logo_map = {}  # Bütün mənbələrdən toplanan dəqiq loqolar
+    logo_map = {}
     for src in EXTERNAL_M3U_SOURCES:
         try:
             resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
@@ -280,6 +323,8 @@ def normalize_key(name):
 
 def main():
     has_cookies = prepare_cookies()
+    backup_pool = load_backup_pool()
+
     if MAIN_PLAYLIST.exists():
         lines = MAIN_PLAYLIST.read_text(encoding="utf-8", errors="ignore").splitlines()
     else:
@@ -346,8 +391,13 @@ def main():
                     yt_streams[key] = (name, stream_url)
                     print(f"[OK] YT: {name}")
 
-    # 3. Açıq IPTV və yeni mənbələr (Dropbox daxil olmaqla + dəqiq loqolar)
+    # 3. Xarici mənbələri yığ: HƏR BİR FƏRQLİ m3u8 linkini backup_pool.json-da saxla!
     ext_candidates, logo_map = fetch_external_m3u_channels()
+    for item in ext_candidates:
+        key = normalize_key(item["name"])
+        if key:
+            best_logo = item["logo"] or logo_map.get(key, "")
+            add_to_pool(backup_pool, key, item["name"], item["stream_url"], logo=best_logo, group=item["group"])
 
     def ext_worker(item):
         ok = verify_m3u8(item["stream_url"])
@@ -362,6 +412,7 @@ def main():
                 if not key:
                     continue
                 best_logo = item["logo"] or logo_map.get(key, "")
+                # Əsas playlist üçün hər kanaldan yalnız 1 işləyən link saxla
                 if key not in web_streams:
                     web_streams[key] = {
                         "name": item["name"],
@@ -373,13 +424,16 @@ def main():
                 elif not web_streams[key]["logo"] and best_logo:
                     web_streams[key]["logo"] = best_logo
 
-    if not yt_streams and not web_streams:
+    save_backup_pool(backup_pool)
+
+    if not yt_streams and not web_streams and not backup_pool:
         return 1
 
-    # 4. SİYAHINI YERİNDƏ YENİLƏ (Heç bir şəxsi kanal itmir və sıralama pozulmur!)
+    # 4. SİYAHINI YERİNDƏ YENİLƏ (Eyni m3u8 dublikatı olmadan + backup_pool bərpası ilə)
     yt_auto_prefixes = ("az |", "tr |", "ru |", "sport |", "yt |")
     updated_lines = []
-    matched_web_keys = set()
+    matched_keys = set()
+    used_urls = set()
     kept_user_count = 0
     fixed_count = 0
     logo_added_count = 0
@@ -400,7 +454,6 @@ def main():
             has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
             old_url = lines[url_idx].strip() if has_url else ""
 
-            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (ən axıra əlavə olunacaq)
             is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
             if is_auto_yt and "★" not in ch_name and key not in LOCKED_CHANNELS:
                 i = (url_idx + 1) if has_url else (i + 1)
@@ -409,43 +462,53 @@ def main():
             new_extinf = line
             final_url = old_url
 
-            # Loqosu yoxdursa, bütün mənbələrdən toplanmış dəqiq loqonu əlavə et
+            # Loqo əlavə et
             current_logo = extract_attr(new_extinf, "tvg-logo")
             found_logo = ""
             if key in web_streams and web_streams[key]["logo"]:
                 found_logo = web_streams[key]["logo"]
             elif key in logo_map:
                 found_logo = logo_map[key]
+            elif key in backup_pool and backup_pool[key].get("logo"):
+                found_logo = backup_pool[key]["logo"]
 
             if not current_logo and found_logo:
                 new_extinf = set_attr(new_extinf, "tvg-logo", found_logo)
                 logo_added_count += 1
 
-            # ★ və ya LOCKED_CHANNELS — linkinə toxunma, sadəcə qoru
+            # ★ və ya LOCKED_CHANNELS — linkinə toxunma
             if "★" in ch_name or key in LOCKED_CHANNELS:
                 updated_lines.append(new_extinf)
                 if has_url:
                     updated_lines.append(old_url)
+                    used_urls.add(old_url)
                     i = url_idx + 1
                 else:
                     i += 1
-                matched_web_keys.add(key)
+                matched_keys.add(key)
                 kept_user_count += 1
                 continue
 
-            # Sənin kanalların və WEB kanalları — HEÇ BİRİ SİLİNMİR!
-            if key in web_streams:
-                matched_web_keys.add(key)
-                src_info = web_streams[key]
-                # Əgər köhnə link İŞLƏMİRSƏ, mənbədəki işləyən linklə bərpa et
-                if not old_url or not verify_m3u8(old_url):
-                    final_url = src_info["url"]
+            # Sənin mövcud kanalının linkini yoxla; işləmirsə əvvəl web_streams, sonra backup_pool-dan bərpa et!
+            if old_url:
+                add_to_pool(backup_pool, key, ch_name, old_url, logo=current_logo or found_logo)
+
+            matched_keys.add(key)
+            if not old_url or not verify_m3u8(old_url):
+                replacement = None
+                if key in web_streams and web_streams[key]["url"] != old_url:
+                    replacement = web_streams[key]["url"]
+                if not replacement and key in backup_pool:
+                    replacement = find_working_backup(backup_pool[key], exclude_url=old_url)
+                if replacement:
+                    final_url = replacement
                     fixed_count += 1
                     print(f"[BƏRPA OLUNDU] {ch_name}")
 
             updated_lines.append(new_extinf)
             if final_url:
                 updated_lines.append(final_url)
+                used_urls.add(final_url)
             i = (url_idx + 1) if has_url else (i + 1)
             kept_user_count += 1
             continue
@@ -453,14 +516,18 @@ def main():
         updated_lines.append(line)
         i += 1
 
-    # 5a. Sənin siyahında OLMAYAN, amma mənbələrdə işləyən yeni kanalları logolu əlavə et
+    save_backup_pool(backup_pool)
+
+    # 5a. Sənin siyahında OLMAYAN kanallardan yalnız 1 ədəd işləyən linki əlavə et (qalan m3u8-lər backup_pool-da qalır!)
     new_web_added = 0
     for key, info in web_streams.items():
-        if key not in matched_web_keys:
+        if key not in matched_keys and info["url"] not in used_urls:
             if updated_lines and updated_lines[-1].strip() != "":
                 updated_lines.append("")
             updated_lines.append(build_extinf(info["name"], logo=info["logo"], group=info["group"]))
             updated_lines.append(info["url"])
+            matched_keys.add(key)
+            used_urls.add(info["url"])
             new_web_added += 1
 
     # 5b. BÜTÜN YouTube kanallarını ən axıra ("Yutubdan gələnlər" papkasına) əlavə et
@@ -474,7 +541,12 @@ def main():
         yt_added += 1
 
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-    print(f"Yeniləndi: {kept_user_count} kanal öz yerində qorundu ({fixed_count} bərpa, {logo_added_count} loqo əlavə olundu), {new_web_added} yeni kanal, {yt_added} YouTube kanalı axıra əlavə olundu.")
+    total_backup_links = sum(len(v.get("urls", [])) for v in backup_pool.values())
+    print(
+        f"Yeniləndi: {kept_user_count} kanal öz yerində ({fixed_count} bərpa, {logo_added_count} loqo), "
+        f"{new_web_added} yeni kanal, {yt_added} YouTube kanalı | "
+        f"Ehtiyat baza (backup_pool.json): {len(backup_pool)} kanal, {total_backup_links} fərqli link."
+    )
     return 0
 
 
