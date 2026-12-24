@@ -125,7 +125,9 @@
     "arb gunesh tv",
     "az tv",
     "cbc sport hd",
-    "az live tv"
+    "az live tv",
+    "show plus",
+    "kepez tv"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -249,6 +251,7 @@
     "https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8",
     "https://operativmm.az/tvs/az/stream9/index.m3u8",
     "https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM",
-    "http://ru3.hls.gd/ch1737/mono.m3u8?token=gasanov.v2_kZPLcCuvLSw9x3Ptftge45jLdO_tRmJgpIQHH7rKqoVUXWGs8-fyFtl3HaFOcopLQeaX-UEIqi0C"
+    "http://ru3.hls.gd/ch1737/mono.m3u8?token=gasanov.v2_kZPLcCuvLSw9x3Ptftge45jLdO_tRmJgpIQHH7rKqoVUXWGs8-fyFtl3HaFOcopLQeaX-UEIqi0C",
+    "https://rtmp.showplus.tv/hls/myshow.m3u8"
   ]
 }
