@@ -31,6 +31,23 @@ https://cyriustv.cc/live/arb-gunesh-hd-dvbc/index.m3u8?sid=P9HFDQPPG5HM
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kepeztv-58768aef2e75.png" group-title="Azərbaycan",Kəpəz TV
+https://cyriustv.cc/live/kepeztv/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/biznestvaz-f918961dffc0.png" group-title="Azərbaycan",Biznes TV AZ
+https://cyriustv.cc/live/biznestvaz/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/maxmusic-az-9042efe467d6.png" group-title="Azərbaycan",Max Music AZ
+https://cyriustv.cc/live/maxmusic-az/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/simvoltv-az-9a3e76383686.png" group-title="Azərbaycan",Simvol TV AZ
+https://cyriustv.cc/live/simvoltv-az/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/livetvaz1-f83ef1457f91.png" group-title="Azərbaycan",Live TV AZ
+https://cyriustv.cc/live/livetvaz1/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/tvshow-plus-az-30f89786bb15.png" group-title="Azərbaycan",TVShow Plus AZ
+https://cyriustv.cc/live/tvshow-plus-az/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/star-tv-az-43acbf46fd46.png" group-title="Azərbaycan",Star TV AZ
+https://cyriustv.cc/live/star-tv-az/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/sehiyye-tv-dvbc-053d68e59bb8.png" group-title="Azərbaycan",Səhiyyə TV
+https://cyriustv.cc/live/sehiyye-tv-dvbc/index.m3u8?sid=P9HFDQPPG5HM
+
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1, AZ Live tv
