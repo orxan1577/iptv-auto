@@ -29,6 +29,8 @@ https://nl.livekadeh.com/hls2/vilayet.m3u8
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1, BAKU TV
 http://ru3.hls.gd/ch1695/mono.m3u8?token=gasanov.v2_bOgPlNG4qecTEEdLMZJf7vzioYHYta32CIiUzLCk7mn-SzBB_uq7t0rWTDuNA6tVaDf2WAjo-28j
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", NAXÇIVAN TV
+https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
 https://operativmm.az/tvs/arb24/stream/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Real TV
@@ -2069,8 +2071,6 @@ http://ru3.hls.gd/ch1693/mono.m3u8?token=gasanov.v2_uIHEm0nElsa2yk0IiL1mF8WG0XzV
 http://ru3.hls.gd/ch1542/mono.m3u8?token=gasanov.v2_SEhNBxZeQNPFDW9n7RBmvlXxYCx5Lr8TETBukCZFOTN0Y1hPfYhCnlzeWyo9n1wA1kchAA72HkYu
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Mahni TV HD
 http://ru3.hls.gd/ch1699/mono.m3u8?token=gasanov.v2_sZ5lf0to--laf9GjnGgVaq6WGzItoUt154Q4eneqwfrIH1Sq3iP28HOBE5g0Zc4w5UEkWwB1Ujij
-#EXTINF:-1 group-title="2. Azerbaijan", AZ: Naxcivan
-http://ru3.hls.gd/ch1692/mono.m3u8?token=gasanov.v2_oNzno75QFNchUaFfmVatwQOnmYb0Xv6UQ95LVHTb5bnMHZ6VuD81IMW67oKZH81GYojErdKH92uv
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: Idman
 http://ru3.hls.gd/ch1536/mono.m3u8?token=gasanov.v2_4kp4bwhmQuZhHUsP0p3w3mC1fC2lkrNx9jbAb9ZbaMK0AHbVSbXcQQQZfKivaaW9PJB82lqMUzQ2
 #EXTINF:-1 group-title="2. Azerbaijan" tvg-logo="https://i.imgur.com/wVT0dwO.png", AZ: CBC
@@ -2645,8 +2645,6 @@ http://85.132.78.122:8050/hls/stream/index.m3u8
 https://node1-az-baku-delta.streamy.group/stream/6zg8f3kth4rbk54umb2xnqtaybwswt56wy6787et6cs8yd2t4jqqjiqavw9rth5tedyr2q6ibezzsdrwebvjfgxd6r8b7k9e4xgzarddxv9xgmtfngd9rtk455xwhbhv73td6vbj5v5irmcpia28b7r7kfwefd4twmyb7669yezir7gia726v6um4z2ra2w7.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ŞİRVAN TV
 http://a8.radyotelekom.com.tr/p/3326/stream/play.m3u8
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", NAXÇIVAN TV
-https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", GÜNAZ TV
 https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", SİMVOL TV
