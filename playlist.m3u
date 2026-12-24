@@ -18,7 +18,7 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/kepeztv-58768aef2e75.png" group-title="Azərbaycan", Kəpəz TV
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/baku-tv-az-dvbc-6e6b5845b5a9.png" group-title="Azərbaycan", BAKU TV
-https://rr3---sn-2op5q5-5u.googlevideo.com/videoplayback?expire=1798161633&ei=gXAta7-jEsPBkucPyfXM2Ao&ip=172.214.46.188&id=o-ALhzG1cJwqKRFVQcHHWHlXhCOJNbIwURncIH874I993U&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1798140033%2C&mh=qm&mm=31%2C26&mn=sn-2op5q5-5u%2Csn-2o5ua5-5m&ms=au%2Conr&mv=m&mvi=3&pl=15&rms=au%2Cau&pcm2=no&initcwndbps=4635125&siu=1&bui=AZIlyChFwj-U-ymcFq2h0DQKyjqG6G2zeqlUxoLxZmvctkxdApMlQFOdA1succloTwTmGo9d7w&vprv=1&svpuc=1&mime=video%2Fmp4&ns=4vy8rMxLmdrwB2mY6XUTHYYb&rqh=1&gir=yes&clen=2585635927&ratebypass=yes&dur=39293.062&lmt=1798020791471322&mt=1798139573&fvip=5&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5438234&n=vbzgEi78Vf4m6Q&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAJi5THVtntTxPp_RzYlE7SZsVjQKh-fIb-TxynF_zXkGAiEAwx-8AaqV2YIzY-a8pVXBaH5UfF4Ju9gFTGIQm3XA6rY%3D&sig=AE0s2JYwRQIhANUayWXhyrIUaZsRuOyWbdX_BshQf6CkPOBHO_mjl3HJAiBvXcNhf--dphWJRaKf2nWqTEH6j3Nyu6zlo96SyBt17g%3D%3D
+İi
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/naxcivan_tv-64235d743552.png" group-title="Azərbaycan", Naxçıvan TV
 https://node1-az-baku-delta.streamy.group/stream/dug8ed7hnddegvfwi2837ub88cwpeqhphfwn5tamk3a8xkw9r6yuqi3dk8tefq6rx4fdqpxb6585cbfpd7pgwwrn57fy65q5ymxk47tkznezrjdwhzfvh62pfvwe972hcz6rpfkrayf37fh3jimqkkfd2wbft7darmetvpapun82stkj67irwny655cezjms46======.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
@@ -86,33 +86,27 @@ http://ru3.hls.gd/ch1536/mono.m3u8?token=gasanov.v2_4kp4bwhmQuZhHUsP0p3w3mC1fC2l
 #EXTINF:-1 tvg-id="" tvg-name="CBC SPORT ʜᴅ" tvg-logo="https://p.rapidnas.org/img/logos/azer/cbc-sport.png" group-title="Futbol", CBC SPORT ʜᴅ
 https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="3077" tvg-name="NOW ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/now.webp" group-title="Türk", NOW ʜᴅ
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161641/ei/iXAta5WfJ8qHkucPpIf3QA/ip/172.214.46.188/id/Src56IfFFzQ.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr38---sn-4h.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCjHWGiV_CroFdP3OjCGgj5PgY5K48Y4p0MbCa1rAFFdsVwcIoTIVyWFJHbFj7lZyKhiHg/spc/nfZ8ZoQYReg2MSX8aKsAI93Rf_twrDrDQZ8-Y3AaLdIASi9xDxtZAuHZ1u9jZFpc3ueH-kAO6H2_/vprv/1/ns/rEofj--OLEgfmP2PrC6NPVMb/reg/0/playlist_type/DVR/initcwndbps/4782500/met/1798140045,/mh/NU/mm/44/mn/sn-4h/ms/lva/mv/m/mvi/38/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/iMVSiTqjT5AgnQ/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAP4N5hTpV4Fts6VlazkwA1MpgALEsjmjPIvrdLrLh-oaAiBjruxClFqrquI-V7ist6I7jdwnakQCaBxV6HzLtIpOCg%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAIxdHO_ckNfbfoFrzLxJbFiA3o3RxCwIDHQx6il_cojpAiAtajOR5CZZVoklUj8Uttyv5kgsx1BmkFdC2rD41nu7pQ%3D%3D/playlist/index.m3u8
-3k
+Yu
 #EXTINF:-1 tvg-id="ch001" tvg-name="TRT 1 HD" tvg-logo="https://iptvx.one/picons/trt-1-hd.png" group-title="Türk", TRT 1 HD
 https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/onAta87CBbS3kucPzsSYqAo/ip/172.214.46.188/id/VbMVh23QRao.1/itag/95/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D136/rqh/1/hls_chunk_host/rr25---sn-4h.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgIvqfRshTq2e_QnuQK86_IFqud_b9kVj5uMd5-a2MR92TMWowaXIKwhd8seRP27aLYfw/spc/nfZ8ZrO2TvPRpr0khfEUMKGxOqgeVKHKtj9a7kTZSKxL6URW9yPmsTuLbpbRxC9BzOJMRBjZXAqZ/vprv/1/ns/XV6C0TnJwKFBrrMMSORLLo0b/reg/0/playlist_type/DVR/initcwndbps/4782500/met/1798140071,/mh/u8/mm/44/mn/sn-4h/ms/lva/mv/m/mvi/25/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/0U2rhAJ7ZIdHOw/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgAdOMx7E37Q5FFPksJJUebL7eXXuiOD7BZjGReGfrdY4CIEhThoiOoMMA2mTduHrVssjgHdOaDHZhNJvrs7YcAWOj/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhALbjRVWVbt_uiQpBOdl1l1tJN5IorRxwjhRe7I8ymAKLAiBNWGER0VjtJVoZQphMprax33VT9Uq6NmutSuETsCW_LA%3D%3D/playlist/index.m3u8
-3t
 #EXTINF:-1 tvg-id="2600" tvg-name="ATV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/atv.webp" group-title="Türk", ATV ʜᴅ
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161641/ei/iXAta-fhOaeAkucPs4v1iAE/ip/172.214.46.188/id/HAgaEC2CMyM.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr77---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCiUPzqQx-yV8ivo8yaFHCnmEUcz5rL-8sGKMT4cuX_HZhbhKo1ImJ4vWX2aAwQH4reFmQ/spc/nfZ8ZjFoygtTWhYR9ma1e60Gr_iA195qt6HjkTo_j011LJv0fafgLUwMILVjzkqtngZZ1PAih7AC/vprv/1/ns/BhOO4S0N3_W5iZumSbYdM_Ib/reg/0/playlist_type/DVR/initcwndbps/4770375/met/1798140045,/mh/7r/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/77/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/mDR9thWC0S3dCw/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgWKyaj-eeruBaa-0UlleVMxASLZrLvCdic-CS9aFsqzMCICQwvgM9euh1F7keC-KzzBtogkX22mx_4PbuhHafuaZr/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAIlnAB-oUrEKwb_OLb4ZR2OveQRPYSSfrMqoAs4czem1AiANwXC-Rus61qBDNZMddZ5Z-4vzH-_KKTZxcnmo8QJS6A%3D%3D/playlist/index.m3u8
-T6
-#EXTINF:-1 tvg-id="2605" tvg-name="KANAL D ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="Türk", KANAL D ʜᴅ
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161645/ei/jXAta_zXCNeKr9gPib_l-AE/ip/172.214.46.188/id/xITTBmPRij0.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr8---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgBTM7VOYilRp434Nu39CoTZ4XITEdPYENmTgKDYyp9ZcoJf-cqkpZKudnZAzA_TtzlZg/spc/nfZ8ZseougznkZHs_FXlgzb_eJ1oFMHD-lGHi3zgo3_VDIQ_vCWzR1HFWpSHAnb0DV8NN_d-j9KL/vprv/1/ns/i05Ov_DdybYzbEwkxRflIrMb/reg/0/playlist_type/DVR/initcwndbps/4692250/met/1798140051,/mh/wJ/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/8/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/pL3r2XMC9ajgsA/mt/1798139817/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAP6dQ7EvazS37ztM6-GKmoTpeyS3X45Lh4Y8mtXmYP7fAiEAkKzydTgqLywO31JgiGrON7_oAwPU6jewrFTDVAY_ajY%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJv4ZHYQVxqhPPKIczaZ1xTvF_gn-fJTTK_jXDQVAbgkAiBKYVA0qGvEbEsQ2DBYcReJs5geW1pBGStJpf5YbZRl3Q%3D%3D/playlist/index.m3u8
-5h
+Jj
 #EXTINF:-1 tvg-id="2605" tvg-name="D EURO" tvg-logo="http://epg.one/img/3945.png" group-title="Türk", D EURO
 http://drmtv.xyz:25461/qf682/2862622/1088
+#EXTINF:-1 tvg-id="2605" tvg-name="KANAL D ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="Türk", KANAL D ʜᴅ
+Uh
 #EXTINF:-1 tvg-id="2596" tvg-name="TV 8 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp" group-title="Türk", TV 8 HD
 https://cyriustv.cc/live/y37ne6gh4yhz3vp1/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="8900" tvg-name="Show TV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="Türk", Show TV ʜᴅ
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161644/ei/jHAta5i4I72p0_wPi-PxyAw/ip/172.214.46.188/id/WxeHEn5N1vk.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr20---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgzN9IS6P5a29BSxd3phJRsYhnmXvEIcBRbuvxbGEVhooyOptxXhYoCF_Ui7ZsbQy1MfA/spc/nfZ8Zh8hgu73-GnFjUBpBw01KBeH0zsSyJvmevynP4VtlJnsoJtMh0HJ2o8nsNEOgVdgCRqwiUrf/vprv/1/ns/ENcyQzcygVYR5QEgYGIA-U8b/reg/0/playlist_type/DVR/initcwndbps/4770375/met/1798140050,/mh/rb/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/20/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/GrL0Z0nlJHvHCA/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAKWb1a5V4J7Rsk6akI9uz9WJF2htb_puw6D21IGlWVPOAiBsJ8pqeC1OPPtosmrVwAIBWFBbPhNFegCxixyAC5QQdQ%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhANh_xhsCSh1x1hZfFEMTCq3-w8G1DV3ooXtQlH_GzQ2rAiAaXjOlWItbqLsBSUdrYTz1nt8vb-fXx2duTZJSI0AR1w%3D%3D/playlist/index.m3u8
-46
+8
 #EXTINF:-1 tvg-id="" tvg-name="SHOW TURK" tvg-logo="http://epg.one/img/2608.png" group-title="Türk", SHOW TURK
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161645/ei/jXAta_-KHamWr9gPpsXj-QE/ip/172.214.46.188/id/cbgKyiqOljQ.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr47---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgacCA9B0iMTGEWZfHPKhEhd1gVcszTqnQmk-czGyDojfWYSX3v4QdnnVmB19i0gqylxQ/spc/nfZ8ZgpxwQGffJh8rEDAgIZgoOV6qvOiDjsjGibg-P_6N3-5sHn0zFvi__36my7rwbco75XbL5uu/vprv/1/ns/15OuURRFB0UkX0I0jFCHS0Yb/reg/0/playlist_type/DVR/initcwndbps/4770375/met/1798140051,/mh/Kb/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/47/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/SOenAsU5h-JOXQ/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgcKlAKtOoKF6WMybPB-mmCAvXXsKyOzSR8U1E6sGE4jwCIEnigT_kr_87-5mcAqAHqq8RvxIiO0bGw8bYYMrPYZFm/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgGlL0TWB9Y5aPpIkyd7YMoM7fuiGSh2jPI4x2QVjM89gCIElifbSyF73nhoYgXizd8OZn_foa71rmYfrw117WUuDY/playlist/index.m3u8
-6ı
+P
 #EXTINF:-1 tvg-id="ch001" tvg-name="SHOWMAX" tvg-logo="http://epg.one/img/3943.png" group-title="Türk", SHOWMAX
 https://node2-az-baku-delta.streamy.group/stream/tyqcfsk9divb6cb9v3h7q84ezymdvfv4ikuhn6qi8edzxtzxuzy6pwt3fdszcvednuzxy2y72deawbjbe6aa8ryjdvmtr5ku9ba6bc76x7anwxymtvu8v6v3dvef6wr3qebx9mjwr7y3gvmz53j3marwgwf8vuitc3acsmmdpqhwdx53jjst7i43ttyb2m9x3w======.m3u8
 #EXTINF:-1 tvg-id="2607" tvg-name="Teve 2 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/teve2.webp" group-title="Türk", Teve 2 HD
 https://node1-az-baku-delta.streamy.group/stream/aa26xchbqk9q622627dbvsp6473htkhwcdknj7szdcb29qkih33tiaeqsueqe26if3yszk6x9yrqshffd9y4q7982587xcxiatkmur4yf5f5seztnkvesjs36cgfsptat53petdbu7qf66i7gymqxdctycpet2n8sdt5u75ee8hh3mms2n======.m3u8
 #EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Türk", A2 TV HD
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161649/ei/kXAta97INYKGkucP-aa-2Aw/ip/172.214.46.188/id/GqkJcl5S2_A.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr63---sn-4h.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCj_h0F0CfLyO37dlY9HrIfAXoqIpPRcfNlImE_DrdWBnLfXMhBfJBLwxut0IwXIJ9yb8g/spc/nfZ8ZrJpqCQdeRyNWZhqFt7dUcoV3PHOJREGQpYSOs2ECOP7flSmI2APSbwpua-5W5ybkZI8vrgz/vprv/1/ns/9fgg_9YBlZjwS9mgdu9FNSsb/reg/0/playlist_type/DVR/initcwndbps/4782500/met/1798140053,/mh/60/mm/44/mn/sn-4h/ms/lva/mv/m/mvi/63/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/1XggMsUGX43mwg/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgTOVEgiJuHlDCZu0FtoWbswDU9V5HOqM929k7QnCKuOsCIQC727zgvnHtBLFGoVzbNrPvfjed3JVkh5-GwJ5QrHQUrA%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhANMc4I3--7Ndp_v70x01ILDJF62ZrpapCR0vMxVISLNKAiAhVbNGfjI6Q0EYaNWi2Y5zN1ptEX0VAj5YBP3p5TeuNw%3D%3D/playlist/index.m3u8
+U
 #EXTINF:-1 tvg-id="3956" tvg-name="Kanal 7 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanal7.webp" group-title="Türk", Kanal 7 HD
 https://rr3---sn-2op5q5-58.googlevideo.com/videoplayback?expire=1798161649&ei=kXAta_DrMIXhkucP8vPG8AE&ip=172.214.46.188&id=o-APOhBNxS4dE0KRLhemxDLIC6wZPO2wCaX87AZzsrfrBO&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1798140049%2C&mh=nJ&mm=31%2C26&mn=sn-2op5q5-58%2Csn-2o5ua5-5g&ms=au%2Conr&mv=m&mvi=3&pl=15&rms=au%2Cau&pcm2=no&initcwndbps=4635125&siu=1&bui=AZIlyCiXs_b2K-HdCltT2oSVRUjA7ABmOGK9Q6uz7qSqvJuGGxwucAJbU8cgsK2eULS3nHGBew&vprv=1&svpuc=1&mime=video%2Fmp4&ns=FK4BBwn02plcgupBfYBQ7oYb&rqh=1&cnr=14&ratebypass=yes&dur=836.986&lmt=1776649647104996&mt=1798139573&fvip=1&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5538534&n=MW3RP3OGRuR9Yg&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AE0s2JYwRQIhALxpw8-yFtPk8Zw4pwkVCoVSh8-e3pQBznI-52nboUwzAiA84Nr3o6f9jcrRxbjMxwhdvTIrUKGMe0nNx8riSIoXNA%3D%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgVGDXxsLT-yqRYUdeQBLuaKXrTwFCs2bTf_Wp1lgwjoMCIQD4qypO3g_hP59AdEJeaxKT8ImIP2M9ZsUMYuXUYn7qUA%3D%3D
 #EXTINF:-1 tvg-id="3077" tvg-name="Kanal 7 Avrupa" tvg-logo="http://epg.one/img/3958.png" group-title="Türk", Kanal 7 Avrupa
@@ -124,8 +118,7 @@ https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="2601" tvg-name="NTV TR" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="Türk", NTV TR
 https://node1-az-baku-delta.streamy.group/stream/wunyxqathutzbxikvbanuaszvtx85vwsgqhdkwnjw6rpuqibxhh3p94rnjmdwhv8p8wrs9h5isa7jup8qbqtrq8nnkdz233ffttmx3wjebaswnxc87tskrwcdiketqj8yauhayu6fbeu9r9z3xpgxut5v7hrzhxjregdmqv922e6pyz28c6rbgi=.m3u8
 #EXTINF:-1 tvg-id="3979" tvg-name="Haberturk HD" tvg-logo="http://epg.one/img/3979.png" group-title="Türk", Haberturk HD
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/onAta5aZBJPyy_sP_7DKYQ/ip/172.214.46.188/id/RNVNlJSUFoE.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr7---sn-4o.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChku-9GJ4qHpN8sG4O3EotC8sglRqCLoz5zfKIRDeeKIrKQ1LUI7rsnM8PyWUhWkpJZ7g/spc/nfZ8ZlEH-Cblm-YjseDMbUFWPfxjyzw1D6H2_eUZ3hDxRSvP40F5yMWddb2O8zR3t_XNwtv33GbA/vprv/1/ns/XU7c6XX6LIhdwv9_sd520PYb/reg/0/playlist_type/DVR/initcwndbps/4770375/met/1798140072,/mh/3R/mm/44/mn/sn-4o/ms/lva/mv/m/mvi/7/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/MCBZ_89mwxct1A/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhANdso0F26mfCO5AyK59ItH7Wd88sN43lhm6VpUZVe8aDAiEAwN5uZHpfssQMFiNtnXfwSOXYP2-sGeLBeI47GztCdgQ%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgUN2ZebT89BHxJigYqehnGyS9U6OXv81KV1fSsZo_DDECIQC5sBVZ5LpqIPHNOoM9yw49NQ97Jw2r0bwG5Bf_x99__w%3D%3D/playlist/index.m3u8
-Yo
+09
 #EXTINF:-1 tvg-id="" tvg-name="24 TV HD" tvg-logo="http://epg.one/img/2615.png" group-title="Türk", 24 TV HD
 https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="3980" tvg-name="Global Haber TV TR" tvg-logo="http://epg.one/img/3980.png" group-title="Türk", Global Haber TV TR
@@ -135,8 +128,7 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/s
 #EXTINF:-1 tvg-id="2622" tvg-name="TV 100 HD" tvg-logo="http://epg.one/img/2622.png" group-title="Türk", TV 100 HD
 http://ru3.hls.gd/ch1420/mono.m3u8?token=gasanov.v2_XRmV3m_zckGoe9jGbdMfb_-WPFXepKFIkyyNpMxbRwI22I0Ij60Y9REBgQFyXZdNXgKdh2wMYoG7
 #EXTINF:-1 tvg-id="2606" tvg-name="CNN TURK" tvg-logo="http://epg.one/img/2606.png" group-title="Türk", CNN TURK
-https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/onAta-zeOIWKkucPgaTviQw/ip/172.214.46.188/id/6N8_r2uwLEc.221/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr17---sn-4h.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCjUm89mK0tIXyRWE0NAMFxSwYBVBGAz88zUkpWhog9y0-uMJL4gur8BOjOjg6hl1XjK7w/spc/nfZ8ZhfMRqsPU_kjWsCU4OaV-u7QlR2qva1Bcw-b3MYjB0eya8VCBozUo8hPqy73zkwuUxqQPbBd/vprv/1/ns/eGK_SNu-K5dXABth0BCVQocb/reg/0/playlist_type/DVR/initcwndbps/4782500/met/1798140072,/mh/Ky/mm/44/mn/sn-4h/ms/lva/mv/m/mvi/17/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/Z68F4zZ71BSsjg/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgYKolT1150WnpPEidGuG403W-re5zPB5EcGQ_UfiVcf8CIQDwzBXqxMBcdlM-_f-xzGjsNymvMz31kuIcZkWhqOqRVA%3D%3D/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgWU-fIAAiacEx8ExX_Fg7n4xEoIe25_q9KAjkxVDi9dMCIQCUA8L_to1lQzgacvDj4QvnaUgomKZanZXfx69iZSm7Kg%3D%3D/playlist/index.m3u8
-6k
+U7
 #EXTINF:-1 tvg-id="3858" tvg-name="TRT AVAZ" tvg-logo="https://iptvx.one/picons/trt-avaz.png" group-title="Türk", TRT AVAZ
 https://node2-az-baku-delta.streamy.group/stream/28jmdyv6nhwmcxkcfdre8uwnvj2f6ve8jsvgykbhmw8aygeqptk68h7eyepgbg737ri78hpp7xyta2npf329h27iuu75vszkw6ch5h9vhs2fvptd84farqmhubs7y8r7f9y58u83v2fwu3znw9z2grbnsq5sm42cpumpd2hsugwaup8e93wdx7s=.m3u8
 #EXTINF:-1 tvg-id="2801" tvg-name="Love Nature HD TR" tvg-logo="https://iptvx.one/picons/love-nature-4k.png" group-title="Xarici", Love Nature HD TR
@@ -3837,7 +3829,6 @@ https://cyriustv.cc/live/1055FM/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/925fm/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox-hd-tr.png" group-title="Xarici", NOW HD TR HVEC
 https://cyriustv.cc/live/fox-hd-tr/index.m3u8?sid=P9HFDQPPG5HM
-
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Türk", 5.tr" tvg-name="TV8.5 TR" tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Türk",TV8.5 TR
 https://cyriustv.cc/live/tv85tr/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
@@ -4990,381 +4981,255 @@ https://cyriustv.cc/live/Sky_Cinema_Drama_HD/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/Viasat_History_UK/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/viasat_nature_uk-2a1ce81450fa.png" group-title="Xarici", Viasat Nature UK
 https://cyriustv.cc/live/Viasat_Nature_UK/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Azərbaycan",AZ: Muzik Azerbaycan
+#EXTINF:-1 group-title="Azərbaycan", AZ: Muzik Azerbaycan
 http://ru3.hls.gd/ch2556/mono.m3u8?token=gasanov.v2_iBI1UFGKq3ZjHhmQIK5fsMfwhJC0zwjo-TlklPyWu8HKlZWdZ1Hep3tZcciWpS34uWiXGuI-IAr2
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Series 2 HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Series 2 HD
 http://ru3.hls.gd/ch1369/mono.m3u8?token=gasanov.v2_ypQwHiKQqUSjijS92qaPmi7T_dATz8YNxuzw2JTb7q3L7B4RDQCuxLVe9xfMmE1y9F6D_U64MmM4
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Box Office 3 HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Box Office 3 HD
 http://ru3.hls.gd/ch1447/mono.m3u8?token=gasanov.v2_qkYSJjsSffUeyQdMaZO_AEBpfuMbdUwp5f3C9-VmMc-9p--FQ2vRM4nm8qUio10ZfaZ9rjGq7eVx
-
-#EXTINF:-1 group-title="Futbol",Online Sport 9 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 9 HD
 https://cyriustv.cc/live/Online_Sport_9_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 15 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 15 HD
 https://cyriustv.cc/live/Online_Sport_15_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 17 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 17 HD
 https://cyriustv.cc/live/Online_Sport_17_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/polsat-sport-pr1.png" group-title="Futbol",Polsat Sport Premium 1 HD
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/polsat-sport-pr1.png" group-title="Futbol", Polsat Sport Premium 1 HD
 https://cyriustv.cc/live/polsatsport1premium/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Qazsport HD
+#EXTINF:-1 group-title="Futbol", Qazsport HD
 https://cyriustv.cc/live/Qazsport_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 16 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 16 HD
 https://cyriustv.cc/live/Online_Sport_16_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/setanta-sports.png" group-title="Futbol",Setanta Sports 1 HD Eurasia
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/setanta-sports.png" group-title="Futbol", Setanta Sports 1 HD Eurasia
 https://cyriustv.cc/live/setanta-eurasia-1hd/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports 2 HD Eurasia
+#EXTINF:-1 group-title="Futbol", Setanta Sports 2 HD Eurasia
 https://cyriustv.cc/live/setanta-eurasia-2hd/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-sport-int.png" group-title="Futbol",Qsport international HD
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-sport-int.png" group-title="Futbol", Qsport international HD
 https://cyriustv.cc/live/Qsport_international_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",PT: ELEVEN 4 HD
+#EXTINF:-1 group-title="Futbol", PT: ELEVEN 4 HD
 https://cyriustv.cc/live/PT_ELEVEN_4_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/premier-sports-2-uk.png" group-title="Futbol",Premier Sports 2 HD
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/premier-sports-2-uk.png" group-title="Futbol", Premier Sports 2 HD
 https://cyriustv.cc/live/premier-sp2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/polsat-sport-pr2.png" group-title="Futbol",Polsat Sport Premium 2
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/polsat-sport-pr2.png" group-title="Futbol", Polsat Sport Premium 2
 https://cyriustv.cc/live/polsat-sport-premium-2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/setanta1-uz.png" group-title="Futbol",Setanta Sports 1 Uzbekistan
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/setanta1-uz.png" group-title="Futbol", Setanta Sports 1 Uzbekistan
 https://cyriustv.cc/live/setanta1uz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/setanta-prem-ua.png" group-title="Futbol",Setanta Sports Premium HD
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/setanta-prem-ua.png" group-title="Futbol", Setanta Sports Premium HD
 https://cyriustv.cc/live/setanta-premium-hd/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Q Football
+#EXTINF:-1 group-title="Futbol", Q Football
 https://cyriustv.cc/live/Q_Football/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 4
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 4
 https://cyriustv.cc/live/Setanta_Sports_Online_4/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/rmc-sport1-fr.png" group-title="Futbol",RMC Sport 1
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/rmc-sport1-fr.png" group-title="Futbol", RMC Sport 1
 https://cyriustv.cc/live/rmc-sport1/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 5
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 5
 https://cyriustv.cc/live/Setanta_Sports_Online_5/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/setanta2-uz.png" group-title="Futbol",Setanta Sports 2 Uzbekistan
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/setanta2-uz.png" group-title="Futbol", Setanta Sports 2 Uzbekistan
 https://cyriustv.cc/live/setanta2uz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 7
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 7
 https://cyriustv.cc/live/Setanta_Sports_Online_7/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports HD Moldova
+#EXTINF:-1 group-title="Futbol", Setanta Sports HD Moldova
 https://cyriustv.cc/live/8491/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/73R45A639_k88aPhkV8fu8zu_ylK79LVKNMkqAUjWQ90sbwTJ9Mdu5mjFx3QedsBHLiQM6tmCazgQz84VcxcPQpPSZAZ0s1gIP4H0ZxfPdtb7nLt0x85" group-title="Futbol",Setanta Sports HD UA
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/73R45A639_k88aPhkV8fu8zu_ylK79LVKNMkqAUjWQ90sbwTJ9Mdu5mjFx3QedsBHLiQM6tmCazgQz84VcxcPQpPSZAZ0s1gIP4H0ZxfPdtb7nLt0x85" group-title="Futbol", Setanta Sports HD UA
 https://cyriustv.cc/live/setantasportshdua/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 2
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 2
 https://cyriustv.cc/live/Setanta_Sports_Online_2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Latvia HD
+#EXTINF:-1 group-title="Futbol", Setanta Sports Latvia HD
 https://cyriustv.cc/live/Setanta_Lv_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 1
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 1
 https://cyriustv.cc/live/Setanta_Sports_Online_1/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 3
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 3
 https://cyriustv.cc/live/Setanta_Sports_Online_3/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 14 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 14 HD
 https://cyriustv.cc/live/Online_Sport_14_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 19 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 19 HD
 https://cyriustv.cc/live/Online_Sport_19_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 6
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 6
 https://cyriustv.cc/live/Setanta_Sports_Online_6/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Setanta Sports Online 9
+#EXTINF:-1 group-title="Futbol", Setanta Sports Online 9
 https://cyriustv.cc/live/Setanta_Sports_Online_9/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Online Sport 18 HD
+#EXTINF:-1 group-title="Futbol", Online Sport 18 HD
 https://cyriustv.cc/live/Online_Sport_18_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Q Sport Уимблдон
+#EXTINF:-1 group-title="Futbol", Q Sport Уимблдон
 https://cyriustv.cc/live/Q_Sport_Uimbldon/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/9yE_Dt4SuIdD52Qedkv6dadvPIXzQvKQ9q1Hccc6T-XtAMzIHXD03O-S9FdUDQKac2qKXsRrZffhr9GcdzW7aLNemWC1RHEBk8-Ajnmcw5cZdvSD" group-title="Xarici",bTV Comedy
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/9yE_Dt4SuIdD52Qedkv6dadvPIXzQvKQ9q1Hccc6T-XtAMzIHXD03O-S9FdUDQKac2qKXsRrZffhr9GcdzW7aLNemWC1RHEBk8-Ajnmcw5cZdvSD" group-title="Xarici", bTV Comedy
 https://cyriustv.cc/live/BG_bTV_Comedy/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/PiKUbkQGfQ8d0ebB48RCmlqOAxcy_zvpn98IwAe0ONsBYDxdyBv_m9bwyj3x9rDVZyQm1tKWoM9ndkVyJ81RkQdIDykk3Per_JuL8QnSSysRCg" group-title="Xarici",EK Eurocom BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/PiKUbkQGfQ8d0ebB48RCmlqOAxcy_zvpn98IwAe0ONsBYDxdyBv_m9bwyj3x9rDVZyQm1tKWoM9ndkVyJ81RkQdIDykk3Per_JuL8QnSSysRCg" group-title="Xarici", EK Eurocom BG
 https://cyriustv.cc/live/EK_Eurocom_BG/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/docubox-hd.png" group-title="Xarici",DocuBox BG
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/docubox-hd.png" group-title="Xarici", DocuBox BG
 https://cyriustv.cc/live/BG_Docubox/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Crime Investigations
+#EXTINF:-1 group-title="Xarici", Crime Investigations
 https://cyriustv.cc/live/BG_Crime_Investigations/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/fm23UbFjD5j7Kh0yWZqbmNVzMHqzzMPj5TLZczkyNdtdkMgW0h6h6HIvZyMxteXGQYcEwXOZnyyixQisSLbDVG2mz8lLYnRJlm-W1zQrI8nsmrVV" group-title="Xarici",Epic Drama HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/fm23UbFjD5j7Kh0yWZqbmNVzMHqzzMPj5TLZczkyNdtdkMgW0h6h6HIvZyMxteXGQYcEwXOZnyyixQisSLbDVG2mz8lLYnRJlm-W1zQrI8nsmrVV" group-title="Xarici", Epic Drama HD BG
 https://cyriustv.cc/live/BG_Epic_Drama_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/3I6T6tEtHcv5q6BjPTABj9oYFrUiZu0415TvotkfGK2NRruWdmK-85wjnTbDeN-KgcscO8OZXudgisbUxtKwat08BdKLp_B1deXEwfIi0rsfkDDAbA" group-title="Futbol",Eurosport 2 BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/3I6T6tEtHcv5q6BjPTABj9oYFrUiZu0415TvotkfGK2NRruWdmK-85wjnTbDeN-KgcscO8OZXudgisbUxtKwat08BdKLp_B1deXEwfIi0rsfkDDAbA" group-title="Futbol", Eurosport 2 BG
 https://cyriustv.cc/live/BG_Eurosport_2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/L61BxDpnGiSGex93IyjdrLRxQADF6zmUf7__1kXyO0EtAlkh85szGN3XdAy7o_vbHTgRhNA5eSdfGZ-Dx2IJ4VUw-TsT55_SfjliDol3zFUnQDFJdGeF" group-title="Xarici",FilmBox Extra HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/L61BxDpnGiSGex93IyjdrLRxQADF6zmUf7__1kXyO0EtAlkh85szGN3XdAy7o_vbHTgRhNA5eSdfGZ-Dx2IJ4VUw-TsT55_SfjliDol3zFUnQDFJdGeF" group-title="Xarici", FilmBox Extra HD BG
 https://cyriustv.cc/live/FilmBox_Extra_HD_BG/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/xXqOkNHISKKin0CdOrz2HQ9QfvJnmYcIVc6QiHpwUtYa-I4JhO6UG6F69CdN7_I4SW0UsU04Hr4bojk9hXaJFAMwgkuXY0qKu7YzD4IMYEA" group-title="Xarici",Diema BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/xXqOkNHISKKin0CdOrz2HQ9QfvJnmYcIVc6QiHpwUtYa-I4JhO6UG6F69CdN7_I4SW0UsU04Hr4bojk9hXaJFAMwgkuXY0qKu7YzD4IMYEA" group-title="Xarici", Diema BG
 https://cyriustv.cc/live/BG_Diema/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/OtRpTYUPxyVxj-WCw1WEKdTnjAwrcrx3R0GLYj6majjFYvwDgAZCi3Lk3R4iVjLIAGT6K-Ez-o3k8M1_SnBqmNS6iNAFrGjwHchfiTt6NhEs11oXDn5i" group-title="Xarici",Disney.JR BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/OtRpTYUPxyVxj-WCw1WEKdTnjAwrcrx3R0GLYj6majjFYvwDgAZCi3Lk3R4iVjLIAGT6K-Ez-o3k8M1_SnBqmNS6iNAFrGjwHchfiTt6NhEs11oXDn5i" group-title="Xarici", Disney.JR BG
 https://cyriustv.cc/live/BG_Disney_Junior/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/s1m43_rjqY3NJCsvNRcCCS_3SSl38fq0U5iB8JzXDjmx-FJnjQocxtofxycfqNgSgNTH38hyjCnOASMGqcs4SABPzqBG5GPQmq5c6rGD1UdCUjCT" group-title="Futbol",Eurosport 1 BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/s1m43_rjqY3NJCsvNRcCCS_3SSl38fq0U5iB8JzXDjmx-FJnjQocxtofxycfqNgSgNTH38hyjCnOASMGqcs4SABPzqBG5GPQmq5c6rGD1UdCUjCT" group-title="Futbol", Eurosport 1 BG
 https://cyriustv.cc/live/BG_Eurosport_1/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/_NajHFGUHKrXf3Up97khXmWgf8jLgbseGz_XGZhIyDRkc1xYB12pihoFIPAsmaTTA5kidODcqit9dyC6h_hSJ4SLktbjltYhmJ_YHYz4ZiA" group-title="Xarici",Ekids
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/_NajHFGUHKrXf3Up97khXmWgf8jLgbseGz_XGZhIyDRkc1xYB12pihoFIPAsmaTTA5kidODcqit9dyC6h_hSJ4SLktbjltYhmJ_YHYz4ZiA" group-title="Xarici", Ekids
 https://cyriustv.cc/live/BG_Ekids/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Fast&Fun Box HD BG
+#EXTINF:-1 group-title="Xarici", Fast&Fun Box HD BG
 https://cyriustv.cc/live/BG_Fast_FunBox_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Folklor TV BG
+#EXTINF:-1 group-title="Xarici", Folklor TV BG
 https://cyriustv.cc/live/BG_Folklor_TV/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/jvKTvnKzHBJcF__yeWnVKDhU_trmIAwRJ9SnhXo7bMTYDz3qAbZVKeLDnlmWRkWa--b7ClYqgyaZ72AU9W7OCLlmO0hqB7UeovNzQTHs" group-title="Xarici",HBO 2 BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/jvKTvnKzHBJcF__yeWnVKDhU_trmIAwRJ9SnhXo7bMTYDz3qAbZVKeLDnlmWRkWa--b7ClYqgyaZ72AU9W7OCLlmO0hqB7UeovNzQTHs" group-title="Xarici", HBO 2 BG
 https://cyriustv.cc/live/BG_HBO_2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox.png" group-title="Xarici",FX BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox.png" group-title="Xarici", FX BG
 https://cyriustv.cc/live/BG_FOX/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox.png" group-title="Xarici",FX Crime BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox.png" group-title="Xarici", FX Crime BG
 https://cyriustv.cc/live/BG_FOX_Crime/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/jvKTvnKzHBJcF__yeWnVKDhU_trmIAwRJ9SnhXo7bMTYDz3qAbZVKeLDnlmWRkWa--b7ClYqgyaZ72AU9W7OCLlmO0hqB7UeovNzQTHs" group-title="Xarici",HBO HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/jvKTvnKzHBJcF__yeWnVKDhU_trmIAwRJ9SnhXo7bMTYDz3qAbZVKeLDnlmWRkWa--b7ClYqgyaZ72AU9W7OCLlmO0hqB7UeovNzQTHs" group-title="Xarici", HBO HD BG
 https://cyriustv.cc/live/BG_HBO_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/idxtra.png" group-title="Xarici",ID Xtra BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/idxtra.png" group-title="Xarici", ID Xtra BG
 https://cyriustv.cc/live/BG_ID_Xtra/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/foxlife.png" group-title="Xarici",FX Life BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/foxlife.png" group-title="Xarici", FX Life BG
 https://cyriustv.cc/live/BG_FOX_Life/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/eGM93wDxq6NSQzewjv0bKEEYWTcFQWZ2GjxIL20xLNrio-s2piN4hpzIKr1mDz0Tl4O5fUdZSjJWfKQNXFyNlz8jL4m_T3ey8bPRX5fWmzBZrQ" group-title="Xarici",History Channel HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/eGM93wDxq6NSQzewjv0bKEEYWTcFQWZ2GjxIL20xLNrio-s2piN4hpzIKr1mDz0Tl4O5fUdZSjJWfKQNXFyNlz8jL4m_T3ey8bPRX5fWmzBZrQ" group-title="Xarici", History Channel HD BG
 https://cyriustv.cc/live/BG_History_Channel_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/max-sport-4.png" group-title="Futbol",Max Sport 4 BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/max-sport-4.png" group-title="Futbol", Max Sport 4 BG
 https://cyriustv.cc/live/BG_MAX_Sport_4_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/max-sport-1.png" group-title="Futbol",Max Sport 1 HD BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/max-sport-1.png" group-title="Futbol", Max Sport 1 HD BG
 https://cyriustv.cc/live/BG_MAX_Sport_1_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/ai7xaU_pE0ywK31EEsRlYORTGsxJF8EpbDeMCLwbNTGu9xemWBqE7EQ5AIRbpLEW1nwJ0vVpS4P2jGtr15mY-uekR7EDth3yBI-cjy6rcG3r7uI" group-title="Xarici",KinoNova BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/ai7xaU_pE0ywK31EEsRlYORTGsxJF8EpbDeMCLwbNTGu9xemWBqE7EQ5AIRbpLEW1nwJ0vVpS4P2jGtr15mY-uekR7EDth3yBI-cjy6rcG3r7uI" group-title="Xarici", KinoNova BG
 https://cyriustv.cc/live/BG_KinoNova/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/love-nature-4k.png" group-title="Xarici",Love Nature HD BG
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/love-nature-4k.png" group-title="Xarici", Love Nature HD BG
 https://cyriustv.cc/live/BG_Love_Nature_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/5lPZ__8tSzpcJdOkHXLTiOqrn9B2DutN5zeZ8o8vF_YTeRH720BZc5BZjgrIT9jFbY9ys7jzbcoVgnZOtXBn_1SNUOXrJRjZIHQUPkvbFfecHjS-" group-title="Futbol",Max Sport 2 HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/5lPZ__8tSzpcJdOkHXLTiOqrn9B2DutN5zeZ8o8vF_YTeRH720BZc5BZjgrIT9jFbY9ys7jzbcoVgnZOtXBn_1SNUOXrJRjZIHQUPkvbFfecHjS-" group-title="Futbol", Max Sport 2 HD BG
 https://cyriustv.cc/live/BG_MAX_Sport_2_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/E1cXHiwUHyMa-CcPsDi1oUCd9EUqVIWj6OeZmH3Hk_YZRRt0vIcJVwKCW05HgqD6lHN52HkY480im8PiLpc9uO_cadqdPEzjxRVG3xLOwzwQjx4X" group-title="Futbol",Max Sport 3 BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/E1cXHiwUHyMa-CcPsDi1oUCd9EUqVIWj6OeZmH3Hk_YZRRt0vIcJVwKCW05HgqD6lHN52HkY480im8PiLpc9uO_cadqdPEzjxRVG3xLOwzwQjx4X" group-title="Futbol", Max Sport 3 BG
 https://cyriustv.cc/live/BG_MAX_sport_3/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/YcY9lxzbOFOTU0Yf-Z0aG2czf3MLr_VsCK1mIz7vlQiLPXpWpDt7rjocB-NG5soiAQN0Ig4YnpLVWh5XmeS_XNxTpLG2XaawaCsMtO8aFl7X5QAusg" group-title="Xarici",NG Wild HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/YcY9lxzbOFOTU0Yf-Z0aG2czf3MLr_VsCK1mIz7vlQiLPXpWpDt7rjocB-NG5soiAQN0Ig4YnpLVWh5XmeS_XNxTpLG2XaawaCsMtO8aFl7X5QAusg" group-title="Xarici", NG Wild HD BG
 https://cyriustv.cc/live/BG_NG_Wild_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/UYa9soalNSsLmgAJXXS6gbAfnJWL1Hdp1jDWsFeSryHtiBMvFlQ0EdOE9fSQbK6WsdE-mQ2zuykIkx7AdtjxWdBh8kILssA5qQeEKT7a0pDC" group-title="Xarici",Nick Jr. BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/UYa9soalNSsLmgAJXXS6gbAfnJWL1Hdp1jDWsFeSryHtiBMvFlQ0EdOE9fSQbK6WsdE-mQ2zuykIkx7AdtjxWdBh8kILssA5qQeEKT7a0pDC" group-title="Xarici", Nick Jr. BG
 https://cyriustv.cc/live/BG_Nick_Jr/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/4nifiP9CbnfMeBLcl0GE5TGLoMKDttsLnSu6LD2gBNH5MaSyB3s9Kq4xwWuFvY_mAcaaZDn9g5IyATlIj3nDLlJtERYvrTaFUYFg-HKgJJ8PqvyGuek" group-title="Xarici",Nickelodeon BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/4nifiP9CbnfMeBLcl0GE5TGLoMKDttsLnSu6LD2gBNH5MaSyB3s9Kq4xwWuFvY_mAcaaZDn9g5IyATlIj3nDLlJtERYvrTaFUYFg-HKgJJ8PqvyGuek" group-title="Xarici", Nickelodeon BG
 https://cyriustv.cc/live/BG_Nickelodeon/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/MI62nk97h8PHxvUfwWcCMcbrFfmR-xbAerzJHvUi6CCq2P5a4fo6Yy7PSrb1GWNXJ8-yLc-7Ef390835V4d81keuBiBjBwzO6X_7oadNJsR3" group-title="Xarici",Nova BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/MI62nk97h8PHxvUfwWcCMcbrFfmR-xbAerzJHvUi6CCq2P5a4fo6Yy7PSrb1GWNXJ8-yLc-7Ef390835V4d81keuBiBjBwzO6X_7oadNJsR3" group-title="Xarici", Nova BG
 https://cyriustv.cc/live/BG_NOVA/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/planeta4k-bg.png" group-title="Xarici",Planeta 4K
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/planeta4k-bg.png" group-title="Xarici", Planeta 4K
 https://cyriustv.cc/live/Planeta_4K/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/O5JYFkTd0iqOmD891vHm3UByM9WJ0qAMqRlM5EbVRKLUYIxBOzyIwhY6U1MZbzuAmECf6s8zk3luzxGkY8TnKvNSl6jTnxmOwG3q5ZoEoC4Td60" group-title="Xarici",Nova News BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/O5JYFkTd0iqOmD891vHm3UByM9WJ0qAMqRlM5EbVRKLUYIxBOzyIwhY6U1MZbzuAmECf6s8zk3luzxGkY8TnKvNSl6jTnxmOwG3q5ZoEoC4Td60" group-title="Xarici", Nova News BG
 https://cyriustv.cc/live/BG_NovaNews/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/FGd93pxpG0Le_NmAqvlqyBCdEq_eKwCMeMV66ZSRYJWmbA00Y2q6AhVOV0v2-CG8PG4FOxjGpfkZYf9FxBw69BUoT9kaH7N5UV-Uh0lTmmDn-Q" group-title="Futbol",Ring Sport HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/FGd93pxpG0Le_NmAqvlqyBCdEq_eKwCMeMV66ZSRYJWmbA00Y2q6AhVOV0v2-CG8PG4FOxjGpfkZYf9FxBw69BUoT9kaH7N5UV-Uh0lTmmDn-Q" group-title="Futbol", Ring Sport HD BG
 https://cyriustv.cc/live/BG_Ring_Sport_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Wness BG
+#EXTINF:-1 group-title="Xarici", Wness BG
 https://cyriustv.cc/live/BG_Wness/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/T4J9aszDPDi3ODEO-U0kCrGG4bEWmypr7eQ81tAA7pb7FFiqR0t_LdoVKoxUmvThu8u9Me-1DMKWU_6f4hqGyAn3W2AsZVLa35HndNkklbm494SUdqQFRQ" group-title="Xarici",Travel Channel HD BG
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/T4J9aszDPDi3ODEO-U0kCrGG4bEWmypr7eQ81tAA7pb7FFiqR0t_LdoVKoxUmvThu8u9Me-1DMKWU_6f4hqGyAn3W2AsZVLa35HndNkklbm494SUdqQFRQ" group-title="Xarici", Travel Channel HD BG
 https://cyriustv.cc/live/BG_Travel_Channel_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Rus",БНТ 1 HD
+#EXTINF:-1 group-title="Rus", БНТ 1 HD
 https://cyriustv.cc/live/bnt-1/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Rus",БНТ 2
+#EXTINF:-1 group-title="Rus", БНТ 2
 https://cyriustv.cc/live/bnt-2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Rus",БНТ 4
+#EXTINF:-1 group-title="Rus", БНТ 4
 https://cyriustv.cc/live/bnt-4/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/uz_8_channel-928a0cac16ae.png" group-title="Rus",8 Канал UZ
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/uz_8_channel-928a0cac16ae.png" group-title="Rus", 8 Канал UZ
 https://cyriustv.cc/live/uz_8_channel/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/bolajon-uz.png" group-title="Xarici",Bolajon UZ
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/bolajon-uz.png" group-title="Xarici", Bolajon UZ
 https://cyriustv.cc/live/bolajonuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Aqlvoy UZ
+#EXTINF:-1 group-title="Xarici", Aqlvoy UZ
 https://cyriustv.cc/live/aqlvoy/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Dasturxon TV HD UZ
+#EXTINF:-1 group-title="Xarici", Dasturxon TV HD UZ
 https://cyriustv.cc/live/dasturxonuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",BIZ Music
+#EXTINF:-1 group-title="Xarici", BIZ Music
 https://cyriustv.cc/live/bizmusicuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Cinemedia UZ
+#EXTINF:-1 group-title="Xarici", Cinemedia UZ
 https://cyriustv.cc/live/cinemediauz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Futbol HD UZ
+#EXTINF:-1 group-title="Futbol", Futbol HD UZ
 https://cyriustv.cc/live/futbolhduz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/ftv-uz.png" group-title="Xarici",FTV HD UZ
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/ftv-uz.png" group-title="Xarici", FTV HD UZ
 https://cyriustv.cc/live/ftvhduz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",HAYOT UZ
+#EXTINF:-1 group-title="Xarici", HAYOT UZ
 https://cyriustv.cc/live/hayottvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Denov TV
+#EXTINF:-1 group-title="Xarici", Denov TV
 https://cyriustv.cc/live/Denov_TV/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/gold-tv.png" group-title="Xarici",Gold TV UZ HD
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/gold-tv.png" group-title="Xarici", Gold TV UZ HD
 https://cyriustv.cc/live/golduzhd/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/luxtv.png" group-title="Xarici",Lux TV UZ
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/luxtv.png" group-title="Xarici", Lux TV UZ
 https://cyriustv.cc/live/luxtvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Fargona MTRK UZ
+#EXTINF:-1 group-title="Xarici", Fargona MTRK UZ
 https://cyriustv.cc/live/fargonamtrkuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Istiqlol UZ
+#EXTINF:-1 group-title="Xarici", Istiqlol UZ
 https://cyriustv.cc/live/istiqloltvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/kinoteatr-uz.png" group-title="Xarici",Kinoteatr
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/kinoteatr-uz.png" group-title="Xarici", Kinoteatr
 https://cyriustv.cc/live/kinoteatruz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Azərbaycan",ITV Music UZ
+#EXTINF:-1 group-title="Azərbaycan", ITV Music UZ
 https://cyriustv.cc/live/itvmusic/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Mahalla
+#EXTINF:-1 group-title="Xarici", Mahalla
 https://cyriustv.cc/live/mahalla/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Azərbaycan",ITV Cinema UZ
+#EXTINF:-1 group-title="Azərbaycan", ITV Cinema UZ
 https://cyriustv.cc/live/itvcinemauz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Makon UZ
+#EXTINF:-1 group-title="Xarici", Makon UZ
 https://cyriustv.cc/live/makonuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Türk",MakonTV HD
+#EXTINF:-1 group-title="Türk", MakonTV HD
 https://cyriustv.cc/live/MakonTV_HD/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",MiMi UZ
+#EXTINF:-1 group-title="Xarici", MiMi UZ
 https://cyriustv.cc/live/mimitvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/navo-uz.png" group-title="Xarici",Navo
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/navo-uz.png" group-title="Xarici", Navo
 https://cyriustv.cc/live/navouz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Türk",NTV UZ
+#EXTINF:-1 group-title="Türk", NTV UZ
 https://cyriustv.cc/live/ntvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Oilaviy UZ
+#EXTINF:-1 group-title="Xarici", Oilaviy UZ
 https://cyriustv.cc/live/oilaviyuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/ozbekiston-uz.png" group-title="Xarici",Ozbekiston
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/ozbekiston-uz.png" group-title="Xarici", Ozbekiston
 https://cyriustv.cc/live/ozbekiston/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Nurafshon UZ
+#EXTINF:-1 group-title="Xarici", Nurafshon UZ
 https://cyriustv.cc/live/nurafshonuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/ozbekiston24-uz.png" group-title="Xarici",Ozbekiston 24 HD
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/ozbekiston24-uz.png" group-title="Xarici", Ozbekiston 24 HD
 https://cyriustv.cc/live/ozbekiston24hd/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Renessans UZ
+#EXTINF:-1 group-title="Xarici", Renessans UZ
 https://cyriustv.cc/live/renessansuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Qiziq UZ
+#EXTINF:-1 group-title="Xarici", Qiziq UZ
 https://cyriustv.cc/live/qiziquz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Qaraqalpaqstan
+#EXTINF:-1 group-title="Xarici", Qaraqalpaqstan
 https://cyriustv.cc/live/Qaraqalpaqstan/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Ruxsor TV UZ
+#EXTINF:-1 group-title="Xarici", Ruxsor TV UZ
 https://cyriustv.cc/live/ruxsoruz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Retro UZ
+#EXTINF:-1 group-title="Xarici", Retro UZ
 https://cyriustv.cc/live/RETROTVuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",S Cinema
+#EXTINF:-1 group-title="Xarici", S Cinema
 https://cyriustv.cc/live/S_Cinema/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Futbol",Sport UZ
+#EXTINF:-1 group-title="Futbol", Sport UZ
 https://cyriustv.cc/live/sportuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Surxandaryo
+#EXTINF:-1 group-title="Xarici", Surxandaryo
 https://cyriustv.cc/live/Surxandaryo/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",S IKBOL UZ
+#EXTINF:-1 group-title="Xarici", S IKBOL UZ
 https://cyriustv.cc/live/sikboluz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",TTV Musiqa
+#EXTINF:-1 group-title="Xarici", TTV Musiqa
 https://cyriustv.cc/live/TTV_Musiqa/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Zor TV UZ
+#EXTINF:-1 group-title="Xarici", Zor TV UZ
 https://cyriustv.cc/live/zortvuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Yoshlar
+#EXTINF:-1 group-title="Xarici", Yoshlar
 https://cyriustv.cc/live/yoshlaruz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Smuzik UZ
+#EXTINF:-1 group-title="Xarici", Smuzik UZ
 https://cyriustv.cc/live/smuzikuz/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Xorazm
+#EXTINF:-1 group-title="Xarici", Xorazm
 https://cyriustv.cc/live/Xorazm/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Safina
+#EXTINF:-1 group-title="Xarici", Safina
 https://cyriustv.cc/live/SafinaTJ/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Rus",Узбекская музыка
+#EXTINF:-1 group-title="Rus", Узбекская музыка
 https://cyriustv.cc/live/uzbekmusic/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/piatnica-20-kg.png" group-title="Rus",Пятница 2.0
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/piatnica-20-kg.png" group-title="Rus", Пятница 2.0
 https://cyriustv.cc/live/pyatnicakg/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://iptvx.one/picons/football-tj.png" group-title="Futbol",Futbol TJ
+#EXTINF:-1 tvg-logo="https://iptvx.one/picons/football-tj.png" group-title="Futbol", Futbol TJ
 https://cyriustv.cc/live/futboltj/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Tajik Film
+#EXTINF:-1 group-title="Xarici", Tajik Film
 https://cyriustv.cc/live/tajik-film-tj/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Jahonnamo
+#EXTINF:-1 group-title="Xarici", Jahonnamo
 https://cyriustv.cc/live/Jahonnamo/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",MANGYSTAY KZ
+#EXTINF:-1 group-title="Xarici", MANGYSTAY KZ
 https://cyriustv.cc/live/MANGYSTAY_KZ/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-live1-kz.png" group-title="Xarici",Q Live 1
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-live1-kz.png" group-title="Xarici", Q Live 1
 https://cyriustv.cc/live/Q_Live_1/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Qostanai
+#EXTINF:-1 group-title="Xarici", Qostanai
 https://cyriustv.cc/live/Qostanai/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-live2-kz.png" group-title="Xarici",Q Live 2
+#EXTINF:-1 tvg-logo="https://epg.iptvx.one/picons/q-live2-kz.png" group-title="Xarici", Q Live 2
 https://cyriustv.cc/live/Q_Live_2/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Qyzyljar
+#EXTINF:-1 group-title="Xarici", Qyzyljar
 https://cyriustv.cc/live/Qyzyljar/index.m3u8?sid=P9HFDQPPG5HM
-
-#EXTINF:-1 group-title="Xarici",Q Live 6
+#EXTINF:-1 group-title="Xarici", Q Live 6
 https://cyriustv.cc/live/Q_Live_6/index.m3u8?sid=P9HFDQPPG5HM
