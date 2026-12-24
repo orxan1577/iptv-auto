@@ -79,32 +79,32 @@ https://operativmm.az/tvs/idman/stream4/stream.m3u8
 http://ru3.hls.gd/ch1534/mono.m3u8?token=gasanov.v2__BCcqwDgDU37oUTLY5YnoJra2ScWVcj_l20zGEImo9anDo8uzgMJjwD3EIkLobQoYjJ2uX5waoDS
 #EXTINF:-1 group-title="Xarici" tvg-logo="https://webtetv.github.io/tvlogo/turkey/now.webp", Now
 http://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
-#EXTINF:-1 tvg-id="2605" tvg-name="D EURO" tvg-logo="http://epg.one/img/3945.png" group-title="Türk", D EURO
-http://drmtv.xyz:25461/qf682/2862622/1088
 #EXTINF:-1 tvg-id="2605" tvg-name="KANAL D ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="Türk", KANAL D ʜᴅ
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
-#EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
-https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
+#EXTINF:-1 tvg-id="2605" tvg-name="D EURO" tvg-logo="http://epg.one/img/3945.png" group-title="Türk", D EURO
+http://drmtv.xyz:25461/qf682/2862622/1088
+#EXTINF:-1 group-title="Türk", ATV Türkiyə
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
 https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Türk", ATV Türkiyə
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
+#EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
+https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
 #EXTINF:-1 tvg-id="8900" tvg-name="Show TV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="Türk", Show TV ʜᴅ
 https://node2-az-baku-delta.streamy.group/stream/92cka6t2mqchu5spj7nguyv4asficsxr8wq9atm2crcgwe34qve64vxgvdmxtpfz4bdajherznam6qzvu8ngknrypq3v65rvw2sr3jwypuavtk5khv462sz5vdt7dytdjfr4c3qwt9h6vbzsf72ix5cdvmsq6hzt24iq956tzjszabybnzyqeba=.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SHOW TURK" tvg-logo="http://epg.one/img/2608.png" group-title="Türk", SHOW TURK
 https://node2-az-baku-delta.streamy.group/stream/ph9rw2erzmfhe46pxv39fuscadq73vw4pfn7y3b8k92ahqfq8j7ejstkzp7t5nzg9qku53iw69g3mtznfk3dgp4tvcgny545zizuejemh6ban86ctqdne436a9525r3e3yyk7x2yr7xxuu8nem6u55f97t5n7azjubjtyvguqtgdadycw7tigci=.m3u8
 #EXTINF:-1 tvg-id="ch001" tvg-name="SHOWMAX" tvg-logo="http://epg.one/img/3943.png" group-title="Türk", SHOWMAX
 https://node2-az-baku-delta.streamy.group/stream/tyqcfsk9divb6cb9v3h7q84ezymdvfv4ikuhn6qi8edzxtzxuzy6pwt3fdszcvednuzxy2y72deawbjbe6aa8ryjdvmtr5ku9ba6bc76x7anwxymtvu8v6v3dvef6wr3qebx9mjwr7y3gvmz53j3marwgwf8vuitc3acsmmdpqhwdx53jjst7i43ttyb2m9x3w======.m3u8
-#EXTINF:-1 tvg-id="2607" tvg-name="Teve 2 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/teve2.webp" group-title="Türk", Teve 2 HD
-https://node1-az-baku-delta.streamy.group/stream/aa26xchbqk9q622627dbvsp6473htkhwcdknj7szdcb29qkih33tiaeqsueqe26if3yszk6x9yrqshffd9y4q7982587xcxiatkmur4yf5f5seztnkvesjs36cgfsptat53petdbu7qf66i7gymqxdctycpet2n8sdt5u75ee8hh3mms2n======.m3u8
-#EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Türk", A2 TV HD
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
-#EXTINF:-1 group-title="Türk" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp", TV 8
-https://node2-az-baku-delta.streamy.group/stream/7ad2r7rqb6wv35fnutwczyyn99e93t7tgi64yk3dp29ad69cjbbybr84hb42n6whuyizd3pybj5nk6kjbcz5ecdg8d7ucdxdua9zbrbvmxb7xzs9p3c4v2fpnpyzqjz4bzp8q8vb9s6h5zef3u2f8z87h65pi8ycxq897t3gqjghn4vcn9e5m7a=.m3u8
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/kanal-7-hd-tr.png" group-title="Türk", Kanal 7
 https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
 #EXTINF:-1 tvg-id="3077" tvg-name="Kanal 7 Avrupa" tvg-logo="http://epg.one/img/3958.png" group-title="Türk", Kanal 7 Avrupa
 https://node2-az-baku-delta.streamy.group/stream/vfm2rr9fgqp75qy8cxyqbhfsy3sr83x7ek976f532a7axnidfgzed3qpqimxnj9i3mnwdpkaqh2sqv9m3r5p8eu232kc5rsd25xuyaxs83uyduufqxvntxbpir6yygeam84bdac4isttv4fpmzhnkpry4ie3x2wnerqavu5eyqvupvg6ks5gdbvxmjifj7ub.m3u8
+#EXTINF:-1 group-title="Türk" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp", TV 8
+https://node2-az-baku-delta.streamy.group/stream/7ad2r7rqb6wv35fnutwczyyn99e93t7tgi64yk3dp29ad69cjbbybr84hb42n6whuyizd3pybj5nk6kjbcz5ecdg8d7ucdxdua9zbrbvmxb7xzs9p3c4v2fpnpyzqjz4bzp8q8vb9s6h5zef3u2f8z87h65pi8ycxq897t3gqjghn4vcn9e5m7a=.m3u8
+#EXTINF:-1 tvg-id="2607" tvg-name="Teve 2 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/teve2.webp" group-title="Türk", Teve 2 HD
+https://node1-az-baku-delta.streamy.group/stream/aa26xchbqk9q622627dbvsp6473htkhwcdknj7szdcb29qkih33tiaeqsueqe26if3yszk6x9yrqshffd9y4q7982587xcxiatkmur4yf5f5seztnkvesjs36cgfsptat53petdbu7qf66i7gymqxdctycpet2n8sdt5u75ee8hh3mms2n======.m3u8
+#EXTINF:-1 tvg-id="3961" tvg-name="A2 TV HD" tvg-logo="http://epg.one/img/3961.png" group-title="Türk", A2 TV HD
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
 #EXTINF:-1 tvg-id="2668" tvg-name="Beyaz TV" tvg-logo="https://webtetv.github.io/tvlogo/turkey/beyaz.webp" group-title="Türk", Beyaz TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
 #EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Türk", 360 HD
