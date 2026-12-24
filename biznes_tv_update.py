@@ -130,8 +130,12 @@ def verify_m3u8(url):
     if url in _VERIFY_CACHE:
         return _VERIFY_CACHE[url]
     ok = False
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "*/*",
+    }
     try:
-        with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=2, stream=True) as resp:
+        with requests.get(url, headers=headers, timeout=5, stream=True) as resp:
             if resp.status_code < 400:
                 chunk = next(resp.iter_content(chunk_size=512), b"")
                 if chunk:
@@ -337,7 +341,7 @@ def assign_category(name, old_group=""):
                    "sinema", "yesilcam", "yeşilçam", "saban", "şaban", "dizi")
     is_tr_hint = any(k in text for k in tr_keywords) or any(
         k in n for k in (
-            "atv", "show", "star tv", "kanal d", "kanal 7", "now tv", "fox",
+            "atv", "show", "star tv", "eurostar", "kanal d", "kanal 7", "now tv", "fox",
             "tv8", "tv 8", "trt", "beyaz", "haberturk", "habertürk", "a haber",
             "cnn turk", "cnn türk", "ntv", "sozcu", "sözcü", "teve2", "a2",
             "360", "tlc", "dmax", "tv100", "halk tv", "tele1", "krt",
