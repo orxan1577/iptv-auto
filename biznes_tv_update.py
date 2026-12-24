@@ -13,7 +13,7 @@ LOCKED_CHANNELS = set()
 
 YT_GROUP_NAME = "Yutubdan gələnlər"
 
-# 1. Sabit YouTube kanalları (Bütün bloklanmış kanallar açıldı)
+# 1. Sabit YouTube kanalları
 FIXED_CHANNELS = [
     {"name": "AZ | Biznes TV", "url": "https://youtu.be/FsZ4bLyWRO8"},
     {"name": "AZ | Baku TV", "url": "https://www.youtube.com/live/mvp2P9F5Zbo"},
@@ -43,14 +43,15 @@ SEARCH_CATEGORIES = [
     {"tag": "RU", "query": "ytsearch10:россия 24 рбк мир 24 нтв прямой эфир"},
 ]
 
-# 3. Açıq IPTV və sənin əlavə etdiyin mənbələr (Logolar və qruplar ilə)
+# 3. Açıq IPTV və sənin əlavə etdiyin mənbələr (Loqolu mənbələr ön sıradadır)
 EXTERNAL_M3U_SOURCES = [
     {"tag": "AZTR-WEB", "url": "http://31.57.108.245:8080/%D0%90%D0%B7%D0%B5%D1%80%D0%B1%D0%B0%D0%B9%D0%B4%D0%B6%D0%B0%D0%BD%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F_1.m3u", "limit": 200},
+    {"tag": "AZ-WEB", "url": "https://iptv-org.github.io/iptv/countries/az.m3u", "limit": 40},
     {"tag": "EX-WEB", "url": "http://cyriustv.cc/P9HFDQPPG5HM.m3u", "limit": 150},
     {"tag": "EX-WEB", "url": "http://cyriustv.cc/JHZ52RBDKE7A.m3u", "limit": 150},
     {"tag": "EX-WEB", "url": "http://cyriustv.cc/CXXXU8SDFXAF.m3u", "limit": 150},
     {"tag": "EX-WEB", "url": "http://cyriustv.cc/SZYFAZKDFNKW.m3u", "limit": 150},
-    {"tag": "AZ-WEB", "url": "https://iptv-org.github.io/iptv/countries/az.m3u", "limit": 30},
+    {"tag": "BLIVE-WEB", "url": "https://dl.dropboxusercontent.com/scl/fi/2v6zsqqj1s7fgfo75fjam/Ferzibashirov.txt?rlkey=pl7w61tuo7pjlljv5dd6hma1b&st=lt6s8bn1&dl=1", "limit": 500},
     {"tag": "TR-WEB", "url": "https://iptv-org.github.io/iptv/countries/tr.m3u", "limit": 40},
     {"tag": "RU-WEB", "url": "https://iptv-org.github.io/iptv/countries/ru.m3u", "limit": 40},
 ]
@@ -63,6 +64,16 @@ EXCLUDE_WORDS = [
 BIZNES_OUTPUT = Path("biznes-tv.m3u")
 MAIN_PLAYLIST = Path("playlist.m3u")
 COOKIES = Path("cookies.txt")
+
+
+def clean_branding(text):
+    if not text:
+        return ""
+    t = re.sub(r"ᴮ⁻ˡⁱᵛᵉ|ᵇ⁻ˡⁱᵛᵉ", "", text, flags=re.IGNORECASE)
+    t = re.sub(r"\bb-?live\b", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\(\s*test\s*\)", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
 
 
 def prepare_cookies():
@@ -220,9 +231,10 @@ def build_extinf(name, logo="", group=""):
 
 def fetch_external_m3u_channels():
     candidates = []
+    logo_map = {}  # Bütün mənbələrdən toplanan dəqiq loqolar
     for src in EXTERNAL_M3U_SOURCES:
         try:
-            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+            resp = requests.get(src["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
             resp.raise_for_status()
             lines = resp.text.splitlines()
         except Exception as e:
@@ -236,9 +248,13 @@ def fetch_external_m3u_channels():
             if line.startswith("#EXTINF:"):
                 comma_idx = line.find(",")
                 raw_name = line[comma_idx + 1:].strip() if comma_idx != -1 else ""
-                raw_name = re.sub(r"\s*\(.*?\)", "", raw_name).strip()
+                raw_name = clean_branding(re.sub(r"\s*\(.*?\)", "", raw_name))
                 logo = extract_attr(line, "tvg-logo")
-                group = extract_attr(line, "group-title") or src["tag"]
+                group = clean_branding(extract_attr(line, "group-title")) or src["tag"]
+                if raw_name and logo:
+                    k = normalize_key(raw_name)
+                    if k and k not in logo_map:
+                        logo_map[k] = logo
                 current = {"name": raw_name, "logo": logo, "group": group, "tag": src["tag"]} if raw_name else None
             elif line.startswith(("http://", "https://")) and current:
                 current["stream_url"] = line
@@ -247,17 +263,17 @@ def fetch_external_m3u_channels():
                 count += 1
                 if count >= src["limit"]:
                     break
-    return candidates
+    return candidates, logo_map
 
 
 def normalize_key(name):
-    n = name.strip().lower()
-    for p in ("az-web |", "tr-web |", "ru-web |", "ex-web |", "aztr-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
+    n = clean_branding(name).strip().lower()
+    for p in ("blive-web |", "az-web |", "tr-web |", "ru-web |", "ex-web |", "aztr-web |", "az |", "tr |", "ru |", "sport |", "yt |"):
         if n.startswith(p):
             n = n[len(p):].strip()
             break
     n = re.sub(r"★|\(.*?\)|\[.*?\]", " ", n)
-    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|az|dvbc|tv)\b", " ", n)
+    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|az|dvbc|tv|rezerv)\b", " ", n)
     n = re.sub(r"[^a-zа-яёəğıiöşü0-9]+", " ", n)
     return n.strip()
 
@@ -272,9 +288,8 @@ def main():
     if not lines or not lines[0].startswith("#EXTM3U"):
         lines.insert(0, "#EXTM3U")
 
-    # YouTube və WEB kanallarını ayrı saxla
     yt_streams = {}
-    web_streams = {}  # key -> {"name", "url", "logo", "group"}
+    web_streams = {}
     seen_ids = set()
 
     # 1. Sabit YouTube kanalları
@@ -331,8 +346,8 @@ def main():
                     yt_streams[key] = (name, stream_url)
                     print(f"[OK] YT: {name}")
 
-    # 3. Açıq IPTV və yeni mənbələr (logolar və qruplar ilə)
-    ext_candidates = fetch_external_m3u_channels()
+    # 3. Açıq IPTV və yeni mənbələr (Dropbox daxil olmaqla + dəqiq loqolar)
+    ext_candidates, logo_map = fetch_external_m3u_channels()
 
     def ext_worker(item):
         ok = verify_m3u8(item["stream_url"])
@@ -344,14 +359,19 @@ def main():
             item = fut.result()
             if item:
                 key = normalize_key(item["name"])
-                if key and key not in web_streams:
+                if not key:
+                    continue
+                best_logo = item["logo"] or logo_map.get(key, "")
+                if key not in web_streams:
                     web_streams[key] = {
                         "name": item["name"],
                         "url": item["stream_url"],
-                        "logo": item["logo"],
+                        "logo": best_logo,
                         "group": item["group"],
                     }
                     print(f"[OK] WEB ({item['group']}): {item['name']}")
+                elif not web_streams[key]["logo"] and best_logo:
+                    web_streams[key]["logo"] = best_logo
 
     if not yt_streams and not web_streams:
         return 1
@@ -362,6 +382,7 @@ def main():
     matched_web_keys = set()
     kept_user_count = 0
     fixed_count = 0
+    logo_added_count = 0
     i = 0
 
     while i < len(lines):
@@ -379,9 +400,30 @@ def main():
             has_url = url_idx < len(lines) and lines[url_idx].startswith(("http://", "https://"))
             old_url = lines[url_idx].strip() if has_url else ""
 
-            # Əgər kanal adında ★ varsa və ya LOCKED_CHANNELS siyahısındadırsa — TOXUNMA!
+            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (ən axıra əlavə olunacaq)
+            is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
+            if is_auto_yt and "★" not in ch_name and key not in LOCKED_CHANNELS:
+                i = (url_idx + 1) if has_url else (i + 1)
+                continue
+
+            new_extinf = line
+            final_url = old_url
+
+            # Loqosu yoxdursa, bütün mənbələrdən toplanmış dəqiq loqonu əlavə et
+            current_logo = extract_attr(new_extinf, "tvg-logo")
+            found_logo = ""
+            if key in web_streams and web_streams[key]["logo"]:
+                found_logo = web_streams[key]["logo"]
+            elif key in logo_map:
+                found_logo = logo_map[key]
+
+            if not current_logo and found_logo:
+                new_extinf = set_attr(new_extinf, "tvg-logo", found_logo)
+                logo_added_count += 1
+
+            # ★ və ya LOCKED_CHANNELS — linkinə toxunma, sadəcə qoru
             if "★" in ch_name or key in LOCKED_CHANNELS:
-                updated_lines.append(line)
+                updated_lines.append(new_extinf)
                 if has_url:
                     updated_lines.append(old_url)
                     i = url_idx + 1
@@ -391,21 +433,10 @@ def main():
                 kept_user_count += 1
                 continue
 
-            # Avtomatik YouTube kanallarını əvvəlki yerindən götür (ən axıra əlavə olunacaq)
-            is_auto_yt = (f'group-title="{YT_GROUP_NAME}"' in line) or ch_lower.startswith(yt_auto_prefixes)
-            if is_auto_yt:
-                i = (url_idx + 1) if has_url else (i + 1)
-                continue
-
             # Sənin kanalların və WEB kanalları — HEÇ BİRİ SİLİNMİR!
-            new_extinf = line
-            final_url = old_url
             if key in web_streams:
                 matched_web_keys.add(key)
                 src_info = web_streams[key]
-                # Loqosu yoxdursa, mənbədən götürüb əlavə et
-                if not extract_attr(new_extinf, "tvg-logo") and src_info["logo"]:
-                    new_extinf = set_attr(new_extinf, "tvg-logo", src_info["logo"])
                 # Əgər köhnə link İŞLƏMİRSƏ, mənbədəki işləyən linklə bərpa et
                 if not old_url or not verify_m3u8(old_url):
                     final_url = src_info["url"]
@@ -437,12 +468,13 @@ def main():
     for key, (full_name, new_url) in yt_streams.items():
         if updated_lines and updated_lines[-1].strip() != "":
             updated_lines.append("")
-        updated_lines.append(build_extinf(full_name, group=YT_GROUP_NAME))
+        yt_logo = logo_map.get(key, "")
+        updated_lines.append(build_extinf(full_name, logo=yt_logo, group=YT_GROUP_NAME))
         updated_lines.append(new_url)
         yt_added += 1
 
     MAIN_PLAYLIST.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
-    print(f"Yeniləndi: {kept_user_count} kanal öz yerində qorundu ({fixed_count} bərpa olundu), {new_web_added} yeni logolu kanal, {yt_added} YouTube kanalı axıra əlavə olundu.")
+    print(f"Yeniləndi: {kept_user_count} kanal öz yerində qorundu ({fixed_count} bərpa, {logo_added_count} loqo əlavə olundu), {new_web_added} yeni kanal, {yt_added} YouTube kanalı axıra əlavə olundu.")
     return 0
 
 
