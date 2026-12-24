@@ -15,7 +15,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -43,28 +43,19 @@ jobs:
           fi
 
       - name: Refresh Biznes TV M3U8
-        timeout-minutes: 10
+        timeout-minutes: 25
         run: python biznes_tv_update.py
 
       - name: Remove cookies file
         if: always()
         run: rm -f cookies.txt
 
-      - name: Sync AZ/TR/RU channels from GitHub
-        timeout-minutes: 5
-        run: |
-          if [ -f auto_sync_iptv.py ]; then
-            python auto_sync_iptv.py
-          else
-            echo "auto_sync_iptv.py tapılmadı, keçilir..."
-          fi
-
       - name: Kanal sayini yoxla ve qoru
         run: |
           SAY=$(grep -c "^#EXTINF" playlist.m3u || echo 0)
           echo "Tapilan kanal sayi: $SAY"
-          if [ "$SAY" -lt 800 ]; then
-            echo "XETA: Kanal sayi 800-den azdir ($SAY)! Kohne siyahi qorundu, yenilenme dayandirildi."
+          if [ "$SAY" -lt 100 ]; then
+            echo "XETA: Kanal sayi 100-den azdir ($SAY)! Kohne siyahi qorundu, yenilenme dayandirildi."
             exit 1
           fi
 
@@ -73,10 +64,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add biznes-tv.m3u playlist.m3u
+          if [ -f backup_pool.json ]; then
+            git add backup_pool.json
+          fi
           if git diff --cached --quiet; then
             echo "Linklər dəyişməyib."
           else
-            git commit -m "Refresh Biznes TV and sync AZ/TR/RU channels"
+            git commit -m "Refresh Biznes TV and playlist updates"
             git pull --rebase -X theirs origin main
             git push
           fi
