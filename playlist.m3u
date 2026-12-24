@@ -11,8 +11,6 @@ https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 https://operativmm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Xəzər TV
 https://operativmm.az/tvs/xezer/stream/stream.m3u8
-#EXTINF:-1 group-title="Azərbaycan", ARB TV
-
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
@@ -49,10 +47,10 @@ http://flussonic.izone.az:80/muztvaz/index.m3u8
 https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 65 Music
 https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Max TV
-https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Mahnı TV
 https://mahnitvonline.xyz/mahnitv/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Max TV
+https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Son Ümid TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Music Azerbaijan
