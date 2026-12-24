@@ -13,5 +13,10 @@
     "tag": "Tokenli",
     "url": "http://cyriustv.cc/P9HFDQPPG5HM.m3u",
     "limit": 2048
+  },
+  {
+    "tag": "Rezev",
+    "url": "https://raw.githubusercontent.com/orxan1577/-ptv-pileylist/refs/heads/main/playlist.m3u",
+    "limit": 400
   }
 ]
