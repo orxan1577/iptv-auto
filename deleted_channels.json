@@ -127,7 +127,12 @@
     "az live tv",
     "show plus",
     "kepez tv",
-    "naxcivan tv"
+    "naxcivan tv",
+    "trt 1 hd",
+    "atv ʜᴅ",
+    "kanal 7 hd",
+    "tv8 (turkiye) (1080p)",
+    "tv8,5 hd"
   ],
   "urls": [
     "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8",
@@ -252,6 +257,11 @@
     "https://operativmm.az/tvs/az/stream9/index.m3u8",
     "https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM",
     "http://ru3.hls.gd/ch1737/mono.m3u8?token=gasanov.v2_kZPLcCuvLSw9x3Ptftge45jLdO_tRmJgpIQHH7rKqoVUXWGs8-fyFtl3HaFOcopLQeaX-UEIqi0C",
-    "https://rtmp.showplus.tv/hls/myshow.m3u8"
+    "https://rtmp.showplus.tv/hls/myshow.m3u8",
+    "https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798161666/ei/onAta87CBbS3kucPzsSYqAo/ip/172.214.46.188/id/VbMVh23QRao.1/itag/95/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D136/rqh/1/hls_chunk_host/rr25---sn-4h.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCgIvqfRshTq2e_QnuQK86_IFqud_b9kVj5uMd5-a2MR92TMWowaXIKwhd8seRP27aLYfw/spc/nfZ8ZrO2TvPRpr0khfEUMKGxOqgeVKHKtj9a7kTZSKxL6URW9yPmsTuLbpbRxC9BzOJMRBjZXAqZ/vprv/1/ns/XV6C0TnJwKFBrrMMSORLLo0b/reg/0/playlist_type/DVR/initcwndbps/4782500/met/1798140071,/mh/u8/mm/44/mn/sn-4h/ms/lva/mv/m/mvi/25/pl/15/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/0U2rhAJ7ZIdHOw/mt/1798139580/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgAdOMx7E37Q5FFPksJJUebL7eXXuiOD7BZjGReGfrdY4CIEhThoiOoMMA2mTduHrVssjgHdOaDHZhNJvrs7YcAWOj/lsparams/hls_chunk_host,initcwndbps,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhALbjRVWVbt_uiQpBOdl1l1tJN5IorRxwjhRe7I8ymAKLAiBNWGER0VjtJVoZQphMprax33VT9Uq6NmutSuETsCW_LA%3D%3D/playlist/index.m3u8",
+    "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8",
+    "https://rr3---sn-2op5q5-58.googlevideo.com/videoplayback?expire=1798161649&ei=kXAta_DrMIXhkucP8vPG8AE&ip=172.214.46.188&id=o-APOhBNxS4dE0KRLhemxDLIC6wZPO2wCaX87AZzsrfrBO&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1798140049%2C&mh=nJ&mm=31%2C26&mn=sn-2op5q5-58%2Csn-2o5ua5-5g&ms=au%2Conr&mv=m&mvi=3&pl=15&rms=au%2Cau&pcm2=no&initcwndbps=4635125&siu=1&bui=AZIlyCiXs_b2K-HdCltT2oSVRUjA7ABmOGK9Q6uz7qSqvJuGGxwucAJbU8cgsK2eULS3nHGBew&vprv=1&svpuc=1&mime=video%2Fmp4&ns=FK4BBwn02plcgupBfYBQ7oYb&rqh=1&cnr=14&ratebypass=yes&dur=836.986&lmt=1776649647104996&mt=1798139573&fvip=1&epbp=1&lmw=1&fexp=51565116%2C52366766&c=TVHTML5&sefc=1&txp=5538534&n=MW3RP3OGRuR9Yg&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Csiu%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AE0s2JYwRQIhALxpw8-yFtPk8Zw4pwkVCoVSh8-e3pQBznI-52nboUwzAiA84Nr3o6f9jcrRxbjMxwhdvTIrUKGMe0nNx8riSIoXNA%3D%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgVGDXxsLT-yqRYUdeQBLuaKXrTwFCs2bTf_Wp1lgwjoMCIQD4qypO3g_hP59AdEJeaxKT8ImIP2M9ZsUMYuXUYn7qUA%3D%3D",
+    "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+    "https://node2-az-baku-delta.streamy.group/stream/3sq296wd894478vmzrf9qwdharbyedaanjrah8hz392fvqb3rs9m99mt22j68qyuhggye63vp5jpqzcxp3dd7u3uxdvbwhrpa6txa74ry9ik2bhvds53fsfb5rfw7nxjm93ipvecqs2xbfqnrmxixb6tx3frbqivhaeb3kcfsa997zhev3xjuk8nhqc3mpsb.m3u8"
   ]
 }
