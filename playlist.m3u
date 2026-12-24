@@ -83,6 +83,10 @@ http://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 http://drmtv.xyz:25461/qf682/2862622/1088
 #EXTINF:-1 tvg-id="2605" tvg-name="KANAL D ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="Türk", KANAL D ʜᴅ
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
+https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
+#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Türk", ATV Türkiyə
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
 #EXTINF:-1 tvg-id="8900" tvg-name="Show TV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="Türk", Show TV ʜᴅ
 https://node2-az-baku-delta.streamy.group/stream/92cka6t2mqchu5spj7nguyv4asficsxr8wq9atm2crcgwe34qve64vxgvdmxtpfz4bdajherznam6qzvu8ngknrypq3v65rvw2sr3jwypuavtk5khv462sz5vdt7dytdjfr4c3qwt9h6vbzsf72ix5cdvmsq6hzt24iq956tzjszabybnzyqeba=.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SHOW TURK" tvg-logo="http://epg.one/img/2608.png" group-title="Türk", SHOW TURK
@@ -105,10 +109,6 @@ https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
 https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="2601" tvg-name="NTV TR" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="Türk", NTV TR
 https://node1-az-baku-delta.streamy.group/stream/wunyxqathutzbxikvbanuaszvtx85vwsgqhdkwnjw6rpuqibxhh3p94rnjmdwhv8p8wrs9h5isa7jup8qbqtrq8nnkdz233ffttmx3wjebaswnxc87tskrwcdiketqj8yauhayu6fbeu9r9z3xpgxut5v7hrzhxjregdmqv922e6pyz28c6rbgi=.m3u8
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
-https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Türk", ATV Türkiyə
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
 #EXTINF:-1 tvg-id="3979" tvg-name="Haberturk HD" tvg-logo="http://epg.one/img/3979.png" group-title="Türk", Haberturk HD
 https://cyriustv.cc/live/haberturkhd/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="24 TV HD" tvg-logo="http://epg.one/img/2615.png" group-title="Türk", 24 TV HD
