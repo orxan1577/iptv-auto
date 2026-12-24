@@ -41,6 +41,8 @@ https://node1-az-baku-delta.streamy.group/stream/rmn7s4kqpw4ey8dwiumap7jd783jasv
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg", Hadi tv
 https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
+#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
+https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 group-title="Əlavə Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
@@ -2057,8 +2059,6 @@ http://ru3.hls.gd/ch500/mono.m3u8?token=gasanov.v2_iRMlmkjToaqw96nogkS5z83qVwx-7
 http://ru3.hls.gd/ch1696/mono.m3u8?token=gasanov.v2_BZv-yZZDJX6xtp_zy44R0dM7ZNQkX2FJhBBdw3BGG3EiZX2XJ_4ZpeFZrYo2JbMG1-eSgIoHTSH6
 #EXTINF:-1 group-title="1. News/Новости", RT HD
 http://ru3.hls.gd/ch127/mono.m3u8?token=gasanov.v2_zh_MgA8TZzoLQtj_sSSJSCqTrY4zCr4Lf7gjD6PJ8bh_SexJt5Lfk22nZL7N3avl6rSiGXUiszg
-#EXTINF:-1 group-title="AZƏRBAYCAN DİGƏR", ARB GUNESH TV
-https://node1-az-baku-delta.streamy.group/stream/qberqgmu284gh7vsmden4hjgnij6q26frkubevtnurz6n9k2ecgs3jwkrv8e5cnur6ewf5ge5u58n4ujrgt9qghxkjekfgnbm8b3rj3xswq3w6y5ih4td8zju77tx37x4wexu4micakxhp3k8rjh4597vqsxchfjr333bpirigdj8tnrnur8xpdyaxmfdca=.m3u8
 #EXTINF:-1 group-title="2. Azerbaijan", AZ: ARB Kepez
 http://ru3.hls.gd/ch1694/mono.m3u8?token=gasanov.v2_KfPiMp25jU94RYJqlUSoKIJxHwb_7tClIGeWkkM7_6FkDLc40NLC_eiZpYG_9IJsX05K6XMFmTLK
 #EXTINF:-1 group-title="1. News/Новости", Al Jazeera
