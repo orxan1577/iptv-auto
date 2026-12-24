@@ -83,6 +83,8 @@ http://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 http://drmtv.xyz:25461/qf682/2862622/1088
 #EXTINF:-1 tvg-id="2605" tvg-name="KANAL D ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp" group-title="Türk", KANAL D ʜᴅ
 https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?app=kanald_web
+#EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
+https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
 https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/atv-az-hd-dvbc-033534cf8dc4.png" group-title="Türk", ATV Türkiyə
@@ -229,8 +231,6 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/d
 http://ru3.hls.gd/ch2479/mono.m3u8?token=gasanov.v2_PQ334fU69mVXwn7ijprvqMpVX2N8961XLD_avqbKHaK5xGOgND_MDKTpUvOXMHZ9yutZc5tIJ9j3
 #EXTINF:-1 tvg-id="" tvg-name="MINIKA COCUK GEO" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="Xarici", MINIKA COCUK GEO
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk_720p.m3u8
-#EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
-https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
 #EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/1Fyezng.png", 360TuneBox (1080p)
 https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8
 #EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/CnUhAlK.png", 7.TV (360p)
