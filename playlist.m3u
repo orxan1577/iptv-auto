@@ -129,6 +129,8 @@ https://node2-az-baku-delta.streamy.group/stream/kxu3ahxy7jkhqavyryfdrek8k3ysi3j
 https://halktv-live.daioncdn.net/halktv/halktv_1080p.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SİNEMA KOMEDİ HD" tvg-logo="https://img.dsmartgo.com.tr/content/w/9a/22899/Thumbnail.png" group-title="Xarici", SİNEMA KOMEDİ HD
 http://ru3.hls.gd/ch1407/mono.m3u8?token=gasanov.v2_i20kByiC3J1HxITaTAKgSCXMe6htOCd_jVQ0Sb047K22HI_52Fh6U2D44C3RCh0CnT1gY2nGcDyT
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Türk", 5.tr" tvg-name="TV8.5 TR" tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Турция",TV8.5 TR
+https://cyriustv.cc/live/tv85tr/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="SINEMA KOMEDI 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/T/QU/22894/Thumbnail.png" group-title="Türk Sinema", SINEMA KOMEDI 2 HD
 https://cyriustv.cc/live/1397/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE HD" tvg-logo="http://epg.it999.ru/img/3864.png" group-title="Xarici", SİNEMA AİLE HD
@@ -5113,8 +5115,6 @@ https://cyriustv.cc/live/1055FM/index.m3u8?sid=P9HFDQPPG5HM
 https://cyriustv.cc/live/925fm/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/fox-hd-tr.png" group-title="Xarici", NOW HD TR HVEC
 https://cyriustv.cc/live/fox-hd-tr/index.m3u8?sid=P9HFDQPPG5HM
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Türk", 5.tr" tvg-name="TV8.5 TR" tvg-logo="https://iptv-epg.org/images/__ONQla4VlY1wthc_WyAoo38Eo4rDTpr73Ho5wIg8cCjDgaDZ9BNCZSdeeMd4MCgasKCE876njyggQYehvf_ZZzHQSAZQCJbQKGrTG7dmEQ" group-title="Турция",TV8.5 TR
-https://cyriustv.cc/live/tv85tr/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/8rsGedlI_Kv8hmk12sDH0ZA98tic6Jb9Ph-MJJEtG15ZjBUlhQrsf9_ILCDtvP57VPbQwqy6a74n-7hbpyd3eGdJtPx-EZ0BufG7vyoZ" group-title="Xarici", TV2 HD TR
 https://cyriustv.cc/live/teve2/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 tvg-logo="https://iptv-epg.org/images/tm4B1qBymAKUaP0JvVEX0ZwWzyOeNv_2E1W3LboHOZCvzIivL_kqPRPfP_JPk2eNcl3c7kEb8COuKqj_O_STpLLiWj6ubQhVn_Ry6A" group-title="Türk", ATV AVRUPA HD
