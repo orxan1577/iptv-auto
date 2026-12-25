@@ -1,6 +1,4 @@
 #EXTM3U
-#EXTINF:-1 group-title="Türk" tvg-logo="https://cyriustv.cc/media/channel-logos/star-tv-az-43acbf46fd46.png", Star tv
-https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/space-tv-hd-dvbc-9656f7dacc66.webp" group-title="Azərbaycan", Space tv
 https://operativmm.az/tvs/space/stream8/stream.m3u8
 #EXTINF:-1 tvg-logo="https://cyriustv.cc/media/channel-logos/dunya-tv-dvbc-c8bde76c8c80.png" group-title="Azərbaycan", Dünya TV
@@ -89,6 +87,8 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
 https://cyriustv.cc/live/atv-avrupa/index.m3u8?sid=P9HFDQPPG5HM
 #EXTINF:-1 group-title="Türk" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
 https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
+#EXTINF:-1 group-title="Türk" tvg-logo="https://cyriustv.cc/media/channel-logos/star-tv-az-43acbf46fd46.png", Star tv
+https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9
 #EXTINF:-1 tvg-id="8900" tvg-name="Show TV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="Türk", Show TV ʜᴅ
 https://node2-az-baku-delta.streamy.group/stream/92cka6t2mqchu5spj7nguyv4asficsxr8wq9atm2crcgwe34qve64vxgvdmxtpfz4bdajherznam6qzvu8ngknrypq3v65rvw2sr3jwypuavtk5khv462sz5vdt7dytdjfr4c3qwt9h6vbzsf72ix5cdvmsq6hzt24iq956tzjszabybnzyqeba=.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SHOW TURK" tvg-logo="http://epg.one/img/2608.png" group-title="Türk", SHOW TURK
@@ -5313,55 +5313,37 @@ http://ru3.hls.gd/ch1999/mono.m3u8?token=gasanov.v2_otx3Yb9MPDYR_6bvhKH9QZaLhpka
 http://ru3.hls.gd/ch2001/mono.m3u8?token=gasanov.v2_T_6ZXw4xvCMnBH7AJqybTQKknxRuwe2AaXI9dclAWMSs-8s2ih13nABGQIrl6cvuMxHqHSjyx4GZ
 #EXTINF:-1 group-title="Futbol" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png", TR: Tabii Spor 6 HD
 http://ru3.hls.gd/ch3048/mono.m3u8?token=gasanov.v2_XvPiOUB87FkQ7lml-y4HyxaQEOzvgUZXxHn0pGtbJBzwk4wuUhc-iLPxcxUIV9q2FPcizX2NFzpq
-
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Series 4 HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Series 4 HD
 http://ru3.hls.gd/ch1372/mono.m3u8?token=gasanov.v2_x1_mwPbaMjbcD5elzsDVB4oIANP0PHyn8wHYErHEf1ppnutQONxFOjqbq_aVVGNpNznp6Ss5leFP
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Series 3 HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Series 3 HD
 http://ru3.hls.gd/ch1368/mono.m3u8?token=gasanov.v2_fpUYFk18lq_80UwoNLJ0H7kveNFOwdzJ2Q8MxlCoR-TC6fUIrifg9yVUM2CmylWXJRurCURYMbRa
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Movies Family HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Movies Family HD
 http://ru3.hls.gd/ch1363/mono.m3u8?token=gasanov.v2_xIWtySErjq8z7ainNp7lJSpfa0E31U3_obAy82h1KsVW8qPKFRBjYeXaLtZReRWnkKsAEguYMEQH
-
-#EXTINF:-1 group-title="Futbol",TR: Bein Sports MAX 2 HD
+#EXTINF:-1 group-title="Futbol", TR: Bein Sports MAX 2 HD
 http://ru3.hls.gd/ch1450/mono.m3u8?token=gasanov.v2_yLtPNMGlj3mqSQTgjDsGn0Sv-tCWEobMhyut4-9tJ4LF_lfkZmykTVJmCueMfgQlFiPwwOC0m7HA
-
-#EXTINF:-1 group-title="Türk",TR: TV24 HD
+#EXTINF:-1 group-title="Türk", TR: TV24 HD
 http://ru3.hls.gd/ch1422/mono.m3u8?token=gasanov.v2_yRgnAGKimkEhK6pX2BfcJAUwEt6TPrSxhdg3Cf_pcPXAvyLAmLEJpiz8NDjNPkuIVRwoWLDQ0ja8
-
-#EXTINF:-1 group-title="Futbol",TR: Bein IZ HD
+#EXTINF:-1 group-title="Futbol", TR: Bein IZ HD
 http://ru3.hls.gd/ch1360/mono.m3u8?token=gasanov.v2_hU4bBAx2j1agyaKMxqKTgKIV-Za_5GdZEmhEtgTtI1cTN_2N5mvigD5QEHEMEuGzwhMVq0HSPA_t
-
-#EXTINF:-1 group-title="Türk",TR: BBC Earth HD
+#EXTINF:-1 group-title="Türk", TR: BBC Earth HD
 http://ru3.hls.gd/ch1357/mono.m3u8?token=gasanov.v2_Pw8pJ2mJk7a27CMEkjrmVySkc0NapaWPLpSKamq0VI6lQKzAckaxeLVtmLXZWHhsIkmQeP2WJ3qz
-
-#EXTINF:-1 group-title="Türk",TR: Kanal V Antalya HD
+#EXTINF:-1 group-title="Türk", TR: Kanal V Antalya HD
 http://ru3.hls.gd/ch1379/mono.m3u8?token=gasanov.v2_5iXKEmB7HLxFOhZvPSacFPo5ePlIDwrX5EWTpBaUAiBMmAqLpvG4gbnaMjEcRg53dQFzgIdXkozV
-
-#EXTINF:-1 group-title="Türk Sinema",TR: Movie Smart Classic HD
+#EXTINF:-1 group-title="Türk Sinema", TR: Movie Smart Classic HD
 http://ru3.hls.gd/ch1529/mono.m3u8?token=gasanov.v2_gOCTyhY0bwZ6AW9fN297JYrvKzaU4Q8XZTCqLuUeYA0UEazbpjIDqUMwbs8Q9isMEtfqGqv0ai24
-
-#EXTINF:-1 group-title="Türk",TR: Masa ile Koca Ayi TV HD
+#EXTINF:-1 group-title="Türk", TR: Masa ile Koca Ayi TV HD
 http://ru3.hls.gd/ch1346/mono.m3u8?token=gasanov.v2_BHJDKZo5FaWUaHk3OLGxtiIslaN3YHtf9KD8UIBo3pCuRod4DdxwyBXkQ7aRJscQ-iO17thWCAc7
-
-#EXTINF:-1 group-title="Türk",TR: Nat Geo HD
+#EXTINF:-1 group-title="Türk", TR: Nat Geo HD
 http://ru3.hls.gd/ch1350/mono.m3u8?token=gasanov.v2_2OPTzygylUDUIzwE-NZi2BSpmte4k-lxK8mPVrWxJJ9vYPOSmpZWnbV2nAWvefP2WjGbvgirPwRk
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/yZYgt9ivWx_EVZMtfcXxVql2U5n_GdEuktlRCf0XZhlI_Zb03TXPl8BEo0B9GP3lmAagXlfwVoRJ1o6shUZ6BegUjIjobJmqab1aIQnI9jjRmiIsEg" group-title="Türk Sinema",TR: Sinema Aile HD
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/yZYgt9ivWx_EVZMtfcXxVql2U5n_GdEuktlRCf0XZhlI_Zb03TXPl8BEo0B9GP3lmAagXlfwVoRJ1o6shUZ6BegUjIjobJmqab1aIQnI9jjRmiIsEg" group-title="Türk Sinema", TR: Sinema Aile HD
 http://ru3.hls.gd/ch1404/mono.m3u8?token=gasanov.v2_WdeMis59KpoHRwnbDIA4LylnmXjEOCNN_wTH8qPX4Jfin6HLAQKlpzMncQCVkJYJsL2_k3vykjyq
-
-#EXTINF:-1 group-title="Türk Sinema",TR: Sinema Aksion 2 HD
+#EXTINF:-1 group-title="Türk Sinema", TR: Sinema Aksion 2 HD
 http://ru3.hls.gd/ch1405/mono.m3u8?token=gasanov.v2_pcKNE3gqOHqNhV_Ttlq-5tWlRShl4nRa6KEQ4vt0FOmEDNmAHfEnuNn7Urn4nICzqb_i-zFNeEqk
-
-#EXTINF:-1 group-title="Türk Sinema",TR: Sinema TV 2 HD
+#EXTINF:-1 group-title="Türk Sinema", TR: Sinema TV 2 HD
 http://ru3.hls.gd/ch1527/mono.m3u8?token=gasanov.v2_GOoSy1qOpQCDREyfeFwawReD0Rt3qLN_8pZvD_qz2AR2Z2zxzDx1GmaWydOVBi9t3c0tE3ZsfH6D
-
-#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/K7LygCXlLT8LZm6bJaZXrVuDkpNgOd9KxkECSYiRL5F_NOD2Cg8bmXPCzQHyP4tOuDYW267l3Xuh3qce7BSKQFwSxPK8Y2F30ZZ5-2zO-5tdL4tmpvY" group-title="Türk Sinema",TR: Sinema Aile 2 HD
+#EXTINF:-1 tvg-logo="https://iptv-epg.org/images/K7LygCXlLT8LZm6bJaZXrVuDkpNgOd9KxkECSYiRL5F_NOD2Cg8bmXPCzQHyP4tOuDYW267l3Xuh3qce7BSKQFwSxPK8Y2F30ZZ5-2zO-5tdL4tmpvY" group-title="Türk Sinema", TR: Sinema Aile 2 HD
 http://ru3.hls.gd/ch1403/mono.m3u8?token=gasanov.v2_IfWYdr6uJNFhRqqKoDR9E7Xr_4hJ9KpYV0q95YQL9b_yIuQMYjq0xtMNXl01Tv34h99URlFgnnr3
-
-#EXTINF:-1 group-title="Türk Sinema",TR: Sinema Aksion HD
+#EXTINF:-1 group-title="Türk Sinema", TR: Sinema Aksion HD
 http://ru3.hls.gd/ch1459/mono.m3u8?token=gasanov.v2_RmXsFUsG7LCWuy-B1dzEBBwWP0XqVsNBSznCBaQyC5QDhOzd26NsR_GxykI-SpkjqV3VMOM18FlI
-
-#EXTINF:-1 group-title="Türk",TR: Smart Cocuk HD
+#EXTINF:-1 group-title="Türk", TR: Smart Cocuk HD
 http://ru3.hls.gd/ch1375/mono.m3u8?token=gasanov.v2_OJZKxPOXiBZ0BAhnis9nd0SIR05X2Tgc7-gNaKFUwT10WyiLbsI-eEjGnH38vuZOc-2yPHtaM-2q
