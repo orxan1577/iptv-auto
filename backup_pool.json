@@ -886,8 +886,7 @@
     "logo": "",
     "group": "2. Azerbaijan",
     "urls": [
-      "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8",
-      "http://ru3.hls.gd/ch1704/mono.m3u8?token=gasanov.v2_9ON2_Tv-C9pB2ScGqkYqu689lsMl1fSR0DqTItAb6rfbMMl29nBUxOdw8bfDmxYlIYH2F86Jn9v0"
+      "http://cdn-konultvazerbaijan.yayin.com.tr:80/konultvazerbaijan/konultvazerbaijan/playlist.m3u8"
     ]
   },
   "tr 360": {
@@ -2732,8 +2731,7 @@
     "logo": "http://epg.one/img/3839.png",
     "group": "Türk",
     "urls": [
-      "http://drmtv.xyz:25461/qf682/2862622/1395",
-      "http://ru3.hls.gd/ch2472/mono.m3u8?token=gasanov.v2_qccc1rFY7nf9YuQ8QW9glQPg5Lgvk1hmL_1CW-IOuyqtvLca_jxqTASirsgvs5ZsFQV0VRXgWnXD"
+      "http://drmtv.xyz:25461/qf682/2862622/1395"
     ]
   },
   "meltem": {
@@ -25218,7 +25216,8 @@
     "urls": [
       "http://flussonic.izone.az:80/cbcsporthd/mono.m3u8",
       "https://cyriustv.cc/live/cbc-sport-hd/index.m3u8?sid=P9HFDQPPG5HM",
-      "https://node2-az-baku-delta.streamy.group/stream/82vc6vcpprakwc7wmen5447mn44fes6j8r3fwje3yjn9p5cbzqnvxwc6rdwtqswn5xkjadmkd8c4a37kkf7gadv6hma8f4ehb5bu5cn9rwt3rph27zzicb8krz623zriuygjb8xx69dhd4eym7adtxv9pkxypkryscsa3sq22ixhu964cd6nfhg76b3y8iaeve======.m3u8"
+      "https://node2-az-baku-delta.streamy.group/stream/82vc6vcpprakwc7wmen5447mn44fes6j8r3fwje3yjn9p5cbzqnvxwc6rdwtqswn5xkjadmkd8c4a37kkf7gadv6hma8f4ehb5bu5cn9rwt3rph27zzicb8krz623zriuygjb8xx69dhd4eym7adtxv9pkxypkryscsa3sq22ixhu964cd6nfhg76b3y8iaeve======.m3u8",
+      "http://ru3.hls.gd/ch1534/mono.m3u8?token=gasanov.v2__BCcqwDgDU37oUTLY5YnoJra2ScWVcj_l20zGEImo9anDo8uzgMJjwD3EIkLobQoYjJ2uX5waoDS"
     ]
   },
   "idmanazerbaycan": {
@@ -25622,7 +25621,8 @@
     "logo": "http://epg.one/img/6531.png",
     "group": "Futbol",
     "urls": [
-      "http://drmtv.xyz:25461/qf682/2862622/186"
+      "http://drmtv.xyz:25461/qf682/2862622/186",
+      "http://ru3.hls.gd/ch1360/mono.m3u8?token=gasanov.v2_hU4bBAx2j1agyaKMxqKTgKIV-Za_5GdZEmhEtgTtI1cTN_2N5mvigD5QEHEMEuGzwhMVq0HSPA_t"
     ]
   },
   "beinmoviesaction": {
@@ -25639,7 +25639,6 @@
     "logo": "",
     "group": "Futbol",
     "urls": [
-      "http://ru3.hls.gd/ch1361/mono.m3u8?token=gasanov.v2_QNjzIiZIApJA7etsas52ziWTi3_uboc3n3yS240WSIOsHOYGsKcg_q-HF0uktBIYE4C_Y_THFowR",
       "https://cyriustv.cc/live/beinmoviesaction2hd/index.m3u8?sid=P9HFDQPPG5HM"
     ]
   },
@@ -25876,16 +25875,13 @@
     "name": "TR: Discovery ID",
     "logo": "",
     "group": "Türk",
-    "urls": [
-      "http://ru3.hls.gd/ch1463/mono.m3u8?token=gasanov.v2_hPYb5sF7yrXk-hqO0ycIePcixWIkGp93KZz8Pj2xIznXSntmMPdFrIGqmac-k4AIpM7y1RiaedAC"
-    ]
+    "urls": []
   },
   "disneyjr": {
     "name": "TR: Disney Jr",
     "logo": "https://epg.iptvx.one/picons/disney-jr.png",
     "group": "Türk",
     "urls": [
-      "http://ru3.hls.gd/ch1376/mono.m3u8?token=gasanov.v2_wYSiXp6XsubfAEAjkLd3xpLiPXvQefXLLzzcEhu6BjCuNob2zQyDBxRPNi1m6K39kM_cjljhcaQz",
       "https://cyriustv.cc/live/Disney_Jr_HD/index.m3u8?sid=P9HFDQPPG5HM",
       "http://drmtv.xyz:25461/qf682/2862622/2247"
     ]
@@ -25969,7 +25965,9 @@
     "name": "TR: Kanal V Antalya HD",
     "logo": "",
     "group": "Türk",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1379/mono.m3u8?token=gasanov.v2_5iXKEmB7HLxFOhZvPSacFPo5ePlIDwrX5EWTpBaUAiBMmAqLpvG4gbnaMjEcRg53dQFzgIdXkozV"
+    ]
   },
   "lovenature": {
     "name": "TR: Love Nature HD",
@@ -25984,7 +25982,9 @@
     "name": "TR: Masa ile Koca Ayi TV HD",
     "logo": "",
     "group": "Türk",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1346/mono.m3u8?token=gasanov.v2_BHJDKZo5FaWUaHk3OLGxtiIslaN3YHtf9KD8UIBo3pCuRod4DdxwyBXkQ7aRJscQ-iO17thWCAc7"
+    ]
   },
   "moviesmartturk": {
     "name": "TR: Movie Smart Turk HD",
@@ -26000,7 +26000,9 @@
     "name": "TR: Movie Smart Classic HD",
     "logo": "",
     "group": "Türk Sinema",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1529/mono.m3u8?token=gasanov.v2_gOCTyhY0bwZ6AW9fN297JYrvKzaU4Q8XZTCqLuUeYA0UEazbpjIDqUMwbs8Q9isMEtfqGqv0ai24"
+    ]
   },
   "niloya": {
     "name": "TR: Niloya TV HD",
@@ -26018,14 +26020,17 @@
       "https://cyriustv.cc/live/nr1-turk-hd/index.m3u8?sid=P9HFDQPPG5HM",
       "https://node1-az-baku-delta.streamy.group/stream/egibx2fpx9qw7cbpzsqwiemfvudfhbizurgf75pp4afsbbbe625y5r2syppuacuq4d7rcyehw2sx2hqcgnfxhb9q6a5kywmd5s7eptzg5gpqd9jzyhfv23c7kxmv9bv3s7pw8ikp3s862vvf4u3enttch9f3fhimzx5awyiep9hbkphje3cmmkhya6======.m3u8",
       "https://number1.radyotvonline.net/hls/play/number1_turk_tv.m3u8?UserCode=9cc861d5-18c3-4b07-94af-371cd4296fac",
-      "https://node2-az-baku-delta.streamy.group/stream/cdyxjw9fn5ah47f4pukz57mvvtmguqwmrsiymzce4tafjveffnm2prsvqwie6mng8xs3zjs7hrddq738uifuigbne4jjky7hwf3hwnyawziqxyvjnrw56x2463udcn6uc8yinaktvaxvedeke2s66hz4ecf8885fjwqzfwwi46e2w6fepwyefki=.m3u8"
+      "https://node2-az-baku-delta.streamy.group/stream/cdyxjw9fn5ah47f4pukz57mvvtmguqwmrsiymzce4tafjveffnm2prsvqwie6mng8xs3zjs7hrddq738uifuigbne4jjky7hwf3hwnyawziqxyvjnrw56x2463udcn6uc8yinaktvaxvedeke2s66hz4ecf8885fjwqzfwwi46e2w6fepwyefki=.m3u8",
+      "http://ru3.hls.gd/ch1467/mono.m3u8?token=gasanov.v2_JKwtwgr-3wZPXV8e85NJf_F45525CO7LyG8RuMlf6-I2e9zMKWjUu_-wJKKwdWchQRDYIJSqQq0P"
     ]
   },
   "nat": {
     "name": "TR: Nat Geo HD",
     "logo": "",
     "group": "Türk",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1350/mono.m3u8?token=gasanov.v2_2OPTzygylUDUIzwE-NZi2BSpmte4k-lxK8mPVrWxJJ9vYPOSmpZWnbV2nAWvefP2WjGbvgirPwRk"
+    ]
   },
   "natwild": {
     "name": "TR: Nat Geo Wild HD",
@@ -26212,7 +26217,8 @@
     "logo": "https://upload.wikimedia.org/wikipedia/tr/4/43/Tele1_logosu.png",
     "group": "Türk",
     "urls": [
-      "https://tele1-live.ercdn.net/tele1/tele1.m3u8"
+      "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
+      "http://ru3.hls.gd/ch2486/mono.m3u8?token=gasanov.v2_FUopqsKH3k-R3nJgNxUI8UxZnxWl18zatM3Jpk11AapNquKgLPXUxGbhBC0lFaMQn8cE9cu293aA"
     ]
   },
   "trtdiyanet": {
@@ -26320,7 +26326,8 @@
     "group": "Futbol",
     "urls": [
       "https://cyriustv.cc/live/tivibu-spor-1-hd/index.m3u8?sid=P9HFDQPPG5HM",
-      "http://drmtv.xyz:25461/qf682/2862622/200"
+      "http://drmtv.xyz:25461/qf682/2862622/200",
+      "http://ru3.hls.gd/ch1451/mono.m3u8?token=gasanov.v2_ymtyUuMKbRgyoImC0X9WFQ_Gxug97wKqpk3V88ET7uW3cxAY3s6UFA5Aaw2De2jIZyY0Vae3kYwd"
     ]
   },
   "tivibuspor2": {
@@ -41874,7 +41881,9 @@
     "name": "TR: Sinema TV 2 HD",
     "logo": "",
     "group": "Türk Sinema",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1527/mono.m3u8?token=gasanov.v2_GOoSy1qOpQCDREyfeFwawReD0Rt3qLN_8pZvD_qz2AR2Z2zxzDx1GmaWydOVBi9t3c0tE3ZsfH6D"
+    ]
   },
   "cinema1001": {
     "name": "TR: Sinema 1001 HD",
@@ -41882,7 +41891,8 @@
     "group": "Türk Sinema",
     "urls": [
       "https://cyriustv.cc/live/1392/index.m3u8?sid=P9HFDQPPG5HM",
-      "http://drmtv.xyz:25461/qf682/2862622/226"
+      "http://drmtv.xyz:25461/qf682/2862622/226",
+      "http://ru3.hls.gd/ch1401/mono.m3u8?token=gasanov.v2_qa_3Wi26gLS0pAdvjG0k_m18XYBT_QofWkcIQ5JCZP-4hH3inYKSrFmcdKllvIMUnIqD1HPwNTId"
     ]
   },
   "cinema1002": {
@@ -41917,13 +41927,17 @@
     "name": "TR: Sinema Aksion HD",
     "logo": "",
     "group": "Türk Sinema",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1459/mono.m3u8?token=gasanov.v2_RmXsFUsG7LCWuy-B1dzEBBwWP0XqVsNBSznCBaQyC5QDhOzd26NsR_GxykI-SpkjqV3VMOM18FlI"
+    ]
   },
   "cinemaaksion2": {
     "name": "TR: Sinema Aksion 2 HD",
     "logo": "",
     "group": "Türk Sinema",
-    "urls": []
+    "urls": [
+      "http://ru3.hls.gd/ch1405/mono.m3u8?token=gasanov.v2_pcKNE3gqOHqNhV_Ttlq-5tWlRShl4nRa6KEQ4vt0FOmEDNmAHfEnuNn7Urn4nICzqb_i-zFNeEqk"
+    ]
   },
   "cinemakomedi": {
     "name": "TR: Sinema Komedi HD",
