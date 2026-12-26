@@ -1,3 +1,203 @@
+#EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
+https://lives.atv.az:54843/ATV_TV_STREAM/streams/atvcanli.m3u8
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png",Xəzər TV
+http://flusso9nic.izone.az:80/xezertv/mono.m3u8
+#EXTINF:-1, AZ | Biznes TV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798034441/ei/qX8ra8jlCOCUt7EPq9ndcQ/ip/172.182.224.128/id/olB4TNoVeyc.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr5---sn-2imeyn7r.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChsgB9TFz4HohcETAtze_BIMHFT9PHPa9gQ_Bib9_xsRoloh8Lz3Ug9IXiJ9xZv8KuPaw/spc/nfZ8ZraBI2RbYXwvGavGZ7ug7a7b9lnM62kcTgcZzZyVapUnrNLsZxT2ecym/vprv/1/ns/p-hDiI6hf8eEOqeXpoMt-Xwb/reg/0/playlist_type/DVR/met/1798012844,/mh/PP/mm/44/mn/sn-2imeyn7r/ms/lva/mv/u/mvi/5/pl/14/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/RNcuuNDJDmiwLg/mt/1798012297/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgITv8RANonokgeaBQm8XSgxt4D9p5yWlj03-OAfVIVoACIQDFms29WdXONtb1tlCU8RjmY2mj7wVmii_cG5vAWvlJGQ%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJ0ux2k75gg9gAjRvSA2k1ilCUlaB1to4msvuLLpJPofAiBhDJBfB4nDxhUsdHrs1LiqerEI6Vnd3KI5U5U6e-WqUw%3D%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="SINEMA KOMEDI 2 HD" tvg-logo="https://img.dsmartgo.com.tr/content/T/QU/22894/Thumbnail.png" group-title="Cinema", SINEMA KOMEDI 2 HD
+http://drmtv.xyz:25461/qf682/2862622/1961
+#EXTINF:-1 tvg-id="7278" tvg-name="VF Disney Movie" tvg-logo="https://i.postimg.cc/HxYVfwCG/disney.png" group-title="Cinema", VF Disney Movie
+http://drmtv.xyz:25461/qf682/2862622/197
+#EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="3860" tvg-name="DIZISMART PREMIUM HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/dizismartpremiumhd.png" group-title="Cinema", DIZISMART PREMIUM HD
+http://drmtv.xyz:25461/qf682/2862622/103
+#EXTINF:-1 tvg-id="" tvg-name="bir TV" tvg-logo="https://i.postimg.cc/4x5rsJhy/birtv.png" group-title="Turkiye", bir TV
+https://edge.taksimbilisim.com/birtv/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="TRT 1(GEO)" tvg-logo="https://iptvx.one/picons/trt-1-hd.png" group-title="IPTV_GEO", TRT 1(GEO)
+http://drmtv.xyz:25461/qf682/2862622/1836
+#EXTINF:-1 tvg-id="" tvg-name="360 TR (GEO)" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="IPTV_GEO", 360 TR (GEO)
+http://drmtv.xyz:25461/qf682/2862622/1842
+#EXTINF:-1 tvg-id="" tvg-name="SHOW MAX(GEO)" tvg-logo="https://webtetv.github.io/tvlogo/turkey/showmax.png" group-title="IPTV_GEO", SHOW MAX(GEO)
+http://drmtv.xyz:25461/qf682/2862622/1845
+#EXTINF:-1 tvg-id="" tvg-name="24 TV HD (GEO)" tvg-logo="http://epg.one/img/2615.png" group-title="IPTV_GEO", 24 TV HD (GEO)
+http://drmtv.xyz:25461/qf682/2862622/1854
+#EXTINF:-1 tvg-id="" tvg-name="YABAN TV GEO" tvg-logo="http://epg.one/img/3846.png" group-title="IPTV_GEO", YABAN TV GEO
+http://drmtv.xyz:25461/qf682/2862622/1857
+#EXTINF:-1 tvg-id="" tvg-name="TRT COCUK GEO" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="IPTV_GEO", TRT COCUK GEO
+http://drmtv.xyz:25461/qf682/2862622/1860
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/QmgaPSi.png", EmanTv (1080p)
+https://avr.host247.net/live/emantv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1nJl0Pv.png", INTV Australia (720p)
+http://tv1.intv.mk:1935/live/intv/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/YjgYYH3.png", LatacungaTV (360p)
+https://stmv1.voxtvhd.com.br/latacungatv/latacungatv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.ibb.co/q0qt0h5/x-SCWAc-Jfp3.png", Triunfo 96.9 FM (360p)
+https://59825a54e4454.streamlock.net:8443/william652/william652/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Logo_UniM%C3%A1s_2021.svg/960px-Logo_UniM%C3%A1s_2021.svg.png", UniMas KFTR-DT (1080p) [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/BT7EtfB.png", WiseHumanTv (1080p)
+https://avr.host247.net/live/WiseHumanTv/playlist.m3u8
+#EXTINF:-1 tvg-id="2007" tvg-name="AMEDIA HIT" tvg-logo="https://iptvx.one/picons/amedia-hit.png" group-title="Cinema", AMEDIA HIT
+http://drmtv.xyz:25461/qf682/2862622/146
+#EXTINF:-1 tvg-id="9002" tvg-name="Советская киноклассика" tvg-logo="https://iptvx.one/picons/sov-kinklass.png" group-title="Cinema", Советская киноклассика
+http://drmtv.xyz:25461/qf682/2862622/1083
+#EXTINF:-1 tvg-id="7276" tvg-name="VF Гарри Поттер" tvg-logo="https://epg.iptvx.one/picons/vf-garipoter.png" group-title="Cinema", VF Гарри Поттер
+http://drmtv.xyz:25461/qf682/2862622/1696
+#EXTINF:-1 tvg-id="4794" tvg-name="VF Оскар" tvg-logo="https://iptvx.one/picons/vf-oskar.png" group-title="Cinema", VF Оскар
+http://drmtv.xyz:25461/qf682/2862622/110
+#EXTINF:-1 tvg-id="5206" tvg-name="VF Криминал" tvg-logo="https://iptvx.one/picons/vf-kriminal.png" group-title="Cinema", VF Криминал
+http://drmtv.xyz:25461/qf682/2862622/229
+#EXTINF:-1 tvg-id="5130" tvg-name="MM UFO" tvg-logo="https://iptvx.one/picons/minimax-ufo.png" group-title="Cinema", MM UFO
+http://drmtv.xyz:25461/qf682/2862622/857
+#EXTINF:-1 tvg-id="5141" tvg-name="MM Боевик" tvg-logo="https://iptvx.one/picons/minimax-boevik.png" group-title="Cinema", MM Боевик
+http://drmtv.xyz:25461/qf682/2862622/858
+#EXTINF:-1 tvg-id="5147" tvg-name="MM Катастрофа" tvg-logo="https://iptvx.one/picons/minimax-katastrofa.png" group-title="Cinema", MM Катастрофа
+http://drmtv.xyz:25461/qf682/2862622/859
+#EXTINF:-1 tvg-id="5212" tvg-name="MM Ужасы HD" tvg-logo="https://iptvx.one/picons/minimax-ujasi.png" group-title="Cinema", MM Ужасы HD
+http://drmtv.xyz:25461/qf682/2862622/862
+#EXTINF:-1 tvg-id="5169" tvg-name="MM Супергерои HD" tvg-logo="https://iptvx.one/picons/minimax-supergeroi.png" group-title="Cinema", MM Супергерои HD
+http://drmtv.xyz:25461/qf682/2862622/863
+#EXTINF:-1 tvg-id="5209" tvg-name="MM USSR Детектив HD" tvg-logo="https://iptvx.one/picons/minimax-ussr-detektiv.png" group-title="Cinema", MM USSR Детектив HD
+http://drmtv.xyz:25461/qf682/2862622/864
+#EXTINF:-1 tvg-id="5164" tvg-name="MM Сваты HD" tvg-logo="https://iptvx.one/picons/minimax-svati.png" group-title="Cinema", MM Сваты HD
+http://drmtv.xyz:25461/qf682/2862622/865
+#EXTINF:-1 tvg-id="5123" tvg-name="MM Love HD" tvg-logo="https://iptvx.one/picons/minimax-love.png" group-title="Cinema", MM Love HD
+http://drmtv.xyz:25461/qf682/2862622/866
+#EXTINF:-1 tvg-id="5167" tvg-name="MM Спорт HD" tvg-logo="https://iptvx.one/picons/minimax-sport.png" group-title="Cinema", MM Спорт HD
+http://drmtv.xyz:25461/qf682/2862622/867
+#EXTINF:-1 tvg-id="5210" tvg-name="MM Семейный 1 HD" tvg-logo="https://iptvx.one/picons/minimax-family1.png" group-title="Cinema", MM Семейный 1 HD
+http://drmtv.xyz:25461/qf682/2862622/926
+#EXTINF:-1 tvg-id="5211" tvg-name="MM Семейный 2 HD" tvg-logo="https://iptvx.one/picons/minimax-family2.png" group-title="Cinema", MM Семейный 2 HD
+http://drmtv.xyz:25461/qf682/2862622/927
+#EXTINF:-1 tvg-id="" tvg-name="НТВ SD" tvg-logo="https://iptvx.one/picons/ntv.png" group-title="Russia", НТВ SD
+http://cdn.ntv.ru/ntv0_foreign/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="711" tvg-name="Россия 1" tvg-logo="https://iptvx.one/picons/rossia1.png" group-title="Russia", Россия 1
+http://drmtv.xyz:25461/qf682/2862622/177
+#EXTINF:-1 tvg-id="2451" tvg-name="Вопросы и ответы " tvg-logo="https://iptvx.one/picons/voprosy-i-otvety.png" group-title="Russia", Вопросы и ответы
+http://drmtv.xyz:25461/qf682/2862622/639
+#EXTINF:-1 tvg-id="" tvg-name="Твоё ТВ" tvg-logo="https://epg.iptvx.one/picons/tvoyo-tv-hd.png" group-title="Russia", Твоё ТВ
+http://drmtv.xyz:25461/qf682/2862622/2173
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/W7ste2f.png", Unknown Russia (1080p)
+https://cdn.ntv.ru/unknown_russia/playlist.m3u8
+#EXTINF:-1 tvg-id="4795" tvg-name="VF Малыш" tvg-logo="https://iptvx.one/picons/vf-malysh.png" group-title="Kids", VF Малыш
+http://drmtv.xyz:25461/qf682/2862622/109
+#EXTINF:-1 tvg-id="828" tvg-name="BBC World News" tvg-logo="https://iptvx.one/picons/bbc.png" group-title="News", BBC World News
+http://drmtv.xyz:25461/qf682/2862622/358
+#EXTINF:-1 tvg-id="2128" tvg-name="CNBC" tvg-logo="https://iptvx.one/picons/cnbc-us.png" group-title="News", CNBC
+http://drmtv.xyz:25461/qf682/2862622/359
+#EXTINF:-1 tvg-id="" tvg-name="SEMERGEND TV" tvg-logo="https://i.postimg.cc/NFwdgFnS/gonca.png" group-title="Religious", SEMERGEND TV
+http://drmtv.xyz:25461/qf682/2862622/806
+#EXTINF:-1 tvg-id="8816" tvg-name="BOX Travel Premiere HD" tvg-logo="https://iptvx.one/picons/box-travel.png" group-title="Documentary", BOX Travel Premiere HD
+http://drmtv.xyz:25461/qf682/2862622/1171
+#EXTINF:-1 tvg-id="8818" tvg-name="BOX AutoTrend HD" tvg-logo="https://iptvx.one/picons/box-auttrend.png" group-title="Documentary", BOX AutoTrend HD
+http://drmtv.xyz:25461/qf682/2862622/1172
+#EXTINF:-1 tvg-id="3077" tvg-name="Liberty BBC FHD" tvg-logo="https://iptvx.one/picons/liberty-bbc.png" group-title="Documentary", Liberty BBC FHD
+http://drmtv.xyz:25461/qf682/2862622/1301
+#EXTINF:-1 tvg-id="8814" tvg-name="Yosso TV Travel" tvg-logo="https://epg.iptvx.one/picons/yosso-travel.png" group-title="Documentary", Yosso TV Travel
+http://drmtv.xyz:25461/qf682/2862622/1695
+#EXTINF:-1 tvg-id="" tvg-name="Че GEO" tvg-logo="https://iptvx.one/picons/che.png" group-title="IPTV_GEO", Че GEO
+http://drmtv.xyz:25461/qf682/2862622/1873
+#EXTINF:-1 tvg-id="" tvg-name="Домашний GEO" tvg-logo="https://iptvx.one/picons/domashny-int.png" group-title="IPTV_GEO", Домашний GEO
+http://drmtv.xyz:25461/qf682/2862622/1934
+#EXTINF:-1 tvg-id="" tvg-name="МУЖСКОЕ КИНО GEO" tvg-logo="https://iptvx.one/picons/muzhskoe-kino.png" group-title="IPTV_GEO", МУЖСКОЕ КИНО GEO
+http://drmtv.xyz:25461/qf682/2862622/1892
+#EXTINF:-1 tvg-id="" tvg-name="Киносерия GEO" tvg-logo="https://iptvx.one/picons/kinoseria.png" group-title="IPTV_GEO", Киносерия GEO
+http://drmtv.xyz:25461/qf682/2862622/1893
+#EXTINF:-1 tvg-id="" tvg-name="Viju+Explore GEO" tvg-logo="https://iptvx.one/picons/viasat-explore.png" group-title="IPTV_GEO", Viju+Explore GEO
+http://drmtv.xyz:25461/qf682/2862622/1902
+#EXTINF:-1 tvg-id="" tvg-name="ГЛАЗАМИ ТУРИСТА GEO" tvg-logo="https://iptvx.one/picons/glazami-turista.png" group-title="IPTV_GEO", ГЛАЗАМИ ТУРИСТА GEO
+http://drmtv.xyz:25461/qf682/2862622/1906
+#EXTINF:-1 tvg-id="5981" tvg-name="VF New Year" tvg-logo="https://epg.iptvx.one/picons/vf-newyear.png" group-title="Cinema", VF New Year
+http://drmtv.xyz:25461/qf682/2862622/1791
+#EXTINF:-1 tvg-id="" tvg-name="VF Anime" tvg-logo="http://epg.one/img/4592.png" group-title="Cinema", VF Anime
+http://drmtv.xyz:25461/qf682/2862622/1627
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/8j2npVc.png", FilmRise Forensic Files (720p) [Geo-blocked]
+https://pb-x9qsxrudiq9d2.akamaized.net/webvtt/v1/18584c3f3a2a4df8/88886014/master.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/H3PzGZW.png", MultiPremier (1080p)
+http://168.196.127.137:6001/play/a08n/index.m3u8
+#EXTINF:-1 tvg-id="2011" tvg-name="BEIN SPORTS 1 (720PFEED .b)" tvg-logo="https://i.ibb.co/hXVtQ7Q/be-IN-SPORTS-1.png" group-title="Sport", BEIN SPORTS 1 (720PFEED .b)
+http://drmtv.xyz:25461/qf682/2862622/384
+#EXTINF:-1 tvg-id="8900" tvg-name="bN SPOR MAX 2 HD" tvg-logo="https://i.ibb.co/r0mqGjG/be-IN-SPORTS-Max-2.png" group-title="Sport", bN SPOR MAX 2 HD
+http://drmtv.xyz:25461/qf682/2862622/98
+#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 3 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 3 HD
+http://drmtv.xyz:25461/qf682/2862622/939
+#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 5 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 5 HD
+http://drmtv.xyz:25461/qf682/2862622/941
+#EXTINF:-1 tvg-id="" tvg-name="Setanta Sports 1" tvg-logo="https://iptvx.one/picons/setanta-sports1-eurasia.png" group-title="Sport", Setanta Sports 1
+http://drmtv.xyz:25461/qf682/2862622/1673
+#EXTINF:-1 tvg-id="9049" tvg-name="МАТЧ! ПРЕМЬЕР HD" tvg-logo="https://iptvx.one/picons/match-premier.png" group-title="Sport", МАТЧ! ПРЕМЬЕР HD
+http://drmtv.xyz:25461/qf682/2862622/206
+#EXTINF:-1 tvg-id="1582" tvg-name="МАТЧ! Футбол 2 HD" tvg-logo="https://iptvx.one/picons/match-futbol2.png" group-title="Sport", МАТЧ! Футбол 2 HD
+http://drmtv.xyz:25461/qf682/2862622/208
+#EXTINF:-1 tvg-id="1583" tvg-name="МАТЧ! Футбол 3 HD" tvg-logo="https://iptvx.one/picons/match-futbol3.png" group-title="Sport", МАТЧ! Футбол 3 HD
+http://drmtv.xyz:25461/qf682/2862622/209
+#EXTINF:-1 tvg-id="1601" tvg-name="МАТЧ! ТВ HD" tvg-logo="https://iptvx.one/picons/match-tv.png" group-title="Sport", МАТЧ! ТВ HD
+http://drmtv.xyz:25461/qf682/2862622/210
+#EXTINF:-1 tvg-id="1576" tvg-name="МАТЧ! Игра HD" tvg-logo="https://iptvx.one/picons/match-igra.png" group-title="Sport", МАТЧ! Игра HD
+http://drmtv.xyz:25461/qf682/2862622/159
+#EXTINF:-1 tvg-id="1645" tvg-name="МАТЧ! Боец" tvg-logo="https://iptvx.one/picons/match-boec.png" group-title="Sport", МАТЧ! Боец
+http://drmtv.xyz:25461/qf682/2862622/160
+#EXTINF:-1 tvg-id="1647" tvg-name="МАТЧ! Страна" tvg-logo="https://iptvx.one/picons/match-strana.png" group-title="Sport", МАТЧ! Страна
+http://drmtv.xyz:25461/qf682/2862622/162
+#EXTINF:-1 tvg-id="12" tvg-name="Бокс ТВ" tvg-logo="https://iptvx.one/picons/boks-tv.png" group-title="Sport", Бокс ТВ
+http://drmtv.xyz:25461/qf682/2862622/153
+#EXTINF:-1 tvg-id="1107" tvg-name="КХЛ" tvg-logo="https://iptvx.one/picons/kxl.png" group-title="Sport", КХЛ
+http://drmtv.xyz:25461/qf682/2862622/154
+#EXTINF:-1 tvg-id="" tvg-name="Футбол" tvg-logo="https://iptvx.one/picons/futbol-ru.png" group-title="Sport", Футбол
+http://drmtv.xyz:25461/qf682/2862622/204
+#EXTINF:-1 tvg-id="9077" tvg-name="Старт Триумф HD" tvg-logo="https://iptvx.one/picons/start-triumf-hd.png" group-title="Sport", Старт Триумф HD
+http://drmtv.xyz:25461/qf682/2862622/1229
+#EXTINF:-1 tvg-id="6420" tvg-name="Старт" tvg-logo="https://iptvx.one/picons/start-ru.png" group-title="Sport", Старт
+http://drmtv.xyz:25461/qf682/2862622/1228
+#EXTINF:-1 tvg-id="8791" tvg-name="UFC ТВ HD" tvg-logo="https://iptvx.one/picons/ufc-tv.png" group-title="Sport", UFC ТВ HD
+http://drmtv.xyz:25461/qf682/2862622/268
+#EXTINF:-1 tvg-id="2568" tvg-name="Удар HD" tvg-logo="https://iptvx.one/picons/udar-tv.png" group-title="Sport", Удар HD
+http://drmtv.xyz:25461/qf682/2862622/251
+#EXTINF:-1 tvg-id="" tvg-name="Супергерои" tvg-logo="https://epg.iptvx.one/picons/supergeroi.png" group-title="Sport", Супергерои
+http://drmtv.xyz:25461/qf682/2862622/1783
+#EXTINF:-1 tvg-id="" tvg-name="TNT SPORTS 3" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/tnt-sports-3-uk.png" group-title="England", TNT SPORTS 3
+http://drmtv.xyz:25461/qf682/2862622/2267
+#EXTINF:-1 tvg-id="" tvg-name="TNT SPORTS 4" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/tnt-sports-4-uk.png" group-title="England", TNT SPORTS 4
+http://drmtv.xyz:25461/qf682/2862622/2268
+#EXTINF:-1 tvg-id="" tvg-name="SKY SPORT TOP EVENT" tvg-logo="https://epg.iptvx.one/picons/sky-sport-top-event.png" group-title="Germany", SKY SPORT TOP EVENT
+http://drmtv.xyz:25461/qf682/2862622/2289
+#EXTINF:-1 tvg-id="" tvg-name="CANAL+ SPORT 1" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-sport-fr.png" group-title="France", CANAL+ SPORT 1
+http://drmtv.xyz:25461/qf682/2862622/2310
+#EXTINF:-1 tvg-id="" tvg-name="CANAL+ SPORT 2" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-sport-fr.png" group-title="France", CANAL+ SPORT 2
+http://drmtv.xyz:25461/qf682/2862622/2311
+#EXTINF:-1 tvg-id="" tvg-name="CANAL+ SPORT 3" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-sport-fr.png" group-title="France", CANAL+ SPORT 3
+http://drmtv.xyz:25461/qf682/2862622/2312
+#EXTINF:-1, AZ | Baku TV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048874/ei/Crgra8XbKZPc2_gPypaIwQE/ip/172.171.15.7/id/h4L3eGrEo-4.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr3---sn-vgqsrnl6.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyCjWKSi50KEK7GvKCnf7pmg7giFVstJD7Lbo07knyOE02qIwUQ4yLIPqoqY8mk_Q5E5iZQ/spc/nfZ8ZjxtPh0hvX20OctiHKKC4DzToOIEim2627Q6v_tCrEjIg1r8mg5s8Iv3ibnQGF2N16GINAiI/vprv/1/ns/EwDrptURrZAZiOFqvdYyXe8b/reg/0/playlist_type/LIVE/met/1798027276,/mh/vL/mm/44/mn/sn-vgqsrnl6/ms/lva/mv/u/mvi/3/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/6e8nB1BN1nSk1g/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgfeiFDpeQZU5rRmXwPiQkBD1lVmKO0oP5t5BQnniycdcCIQDyB8R1xV34xhleaAfiHW7thfiPXGfUBlz0Gsg6md3hDw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAI6vgaXX2Hjm0HA9OEyapQyZTbBxigQa8u38dAwpvh7qAiAPIdmJQK4nZEEHX3w64YvQH7Orxv5JevVT-QYESlDKwg%3D%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="http://epg.one/img/2589.png", TR | A Haber
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048862/ei/_rcra6vqM_PCybgP_Mfo2QU/ip/172.171.15.7/id/LQwQwLysG2c.2/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-ojvgq5-cm.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCgZC6dKMkNTqfb2HCa65bY3MpScpRmM3OgTqgCk4LCr4ryqEBfMbG6ubeI9XiLgw_GxPQ/spc/nfZ8ZgY9xp-crwD8rAV5Tvyey8hDcisT8qGQjdXbuy4fAWlumojSa5y_Tq7mxm-6fSusByLP39Ze/vprv/1/ns/S1BFlLnzuhifn_R6Nv2zLJIb/reg/0/playlist_type/DVR/met/1798027264,/mh/BZ/mm/44/mn/sn-ojvgq5-cm/ms/lva/mv/u/mvi/1/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/Sr6n2pMtgczTpQ/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgdiJH1NHg4SvawlS2QvYgspevfwZClLpFttQ7vvV1Z0kCIQDZIV5xajq9_TmJ41APii2S4Dpclir10q2RHD8TpwX0wg%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgeaeoSsHui4T4pyNpA8NuOh5w1IHTzf7INuH6E-6-PT4CIGQno4ei80uUEUr9YitfocJSbpi98EPQCCbz_S4sx5Us/playlist/index.m3u8
+#EXTINF:-1, TR | Yeşilçam
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048851/ei/87cra9mjJN6xlu8PpKjx6As/ip/172.171.15.7/id/GQ6t0cq2n2c.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr3---sn-vgqsrnsr.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCiAS57KjFstsbi05_lF_vqCpTe9eLFUJAjsmEZg7zB2kjPrANjRy34plYcjFUJTZaMn6w/spc/nfZ8Zik83TYEVE-98ms7MibVnKgSdlmOhZZUYafekcCcpmHl3c5D-hN-wOf_KtBd_ZNUwHvwvFaE/vprv/1/ns/R0ZjdQDfUXf33v_mHU2ByOob/reg/0/playlist_type/DVR/met/1798027253,/mh/hw/mm/44/mn/sn-vgqsrnsr/ms/lva/mv/u/mvi/3/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/ipmJCLRzmMPJ6g/mt/1798027146/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgMPRfwsXVv05vSHLQFZ9TuzByvQR_gRvlBRgJ4lgBu7UCIQDLqnvmwwQVpdBo7krWCpgrj6e6yCC6QXRK1oZjTRoCog%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAPyHgZqKXbiKG-DyqBjrWZmOsdTtFy97MGAanj6gBvsFAiEAlumZTNKM6zaX6PHxkVPROt228VaGDLsT6og0pbh9LlM%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png",TR | CNN TÜRK
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048861/ei/_bcra9S9JeGrlu8Pw7LDqAU/ip/172.171.15.7/id/6N8_r2uwLEc.221/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr4---sn-vgqsrnzs.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChE3fH2Ea-P1oC1XNzj9EzUHD4FJOyxra9KzB2TXpN0PRZcVz0MDoPX8Yo1QrhZ20EPNw/spc/nfZ8Zgx_jErj-qcSHcb2W5yLECrEqWqPB6Qt_REgOKjj5MG242srYjovJv6s6W0pcE2b4xKxQtQV/vprv/1/ns/KZHN6cL3Yi6snS3MceDBiQUb/reg/0/playlist_type/DVR/met/1798027264,/mh/Ky/mm/44/mn/sn-vgqsrnzs/ms/lva/mv/u/mvi/4/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/ia-TouFgjDx7GA/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgL7BJTgj_cbYvdDsEEt607vbmYHp8TS1FKse7hMM56iECIDNHj8zNXYXEvrPCAo69u4oTQ8bu7Ckop49ccARzjm80/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAKPPSeDXqsgLlKR6F5surwivGq77mhRwBbl6rgZJln0yAiBJlETQixl5uBmrDMcdUi936ViJ7QHDk11irtfpea3S2w%3D%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/6Tw3rUp.png",TR | Habertürk TV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048862/ei/_rcra7RgupiW7w-z05fhDQ/ip/172.171.15.7/id/RNVNlJSUFoE.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-ojvgq5-5b.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCh3jXwUYxdKTq93WMhy4cs9RAEAMpn0FSqsW3L5JnaKHMBAbV72M3eulP6xaHb1J9oE6g/spc/nfZ8Zq-5Fo-6gQQ5wUMQv41aZj-gbxjYZc4K20Aa9J476NAIspjyZZjxHriWBxakYYVLTTIBqLuj/vprv/1/ns/3nbCjC0jnOGTP6F2g5PT-3cb/reg/0/playlist_type/DVR/met/1798027264,/mh/3R/mm/44/mn/sn-ojvgq5-5b/ms/lva/mv/u/mvi/2/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/ZKeuRRrx7Yq0oQ/mt/1798027146/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIgOTbC2lvwKZxJsjX9XNqbVtzb3GLCPk1_hOubeiNNkLACIQCQr_tNUwbmNvpMfMBH7bFoiKniFTQdFypJV8TQxoV--A%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgPO90Aw6GKZM-ektLGmAYEqaFAmJ2gbEs4R9tWrVr7TICIQCm-367Kwi0N4hZUxYGxIuOLMCy3--4tNFXXi42UaHByA%3D%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/hKo8ApU.png",RU | Настоящее Время
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048873/ei/Cbgra6X3C7PGybgPkvm8wQU/ip/172.171.15.7/id/t9Ilev-uk4w.6/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr2---sn-vgqsrnsy.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCiTLv8Yp46X2Am01anBA_M-kbA0FB1YYMdNLQSnPa0xRuWSNOpe0Xa3ElQxL2br5UkT-w/spc/nfZ8ZsFJredTvpaMBn1zRRdMMwiTON0rdzhN-0OQwaeP2eaTxa9P2fT_GFCxGMbZDG8Y3dptIXE1/vprv/1/ns/F6VccoECpDix8raKYrEqfpQb/reg/0/playlist_type/DVR/met/1798027275,/mh/Lf/mm/44/mn/sn-vgqsrnsy/ms/lva/mv/u/mvi/2/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/pHZTLy1TCFPQYg/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAMT8VfiNk4QB709_MgIVRpKol5MsNFZ7qtMVc1Qvqvp7AiBU0A-J_-WblbGCTEGJSmBQg_zhn47G2-KMKIm_XlVpyg%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAO7RYoUdb2s9rUySz-BdMt3yfLQxKkWKaqSynaWJ4uEkAiApRBT-p9X3pw3l1kk8PH8AO1Eb-usQ30LfgCvgyGHQFA%3D%3D/playlist/index.m3u8
+#EXTINF:-1, RU | Телеканал ICTV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048874/ei/Crgra__NHabs2_gP29XA-QE/ip/172.171.15.7/id/rzbfi098o5Q.230/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-ojvgq5-54.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCjsFItrUQfdFVeNhVj42FIpnRYUL9EgRh0E1Yj4LhKtc9Da9J2-_r-bILrwtUKH6mvGFQ/spc/nfZ8ZtMqTrHOdAno1VYfbxZBUd4KFtkFNYyNMGxOWIKiR9ptPSzxSpP6-WsJ6du8-C8A99wfMaRB/vprv/1/ns/ru6Sq8uXsfRN1L4KluYdOc4b/reg/0/playlist_type/DVR/met/1798027276,/mh/Q4/mm/44/mn/sn-ojvgq5-54/ms/lva/mv/u/mvi/4/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/I8i0GlbYdub0Dg/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgDsz6Pn2ud5ohDo_h8SP_9UAXk9_TxYGq4Czdw2IfRU0CIEc54IkR478wE3qfjYQ5ZI-rEVTXboC-ChTeRkvmtZRp/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgObzybjfjCn6vqKcctJadfcNI5PcZrxUlmoOdQK-Bg1oCIEmHzdtm4ZQ3hFCmLvbiNp6Wu1S8-BsMQ4bYNDoz-F1E/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://webtetv.github.io/tvlogo/turkey/kanald.webp", TR | KanalD
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048868/ei/BLgra6uyCaD1vPEP9vOU4Qk/ip/172.171.15.7/id/xITTBmPRij0.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-ojvgq5-55.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/gcr/us/siu/1/bui/AZIlyCggT8UjwuET_hsCoT8u3V4JBW2t0cLg_QznZk7DQJwGvHqYQQDVl9-obAEHRjMKt-rnug/spc/nfZ8Zvi5ShhsUe_oRA58lYHPcI_9d_lFC3W0Ie3YSc5RSQXzEiENEFiESj06l7RxDqIM1RwaLIH3/vprv/1/ns/uBkwFyzo5VSzP38GN-jPQt0b/reg/0/playlist_type/DVR/met/1798027270,/mh/wJ/mm/44/mn/sn-ojvgq5-55/ms/lva/mv/u/mvi/4/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/gow26yDfJ7RTpw/mt/1798027146/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,gcr,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAIfJw1nbx-7TqrDH7IFfgj_8sdS1350-6gYrpPi3J_jMAiEA7t8y69zhhkso-NOvYSvwU062dj6wTCR35Hnlr_ins8I%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAIPSZrVQrQitRVPrV7LNgF7M2Lfm-bM0Q0HU3G9nrrA-AiEAnGExvVufYdHk5GNhAeWkVTyT8Kr4xoUBm6ddgiwnWPw%3D/playlist/index.m3u8
+#EXTINF:-1, TR | KOZA Televizyonu
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048879/ei/Drgra-uiPNyclu8PzPSt4Ak/ip/172.171.15.7/id/Upe7kEomEO0.14/itag/301/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D299/rqh/1/hls_chunk_host/rr2---sn-ojvgq5-cm.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyChTJ6sOx4dyo1FTJgcDNuqovIomSSeY2ypFdJzdO53x9bTqeyZpPnTKvxJQRGWj1cAE5w/spc/nfZ8ZsyucAWSu2xVBCRgiv5HGyKjDj0rsATnskDyNnNuxwNPZEbkgTfhHgVY5DVe5e4q_D80eWHJ/vprv/1/ns/C8tl6gd7nAaEuRiIwdlwHKcb/reg/0/playlist_type/LIVE/met/1798027281,/mh/1s/mm/44/mn/sn-ojvgq5-cm/ms/lva/mv/u/mvi/2/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/VFg0hWvW1F_NKA/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAOylSKEYjZSYXR9IPPRZd224zwBz7B1ijAMJ0pb4HtxfAiBYJiLt26-6rxGrML-ie5zzOWHI2cpisQKGCH2ORI09sA%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhALrE8x-uVeaCjlVIroec-WBXDrXMo80LDwzM4dqEegQeAiEAodu7rP7ap1Il6OzhriTewGfcITj-bqpIACvGcPUB3ZM%3D/playlist/index.m3u8
+#EXTINF:-1, RU | DW на русском
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048880/ei/ELgra4N7-MOW7w_CyaG4Aw/ip/172.171.15.7/id/gP7872YRFDk.3/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr5---sn-ojvgq5-51.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCihRmx1nNLWkdPQhy0Dslf9ABHPrJHIS0GIBFrSkNaN-6DS8ac4zmqhH5tQjQL8pdcWRw/spc/nfZ8ZnAbZH_QfSoqVaEYRIwFFgbra3Ktsxyh7lqgcMb6N7Q2vrOOiYndWvyHC8qLiDXXyk8_DEqV/vprv/1/ns/4lFXfHCH1iYrSMvM7Kim5Mcb/reg/0/playlist_type/DVR/met/1798027282,/mh/M9/mm/44/mn/sn-ojvgq5-51/ms/lva/mv/u/mvi/5/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/y_U7kKUpECIrKA/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAMZvF9VFBt8IJ4oWGVF7nB4RN7s-qLrkPHJ0XUiTh3GFAiBehH9g-AgBCyOsiD8ww8BAvecIv87NmyXZNFCT0HeCVQ%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIgFuVIM9FWUXXPK-iyEPT6dJljLItCC3tbm76Vu04Vj90CIQCf88iat-hTHBC0ogrJhXdVr8hrxJPclnl4aPPLQq9EOw%3D%3D/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9ZKqdQJ.png", TR | KRT TV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048867/ei/A7gra_m6M8D0vPEPtb-N2AE/ip/172.171.15.7/id/JPtAM-KCNck.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr3---sn-ojvgq5-5c.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/siu/1/bui/AZIlyCh5F-NCaywsTgeVZz4RHQGkugjtZ_8yGmpdtyClkbicmSnrQMbCuYdw4b87KelDW3ekZA/spc/nfZ8Zi2F3zw9TV0CFuX1Hwq9z9b-qMTzZNjm4DChGJZ1CKNyCma4Bs98H33YPNz2Y1TqKdXTXUda/vprv/1/ns/JZR_e1jYNkG0mVvSWoPgedcb/reg/0/playlist_type/LIVE/met/1798027270,/mh/se/mm/44/mn/sn-ojvgq5-5c/ms/lva/mv/u/mvi/3/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/ffyN2ALOAwNpXg/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgLC-8y8iq_8auPS-7DEliESLyDuuf8eXalb7Nqk6HPagCIEILuumVyHcnlPPwQ8Odazh9ql9treMpd1KEdhvxjmEQ/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRgIhAJGaOq3JI5exz5TE6o8_J7PGckM2TPm6teaGEomI_NvFAiEA0Dv_R3r2iGoHX7xS6W_A3JCNTWYHAg4blHPBcV0BtsU%3D/playlist/index.m3u8
+#EXTINF:-1, TR | Medya Haber TV
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048867/ei/A7gra6zfIs65-coPvr3euA8/ip/172.171.15.7/id/otBzstJGtw4.1/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr4---sn-ojvgq5-c8.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChHnR8Tf_Q5XD6AwTgCv-SwRMxinKywvZHLfQjDDiPyvgFDsSH6Uk0i2ck7xV4wJLxjdA/spc/nfZ8Zu1ZMC5lmU_gXFbU_BBC-P7HbJHARhfh1MC7ItoZvg4q3ztSAUaVvV4ibLZ8VSZTYB6eMPXf/vprv/1/ns/nkKsC9ACFH-HzNqP1FfkYpob/reg/0/playlist_type/DVR/met/1798027269,/mh/Ek/mm/44/mn/sn-ojvgq5-c8/ms/lva/mv/u/mvi/4/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/sxe9Uc6ekP4MSA/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRQIhAOo1iHBegTvhhCRHpCEeRw4F4-eg40GCI58MzTDrPQqeAiAao1ikzxwvyMktpJHV46Q5A8EjRyCQgSZX_rDot7ehTw%3D%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgXHwzzzRzgQyrL1E6W0zqsCKNtSujVvF8Y4eJwrN43jQCIEB9sHdwStFVxDHdlxEl6hriyxZu4dZQ32ss-0MznnI5/playlist/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/fu6XeGS.png",TR | Haber Global
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048868/ei/BLgra6f3FaXpybgPrc6BsAY/ip/172.171.15.7/id/EqoCJ8BPxtE.368/itag/96/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D137/rqh/1/hls_chunk_host/rr1---sn-ojvgq5-cv.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyCgaGLN9-wGba5MOnpR2_l1IPKgiZLRvfkgkSxCmxo8s21xN8pQPsahewpF0CkNqCboCDA/spc/nfZ8ZgxkEfw4jMy-26685NXbxQZxkuJ3icdUTrDs7hmbp9gVFA0VmN46OHgtYeT2M0Y1uFhmvtYN/vprv/1/ns/J1rsyQDR-_deghafVnSob8sb/reg/0/playlist_type/DVR/met/1798027270,/mh/UE/mm/44/mn/sn-ojvgq5-cv/ms/lva/mv/u/mvi/1/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/FmKYH6UwaCiq-w/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRAIgYa5mC3dLnkYwXwSBIHxENSUGjqzJ-kE_zCzA3osXm7ACIAdKkQAxZW_OyQ4iDmcJcETMAtQsNmOJm93Cp3IBTmJw/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRAIgNUQUGBU1_DAhuB0e4_SIkFFiLZDwhJVC1S7OLdPtNeUCIFXc3P5YIS5bo9CHzqo9S89LFEwg9WvFm5cqGIFpfCTn/playlist/index.m3u8
+#EXTINF:-1 tvg-id="GuneydoguTV.tr@SD" tvg-logo="https://i.imgur.com/JT5pp3Y.png" group-title="Yeni Kanallar", Guneydogu TV (720p)
+https://edge.taksimbilisim.com/gtv/bant1/playlist.m3u8
+#EXTINF:-1, RU | Hollywood Old Legends
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1798048873/ei/Cbgra52WD6Helu8PgNCe8As/ip/172.171.15.7/id/yD-YK8zGaQU.1/itag/94/source/yt_live_broadcast/requiressl/yes/ratebypass/yes/live/1/sgoap/gir%3Dyes%3Bitag%3D140/sgovp/gir%3Dyes%3Bitag%3D135/rqh/1/hls_chunk_host/rr5---sn-vgqsrnlk.googlevideo.com/xpc/EgVo2aDSNQ%3D%3D/playlist_duration/30/manifest_duration/30/siu/1/bui/AZIlyChFB_mL8wnHlWqJAh1ysdRlZocDlUag-pJnL3hx0GrpGsKbJe3ZIvbqHxLgwGH8nSiuKQ/spc/nfZ8ZvD0tqs1y_qK2UumGARceKTu8lLASxX6EoCOkXl3fZr9CPeClbBSTq7kapm51v6TA94Rpm2C/vprv/1/ns/pUCjZgfjqoosCZvHfpob6Iwb/reg/0/playlist_type/DVR/met/1798027275,/mh/fW/mm/44/mn/sn-vgqsrnlk/ms/lva/mv/u/mvi/5/pl/13/rms/lva,lva/dover/11/pacing/0/epbp/1/keepalive/yes/fexp/51565116/n/tMJbP7Fk95HKJQ/mt/1798026275/sparams/expire,ei,ip,id,itag,source,requiressl,ratebypass,live,sgoap,sgovp,rqh,xpc,playlist_duration,manifest_duration,siu,bui,spc,vprv,ns,reg,playlist_type/sig/AE0s2JYwRgIhAMuPbcw11JEpXX7wbn7T5bb4qhoujrU9ynEr7vA6ymfMAiEApsPbYq4ymjFUz_GdIM3gGRbSVKfGD9HXFzdouQuOSas%3D/lsparams/hls_chunk_host,met,mh,mm,mn,ms,mv,mvi,pl,rms/lsig/APaTxxMwRQIhAJdae68IKEgBOxAvewRdyJHPiy21w2wU_G8mbC46wdjXAiBslivSMLAJJHDJBZ45mTXEiisklw72gDth7PkLrfChXQ%3D%3D/playlist/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE HD" tvg-logo="http://epg.it999.ru/img/3864.png" group-title="Cinema", SİNEMA AİLE HD
 http://drmtv.xyz:25461/qf682/2862622/1346
 #EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa (GEO)" tvg-logo="http://epg.one/img/3828.png" group-title="IPTV_GEO", Kanal Avrupa (GEO)
@@ -66,8 +266,6 @@ http://rtmp.one.by:2300
 https://tv.huachotv.com/stream.m3u8
 #EXTINF:-1 tvg-id="3832" tvg-name="CIFTCI TV" tvg-logo="http://epg.one/img/3832.png" group-title="Documentary", CIFTCI TV
 http://drmtv.xyz:25461/qf682/2862622/638
-#EXTINF:-1 tvg-id="1394" tvg-name="HISTORY" tvg-logo="http://epg.one/img/4889.png" group-title="Documentary", HISTORY
-http://drmtv.xyz:25461/qf682/2862622/168
 #EXTINF:-1 tvg-id="2011" tvg-name="ANI" tvg-logo="https://iptvx.one/picons/ani.png" group-title="Kids", ANI
 https://stream8.cinerama.uz/1033/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Шансон ТВ" tvg-logo="https://iptvx.one/picons/shanson-tv.png" group-title="Music", Шансон ТВ
@@ -92,14 +290,8 @@ http://drmtv.xyz:25461/qf682/2862622/1679
 http://drmtv.xyz:25461/qf682/2862622/1787
 #EXTINF:-1 tvg-id="" tvg-name=".RED" tvg-logo="https://epg.iptvx.one/picons/sony.png" group-title="Cinema", .RED
 http://drmtv.xyz:25461/qf682/2862622/1790
-#EXTINF:-1 tvg-id="" tvg-name="euronews GEO" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="IPTV_GEO", euronews GEO
-http://drmtv.xyz:25461/qf682/2862622/1866
 #EXTINF:-1 tvg-id="" tvg-name="РБК HD GEO" tvg-logo="https://iptvx.one/picons/rbk.png" group-title="IPTV_GEO", РБК HD GEO
 http://drmtv.xyz:25461/qf682/2862622/1868
-#EXTINF:-1 tvg-id="" tvg-name="Россия 1 GEO" tvg-logo="https://iptvx.one/picons/rossia1.png" group-title="IPTV_GEO", Россия 1 GEO
-http://drmtv.xyz:25461/qf682/2862622/1869
-#EXTINF:-1 tvg-id="" tvg-name="Первый канал HD GEO" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="IPTV_GEO", Первый канал HD GEO
-http://drmtv.xyz:25461/qf682/2862622/1867
 #EXTINF:-1 tvg-id="" tvg-name="Россия 24 GEO" tvg-logo="https://iptvx.one/picons/rossia-24.png" group-title="IPTV_GEO", Россия 24 GEO
 http://drmtv.xyz:25461/qf682/2862622/1870
 #EXTINF:-1 tvg-id="" tvg-name="Россия К GEO" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="IPTV_GEO", Россия К GEO
@@ -148,10 +340,6 @@ https://dash4.antik.sk/live/test_skynews/playlist.m3u8
 http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="on4" tvg-logo="https://i.postimg.cc/L6wzrVBg/9pKXBTo.jpg" group-title="Religious", on4
 https://live.artidijitalmedya.com/artidijital_on4tv/on4tv/playlist.m3u8
-#EXTINF:-1 tvg-id="187" tvg-name="Россия К" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="Russia", Россия К
-http://drmtv.xyz:25461/qf682/2862622/118
-#EXTINF:-1 tvg-id="304" tvg-name="Домашний" tvg-logo="https://iptvx.one/picons/domashny-int.png" group-title="Russia", Домашний
-http://drmtv.xyz:25461/qf682/2862622/121
 #EXTINF:-1 tvg-id="2399" tvg-name="Дождь" tvg-logo="https://iptvx.one/picons/dozhd.png" group-title="Russia", Дождь
 http://drmtv.xyz:25461/qf682/2862622/176
 #EXTINF:-1 tvg-id="" tvg-name="РОССИЯ РТР" tvg-logo="https://iptvx.one/picons/rtr-planeta-azia.png" group-title="Russia", РОССИЯ РТР
@@ -174,28 +362,18 @@ http://drmtv.xyz:25461/qf682/2862622/1878
 http://drmtv.xyz:25461/qf682/2862622/1879
 #EXTINF:-1 tvg-id="" tvg-name="Пятый канал GEO" tvg-logo="https://iptvx.one/picons/5kanal-ru.png" group-title="IPTV_GEO", Пятый канал GEO
 http://drmtv.xyz:25461/qf682/2862622/1880
-#EXTINF:-1 tvg-id="" tvg-name="ТВЦ GEO" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="IPTV_GEO", ТВЦ GEO
-http://drmtv.xyz:25461/qf682/2862622/1881
 #EXTINF:-1 tvg-id="" tvg-name="black  GEO" tvg-logo="https://epg.iptvx.one/picons/sony-turbo.png" group-title="IPTV_GEO", black  GEO
 http://drmtv.xyz:25461/qf682/2862622/1937
 #EXTINF:-1 tvg-id="" tvg-name="САПФИР GEO" tvg-logo="https://iptvx.one/picons/sapfir.png" group-title="IPTV_GEO", САПФИР GEO
 http://drmtv.xyz:25461/qf682/2862622/1939
 #EXTINF:-1 tvg-id="2614" tvg-name="TV 8.5 HD" tvg-logo="http://epg.one/img/2614.png" group-title="Sport", TV 8.5 HD
 http://drmtv.xyz:25461/qf682/2862622/267
-#EXTINF:-1 tvg-id="3872" tvg-name="Tivibuspor 2 HD TR" tvg-logo="https://iptvx.one/picons/tivibu-spor-2.png" group-title="Sport", Tivibuspor 2 HD TR
-http://drmtv.xyz:25461/qf682/2862622/264
-#EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
-https://live ıes.at.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Xəzər TV
-http://flussonic.imelzone.az:80/xezertv/mono.m3u8
 #EXTINF:-1 tvg-id="2011" tvg-name="Киноужас HD" tvg-logo="https://epg.iptvx.one/picons/kinouzhas.png" group-title="Cinema", Киноужас HD
 http://drmtv.xyz:25461/qf682/2862622/1413
 #EXTINF:-1 tvg-id="1584" tvg-name="МУЖСКОЕ КИНО" tvg-logo="https://iptvx.one/picons/muzhskoe-kino.png" group-title="Cinema", МУЖСКОЕ КИНО
 http://drmtv.xyz:25461/qf682/2862622/245
 #EXTINF:-1 tvg-id="352" tvg-name="Еврокино" tvg-logo="https://iptvx.one/picons/eurokino.png" group-title="Cinema", Еврокино
 http://drmtv.xyz:25461/qf682/2862622/194
-#EXTINF:-1 tvg-id="9057" tvg-name="Viju TV1000 Новелла HD" tvg-logo="https://iptvx.one/picons/viju-tv1000-novella.png" group-title="Cinema", Viju TV1000 Новелла HD
-http://drmtv.xyz:25461/qf682/2862622/1063
 #EXTINF:-1 tvg-id="1372" tvg-name="Amedia Premium" tvg-logo="https://iptvx.one/picons/amedia-premium.png" group-title="Cinema", Amedia Premium
 http://drmtv.xyz:25461/qf682/2862622/195
 #EXTINF:-1 tvg-id="1588" tvg-name="Остросюжетное HD" tvg-logo="https://iptvx.one/picons/ostrosiuzhetnoe-hd.png" group-title="Cinema", Остросюжетное HD
@@ -204,18 +382,8 @@ http://drmtv.xyz:25461/qf682/2862622/227
 http://drmtv.xyz:25461/qf682/2862622/145
 #EXTINF:-1 tvg-id="79" tvg-name="СТС" tvg-logo="https://iptvx.one/picons/sts.png" group-title="Russia", СТС
 http://drmtv.xyz:25461/qf682/2862622/119
-#EXTINF:-1 tvg-id="162" tvg-name="НТВ" tvg-logo="https://iptvx.one/picons/ntv.png" group-title="Russia", НТВ
-http://drmtv.xyz:25461/qf682/2862622/120
-#EXTINF:-1 tvg-id="353" tvg-name="ТНТ" tvg-logo="https://iptvx.one/picons/tnt.png" group-title="Russia", ТНТ
-http://drmtv.xyz:25461/qf682/2862622/122
-#EXTINF:-1 tvg-id="1649" tvg-name="ТНТ4 HD" tvg-logo="https://iptvx.one/picons/tnt4.png" group-title="Russia", ТНТ4 HD
-http://drmtv.xyz:25461/qf682/2862622/221
-#EXTINF:-1 tvg-id="5691" tvg-name="ТВЦ" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="Russia", ТВЦ
-http://drmtv.xyz:25461/qf682/2862622/230
 #EXTINF:-1 tvg-id="1581" tvg-name="МАТЧ! Футбол 1 HD" tvg-logo="https://iptvx.one/picons/match-futbol1.png" group-title="Sport", МАТЧ! Футбол 1 HD
 http://drmtv.xyz:25461/qf682/2862622/207
-#EXTINF:-1 tvg-id="1601" tvg-name="Матч! SD" tvg-logo="https://iptvx.one/picons/match-tv.png" group-title="Sport", Матч! SD
-http://drmtv.xyz:25461/qf682/2862622/167
 #EXTINF:-1 tvg-id="" tvg-name="SKY SPORT 1 DE " tvg-logo="https://epg.iptvx.one/picons/sky-sport-1-de.png" group-title="Germany", SKY SPORT 1 DE
 http://drmtv.xyz:25461/qf682/2862622/2284
 #EXTINF:-1 tvg-id="4737" tvg-name="BCU Кинозал Premiere 2 HD" tvg-logo="https://iptvx.one/picons/bcu-kinozal-prem-2.png" group-title="Cinema", BCU Кинозал Premiere 2 HD
@@ -280,8 +448,6 @@ https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8
 https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
 #EXTINF:-1 tvg-id="2587" tvg-name="A SPOR HEVC .b" tvg-logo="http://epg.one/img/2587.png" group-title="Sport", A SPOR HEVC .b
 http://drmtv.xyz:25461/qf682/2862622/116
-#EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
-https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="566" tvg-name="КИНОПРЕМЬЕРА HD" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="Cinema", КИНОПРЕМЬЕРА HD
 http://drmtv.xyz:25461/qf682/2862622/134
 #EXTINF:-1 tvg-id="462" tvg-name="Киносвидание" tvg-logo="https://iptvx.one/picons/kinosvidanie.png" group-title="Cinema", Киносвидание
@@ -312,8 +478,6 @@ http://drmtv.xyz:25461/qf682/2862622/642
 http://drmtv.xyz:25461/qf682/2862622/645
 #EXTINF:-1 tvg-id="" tvg-name="Музыка Первого" tvg-logo="https://iptvx.one/picons/muzyka-pervogo.png" group-title="Music", Музыка Первого
 http://drmtv.xyz:25461/qf682/2862622/650
-#EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Turkiye", 360 HD
-http://drmtv.xyz:25461/qf682/2862622/92
 #EXTINF:-1 tvg-id="542" tvg-name="Кинохит" tvg-logo="https://iptvx.one/picons/kinoxit.png" group-title="Cinema", Кинохит
 http://drmtv.xyz:25461/qf682/2862622/135
 #EXTINF:-1 tvg-id="425" tvg-name="TLC" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC
