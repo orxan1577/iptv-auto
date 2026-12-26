@@ -1,3 +1,25 @@
+#EXTINF:-1 tvg-id="1588" tvg-name="Остросюжетное HD" tvg-logo="https://iptvx.one/picons/ostrosiuzhetnoe-hd.png" group-title="Cinema", Остросюжетное HD
+http://drmtv.xyz:25461/qf682/2862622/227
+#EXTINF:-1 tvg-id="127" tvg-name="Viju TV1000 HD" tvg-logo="https://iptvx.one/picons/tv1000.png" group-title="Cinema", Viju TV1000 HD
+http://drmtv.xyz:25461/qf682/2862622/145
+#EXTINF:-1 tvg-id="79" tvg-name="СТС" tvg-logo="https://iptvx.one/picons/sts.png" group-title="Russia", СТС
+http://drmtv.xyz:25461/qf682/2862622/119
+#EXTINF:-1 tvg-id="162" tvg-name="НТВ" tvg-logo="https://iptvx.one/picons/ntv.png" group-title="Russia", НТВ
+http://drmtv.xyz:25461/qf682/2862622/120
+#EXTINF:-1 tvg-id="353" tvg-name="ТНТ" tvg-logo="https://iptvx.one/picons/tnt.png" group-title="Russia", ТНТ
+http://drmtv.xyz:25461/qf682/2862622/122
+#EXTINF:-1 tvg-id="1649" tvg-name="ТНТ4 HD" tvg-logo="https://iptvx.one/picons/tnt4.png" group-title="Russia", ТНТ4 HD
+http://drmtv.xyz:25461/qf682/2862622/221
+#EXTINF:-1 tvg-id="5691" tvg-name="ТВЦ" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="Russia", ТВЦ
+http://drmtv.xyz:25461/qf682/2862622/230
+#EXTINF:-1 tvg-id="" tvg-name="KIDS 3" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png" group-title="England", KIDS 3
+http://drmtv.xyz:25461/qf682/2862622/2259
+#EXTINF:-1 tvg-id="1581" tvg-name="МАТЧ! Футбол 1 HD" tvg-logo="https://iptvx.one/picons/match-futbol1.png" group-title="Sport", МАТЧ! Футбол 1 HD
+http://drmtv.xyz:25461/qf682/2862622/207
+#EXTINF:-1 tvg-id="1601" tvg-name="Матч! SD" tvg-logo="https://iptvx.one/picons/match-tv.png" group-title="Sport", Матч! SD
+http://drmtv.xyz:25461/qf682/2862622/167
+#EXTINF:-1 tvg-id="" tvg-name="SKY SPORT 1 DE " tvg-logo="https://epg.iptvx.one/picons/sky-sport-1-de.png" group-title="Germany", SKY SPORT 1 DE
+http://drmtv.xyz:25461/qf682/2862622/2284
 #EXTINF:-1 tvg-id="4737" tvg-name="BCU Кинозал Premiere 2 HD" tvg-logo="https://iptvx.one/picons/bcu-kinozal-prem-2.png" group-title="Cinema", BCU Кинозал Premiere 2 HD
 http://drmtv.xyz:25461/qf682/2862622/223
 #EXTINF:-1 tvg-id="4738" tvg-name="BCU Кинозал Premiere 3 HD" tvg-logo="https://iptvx.one/picons/bcu-kinozal-prem-3.png" group-title="Cinema", BCU Кинозал Premiere 3 HD
