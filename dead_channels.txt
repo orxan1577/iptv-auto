@@ -1,3 +1,153 @@
+#EXTINF:-1 tvg-id="" tvg-name="SİNEMA AİLE HD" tvg-logo="http://epg.it999.ru/img/3864.png" group-title="Cinema", SİNEMA AİLE HD
+http://drmtv.xyz:25461/qf682/2862622/1346
+#EXTINF:-1 tvg-id="" tvg-name="Kanal Avrupa (GEO)" tvg-logo="http://epg.one/img/3828.png" group-title="IPTV_GEO", Kanal Avrupa (GEO)
+http://drmtv.xyz:25461/qf682/2862622/1849
+#EXTINF:-1 tvg-id="" tvg-name="Global Haber TV TR (GEO)" tvg-logo="http://epg.one/img/3980.png" group-title="IPTV_GEO", Global Haber TV TR (GEO)
+http://drmtv.xyz:25461/qf682/2862622/1853
+#EXTINF:-1 tvg-id="" tvg-name="Cartoon Network TR GEO" tvg-logo="https://iptvx.one/picons/cartoon-network.png" group-title="IPTV_GEO", Cartoon Network TR GEO
+http://drmtv.xyz:25461/qf682/2862622/1859
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1Fyezng.png", 360TuneBox (1080p)
+https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/7ecgGIG.png", 8NTV (1080p)
+https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr.Logo.svg", Disney Jr. Latin America North HD (1080p)
+http://181.78.14.26:4000/play/a073/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/yxjPno5.png", Gospel Cartoon (360p)
+https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/ppn5oJy.png", KTOO 360TV KTOO-TV (1080p)
+https://api.v3.invintus.com/StreamURI/persis/2147483647/KTOO360TV.stream/media.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_lQ_vy6By43AoSdSQbFUzQePU0NWWIM-uzsAqnbbQXAql4=s512", Lake Havasu City 4 (360p)
+https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/lakehavasucity/G0643_003/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/uxefHY3.png", TV Comunitaria (360p)
+https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/JdCKNZ4.png", TV Curuca (360p)
+https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/Y3EV3DL.png", TVS Family Channel (360p)
+https://rpn.bozztv.com/gusa/gusa-TVSFamilyChannel/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-flashback-network.jpg", TVS Flashback Network (360p)
+https://rpn.bozztv.com/gusa/gusa-TVSFlashback/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-vintage-network.jpg", TVS Vintage Network (360p)
+https://rpn.bozztv.com/gusa/gusa-tvsvintage/index.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/xtbkDDN.png", World Harvest TV (360p)
+https://597865f6e4114.streamlock.net/live/leseaorigin.stream/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/15kcNRb.png", XHGV-TDT (360p) [Not 24/7]
+https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/hNuWZWe.png", Zjarr TV (360p)
+https://zjarr.future.al/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="4747" tvg-name="BCU СССР HD" tvg-logo="https://iptvx.one/picons/bcu-sssr-hd.png" group-title="Cinema", BCU СССР HD
+http://drmtv.xyz:25461/qf682/2862622/897
+#EXTINF:-1 group-title="Rus Kino" tvg-logo="https://sales.planbkino.tv//b/c/471.png", Cartoon Classics (Russia)
+http://88.218.242.237:8001/Cartoon_Classics
+#EXTINF:-1 group-title="Rus Kino" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TV1000%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B8%D0%BD%D0%BE_2014.png/1280px-TV1000_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5_%D0%BA%D0%B8%D0%BD%D0%BE_2014.png", TV1000 Russian Kino Global
+http://213.91.179.28:8000/play/a0bx
+#EXTINF:-1 tvg-id="" tvg-name="Твоё ТВ Юмор" tvg-logo="https://epg.iptvx.one/picons/tvoetv-humor.png" group-title="Russia", Твоё ТВ Юмор
+https://tvoetv.space/tvoetv_humor/index.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://iptvx.one/picons/pervy.png", Первый канал
+https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
+#EXTINF:-1 group-title="Rus", ТВ Центр
+http://186.33.57.100:8000/play/a19k/index.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/4fhBbam.png", 3ABN Russia (720p)
+https://hls.tv.3angels.ru/stream.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/1uLGa3w.png", Agro TV (Peru) (720p)
+https://live-evg8.tv360.bitel.com.pe/bitel/agroSRT/playlist.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/qKLEGU7.png", Angel TV Russian (720p)
+https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nDWkCmL.png", CGTN Russian (1080p)
+https://russian-liveali.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802cd/playlist.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/G4niWUp.png", Daabaaru TV (1080p)
+https://tv.daabaaru.bj/hls/live.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8MRNFb9.png", DW Russian (1080p)
+https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/8t9mdg9.png", Euronews Russian (720p)
+https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/rEo7nR1.png", First Music Channel Russia (1080p)
+http://rtmp.one.by:2300
+#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/PevmfqK.png", Huacho Peru TV
+https://tv.huachotv.com/stream.m3u8
+#EXTINF:-1 tvg-id="3832" tvg-name="CIFTCI TV" tvg-logo="http://epg.one/img/3832.png" group-title="Documentary", CIFTCI TV
+http://drmtv.xyz:25461/qf682/2862622/638
+#EXTINF:-1 tvg-id="1394" tvg-name="HISTORY" tvg-logo="http://epg.one/img/4889.png" group-title="Documentary", HISTORY
+http://drmtv.xyz:25461/qf682/2862622/168
+#EXTINF:-1 tvg-id="2011" tvg-name="ANI" tvg-logo="https://iptvx.one/picons/ani.png" group-title="Kids", ANI
+https://stream8.cinerama.uz/1033/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Шансон ТВ" tvg-logo="https://iptvx.one/picons/shanson-tv.png" group-title="Music", Шансон ТВ
+http://drmtv.xyz:25461/qf682/2862622/322
+#EXTINF:-1 tvg-id="BY: Беларусь 24" tvg-name="Беларусь 24" tvg-logo="https://iptvx.one/picons/belarus24.png" group-title="News", Беларусь 24
+http://drmtv.xyz:25461/qf682/2862622/1091
+#EXTINF:-1 tvg-id="2508" tvg-name="ГЛАЗАМИ ТУРИСТА" tvg-logo="https://iptvx.one/picons/glazami-turista.png" group-title="Documentary", ГЛАЗАМИ ТУРИСТА
+http://drmtv.xyz:25461/qf682/2862622/1099
+#EXTINF:-1 tvg-id="2155" tvg-name="English Class HD" tvg-logo="https://iptvx.one/picons/english-class.png" group-title="Kids", English Class HD
+http://drmtv.xyz:25461/qf682/2862622/1129
+#EXTINF:-1 tvg-id="323" tvg-name="2x2" tvg-logo="https://iptvx.one/picons/2na2.png" group-title="Kids", 2x2
+http://drmtv.xyz:25461/qf682/2862622/1233
+#EXTINF:-1 tvg-id="" tvg-name="Большая Азия" tvg-logo="https://iptvx.one/picons/bolshaya-azia.png" group-title="Documentary", Большая Азия
+http://drmtv.xyz:25461/qf682/2862622/1273
+#EXTINF:-1 tvg-id="" tvg-name="Relaxon" tvg-logo="https://img.prosto.tv/storage/channel/logo/ch00307.jpg" group-title="Relax", Relaxon
+http://drmtv.xyz:25461/qf682/2862622/1446
+#EXTINF:-1 tvg-id="7669" tvg-name="Солнце" tvg-logo="https://epg.iptvx.one/picons/solnce.png" group-title="Kids", Солнце
+http://drmtv.xyz:25461/qf682/2862622/1672
+#EXTINF:-1 tvg-id="153" tvg-name="АВТО ПЛЮС" tvg-logo="https://epg.iptvx.one/picons/avto-plus.png" group-title="Documentary", АВТО ПЛЮС
+http://drmtv.xyz:25461/qf682/2862622/1679
+#EXTINF:-1 tvg-id="" tvg-name="CINEMA" tvg-logo="https://i.postimg.cc/rpkgZjbf/cinema.png" group-title="Cinema", CINEMA
+http://drmtv.xyz:25461/qf682/2862622/1787
+#EXTINF:-1 tvg-id="" tvg-name=".RED" tvg-logo="https://epg.iptvx.one/picons/sony.png" group-title="Cinema", .RED
+http://drmtv.xyz:25461/qf682/2862622/1790
+#EXTINF:-1 tvg-id="" tvg-name="euronews GEO" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="IPTV_GEO", euronews GEO
+http://drmtv.xyz:25461/qf682/2862622/1866
+#EXTINF:-1 tvg-id="" tvg-name="РБК HD GEO" tvg-logo="https://iptvx.one/picons/rbk.png" group-title="IPTV_GEO", РБК HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1868
+#EXTINF:-1 tvg-id="" tvg-name="Россия 1 GEO" tvg-logo="https://iptvx.one/picons/rossia1.png" group-title="IPTV_GEO", Россия 1 GEO
+http://drmtv.xyz:25461/qf682/2862622/1869
+#EXTINF:-1 tvg-id="" tvg-name="Первый канал HD GEO" tvg-logo="https://iptvx.one/picons/pervy.png" group-title="IPTV_GEO", Первый канал HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1867
+#EXTINF:-1 tvg-id="" tvg-name="Россия 24 GEO" tvg-logo="https://iptvx.one/picons/rossia-24.png" group-title="IPTV_GEO", Россия 24 GEO
+http://drmtv.xyz:25461/qf682/2862622/1870
+#EXTINF:-1 tvg-id="" tvg-name="Россия К GEO" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="IPTV_GEO", Россия К GEO
+http://drmtv.xyz:25461/qf682/2862622/1871
+#EXTINF:-1 tvg-id="" tvg-name="Viju TV1000 Русское GEO" group-title="IPTV_GEO" tvg-logo="https://iptvx.one/picons/tv1000-russkoe-kino.png", Viju TV1000 Русское GEO
+http://drmtv.xyz:25461/qf682/2862622/1882
+#EXTINF:-1 tvg-id="KonyaOlayTV.tr@SD" tvg-logo="https://www.konyaolaytv.com/upload/tema/20230307__5154687762.jpg" group-title="Yeni Kanallar", Konya Olay TV (720p)
+https://live.artidijitalmedya.com/artidijital_konyaolaytv/konyaolaytv/playlist.m3u8
+#EXTINF:-1 tvg-id="LineTV.tr@SD" tvg-logo="https://i.imgur.com/6GNp7f8.png" group-title="Yeni Kanallar", Line TV (720p) [Not 24/7]
+https://edge.taksimbilisim.com/linetv/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="MaviKaradenizTV.tr@SD" tvg-logo="https://i.imgur.com/wyWappU.png" group-title="Yeni Kanallar", MaviKaradeniz TV (1080p) [Not 24/7]
+https://live.artidijitalmedya.com/artidijital_mavikaradeniz/mavikaradeniz/playlist.m3u8
+#EXTINF:-1 tvg-id="MercanTV.tr@SD" tvg-logo="https://i.imgur.com/3CWV8bS.png" group-title="Yeni Kanallar", Mercan TV (576p) [Not 24/7]
+https://live.artidijitalmedya.com/artidijital_mercantv/mercantv/playlist.m3u8
+#EXTINF:-1 tvg-id="MTurkTV.tr@SD" tvg-logo="https://i.imgur.com/xj1gvrq.png" group-title="Yeni Kanallar", MTurk TV (720p)
+https://edge.taksimbilisim.com/muglaturk/bant1/playlist.m3u8
+#EXTINF:-1 tvg-id="OBBTV.tr@SD" tvg-logo="https://obbtv.com/obbtv-yeni/assets/logo.png" group-title="Yeni Kanallar", OBB TV (480p)
+https://api-tv33.yayin.com.tr/ordubeltv/video.m3u8
+#EXTINF:-1 tvg-id="OlayTurkTV.tr@SD" tvg-logo="https://i.imgur.com/e9ca6gc.png" group-title="Yeni Kanallar", OlayTurk TV (720p) [Geo-blocked]
+https://live.artidijitalmedya.com/artidijital_olayturk/olayturk/playlist.m3u8
+#EXTINF:-1 tvg-id="PatiTV.tr@SD" tvg-logo="https://patitv.com.tr/wp-content/themes/pati-tv/assets/img/logo-240.png" group-title="Yeni Kanallar", Pati TV (1080p)
+https://patitv.radyotelekomtv.com:3958/live/patitvlive.m3u8
+#EXTINF:-1 tvg-id="PowerTurkAkustik.tr@SD" tvg-logo="https://i.imgur.com/driabBO.png" group-title="Yeni Kanallar", PowerTurk Akustik (1080p)
+https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="PowerTurkSlow.tr@SD" tvg-logo="https://i.imgur.com/tQSoQXW.png" group-title="Yeni Kanallar", PowerTurk Slow (1080p)
+https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="PowerTurkTaptaze.tr@SD" tvg-logo="https://i.imgur.com/a5nW3HU.png" group-title="Yeni Kanallar", PowerTurk Taptaze (1080p)
+https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="Sat7Turk.cy@SD" tvg-logo="https://i.imgur.com/cKQIK4i.png" group-title="Yeni Kanallar", Sat 7 Turk (1080p)
+https://live.artidijitalmedya.com/artidijital_sat7turk/sat7turk/playlist.m3u8
+#EXTINF:-1 tvg-id="SunRTV.tr@SD" tvg-logo="https://i.imgur.com/64tph9N.png" group-title="Yeni Kanallar", Sun RTV (720p) [Not 24/7]
+https://live.artidijitalmedya.com/artidijital_sunrtv/sunrtv/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="RTL CRIME HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/germany/rtl-crime-de.png" group-title="Germany", RTL CRIME HD
+https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ARD ALPHA" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/germany/ard-alpha-de.png" group-title="Germany", ARD ALPHA
+https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Ocko Expres" tvg-logo="https://imgur.com/HqvLJnq.png" group-title="Music", Ocko Expres
+https://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist.m3u8
+#EXTINF:-1 tvg-id="5657" tvg-name="Das Erste (Germany)" tvg-logo="https://iptvx.one/picons/das-erste.png" group-title="News", Das Erste (Germany)
+https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="BBC WORLD NEWS UK" tvg-logo="https://epg.iptvx.one/picons/bbc.png" group-title="England", BBC WORLD NEWS UK
+https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="SKY NEWS" tvg-logo="https://epg.iptvx.one/picons/sky-news-uk.png" group-title="England", SKY NEWS
+https://dash4.antik.sk/live/test_skynews/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="SKY SHOWCASE" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/sky-showcase-hd-uk.png" group-title="England", SKY SHOWCASE
+http://edge02.cdn.omxx.net/live/ar/ae/osn/showcase/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="on4" tvg-logo="https://i.postimg.cc/L6wzrVBg/9pKXBTo.jpg" group-title="Religious", on4
+https://live.artidijitalmedya.com/artidijital_on4tv/on4tv/playlist.m3u8
 #EXTINF:-1 tvg-id="187" tvg-name="Россия К" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="Russia", Россия К
 http://drmtv.xyz:25461/qf682/2862622/118
 #EXTINF:-1 tvg-id="304" tvg-name="Домашний" tvg-logo="https://iptvx.one/picons/domashny-int.png" group-title="Russia", Домашний
@@ -110,18 +260,12 @@ http://drmtv.xyz:25461/qf682/2862622/200
 https://stream.smotrim.ru/hls2/russia_k_dubl2/playlist_5.m3u8
 #EXTINF:-1 tvg-id="2266" tvg-name="euronews" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="News", euronews
 http://drmtv.xyz:25461/qf682/2862622/415
-#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Taptaze TV" tvg-logo="https://i.postimg.cc/5NZ4vZpK/DRS2ZXF.png" group-title="Music", PowerTürk Taptaze TV
-http://drmtv.xyz:25461/qf682/2862622/583
-#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Akustik TV" tvg-logo="https://i.postimg.cc/3J3WWMSX/4TrqOLG.png" group-title="Music", PowerTürk Akustik TV
-http://drmtv.xyz:25461/qf682/2862622/585
 #EXTINF:-1 tvg-id="3912" tvg-name="Da Vinci Learning" tvg-logo="https://iptvx.one/picons/da-vinci.png" group-title="Kids", Da Vinci Learning
 http://drmtv.xyz:25461/qf682/2862622/625
 #EXTINF:-1 tvg-id="" tvg-name="Vibee TV" tvg-logo="https://i.postimg.cc/tTFfK6pj/2DKaZzj.png" group-title="Music", Vibee TV
 http://drmtv.xyz:25461/qf682/2862622/653
 #EXTINF:-1 tvg-id="" tvg-name="LALEGUL TV" tvg-logo="https://i.postimg.cc/BbDpLRYN/lalegul.png" group-title="Religious", LALEGUL TV
 https://lbl.netmedya.net/hls/lalegultv.m3u8
-#EXTINF:-1 tvg-id="615" tvg-name="FX LIFE" tvg-logo="https://iptvx.one/picons/foxlife.png" group-title="Cinema", FX LIFE
-http://drmtv.xyz:25461/qf682/2862622/915
 #EXTINF:-1 tvg-id="" tvg-name="UATV/FreeДом" tvg-logo="https://iptvx.one/picons/ua-tv.png" group-title="News", UATV/FreeДом
 http://drmtv.xyz:25461/qf682/2862622/1009
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/UCwjdtQ.png", Funny AF
@@ -164,10 +308,6 @@ http://drmtv.xyz:25461/qf682/2862622/900
 http://drmtv.xyz:25461/qf682/2862622/901
 #EXTINF:-1 tvg-id="2432" tvg-name="Живая Планета" tvg-logo="https://iptvx.one/picons/zhivaya-planeta.png" group-title="Documentary", Живая Планета
 http://drmtv.xyz:25461/qf682/2862622/188
-#EXTINF:-1 tvg-id="2620" tvg-name="Cartoon Network TR" tvg-logo="https://iptvx.one/picons/cartoon-network.png" group-title="Kids", Cartoon Network TR
-http://drmtv.xyz:25461/qf682/2862622/581
-#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Slow TV" tvg-logo="https://i.postimg.cc/kgcH9SVN/bBO40XN.png" group-title="Music", PowerTürk Slow TV
-http://drmtv.xyz:25461/qf682/2862622/584
 #EXTINF:-1 tvg-id="" tvg-name="Vilayet TV" tvg-logo="https://i.postimg.cc/qMMbkQ3m/tUk53T5.jpg" group-title="Religious", Vilayet TV
 http://drmtv.xyz:25461/qf682/2862622/642
 #EXTINF:-1 tvg-id="12" tvg-name="Восток ТВ" tvg-logo="https://iptvx.one/picons/vostok-tv.png" group-title="Music", Восток ТВ
