@@ -1,7 +1,41 @@
+#EXTINF:-1 tvg-id="187" tvg-name="Россия К" tvg-logo="https://iptvx.one/picons/kultura.png" group-title="Russia", Россия К
+http://drmtv.xyz:25461/qf682/2862622/118
+#EXTINF:-1 tvg-id="304" tvg-name="Домашний" tvg-logo="https://iptvx.one/picons/domashny-int.png" group-title="Russia", Домашний
+http://drmtv.xyz:25461/qf682/2862622/121
+#EXTINF:-1 tvg-id="2399" tvg-name="Дождь" tvg-logo="https://iptvx.one/picons/dozhd.png" group-title="Russia", Дождь
+http://drmtv.xyz:25461/qf682/2862622/176
+#EXTINF:-1 tvg-id="" tvg-name="РОССИЯ РТР" tvg-logo="https://iptvx.one/picons/rtr-planeta-azia.png" group-title="Russia", РОССИЯ РТР
+http://drmtv.xyz:25461/qf682/2862622/855
+#EXTINF:-1 tvg-id="7614" tvg-name="Еда" tvg-logo="https://iptvx.one/picons/eda.png" group-title="Russia", Еда
+http://drmtv.xyz:25461/qf682/2862622/906
+#EXTINF:-1 tvg-id="1000" tvg-name="ОТР" tvg-logo="https://iptvx.one/picons/otr.png" group-title="Russia", ОТР
+http://drmtv.xyz:25461/qf682/2862622/1140
+#EXTINF:-1 tvg-id="2462" tvg-name="Открытый мир" tvg-logo="https://iptvx.one/picons/otkryty-mir.png" group-title="Russia", Открытый мир
+http://drmtv.xyz:25461/qf682/2862622/1153
+#EXTINF:-1 tvg-id="" tvg-name="Мир GEO" tvg-logo="https://iptvx.one/picons/mir.png" group-title="IPTV_GEO", Мир GEO
+http://drmtv.xyz:25461/qf682/2862622/1875
+#EXTINF:-1 tvg-id="" tvg-name="Мир 24 GEO" tvg-logo="https://iptvx.one/picons/mir24.png" group-title="IPTV_GEO", Мир 24 GEO
+http://drmtv.xyz:25461/qf682/2862622/1876
+#EXTINF:-1 tvg-id="" tvg-name="ТНТ4 HD GEO" tvg-logo="https://iptvx.one/picons/tnt4.png" group-title="IPTV_GEO", ТНТ4 HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1877
+#EXTINF:-1 tvg-id="" tvg-name="ТНТ GEO" tvg-logo="https://iptvx.one/picons/tnt.png" group-title="IPTV_GEO", ТНТ GEO
+http://drmtv.xyz:25461/qf682/2862622/1878
+#EXTINF:-1 tvg-id="" tvg-name="Пятница! HD GEO" tvg-logo="https://iptvx.one/picons/piatnica.png" group-title="IPTV_GEO", Пятница! HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1879
+#EXTINF:-1 tvg-id="" tvg-name="Пятый канал GEO" tvg-logo="https://iptvx.one/picons/5kanal-ru.png" group-title="IPTV_GEO", Пятый канал GEO
+http://drmtv.xyz:25461/qf682/2862622/1880
+#EXTINF:-1 tvg-id="" tvg-name="ТВЦ GEO" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="IPTV_GEO", ТВЦ GEO
+http://drmtv.xyz:25461/qf682/2862622/1881
+#EXTINF:-1 tvg-id="" tvg-name="black  GEO" tvg-logo="https://epg.iptvx.one/picons/sony-turbo.png" group-title="IPTV_GEO", black  GEO
+http://drmtv.xyz:25461/qf682/2862622/1937
+#EXTINF:-1 tvg-id="" tvg-name="САПФИР GEO" tvg-logo="https://iptvx.one/picons/sapfir.png" group-title="IPTV_GEO", САПФИР GEO
+http://drmtv.xyz:25461/qf682/2862622/1939
+#EXTINF:-1 tvg-id="2614" tvg-name="TV 8.5 HD" tvg-logo="http://epg.one/img/2614.png" group-title="Sport", TV 8.5 HD
+http://drmtv.xyz:25461/qf682/2862622/267
+#EXTINF:-1 tvg-id="3872" tvg-name="Tivibuspor 2 HD TR" tvg-logo="https://iptvx.one/picons/tivibu-spor-2.png" group-title="Sport", Tivibuspor 2 HD TR
+http://drmtv.xyz:25461/qf682/2862622/264
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
 https://live ıes.at.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Az TV
-https://operkdlativm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Xəzər TV
 http://flussonic.imelzone.az:80/xezertv/mono.m3u8
 #EXTINF:-1 tvg-id="2011" tvg-name="Киноужас HD" tvg-logo="https://epg.iptvx.one/picons/kinouzhas.png" group-title="Cinema", Киноужас HD
@@ -106,8 +140,6 @@ https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/in
 http://drmtv.xyz:25461/qf682/2862622/116
 #EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
 https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="TRT COCUK GEO" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="IPTV_GEO", TRT COCUK GEO
-http://drmtv.xyz:25461/qf682/2862622/1860
 #EXTINF:-1 tvg-id="566" tvg-name="КИНОПРЕМЬЕРА HD" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="Cinema", КИНОПРЕМЬЕРА HD
 http://drmtv.xyz:25461/qf682/2862622/134
 #EXTINF:-1 tvg-id="462" tvg-name="Киносвидание" tvg-logo="https://iptvx.one/picons/kinosvidanie.png" group-title="Cinema", Киносвидание
