@@ -1,3 +1,35 @@
+#EXTINF:-1 group-title="Rus" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png", Russia-K +4 (1080p)
+https://stream.smotrim.ru/hls2/russia_k_dubl2/playlist_5.m3u8
+#EXTINF:-1 tvg-id="2266" tvg-name="euronews" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="News", euronews
+http://drmtv.xyz:25461/qf682/2862622/415
+#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Taptaze TV" tvg-logo="https://i.postimg.cc/5NZ4vZpK/DRS2ZXF.png" group-title="Music", PowerTürk Taptaze TV
+http://drmtv.xyz:25461/qf682/2862622/583
+#EXTINF:-1 tvg-id="" tvg-name="PowerTürk Akustik TV" tvg-logo="https://i.postimg.cc/3J3WWMSX/4TrqOLG.png" group-title="Music", PowerTürk Akustik TV
+http://drmtv.xyz:25461/qf682/2862622/585
+#EXTINF:-1 tvg-id="3912" tvg-name="Da Vinci Learning" tvg-logo="https://iptvx.one/picons/da-vinci.png" group-title="Kids", Da Vinci Learning
+http://drmtv.xyz:25461/qf682/2862622/625
+#EXTINF:-1 tvg-id="" tvg-name="Vibee TV" tvg-logo="https://i.postimg.cc/tTFfK6pj/2DKaZzj.png" group-title="Music", Vibee TV
+http://drmtv.xyz:25461/qf682/2862622/653
+#EXTINF:-1 tvg-id="" tvg-name="LALEGUL TV" tvg-logo="https://i.postimg.cc/BbDpLRYN/lalegul.png" group-title="Religious", LALEGUL TV
+https://lbl.netmedya.net/hls/lalegultv.m3u8
+#EXTINF:-1 tvg-id="615" tvg-name="FX LIFE" tvg-logo="https://iptvx.one/picons/foxlife.png" group-title="Cinema", FX LIFE
+http://drmtv.xyz:25461/qf682/2862622/915
+#EXTINF:-1 tvg-id="" tvg-name="UATV/FreeДом" tvg-logo="https://iptvx.one/picons/ua-tv.png" group-title="News", UATV/FreeДом
+http://drmtv.xyz:25461/qf682/2862622/1009
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/UCwjdtQ.png", Funny AF
+https://jmp2.uk/plu-580e87ff497c73ba2f321dd3.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/66a01dcb8561260008b0a41d/colorLogoPNG.png", MTV Classic CA (720p)
+https://jmp2.uk/plu-654100b4bdf3cf0008aa49c7.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/p_pktflm.png", Pocket Films
+https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/65e9766eec9fda0008cb418a/colorLogoPNG.png", Reno 911
+https://jmp2.uk/plu-65e9781a2873090008b48d8a.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/M40b4YI.png", RetroCrush (1080p)
+https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8
+#EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://i.imgur.com/RQhorAG.png", Shubh Cinema TV (720p)
+https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
+#EXTINF:-1 tvg-id="2587" tvg-name="A SPOR HEVC .b" tvg-logo="http://epg.one/img/2587.png" group-title="Sport", A SPOR HEVC .b
+http://drmtv.xyz:25461/qf682/2862622/116
 #EXTINF:-1 tvg-id="3896" tvg-name="TRT COCUK" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="Kids", TRT COCUK
 https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="TRT COCUK GEO" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="IPTV_GEO", TRT COCUK GEO
