@@ -1,39 +1,39 @@
 #EXTM3U url-tvg="https://orxan-tv.onrender.com/epg.xml"
-#EXTINF:-1 tvg-logo="https://i.imgur.com/ufvVQJH.png",Space tv
+#EXTINF:-1 tvg-logo="https://i.imgur.com/ufvVQJH.png", Space tv
 https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/HzY4VMo.png",İctimai TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/HzY4VMo.png", İctimai TV
 https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
 https://lives.atv.az:54843/ATV_TV_STREAM/streams/atvcanli.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/snBMMeH.png",Az TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/snBMMeH.png", Az TV
 https://operativmm.az/tvs/az/stream9/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png",Xəzər TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", Xəzər TV
 http://flusso9nic.izone.az:80/xezertv/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/E97M2OL.png",ARB TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/E97M2OL.png", ARB TV
 http://flussonic.izone.az:80/arb/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
-https://orxan-tv.onrender.com/orxantv
+https://SENIN-RENDER-UNVANIN.onrender.com/orxantv
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1, AZ Live tv
 http://drmtv.xyz:25461/qf682/2862622/396
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
-#EXTINF:-1 tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png",Vilayət tv
+#EXTINF:-1 tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png", Vilayət tv
 https://nl.livekadeh.com/hls2/vilayet.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/tTlokZ2.png",EL TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/tTlokZ2.png", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png",ARB 24
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
 http://flussonic.izone.az:80/arb24/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/O0B89jX.png",Real TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/O0B89jX.png", Real TV
 http://flussonic.izone.az:80/realtv/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/2CSW4V4.png",APA TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/2CSW4V4.png", APA TV
 http://stream.apa.tv/apastream/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/7lpISyN.jpg",FTV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/7lpISyN.jpg", FTV
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg", Hadi tv
 https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
@@ -41,13 +41,13 @@ https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/lSBMeBU.png",MTV AZƏRBAYCAN
+#EXTINF:-1 tvg-logo="https://i.imgur.com/lSBMeBU.png", MTV AZƏRBAYCAN
 http://flussonic.izone.az:80/muztvaz/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Kanal 65 Music
 https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/KKomvF9.png",Max TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/KKomvF9.png", Max TV
 https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Mahnı TV
 https://mahnitvonline.xyz/mahnitv/index.m3u8
@@ -637,7 +637,7 @@ http://drmtv.xyz:25461/qf682/2862622/1819
 https://tvoetv.space/tvoetv_humor/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://iptvx.one/picons/pervy.png", Первый канал
 https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://www.moscow-telecom.ru/img/logo_channels/tvc_hd.svg",ТВ Центр
+#EXTINF:-1 group-title="Rus" tvg-logo="https://www.moscow-telecom.ru/img/logo_channels/tvc_hd.svg", ТВ Центр
 http://186.33.57.100:8000/play/a19k/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/4fhBbam.png", 3ABN Russia (720p)
 https://hls.tv.3angels.ru/stream.m3u8
@@ -1183,7 +1183,7 @@ https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
 https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png", Pluto TV Comedy Movies
 https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/41Ej2io.png",Hustler
+#EXTINF:-1 tvg-logo="https://i.imgur.com/41Ej2io.png", Hustler
 http://5.57.74.130:8000/play/a0df/index.m3u8
 #EXTINF:-1, Wowman
 https://live.redtraffic.net/woman.m3u8
@@ -1621,7 +1621,7 @@ http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-uno/index.m3u8
 http://88.212.15.50/live/test_sport1_25p/playlist.m3u8
 #EXTINF:-1, TR | SHOW TÜRK
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8
-#EXTINF:-1 tvg-logo="https://www.sabantv.net/images/genel/logo_20260607_151024_1962.png",TR | Şaban TV
+#EXTINF:-1 tvg-logo="https://www.sabantv.net/images/genel/logo_20260607_151024_1962.png", TR | Şaban TV
 https://vod2.abn.co.kr/IPHONE/abn.m3u8
 #EXTINF:-1 tvg-logo="http://epg.one/img/3961.png", TR | A2
 http://58.147.140.106:8000/play/a0jj/index.m3u8
