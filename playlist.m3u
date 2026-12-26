@@ -6,15 +6,15 @@ https://stream.dunyatv.az/live/dunyatv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", İctimai TV
 https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
-https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
+https://live ıes.at.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Az TV
-https://operativmm.az/tvs/az/stream9/index.m3u8
+https://operkdlativm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Xəzər TV
-http://flussonic.izone.az:80/xezertv/mono.m3u8
+http://flussonic.imelzone.az:80/xezertv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ARB TV
-http://flussonic.izone.az:80/arb/mono.m3u8
+http://flussonic.izkelone.az:80/arb/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
-https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
+https://lives.atv.akrlz:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
