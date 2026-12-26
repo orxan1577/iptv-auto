@@ -6,8 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 PLAYLIST_FILE = "playlist.m3u"
 DEAD_FILE = "dead_channels.txt"
-TIMEOUT = 6
-MAX_WORKERS = 15
+TIMEOUT = 10
+MAX_WORKERS = 8
 
 HEADERS = {
     "User-Agent": "Televizo/1.9.9.1 (Linux; Android 15)",
@@ -24,7 +24,7 @@ BACKUP_SOURCES = [
 def normalize_name(name):
     name = name.lower()
     name = re.sub(r"\(.*?\)|\[.*?\]", "", name)
-    name = re.sub(r"\b(hd|fhd|uhd|4k|sd|tv|channel|live|azerbaijan|az|tr|ru)\b", "", name)
+    name = re.sub(r"\b(hd|fhd|uhd|4k|sd|tv|channel|live|azerbaijan|tr|ru)\b", "", name)
     name = re.sub(r"[^a-z0-9əğıöşüçа-яё]", "", name)
     return name.strip()
 
@@ -49,17 +49,18 @@ def parse_m3u(path):
             cur_ext = None
     return header, items
 
-def check_url(url):
-    try:
-        with requests.get(url, headers=HEADERS, timeout=TIMEOUT, stream=True) as resp:
-            if resp.status_code < 400:
-                chunk = next(resp.iter_content(chunk_size=512), b"")
-                if chunk:
-                    text = chunk.decode("utf-8", errors="ignore")
-                    ctype = resp.headers.get("content-type", "").lower()
-                    return ("#EXTM3U" in text) or ctype.startswith(("video/", "application/vnd.apple", "application/x-mpegurl", "audio/")) or len(chunk) > 0
-    except Exception:
-        pass
+def check_url(url, retries=2):
+    for attempt in range(retries):
+        try:
+            with requests.get(url, headers=HEADERS, timeout=TIMEOUT, stream=True) as resp:
+                if resp.status_code < 400:
+                    chunk = next(resp.iter_content(chunk_size=512), b"")
+                    if chunk:
+                        text = chunk.decode("utf-8", errors="ignore")
+                        ctype = resp.headers.get("content-type", "").lower()
+                        return ("#EXTM3U" in text) or ctype.startswith(("video/", "application/vnd.apple", "application/x-mpegurl", "audio/")) or len(chunk) > 0
+        except Exception:
+            pass
     return False
 
 def load_backup_pool():
