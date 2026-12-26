@@ -21,7 +21,60 @@ BACKUP_SOURCES = [
     "https://iptv-org.github.io/iptv/index.m3u",
 ]
 
+
+FORCE_ALIASES = {
+    # Azərbaycan kanalları
+    "space tv": "space",
+    "dunya tv": "dunya",
+    "ictimai tv": "ictimai",
+    "atv azerbaycan": "atv",
+    "az tv": "az",
+    "xezer tv": "xezer",
+    "arb tv": "arb",
+    "arb 24": "arb 24",
+    "kanal s": "kanal s",
+    "baku tv": "baku",
+    "real tv": "real",
+    "apa tv": "apa",
+    "ayaz tv": "ayaz",
+    "medeniyyet tv": "medeniyyet",
+    "idman tv hd tr": "idman",
+    "cbc sport hd": "cbc sport",
+    "mtv azerbaycan": "mtv",
+    # Türk kanalları (şəkillərdən)
+    "cnbc-e": "cnbc-e",
+    "power turk": "powerturk",
+    "nr 1": "number 1",
+    "a haber": "a haber",
+    "kral pop": "kral pop",
+    "dream turk hd tr": "dream turk",
+    "atv tr (geo)": "atv",
+    "trt 2": "trt 2",
+    "ekol tv": "ekol",
+    "akit tv": "akit",
+    "meltem tv": "meltem",
+    "ulke tv": "ulke",
+    "tgrt haber": "tgrt haber",
+    "tgrt belgesel": "tgrt belgesel",
+    "tabii tv": "tabii",
+    "star (geo)": "star",
+    "kanal d(geo)": "kanal d",
+    "trt 1(geo)": "trt 1",
+    "show (geo)": "show",
+    "beyaz (geo)": "beyaz",
+    "tv 8 geo": "tv8",
+    "tv 8(geo)": "tv8",
+    "kanal 7 (geo)": "kanal 7",
+    "360 tr (geo)": "360",
+    "teve 2(geo)": "teve2",
+    "a2 (geo)": "a2",
+    "show max(geo)": "show max",
+}
+
 def normalize_name(name):
+    low = name.lower().strip()
+    if low in FORCE_ALIASES:
+        return FORCE_ALIASES[low]
     name = name.lower()
     name = re.sub(r"\(.*?\)|\[.*?\]", "", name)
     name = re.sub(r"\b(hd|fhd|uhd|4k|sd|tv|channel|live|azerbaijan|tr|ru)\b", "", name)
