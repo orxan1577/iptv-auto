@@ -1,3 +1,19 @@
+#EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
+https://live ıes.at.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Az TV
+https://operkdlativm.az/tvs/az/stream9/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Xəzər TV
+http://flussonic.imelzone.az:80/xezertv/mono.m3u8
+#EXTINF:-1 tvg-id="2011" tvg-name="Киноужас HD" tvg-logo="https://epg.iptvx.one/picons/kinouzhas.png" group-title="Cinema", Киноужас HD
+http://drmtv.xyz:25461/qf682/2862622/1413
+#EXTINF:-1 tvg-id="1584" tvg-name="МУЖСКОЕ КИНО" tvg-logo="https://iptvx.one/picons/muzhskoe-kino.png" group-title="Cinema", МУЖСКОЕ КИНО
+http://drmtv.xyz:25461/qf682/2862622/245
+#EXTINF:-1 tvg-id="352" tvg-name="Еврокино" tvg-logo="https://iptvx.one/picons/eurokino.png" group-title="Cinema", Еврокино
+http://drmtv.xyz:25461/qf682/2862622/194
+#EXTINF:-1 tvg-id="9057" tvg-name="Viju TV1000 Новелла HD" tvg-logo="https://iptvx.one/picons/viju-tv1000-novella.png" group-title="Cinema", Viju TV1000 Новелла HD
+http://drmtv.xyz:25461/qf682/2862622/1063
+#EXTINF:-1 tvg-id="1372" tvg-name="Amedia Premium" tvg-logo="https://iptvx.one/picons/amedia-premium.png" group-title="Cinema", Amedia Premium
+http://drmtv.xyz:25461/qf682/2862622/195
 #EXTINF:-1 tvg-id="1588" tvg-name="Остросюжетное HD" tvg-logo="https://iptvx.one/picons/ostrosiuzhetnoe-hd.png" group-title="Cinema", Остросюжетное HD
 http://drmtv.xyz:25461/qf682/2862622/227
 #EXTINF:-1 tvg-id="127" tvg-name="Viju TV1000 HD" tvg-logo="https://iptvx.one/picons/tv1000.png" group-title="Cinema", Viju TV1000 HD
@@ -32,8 +48,6 @@ http://drmtv.xyz:25461/qf682/2862622/1764
 http://drmtv.xyz:25461/qf682/2862622/184
 #EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
 http://drmtv.xyz:25461/qf682/2862622/125
-#EXTINF:-1 tvg-id="" tvg-name="RU TV" tvg-logo="http://epg.one/img/2277.png" group-title="Music", RU TV
-http://drmtv.xyz:25461/qf682/2862622/150
 #EXTINF:-1 tvg-id="923" tvg-name="Детский мир" tvg-logo="https://iptvx.one/picons/detsky-mir.png" group-title="Kids", Детский мир
 http://drmtv.xyz:25461/qf682/2862622/163
 #EXTINF:-1 tvg-id="740" tvg-name="Карусель" tvg-logo="https://iptvx.one/picons/karusel.png" group-title="Kids", Карусель

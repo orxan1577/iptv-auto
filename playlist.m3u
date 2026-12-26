@@ -5,16 +5,6 @@ https://operativmm.az/tvs/space/stream8/index.m3u8
 https://stream.dunyatv.az/live/dunyatv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", İctimai TV
 https://live.itv.az/itv.m3u8
-#EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
-https://live ıes.at.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Az TV
-https://operkdlativm.az/tvs/az/stream9/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Xəzər TV
-http://flussonic.imelzone.az:80/xezertv/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan", ARB TV
-http://flussonic.izkelone.az:80/arb/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
-https://lives.atv.akrlz:5443/KANAL-S/streams/kanals.m3u8
 #EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
 https://orxan-tv.onrender.com/orxantv
 #EXTINF:-1 group-title="Azərbaycan", Kanal 17
@@ -407,20 +397,8 @@ http://drmtv.xyz:25461/qf682/2862622/128
 http://drmtv.xyz:25461/qf682/2862622/126
 #EXTINF:-1 tvg-id="799" tvg-name="Киносерия" tvg-logo="https://iptvx.one/picons/kinoseria.png" group-title="Cinema", Киносерия
 http://drmtv.xyz:25461/qf682/2862622/137
-#EXTINF:-1 tvg-id="2011" tvg-name="Киноужас HD" tvg-logo="https://epg.iptvx.one/picons/kinouzhas.png" group-title="Cinema", Киноужас HD
-http://drmtv.xyz:25461/qf682/2862622/1413
-#EXTINF:-1 tvg-id="1584" tvg-name="МУЖСКОЕ КИНО" tvg-logo="https://iptvx.one/picons/muzhskoe-kino.png" group-title="Cinema", МУЖСКОЕ КИНО
-http://drmtv.xyz:25461/qf682/2862622/245
-#EXTINF:-1 tvg-id="352" tvg-name="Еврокино" tvg-logo="https://iptvx.one/picons/eurokino.png" group-title="Cinema", Еврокино
-http://drmtv.xyz:25461/qf682/2862622/194
 #EXTINF:-1 tvg-id="2834" tvg-name="Кинопоказ" tvg-logo="https://iptvx.one/picons/kinopokaz.png" group-title="Cinema", Кинопоказ
 https://stream8.cinerama.uz/1057/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="9057" tvg-name="Viju TV1000 Новелла HD" tvg-logo="https://iptvx.one/picons/viju-tv1000-novella.png" group-title="Cinema", Viju TV1000 Новелла HD
-http://drmtv.xyz:25461/qf682/2862622/1063
-#EXTINF:-1 tvg-id="1371" tvg-name="AMEDIA 1 " tvg-logo="https://iptvx.one/picons/amedia1.png" group-title="Cinema", AMEDIA 1
-http://drmtv.xyz:25461/qf682/2862622/147
-#EXTINF:-1 tvg-id="1372" tvg-name="Amedia Premium" tvg-logo="https://iptvx.one/picons/amedia-premium.png" group-title="Cinema", Amedia Premium
-http://drmtv.xyz:25461/qf682/2862622/195
 #EXTINF:-1 tvg-id="2020" tvg-name="Дом Кино Премиум HD" tvg-logo="https://iptvx.one/picons/domkino-premium.png" group-title="Cinema", Дом Кино Премиум HD
 http://drmtv.xyz:25461/qf682/2862622/340
 #EXTINF:-1 tvg-id="Кино ТВ HD" tvg-name="Кино ТВ HD" tvg-logo="https://iptvx.one/picons/kino-tv.png" group-title="Cinema", Кино ТВ HD
@@ -1231,3 +1209,9 @@ http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8
 http://85.117.61.84/setanta3/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Setanta Qazaqstan HD" tvg-logo="https://iptvx.one/picons/setanta-kazaxstan.png" group-title="Sport", Setanta Qazaqstan HD
 https://vs137.vcdn.biz/6aa0d03eb8d337c5a12c8275477af53a_megogo/live/hls/b/700_2490_4000/u_sid/0/o/229009131/rsid/15fbd560-a86a-45ca-8058-baf9f5f61c8e/u_uid/0/u_vod/0/u_device/cms_webandroid/u_devicekey/_site_mobile/lip/45.80.208.174*asn/u_srvc/84416/u_did/web_MjE7M10AtBKsWN3CHzhzNBgiG7LkULPx/type.live/chunklist-sid8840242905769027046-b4000000.m3u8
+#EXTINF:-1 group-title="Azərbaycan", ARB TV
+https://ardbtv.ardb.com.kh:8443/tv-live/tv-online.m3u8
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
+https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
+#EXTINF:-1 tvg-id="1371" tvg-name="AMEDIA 1 " tvg-logo="https://iptvx.one/picons/amedia1.png" group-title="Cinema", AMEDIA 1
+https://video.hostingcaaguazu.com:19360/altmedia/altmedia.m3u8
