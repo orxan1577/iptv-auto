@@ -1,3 +1,41 @@
+#EXTINF:-1 tvg-id="4737" tvg-name="BCU Кинозал Premiere 2 HD" tvg-logo="https://iptvx.one/picons/bcu-kinozal-prem-2.png" group-title="Cinema", BCU Кинозал Premiere 2 HD
+http://drmtv.xyz:25461/qf682/2862622/223
+#EXTINF:-1 tvg-id="4738" tvg-name="BCU Кинозал Premiere 3 HD" tvg-logo="https://iptvx.one/picons/bcu-kinozal-prem-3.png" group-title="Cinema", BCU Кинозал Premiere 3 HD
+http://drmtv.xyz:25461/qf682/2862622/224
+#EXTINF:-1 tvg-id="" tvg-name="Мистер Бин" tvg-logo="https://i.postimg.cc/nznLbmFH/mr-Bean.png" group-title="Russia", Мистер Бин
+http://drmtv.xyz:25461/qf682/2862622/1733
+#EXTINF:-1 tvg-id="" tvg-name="ННТВ" tvg-logo="https://epg.iptvx.one/picons/nntv.png" group-title="Russia", ННТВ
+http://drmtv.xyz:25461/qf682/2862622/1764
+#EXTINF:-1 tvg-id="2602" tvg-name="DMAX" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="Documentary", DMAX
+http://drmtv.xyz:25461/qf682/2862622/184
+#EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
+http://drmtv.xyz:25461/qf682/2862622/125
+#EXTINF:-1 tvg-id="" tvg-name="RU TV" tvg-logo="http://epg.one/img/2277.png" group-title="Music", RU TV
+http://drmtv.xyz:25461/qf682/2862622/150
+#EXTINF:-1 tvg-id="923" tvg-name="Детский мир" tvg-logo="https://iptvx.one/picons/detsky-mir.png" group-title="Kids", Детский мир
+http://drmtv.xyz:25461/qf682/2862622/163
+#EXTINF:-1 tvg-id="740" tvg-name="Карусель" tvg-logo="https://iptvx.one/picons/karusel.png" group-title="Kids", Карусель
+http://drmtv.xyz:25461/qf682/2862622/166
+#EXTINF:-1 tvg-id="" tvg-name="Hadi Tv" tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg" group-title="Religious", Hadi Tv
+http://drmtv.xyz:25461/qf682/2862622/284
+#EXTINF:-1 tvg-id="" tvg-name="HuntStream" tvg-logo="https://i.postimg.cc/7YM0sTYS/U1UjcTr.png" group-title="Documentary", HuntStream
+http://drmtv.xyz:25461/qf682/2862622/327
+#EXTINF:-1 tvg-id="Мульт HD" tvg-name="Мульт" tvg-logo="https://iptvx.one/picons/mult.png" group-title="Kids", Мульт
+http://drmtv.xyz:25461/qf682/2862622/328
+#EXTINF:-1 tvg-id="2757" tvg-name="Мультиландия HD" tvg-logo="https://epg.iptvx.one/picons/multimania.png" group-title="Kids", Мультиландия HD
+http://drmtv.xyz:25461/qf682/2862622/622
+#EXTINF:-1 tvg-id="2283" tvg-name="Дикий" tvg-logo="https://iptvx.one/picons/dikiy.png" group-title="Documentary", Дикий
+http://drmtv.xyz:25461/qf682/2862622/1081
+#EXTINF:-1 tvg-id="934" tvg-name="Hollywood HD" tvg-logo="https://iptvx.one/picons/hollywood-hd.png" group-title="Cinema", Hollywood HD
+http://drmtv.xyz:25461/qf682/2862622/1082
+#EXTINF:-1 tvg-id="" tvg-name="Смайл ТВ" tvg-logo="https://iptvx.one/picons/smaylik-tv.png" group-title="Kids", Смайл ТВ
+http://drmtv.xyz:25461/qf682/2862622/1267
+#EXTINF:-1 tvg-id="" tvg-name="Рен ТВ HD GEO" tvg-logo="https://iptvx.one/picons/rentv.png" group-title="IPTV_GEO", Рен ТВ HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1874
+#EXTINF:-1 tvg-id="" tvg-name="S SPORT PLUS 1 HD " tvg-logo="https://iptvx.one/picons/s-sport-tr.png" group-title="Sport", S SPORT PLUS 1 HD
+http://drmtv.xyz:25461/qf682/2862622/1355
+#EXTINF:-1 tvg-id="6527" tvg-name="Tivibuspor 1 HD TR" tvg-logo="https://iptvx.one/picons/tivibu-spor-1.png" group-title="Sport", Tivibuspor 1 HD TR
+http://drmtv.xyz:25461/qf682/2862622/200
 #EXTINF:-1 group-title="Rus" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png", Russia-K +4 (1080p)
 https://stream.smotrim.ru/hls2/russia_k_dubl2/playlist_5.m3u8
 #EXTINF:-1 tvg-id="2266" tvg-name="euronews" tvg-logo="https://iptvx.one/picons/euronews-en.png" group-title="News", euronews
