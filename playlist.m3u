@@ -101,8 +101,6 @@ http://drmtv.xyz:25461/qf682/2862622/362
 http://drmtv.xyz:25461/qf682/2862622/1087
 #EXTINF:-1 tvg-id="2668" tvg-name="Beyaz TV" tvg-logo="https://webtetv.github.io/tvlogo/turkey/beyaz.webp" group-title="Turkiye", Beyaz TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
-#EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Turkiye", 360 HD
-http://drmtv.xyz:25461/qf682/2862622/92
 #EXTINF:-1 tvg-id="2601" tvg-name="NTV TR" tvg-logo="https://iptvx.one/picons/ntv-hd-tr.png" group-title="Turkiye", NTV TR
 http://drmtv.xyz:25461/qf682/2862622/93
 #EXTINF:-1 tvg-id="3979" tvg-name="Haberturk HD" tvg-logo="http://epg.one/img/3979.png" group-title="Turkiye", Haberturk HD
@@ -413,8 +411,6 @@ http://drmtv.xyz:25461/qf682/2862622/128
 http://drmtv.xyz:25461/qf682/2862622/126
 #EXTINF:-1 tvg-id="566" tvg-name="КИНОПРЕМЬЕРА HD" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="Cinema", КИНОПРЕМЬЕРА HD
 http://drmtv.xyz:25461/qf682/2862622/134
-#EXTINF:-1 tvg-id="542" tvg-name="Кинохит" tvg-logo="https://iptvx.one/picons/kinoxit.png" group-title="Cinema", Кинохит
-http://drmtv.xyz:25461/qf682/2862622/135
 #EXTINF:-1 tvg-id="462" tvg-name="Киносвидание" tvg-logo="https://iptvx.one/picons/kinosvidanie.png" group-title="Cinema", Киносвидание
 http://drmtv.xyz:25461/qf682/2862622/136
 #EXTINF:-1 tvg-id="799" tvg-name="Киносерия" tvg-logo="https://iptvx.one/picons/kinoseria.png" group-title="Cinema", Киносерия
@@ -641,8 +637,6 @@ http://drmtv.xyz:25461/qf682/2862622/275
 http://drmtv.xyz:25461/qf682/2862622/638
 #EXTINF:-1 tvg-id="2602" tvg-name="DMAX" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="Documentary", DMAX
 http://drmtv.xyz:25461/qf682/2862622/184
-#EXTINF:-1 tvg-id="425" tvg-name="TLC" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC
-http://drmtv.xyz:25461/qf682/2862622/183
 #EXTINF:-1 tvg-id="1394" tvg-name="HISTORY" tvg-logo="http://epg.one/img/4889.png" group-title="Documentary", HISTORY
 http://drmtv.xyz:25461/qf682/2862622/168
 #EXTINF:-1 tvg-id="723" tvg-name="Наука HD" tvg-logo="https://iptvx.one/picons/nauka-20.png" group-title="Documentary", Наука HD
@@ -683,8 +677,6 @@ http://drmtv.xyz:25461/qf682/2862622/279
 http://drmtv.xyz:25461/qf682/2862622/282
 #EXTINF:-1 tvg-id="" tvg-name="Hadi Tv" tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg" group-title="Religious", Hadi Tv
 http://drmtv.xyz:25461/qf682/2862622/284
-#EXTINF:-1 tvg-id="" tvg-name="Ocko Expres" tvg-logo="https://imgur.com/HqvLJnq.png" group-title="Music", Ocko Expres
-http://drmtv.xyz:25461/qf682/2862622/321
 #EXTINF:-1 tvg-id="" tvg-name="Шансон ТВ" tvg-logo="https://iptvx.one/picons/shanson-tv.png" group-title="Music", Шансон ТВ
 http://drmtv.xyz:25461/qf682/2862622/322
 #EXTINF:-1 tvg-id="" tvg-name="HuntStream" tvg-logo="https://i.postimg.cc/7YM0sTYS/U1UjcTr.png" group-title="Documentary", HuntStream
@@ -825,12 +817,6 @@ http://iptv.prosto.tv:7000/ch343/video.m3u8
 http://iptv.prosto.tv:7000/ch318/video.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Relaxon" tvg-logo="https://img.prosto.tv/storage/channel/logo/ch00307.jpg" group-title="Relax", Relaxon
 http://drmtv.xyz:25461/qf682/2862622/1446
-#EXTINF:-1 tvg-id="" tvg-name="France 24" tvg-logo="https://iptvx.one/picons/france24.png" group-title="News", France 24
-http://drmtv.xyz:25461/qf682/2862622/1464
-#EXTINF:-1 tvg-id="5657" tvg-name="Das Erste (Germany)" tvg-logo="https://iptvx.one/picons/das-erste.png" group-title="News", Das Erste (Germany)
-http://drmtv.xyz:25461/qf682/2862622/1471
-#EXTINF:-1 tvg-id="" tvg-name="MUSICBOX GOLD" tvg-logo="https://iptvx.one/picons/musicbox-gold.png" group-title="Music", MUSICBOX GOLD
-http://drmtv.xyz:25461/qf682/2862622/1623
 #EXTINF:-1 tvg-id="7669" tvg-name="Солнце" tvg-logo="https://epg.iptvx.one/picons/solnce.png" group-title="Kids", Солнце
 http://drmtv.xyz:25461/qf682/2862622/1672
 #EXTINF:-1 tvg-id="153" tvg-name="АВТО ПЛЮС" tvg-logo="https://epg.iptvx.one/picons/avto-plus.png" group-title="Documentary", АВТО ПЛЮС
@@ -879,24 +865,6 @@ http://drmtv.xyz:25461/qf682/2862622/1883
 http://drmtv.xyz:25461/qf682/2862622/1884
 #EXTINF:-1 tvg-id="" tvg-name="Viju+ Megahit HD GEO" tvg-logo="https://iptvx.one/picons/vip-megahit.png" group-title="IPTV_GEO", Viju+ Megahit HD GEO
 http://drmtv.xyz:25461/qf682/2862622/1885
-#EXTINF:-1 tvg-id="" tvg-name="Viju+ Premiere HD GEO" tvg-logo="https://iptvx.one/picons/vip-premiere.png" group-title="IPTV_GEO", Viju+ Premiere HD GEO
-http://drmtv.xyz:25461/qf682/2862622/1886
-#EXTINF:-1 tvg-id="" tvg-name="Viju+ Comedy HD GEO" tvg-logo="https://iptvx.one/picons/vip-comedy.png" group-title="IPTV_GEO", Viju+ Comedy HD GEO
-http://drmtv.xyz:25461/qf682/2862622/1887
-#EXTINF:-1 tvg-id="" tvg-name="ИНДИЙСКОЕ КИНО GEO" tvg-logo="https://iptvx.one/picons/indijskoe-kino.png" group-title="IPTV_GEO", ИНДИЙСКОЕ КИНО GEO
-http://drmtv.xyz:25461/qf682/2862622/1888
-#EXTINF:-1 tvg-id="" tvg-name="Киносвидание GEO" tvg-logo="https://iptvx.one/picons/kinosvidanie.png" group-title="IPTV_GEO", Киносвидание GEO
-http://drmtv.xyz:25461/qf682/2862622/1889
-#EXTINF:-1 tvg-id="" tvg-name="Кинохит GEO" tvg-logo="https://iptvx.one/picons/kinoxit.png" group-title="IPTV_GEO", Кинохит GEO
-http://drmtv.xyz:25461/qf682/2862622/1890
-#EXTINF:-1 tvg-id="" tvg-name="Киномикс GEO" tvg-logo="https://iptvx.one/picons/kinomiks.png" group-title="IPTV_GEO", Киномикс GEO
-http://drmtv.xyz:25461/qf682/2862622/1891
-#EXTINF:-1 tvg-id="" tvg-name="Киносемья GEO" tvg-logo="https://iptvx.one/picons/kinosemia.png" group-title="IPTV_GEO", Киносемья GEO
-http://drmtv.xyz:25461/qf682/2862622/1894
-#EXTINF:-1 tvg-id="" tvg-name="Родное Кино GEO" tvg-logo="https://iptvx.one/picons/rodnoe-kino.png" group-title="IPTV_GEO", Родное Кино GEO
-http://drmtv.xyz:25461/qf682/2862622/1895
-#EXTINF:-1 tvg-id="" tvg-name="КИНОПРЕМЬЕРА HD GEO" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="IPTV_GEO", КИНОПРЕМЬЕРА HD GEO
-http://drmtv.xyz:25461/qf682/2862622/1896
 #EXTINF:-1 tvg-id="" tvg-name="Еврокино GEO" tvg-logo="https://iptvx.one/picons/eurokino.png" group-title="IPTV_GEO", Еврокино GEO
 http://drmtv.xyz:25461/qf682/2862622/1897
 #EXTINF:-1 tvg-id="" tvg-name="AMEDIA 1 GEO" tvg-logo="https://iptvx.one/picons/amedia1.png" group-title="IPTV_GEO", AMEDIA 1 GEO
@@ -931,18 +899,12 @@ http://drmtv.xyz:25461/qf682/2862622/1938
 http://drmtv.xyz:25461/qf682/2862622/1957
 #EXTINF:-1 tvg-id="" tvg-name="DISNEY JR" tvg-logo="https://epg.iptvx.one/picons/disney-jr.png" group-title="Kids", DISNEY JR
 http://drmtv.xyz:25461/qf682/2862622/2247
-#EXTINF:-1 tvg-id="" tvg-name="BBC WORLD NEWS UK" tvg-logo="https://epg.iptvx.one/picons/bbc.png" group-title="England", BBC WORLD NEWS UK
-http://drmtv.xyz:25461/qf682/2862622/2248
 #EXTINF:-1 tvg-id="" tvg-name="BBC ONE" tvg-logo="https://epg.iptvx.one/picons/bbc-1-uk.png" group-title="England", BBC ONE
 http://drmtv.xyz:25461/qf682/2862622/2249
 #EXTINF:-1 tvg-id="" tvg-name="BBC TWO" tvg-logo="https://epg.iptvx.one/picons/bbc-2-uk.png" group-title="England", BBC TWO
 http://drmtv.xyz:25461/qf682/2862622/2250
-#EXTINF:-1 tvg-id="" tvg-name="BBC THREE" tvg-logo="https://epg.iptvx.one/picons/bbc-3-uk.png" group-title="England", BBC THREE
-http://drmtv.xyz:25461/qf682/2862622/2251
 #EXTINF:-1 tvg-id="" tvg-name="BBC CB" tvg-logo="https://epg.iptvx.one/picons/bbc-cbeeb-pl.png" group-title="England", BBC CB
 http://drmtv.xyz:25461/qf682/2862622/2252
-#EXTINF:-1 tvg-id="" tvg-name="ITV 1" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-1-hd-uk.png" group-title="England", ITV 1
-http://drmtv.xyz:25461/qf682/2862622/2253
 #EXTINF:-1 tvg-id="" tvg-name="ITV 3 " tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-3-hd-uk.png" group-title="England", ITV 3
 http://drmtv.xyz:25461/qf682/2862622/2255
 #EXTINF:-1 tvg-id="" tvg-name="ITV 4" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-4-hd-uk.png" group-title="England", ITV 4
@@ -955,14 +917,8 @@ http://drmtv.xyz:25461/qf682/2862622/2258
 http://drmtv.xyz:25461/qf682/2862622/2259
 #EXTINF:-1 tvg-id="" tvg-name="SKY ARTS" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-arts-uk.png" group-title="England", SKY ARTS
 http://drmtv.xyz:25461/qf682/2862622/2260
-#EXTINF:-1 tvg-id="" tvg-name="SKY CINEMA ACTION" tvg-logo="https://epg.iptvx.one/picons/sky-cinema-action.png" group-title="England", SKY CINEMA ACTION
-http://drmtv.xyz:25461/qf682/2862622/2261
 #EXTINF:-1 tvg-id="" tvg-name="SKY CINEMA ACTION & ADVENTURE" tvg-logo="https://epg.iptvx.one/picons/sky-cinema-action.png" group-title="England", SKY CINEMA ACTION & ADVENTURE
 http://drmtv.xyz:25461/qf682/2862622/2262
-#EXTINF:-1 tvg-id="" tvg-name="SKY NEWS" tvg-logo="https://epg.iptvx.one/picons/sky-news-uk.png" group-title="England", SKY NEWS
-http://drmtv.xyz:25461/qf682/2862622/2263
-#EXTINF:-1 tvg-id="" tvg-name="SKY SHOWCASE" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/sky-showcase-hd-uk.png" group-title="England", SKY SHOWCASE
-http://drmtv.xyz:25461/qf682/2862622/2264
 #EXTINF:-1 tvg-id="" tvg-name="RTL HD" tvg-logo="https://epg.iptvx.one/picons/rtl.png" group-title="Germany", RTL HD
 http://drmtv.xyz:25461/qf682/2862622/2269
 #EXTINF:-1 tvg-id="" tvg-name="RTL 2 HD" tvg-logo="https://epg.iptvx.one/picons/rtl2.png" group-title="Germany", RTL 2 HD
@@ -1097,8 +1053,6 @@ http://drmtv.xyz:25461/qf682/2862622/267
 http://drmtv.xyz:25461/qf682/2862622/115
 #EXTINF:-1 tvg-id="3874" tvg-name="bN Sports 2 TR" tvg-logo="https://i.ibb.co/mT6j8xW/be-IN-SPORTS-2.png" group-title="Sport", bN Sports 2 TR
 http://drmtv.xyz:25461/qf682/2862622/213
-#EXTINF:-1 tvg-id="3874" tvg-name="bN Sports 2 HD TR" tvg-logo="https://i.ibb.co/mT6j8xW/be-IN-SPORTS-2.png" group-title="Sport", bN Sports 2 HD TR
-http://drmtv.xyz:25461/qf682/2862622/387
 #EXTINF:-1 tvg-id="" tvg-name="bN Sports 3 Maç Zamanı" tvg-logo="https://i.ibb.co/0scgqD0/be-IN-SPORTS-3.png" group-title="Sport", bN Sports 3 Maç Zamanı
 http://drmtv.xyz:25461/qf682/2862622/851
 #EXTINF:-1 tvg-id="3876" tvg-name="bN Sports 3 HD TR" tvg-logo="https://i.ibb.co/0scgqD0/be-IN-SPORTS-3.png" group-title="Sport", bN Sports 3 HD TR
@@ -1113,12 +1067,8 @@ http://drmtv.xyz:25461/qf682/2862622/934
 http://drmtv.xyz:25461/qf682/2862622/1257
 #EXTINF:-1 tvg-id="" tvg-name="tabii Spor ʜᴅ" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor ʜᴅ
 http://drmtv.xyz:25461/qf682/2862622/1255
-#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 1 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 1 HD
-http://drmtv.xyz:25461/qf682/2862622/937
 #EXTINF:-1 tvg-id="" tvg-name="tabii Spor 4 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 4 HD
 http://drmtv.xyz:25461/qf682/2862622/940
-#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 6 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 6 HD
-http://drmtv.xyz:25461/qf682/2862622/942
 #EXTINF:-1 tvg-id="ch001" tvg-name="S SPORT 2 SD" tvg-logo="https://iptvx.one/picons/s-sport-2-tr.png" group-title="Sport", S SPORT 2 SD
 http://drmtv.xyz:25461/qf682/2862622/254
 #EXTINF:-1 tvg-id="TR: S Sport 2 HD" tvg-name="S SPORT 2 HD" tvg-logo="https://iptvx.one/picons/s-sport-2-tr.png" group-title="Sport", S SPORT 2 HD
@@ -1159,8 +1109,6 @@ http://drmtv.xyz:25461/qf682/2862622/2266
 http://drmtv.xyz:25461/qf682/2862622/2284
 #EXTINF:-1 tvg-id="" tvg-name="SKY SPORT 2 DE" tvg-logo="https://epg.iptvx.one/picons/sky-sport-2-de.png" group-title="Germany", SKY SPORT 2 DE
 http://drmtv.xyz:25461/qf682/2862622/2285
-#EXTINF:-1 tvg-id="" tvg-name="SKY SPORT 3 DE" tvg-logo="https://epg.iptvx.one/picons/sky-sport-3-de.png" group-title="Germany", SKY SPORT 3 DE
-http://drmtv.xyz:25461/qf682/2862622/2286
 #EXTINF:-1 tvg-id="" tvg-name="SPORT 1 + DE" tvg-logo="https://epg.iptvx.one/picons/sport1-plus-de.png" group-title="Germany", SPORT 1 + DE
 http://drmtv.xyz:25461/qf682/2862622/2291
 #EXTINF:-1 tvg-id="" tvg-name="CANAL+ FOOT" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/france/canal-plus-foot-fr.png" group-title="France", CANAL+ FOOT

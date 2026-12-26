@@ -1,12 +1,52 @@
-#EXTINF:-1 tvg-id="" tvg-name="MINIKA COCUK GEO" tvg-logo="https://iptvx.one/picons/minikacocuk-tr.png" group-title="IPTV_GEO", MINIKA COCUK GEO
-http://drmtv.xyz:25461/qf682/2862622/1861
-#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/WbwIp9y.jpeg", Radio Tele Full Gospel (360p)
-https://f-tx-edge-87.christianworldmedia.com/EJCFG/mp4:EJCFG/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Перец International" tvg-logo="https://iptvx.one/picons/perec.png" group-title="Russia", Перец International
-http://drmtv.xyz:25461/qf682/2862622/877
-#EXTINF:-1 tvg-id="" tvg-name="SAT 1 GOLD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/germany/hd/sat-1-gold-hd-de.png" group-title="Germany", SAT 1 GOLD
-http://drmtv.xyz:25461/qf682/2862622/2277
-#EXTINF:-1 tvg-id="" tvg-name="Eurosport 1 HD" tvg-logo="https://iptvx.one/picons/eurosport1.png" group-title="Sport", Eurosport 1 HD
-http://drmtv.xyz:25461/qf682/2862622/2243
-#EXTINF:-1 tvg-id="TJKTV.tr@SD" tvg-logo="https://i.imgur.com/3zHdkYG.png" group-title="Yeni Kanallar",TJK TV (1080p)
-https://tjktv-live.tjk.org/tjktv.m3u8
+#EXTINF:-1 tvg-id="ch001" tvg-name="360 HD" tvg-logo="https://i.postimg.cc/RVYnBvtv/tv360.jpg" group-title="Turkiye", 360 HD
+http://drmtv.xyz:25461/qf682/2862622/92
+#EXTINF:-1 tvg-id="542" tvg-name="Кинохит" tvg-logo="https://iptvx.one/picons/kinoxit.png" group-title="Cinema", Кинохит
+http://drmtv.xyz:25461/qf682/2862622/135
+#EXTINF:-1 tvg-id="425" tvg-name="TLC" tvg-logo="https://iptvx.one/picons/tlc.png" group-title="Documentary", TLC
+http://drmtv.xyz:25461/qf682/2862622/183
+#EXTINF:-1 tvg-id="" tvg-name="Ocko Expres" tvg-logo="https://imgur.com/HqvLJnq.png" group-title="Music", Ocko Expres
+http://drmtv.xyz:25461/qf682/2862622/321
+#EXTINF:-1 tvg-id="" tvg-name="France 24" tvg-logo="https://iptvx.one/picons/france24.png" group-title="News", France 24
+http://drmtv.xyz:25461/qf682/2862622/1464
+#EXTINF:-1 tvg-id="5657" tvg-name="Das Erste (Germany)" tvg-logo="https://iptvx.one/picons/das-erste.png" group-title="News", Das Erste (Germany)
+http://drmtv.xyz:25461/qf682/2862622/1471
+#EXTINF:-1 tvg-id="" tvg-name="MUSICBOX GOLD" tvg-logo="https://iptvx.one/picons/musicbox-gold.png" group-title="Music", MUSICBOX GOLD
+http://drmtv.xyz:25461/qf682/2862622/1623
+#EXTINF:-1 tvg-id="" tvg-name="Viju+ Premiere HD GEO" tvg-logo="https://iptvx.one/picons/vip-premiere.png" group-title="IPTV_GEO", Viju+ Premiere HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1886
+#EXTINF:-1 tvg-id="" tvg-name="Viju+ Comedy HD GEO" tvg-logo="https://iptvx.one/picons/vip-comedy.png" group-title="IPTV_GEO", Viju+ Comedy HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1887
+#EXTINF:-1 tvg-id="" tvg-name="ИНДИЙСКОЕ КИНО GEO" tvg-logo="https://iptvx.one/picons/indijskoe-kino.png" group-title="IPTV_GEO", ИНДИЙСКОЕ КИНО GEO
+http://drmtv.xyz:25461/qf682/2862622/1888
+#EXTINF:-1 tvg-id="" tvg-name="Киносвидание GEO" tvg-logo="https://iptvx.one/picons/kinosvidanie.png" group-title="IPTV_GEO", Киносвидание GEO
+http://drmtv.xyz:25461/qf682/2862622/1889
+#EXTINF:-1 tvg-id="" tvg-name="Кинохит GEO" tvg-logo="https://iptvx.one/picons/kinoxit.png" group-title="IPTV_GEO", Кинохит GEO
+http://drmtv.xyz:25461/qf682/2862622/1890
+#EXTINF:-1 tvg-id="" tvg-name="Киномикс GEO" tvg-logo="https://iptvx.one/picons/kinomiks.png" group-title="IPTV_GEO", Киномикс GEO
+http://drmtv.xyz:25461/qf682/2862622/1891
+#EXTINF:-1 tvg-id="" tvg-name="Киносемья GEO" tvg-logo="https://iptvx.one/picons/kinosemia.png" group-title="IPTV_GEO", Киносемья GEO
+http://drmtv.xyz:25461/qf682/2862622/1894
+#EXTINF:-1 tvg-id="" tvg-name="Родное Кино GEO" tvg-logo="https://iptvx.one/picons/rodnoe-kino.png" group-title="IPTV_GEO", Родное Кино GEO
+http://drmtv.xyz:25461/qf682/2862622/1895
+#EXTINF:-1 tvg-id="" tvg-name="КИНОПРЕМЬЕРА HD GEO" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="IPTV_GEO", КИНОПРЕМЬЕРА HD GEO
+http://drmtv.xyz:25461/qf682/2862622/1896
+#EXTINF:-1 tvg-id="" tvg-name="BBC WORLD NEWS UK" tvg-logo="https://epg.iptvx.one/picons/bbc.png" group-title="England", BBC WORLD NEWS UK
+http://drmtv.xyz:25461/qf682/2862622/2248
+#EXTINF:-1 tvg-id="" tvg-name="BBC THREE" tvg-logo="https://epg.iptvx.one/picons/bbc-3-uk.png" group-title="England", BBC THREE
+http://drmtv.xyz:25461/qf682/2862622/2251
+#EXTINF:-1 tvg-id="" tvg-name="ITV 1" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/itv-1-hd-uk.png" group-title="England", ITV 1
+http://drmtv.xyz:25461/qf682/2862622/2253
+#EXTINF:-1 tvg-id="" tvg-name="SKY CINEMA ACTION" tvg-logo="https://epg.iptvx.one/picons/sky-cinema-action.png" group-title="England", SKY CINEMA ACTION
+http://drmtv.xyz:25461/qf682/2862622/2261
+#EXTINF:-1 tvg-id="" tvg-name="SKY NEWS" tvg-logo="https://epg.iptvx.one/picons/sky-news-uk.png" group-title="England", SKY NEWS
+http://drmtv.xyz:25461/qf682/2862622/2263
+#EXTINF:-1 tvg-id="" tvg-name="SKY SHOWCASE" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/hd/sky-showcase-hd-uk.png" group-title="England", SKY SHOWCASE
+http://drmtv.xyz:25461/qf682/2862622/2264
+#EXTINF:-1 tvg-id="3874" tvg-name="bN Sports 2 HD TR" tvg-logo="https://i.ibb.co/mT6j8xW/be-IN-SPORTS-2.png" group-title="Sport", bN Sports 2 HD TR
+http://drmtv.xyz:25461/qf682/2862622/387
+#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 1 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 1 HD
+http://drmtv.xyz:25461/qf682/2862622/937
+#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 6 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 6 HD
+http://drmtv.xyz:25461/qf682/2862622/942
+#EXTINF:-1 tvg-id="" tvg-name="SKY SPORT 3 DE" tvg-logo="https://epg.iptvx.one/picons/sky-sport-3-de.png" group-title="Germany", SKY SPORT 3 DE
+http://drmtv.xyz:25461/qf682/2862622/2286
