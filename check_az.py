@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 PLAYLIST_FILE = "playlist.m3u"
 DEAD_FILE = "dead_channels.txt"
-TIMEOUT = 10
+TIMEOUT = 5
 MAX_WORKERS = 8
 
 HEADERS = {
