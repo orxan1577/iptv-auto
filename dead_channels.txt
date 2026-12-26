@@ -212,8 +212,6 @@ http://drmtv.xyz:25461/qf682/2862622/122
 http://drmtv.xyz:25461/qf682/2862622/221
 #EXTINF:-1 tvg-id="5691" tvg-name="ТВЦ" tvg-logo="https://iptvx.one/picons/tvcentr.png" group-title="Russia", ТВЦ
 http://drmtv.xyz:25461/qf682/2862622/230
-#EXTINF:-1 tvg-id="" tvg-name="KIDS 3" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png" group-title="England", KIDS 3
-http://drmtv.xyz:25461/qf682/2862622/2259
 #EXTINF:-1 tvg-id="1581" tvg-name="МАТЧ! Футбол 1 HD" tvg-logo="https://iptvx.one/picons/match-futbol1.png" group-title="Sport", МАТЧ! Футбол 1 HD
 http://drmtv.xyz:25461/qf682/2862622/207
 #EXTINF:-1 tvg-id="1601" tvg-name="Матч! SD" tvg-logo="https://iptvx.one/picons/match-tv.png" group-title="Sport", Матч! SD

@@ -141,8 +141,6 @@ http://drmtv.xyz:25461/qf682/2862622/260
 http://drmtv.xyz:25461/qf682/2862622/2222
 #EXTINF:-1 tvg-id="" tvg-name="MOVIE SMART TURK HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/movie-smart-turk-hd-tr.png" group-title="Cinema", MOVIE SMART TURK HD
 http://drmtv.xyz:25461/qf682/2862622/2223
-#EXTINF:-1 tvg-id="3935" tvg-name="BEIN MOVIES PREMIER  HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", BEIN MOVIES PREMIER  HD
-http://drmtv.xyz:25461/qf682/2862622/104
 #EXTINF:-1 tvg-id="TR: Bein Movies Premiere 2 HD" tvg-name="beIN MOVIES PREMIERE 2 HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", beIN MOVIES PREMIERE 2 HD
 http://drmtv.xyz:25461/qf682/2862622/261
 #EXTINF:-1 tvg-id="" tvg-name="Retro Movies" tvg-logo="https://i.postimg.cc/zGXGwYDs/retro-Movi.png" group-title="Cinema", Retro Movies
@@ -1037,3 +1035,7 @@ https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
 https://live.artidijitalmedya.com/artidijital_lifetv/lifetv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="PowerTürk Slow TV" tvg-logo="https://i.postimg.cc/kgcH9SVN/bBO40XN.png" group-title="Music", PowerTürk Slow TV
 https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="3935" tvg-name="BEIN MOVIES PREMIER  HD" tvg-logo="https://granada.choval.xyz/tr/bein-dsmart/beinpremierehd.png" group-title="Cinema", BEIN MOVIES PREMIER  HD
+http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_movies_hd_1/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="KIDS 3" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/united-kingdom/sky-kids-uk.png" group-title="England", KIDS 3
+http://origin5.mediacdn.ru/live/kidstv/index.m3u8
