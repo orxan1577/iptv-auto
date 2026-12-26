@@ -69,5 +69,14 @@
         "last_seen": 1798222325
       }
     ]
+  },
+  "2MnMcWsBF1": {
+    "name": "Müslüm qonşu",
+    "duration": "6m",
+    "created_at": 1798297674,
+    "expires_at": 1813849674,
+    "blocked": false,
+    "max_devices": 1,
+    "devices": []
   }
 }
