@@ -23,8 +23,8 @@ http://85.132.78.122:8050/hls/stream/index.m3u8
 http://drmtv.xyz:25461/qf682/2862622/396
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
-#EXTINF:-1 tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png", Vilayət tv
-https://nl.livekadeh.com/hls2/vilayet.m3u8
+#EXTINF:-1 group-title="Azərbaycan", Hacıqabul tv
+http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/tTlokZ2.png", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
@@ -37,7 +37,9 @@ http://stream.apa.tv/apastream/index.m3u8
 https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fTrKMsZL/uG7lL9O.jpg", Hadi tv
 https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
-#EXTINF:-1 group-title="Əlavə Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
+#EXTINF:-1 tvg-logo="https://vilayet.tv/wp-content/uploads/elementor/thumbs/logo-q3w2md1u47q39x7d0004wqzz74xdv1glw356ex6ph0.png", Vilayət tv
+https://nl.livekadeh.com/hls2/vilayet.m3u8
+#EXTINF:-1 tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
@@ -269,7 +271,7 @@ http://drmtv.xyz:25461/qf682/2862622/1859
 http://drmtv.xyz:25461/qf682/2862622/1861
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/kb165Ot.png", Euro Star TV
 https://www.eurostartv.com.tr/api/proxy-video?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2131280911417139200%2Fvid%2Favc1%2F480x270%2Fd92T5MllfUaNPn9V.mp4%3Ftag%3D14
-#EXTINF:-1 group-title="Əlavə Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
+#EXTINF:-1 tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1Fyezng.png", 360TuneBox (1080p)
 https://dash3.antik.sk/live/test_360_tunebox_medium_atk/playlist.m3u8
@@ -407,7 +409,7 @@ https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8
 https://5ca9af4645e15.streamlock.net/rtv/videortv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/hNuWZWe.png", Zjarr TV (360p)
 https://zjarr.future.al/hls/playlist.m3u8
-#EXTINF:-1 group-title="Əlavə Azərbaycan" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
+#EXTINF:-1 tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/6Tw3rUp.png", Haberturk TV (720p) [Not 24/7]
 https://tv.ensonhaber.com/haberturk/haberturk.m3u8
