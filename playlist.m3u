@@ -60,7 +60,7 @@ https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
 #EXTINF:-1 group-title="Azərbaycan", Now Music AZ
 https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="2557" tvg-name="Medeniyyet TV" tvg-logo="https://p.rapidnas.org/img/logos/azer/medeniyyet.png" group-title="Azerbaijan", Medeniyyet TV
-http://drmtv.xyz:25461/qf682/2862622/63
+https://medeniyyet.tvstream.az/hls/stream10/index.m3u8
 #EXTINF:-1 tvg-id="2379" tvg-name="Idman TV HD TR" tvg-logo="https://p.rapidnas.org/img/logos/azer/idman.png" group-title="Sport", Idman TV HD TR
 http://drmtv.xyz:25461/qf682/2862622/76
 #EXTINF:-1 tvg-id="" tvg-name="CBC SPORT ʜᴅ" tvg-logo="https://p.rapidnas.org/img/logos/azer/cbc-sport.png" group-title="Sport", CBC SPORT ʜᴅ
