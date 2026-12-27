@@ -1,3 +1,15 @@
+#EXTINF:-1 tvg-id="" tvg-name="Sinema Yerli" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/turkey/sinema-yerli-tr.png" group-title="Cinema", Sinema Yerli
+http://drmtv.xyz:25461/qf682/2862622/2224
+#EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/WbwIp9y.jpeg", Radio Tele Full Gospel (360p)
+https://f-tx-edge-87.christianworldmedia.com/EJCFG/mp4:EJCFG/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Родное Кино GEO" tvg-logo="https://iptvx.one/picons/rodnoe-kino.png" group-title="IPTV_GEO", Родное Кино GEO
+http://drmtv.xyz:25461/qf682/2862622/1895
+#EXTINF:-1 tvg-id="" tvg-name="tabii Spor 2 HD" tvg-logo="https://granada.choval.xyz/tr/spor/tabiisporhd.png" group-title="Sport", tabii Spor 2 HD
+http://drmtv.xyz:25461/qf682/2862622/938
+#EXTINF:-1 tvg-id="FinansTurkTV.tr@SD" tvg-logo="https://i.ibb.co/wBwmB1T/iY0osc7.png" group-title="Yeni Kanallar", Finans Turk TV (720p)
+https://yayin30.haber100.com/live/finansturk/playlist.m3u8
+#EXTINF:-1 tvg-id="TJKTV.tr@SD" tvg-logo="https://i.imgur.com/3zHdkYG.png" group-title="Yeni Kanallar", TJK TV (1080p)
+https://tjktv-live.tjk.org/tjktv.m3u8
 #EXTINF:-1 group-title="Azərbaycan", ATV Azərbaycan
 https://lives.atv.az:54843/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png",Xəzər TV
@@ -24,8 +36,6 @@ http://drmtv.xyz:25461/qf682/2862622/1845
 http://drmtv.xyz:25461/qf682/2862622/1854
 #EXTINF:-1 tvg-id="" tvg-name="YABAN TV GEO" tvg-logo="http://epg.one/img/3846.png" group-title="IPTV_GEO", YABAN TV GEO
 http://drmtv.xyz:25461/qf682/2862622/1857
-#EXTINF:-1 tvg-id="" tvg-name="TRT COCUK GEO" tvg-logo="https://iptvx.one/picons/trt-cocuk-tr.png" group-title="IPTV_GEO", TRT COCUK GEO
-http://drmtv.xyz:25461/qf682/2862622/1860
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/QmgaPSi.png", EmanTv (1080p)
 https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 group-title="Türkiyə" tvg-logo="https://i.imgur.com/1nJl0Pv.png", INTV Australia (720p)
@@ -248,8 +258,6 @@ https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8
 http://186.33.57.100:8000/play/a19k/index.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/4fhBbam.png", 3ABN Russia (720p)
 https://hls.tv.3angels.ru/stream.m3u8
-#EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/1uLGa3w.png", Agro TV (Peru) (720p)
-https://live-evg8.tv360.bitel.com.pe/bitel/agroSRT/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/qKLEGU7.png", Angel TV Russian (720p)
 https://janya-digimix.akamaized.net/vglive-sk-955415/russia/ngrp:angelrussia_all/playlist.m3u8
 #EXTINF:-1 group-title="Rus" tvg-logo="https://i.imgur.com/nDWkCmL.png", CGTN Russian (1080p)
@@ -326,8 +334,6 @@ https://live.artidijitalmedya.com/artidijital_sat7turk/sat7turk/playlist.m3u8
 https://live.artidijitalmedya.com/artidijital_sunrtv/sunrtv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="RTL CRIME HD" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/germany/rtl-crime-de.png" group-title="Germany", RTL CRIME HD
 https://a-cdn.klowdtv.com/live3/law_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="ARD ALPHA" tvg-logo="https://github.com/tv-logo/tv-logos/raw/main/countries/germany/ard-alpha-de.png" group-title="Germany", ARD ALPHA
-https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ocko Expres" tvg-logo="https://imgur.com/HqvLJnq.png" group-title="Music", Ocko Expres
 https://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist.m3u8
 #EXTINF:-1 tvg-id="5657" tvg-name="Das Erste (Germany)" tvg-logo="https://iptvx.one/picons/das-erste.png" group-title="News", Das Erste (Germany)
@@ -394,8 +400,6 @@ http://drmtv.xyz:25461/qf682/2862622/224
 http://drmtv.xyz:25461/qf682/2862622/1733
 #EXTINF:-1 tvg-id="" tvg-name="ННТВ" tvg-logo="https://epg.iptvx.one/picons/nntv.png" group-title="Russia", ННТВ
 http://drmtv.xyz:25461/qf682/2862622/1764
-#EXTINF:-1 tvg-id="2602" tvg-name="DMAX" tvg-logo="https://iptvx.one/picons/dmax-tr.png" group-title="Documentary", DMAX
-http://drmtv.xyz:25461/qf682/2862622/184
 #EXTINF:-1 tvg-id="1395" tvg-name="Bollywood" tvg-logo="https://iptvx.one/picons/bollywood-hd.png" group-title="Cinema", Bollywood
 http://drmtv.xyz:25461/qf682/2862622/125
 #EXTINF:-1 tvg-id="923" tvg-name="Детский мир" tvg-logo="https://iptvx.one/picons/detsky-mir.png" group-title="Kids", Детский мир
@@ -498,8 +502,6 @@ http://drmtv.xyz:25461/qf682/2862622/1890
 http://drmtv.xyz:25461/qf682/2862622/1891
 #EXTINF:-1 tvg-id="" tvg-name="Киносемья GEO" tvg-logo="https://iptvx.one/picons/kinosemia.png" group-title="IPTV_GEO", Киносемья GEO
 http://drmtv.xyz:25461/qf682/2862622/1894
-#EXTINF:-1 tvg-id="" tvg-name="Родное Кино GEO" tvg-logo="https://iptvx.one/picons/rodnoe-kino.png" group-title="IPTV_GEO", Родное Кино GEO
-http://drmtv.xyz:25461/qf682/2862622/1895
 #EXTINF:-1 tvg-id="" tvg-name="КИНОПРЕМЬЕРА HD GEO" tvg-logo="https://iptvx.one/picons/kinopremiera.png" group-title="IPTV_GEO", КИНОПРЕМЬЕРА HD GEO
 http://drmtv.xyz:25461/qf682/2862622/1896
 #EXTINF:-1 tvg-id="" tvg-name="BBC THREE" tvg-logo="https://epg.iptvx.one/picons/bbc-3-uk.png" group-title="England", BBC THREE
