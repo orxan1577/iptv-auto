@@ -23,8 +23,6 @@ http://85.132.78.122:8050/hls/stream/index.m3u8
 http://drmtv.xyz:25461/qf682/2862622/396
 #EXTINF:-1 group-title="Azərbaycan", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Hacıqabul tv
-http://217.117.29.109/haciqabultv/stream.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/tTlokZ2.png", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/mtvIFyq.png", ARB 24
