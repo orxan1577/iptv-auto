@@ -111,7 +111,7 @@
     "created_at": 1798443517,
     "expires_at": 1829979517,
     "blocked": false,
-    "max_devices": 1,
+    "max_devices": 2,
     "devices": [
       {
         "ip": "185.93.91.71",
