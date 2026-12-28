@@ -3,12 +3,14 @@
     "haciqabul tv",
     "medeniyyet",
     "salam",
-    "ru"
+    "ru",
+    "fi"
   ],
   "urls": [
     "http://217.117.29.109/haciqabultv/stream.m3u8",
     "https://live.aztv.az/hls/madaniyyattv/index.m3u8",
     "https://str.yodacdn.net/medeniyyet/index.m3u8",
-    "https://str.yodacdn.net/medeniyyettele/index.m3u8"
+    "https://str.yodacdn.net/medeniyyettele/index.m3u8",
+    "https://yayin2.canlitv.fun/live/medeniyettv.stream/playlist.m3u8"
   ]
 }
