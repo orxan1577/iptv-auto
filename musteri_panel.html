@@ -25,17 +25,64 @@
     .btn-del { background: #dc2626; }
     .btn-copy { background: #475569; }
     .btn-reset { background: #7c3aed; }
+    .btn-icon {
+      width: auto; padding: 4px 8px; font-size: 12px; margin: 0 0 0 4px;
+      background: #334155; border: 1px solid #475569; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 4px; color: #f8fafc;
+    }
+    .btn-icon:hover { background: #475569; }
+    .btn-icon.ch-pick { background: #0c4a6e; border-color: #0284c7; }
+    .btn-icon.ch-sort { background: #14532d; border-color: #16a34a; }
     .client-item { border-top: 1px solid #334155; padding: 12px 0; }
     .client-item:first-child { border-top: none; }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .name-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .name { font-weight: 700; font-size: 15px; }
     .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
     .active { background: #14532d; color: #86efac; }
     .blocked { background: #7f1d1d; color: #fca5a5; }
     .expired { background: #78350f; color: #fde68a; }
     .dev-badge { background: #0c4a6e; color: #7dd3fc; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .ch-badge { background: #312e81; color: #c7d2fe; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .link-box { font-size: 12px; color: #93c5fd; word-break: break-all; margin: 6px 0; }
     .meta { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+
+    /* Modal (Pəncərə) */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      z-index: 1000; padding: 14px; align-items: center; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #1e293b; border: 1px solid #475569; border-radius: 14px;
+      width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 14px; border-bottom: 1px solid #334155;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .modal-title { font-weight: 700; font-size: 15px; color: #38bdf8; }
+    .modal-body { padding: 12px 14px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 12px 14px; border-top: 1px solid #334155;
+      display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+    }
+    .modal-foot button { width: auto; margin: 0; padding: 9px 16px; }
+    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    .toolbar input { flex: 1; min-width: 140px; margin: 0; }
+    .toolbar button { width: auto; margin: 0; padding: 8px 10px; font-size: 12px; }
+    .ch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-bottom: 1px solid #334155; font-size: 13px;
+    }
+    .ch-row:last-child { border-bottom: none; }
+    .ch-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .ch-left input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+    .ch-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-group { font-size: 11px; color: #94a3b8; }
+    .sort-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .sort-btns button { width: auto; margin: 0; padding: 4px 8px; font-size: 12px; background: #334155; }
+    .sort-btns button.btn-del { background: #dc2626; }
   </style>
 </head>
 <body>
@@ -44,7 +91,7 @@
 
     <div class="card">
       <label for="adminPass">Admin Parolu</label>
-      <input id="adminPass" type="password" placeholder="Parolu daxil edin" />
+      <input id="adminPass" type="password" placeholder="Parolu daxil edin" onkeydown="if(event.key==='Enter') loadClients()" />
       <button onclick="loadClients()">Siyahını Aç / Yenilə</button>
     </div>
 
@@ -85,8 +132,57 @@
     </div>
   </div>
 
+  <!-- 1. Bütün Kanallardan Seçim Pəncərəsi -->
+  <div id="pickerModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="pickerTitle">Kanalları Seç</div>
+        <button class="btn-sm btn-copy" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="toolbar">
+          <input id="pickerSearch" type="text" placeholder="Kanal və ya kateqoriya axtar..." oninput="renderPickerList()" />
+          <button class="btn-copy" onclick="selectFirstN(50)">İlk 50</button>
+          <button class="btn-copy" onclick="selectFirstN(100)">İlk 100</button>
+          <button class="btn-copy" onclick="selectFirstN(500)">İlk 500</button>
+          <button class="btn-ok" onclick="selectAllVisible()">Hamısını seç</button>
+          <button class="btn-del" onclick="clearAllPicked()">Təmizlə</button>
+        </div>
+        <div class="meta" id="pickerCount">Seçilib: 0 kanal</div>
+        <div id="pickerList">Yüklənir...</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-copy" onclick="closeModal('pickerModal')">Ləğv et</button>
+        <button class="btn-ok" onclick="saveClientChannels(currentPickerSelection)">Yadda saxla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Seçilmiş Kanallar və Sıralama Pəncərəsi -->
+  <div id="sortModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="sortTitle">Müştərinin Kanalları və Sıralama</div>
+        <button class="btn-sm btn-copy" onclick="closeModal('sortModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta" id="sortCount">Cəmi: 0 kanal</div>
+        <div id="sortList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-copy" onclick="closeModal('sortModal')">Bağla</button>
+        <button class="btn-ok" onclick="saveClientChannels(currentSortSelection)">Sıralamanı Yadda Saxla</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let configuredBaseUrl = "";
+    let allChannels = [];          // Serverdən gələn bütün kanallar: [{ id, name, group }]
+    let currentToken = "";
+    let currentClientName = "";
+    let currentPickerSelection = []; // Müvəqqəti seçilmiş kanal ID-ləri (sıra ilə)
+    let currentSortSelection = [];   // Sıralama pəncərəsindəki kanal ID-ləri
 
     function pass() {
       return document.getElementById("adminPass").value.trim();
@@ -108,7 +204,34 @@
     }
 
     function copyText(txt) {
-      navigator.clipboard.writeText(txt).then(() => alert("Link kopyalandı!"));
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(() => alert("Link kopyalandı!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Link kopyalandı!");
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function ensureAllChannelsLoaded() {
+      if (allChannels.length > 0) return true;
+      const res = await fetch("/api/channels", {
+        headers: { "X-Admin-Password": pass() }
+      });
+      if (!res.ok) {
+        alert("Bütün kanallar siyahısı alınmadı (/api/channels yoxlayın).");
+        return false;
+      }
+      const data = await res.json();
+      allChannels = data.channels || [];
+      return true;
     }
 
     async function loadClients() {
@@ -135,12 +258,22 @@
         const activeDev = c.active_devices || 0;
         const devLabel = maxDev === 0 ? `Limitsiz (${activeDev} aktiv)` : `${activeDev} / ${maxDev} Cihaz`;
 
+        // Müştərinin kanal sayı
+        const chCount = Array.isArray(c.channels) ? c.channels.length : (c.channel_count || 0);
+        const chBadgeText = chCount > 0 ? `${chCount} Kanal` : "Hamısı / Seçilməyib";
+
+        const safeTok = escapeJs(c.token);
+        const safeName = escapeJs(c.name);
+
         return `
           <div class="client-item">
             <div class="row-top">
-              <div>
+              <div class="name-wrap">
                 <span class="name">${escapeHtml(c.name)}</span>
+                <button class="btn-icon ch-pick" title="Kanal əlavə et / seç" onclick="openChannelPicker('${safeTok}', '${safeName}')">📺 Seç</button>
+                <button class="btn-icon ch-sort" title="Əlavə edilmiş kanallar və sıralama" onclick="openChannelSorter('${safeTok}', '${safeName}')">📋 ${chCount}</button>
                 <span class="dev-badge">${devLabel}</span>
+                <span class="ch-badge">${chBadgeText}</span>
               </div>
               <span class="badge ${c.status}">${statusLabel}</span>
             </div>
@@ -148,20 +281,186 @@
             <div class="meta">Qalan: ${formatRemaining(c.remaining_seconds)} | Bitir: ${escapeHtml(expDate)}</div>
             <div>
               <button class="btn-sm btn-copy" onclick="copyText('${escapeJs(link)}')">Kopyala</button>
-              <button class="btn-sm btn-reset" onclick="resetDevices('${c.token}')">Cihazları Sıfırla</button>
-              <button class="btn-sm ${c.blocked ? "btn-ok" : "btn-warn"}" onclick="toggleBlock('${c.token}')">
+              <button class="btn-sm btn-reset" onclick="resetDevices('${safeTok}')">Cihazları Sıfırla</button>
+              <button class="btn-sm ${c.blocked ? "btn-ok" : "btn-warn"}" onclick="toggleBlock('${safeTok}')">
                 ${c.blocked ? "Blokdan çıxar" : "Blokla"}
               </button>
-              <button class="btn-sm" onclick="extendClient('${c.token}', '1h')">+1s</button>
-              <button class="btn-sm" onclick="extendClient('${c.token}', '12h')">+12s</button>
-              <button class="btn-sm" onclick="extendClient('${c.token}', '6m')">+6a</button>
-              <button class="btn-sm btn-del" onclick="deleteClient('${c.token}')">Sil</button>
+              <button class="btn-sm" onclick="extendClient('${safeTok}', '1h')">+1s</button>
+              <button class="btn-sm" onclick="extendClient('${safeTok}', '12h')">+12s</button>
+              <button class="btn-sm" onclick="extendClient('${safeTok}', '6m')">+6a</button>
+              <button class="btn-sm btn-del" onclick="deleteClient('${safeTok}')">Sil</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    /* --- 1. KANAL SEÇİMİ (📺) --- */
+    async function openChannelPicker(token, name) {
+      currentToken = token;
+      currentClientName = name;
+      document.getElementById("pickerTitle").textContent = `📺 ${name} — Kanal Seç`;
+      document.getElementById("pickerSearch").value = "";
+      openModal("pickerModal");
+
+      const ok = await ensureAllChannelsLoaded();
+      if (!ok) return;
+
+      const res = await fetch(`/api/clients/${token}/channels`, {
+        headers: { "X-Admin-Password": pass() }
+      });
+      const data = res.ok ? await res.json() : { channels: [] };
+      currentPickerSelection = Array.isArray(data.channels) ? [...data.channels] : [];
+      renderPickerList();
+    }
+
+    function getFilteredChannels() {
+      const q = document.getElementById("pickerSearch").value.trim().toLowerCase();
+      if (!q) return allChannels;
+      return allChannels.filter(ch =>
+        (ch.name || "").toLowerCase().includes(q) ||
+        (ch.group || "").toLowerCase().includes(q)
+      );
+    }
+
+    function renderPickerList() {
+      const list = getFilteredChannels();
+      document.getElementById("pickerCount").textContent =
+        `Seçilib: ${currentPickerSelection.length} kanal | Göstərilir: ${list.length} / ${allChannels.length}`;
+
+      const selectedSet = new Set(currentPickerSelection);
+      const container = document.getElementById("pickerList");
+      if (!list.length) {
+        container.innerHTML = `<div class="meta">Axtarışa uyğun kanal tapılmadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(ch => {
+        const checked = selectedSet.has(ch.id) ? "checked" : "";
+        return `
+          <label class="ch-row" style="margin:0; cursor:pointer;">
+            <div class="ch-left">
+              <input type="checkbox" ${checked} onchange="togglePick('${escapeJs(ch.id)}', this.checked)" />
+              <div style="min-width:0;">
+                <div class="ch-name">${escapeHtml(ch.name)}</div>
+                ${ch.group ? `<div class="ch-group">${escapeHtml(ch.group)}</div>` : ""}
+              </div>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function togglePick(id, isChecked) {
+      if (isChecked) {
+        if (!currentPickerSelection.includes(id)) currentPickerSelection.push(id);
+      } else {
+        currentPickerSelection = currentPickerSelection.filter(x => x !== id);
+      }
+      document.getElementById("pickerCount").textContent =
+        `Seçilib: ${currentPickerSelection.length} kanal | Göstərilir: ${getFilteredChannels().length} / ${allChannels.length}`;
+    }
+
+    function selectFirstN(n) {
+      currentPickerSelection = allChannels.slice(0, n).map(c => c.id);
+      renderPickerList();
+    }
+
+    function selectAllVisible() {
+      const set = new Set(currentPickerSelection);
+      getFilteredChannels().forEach(c => set.add(c.id));
+      currentPickerSelection = Array.from(set);
+      renderPickerList();
+    }
+
+    function clearAllPicked() {
+      currentPickerSelection = [];
+      renderPickerList();
+    }
+
+    /* --- 2. SEÇİLMİŞ KANALLAR VƏ SIRALAMA (📋) --- */
+    async function openChannelSorter(token, name) {
+      currentToken = token;
+      currentClientName = name;
+      document.getElementById("sortTitle").textContent = `📋 ${name} — Kanallar və Sıralama`;
+      openModal("sortModal");
+
+      const ok = await ensureAllChannelsLoaded();
+      if (!ok) return;
+
+      const res = await fetch(`/api/clients/${token}/channels`, {
+        headers: { "X-Admin-Password": pass() }
+      });
+      const data = res.ok ? await res.json() : { channels: [] };
+      currentSortSelection = Array.isArray(data.channels) ? [...data.channels] : [];
+      renderSortList();
+    }
+
+    function renderSortList() {
+      document.getElementById("sortCount").textContent = `Bu müştəridə cəmi: ${currentSortSelection.length} kanal var`;
+      const map = new Map(allChannels.map(c => [c.id, c]));
+      const container = document.getElementById("sortList");
+
+      if (!currentSortSelection.length) {
+        container.innerHTML = `<div class="meta">Bu müştəriyə hələ özəl kanal seçilməyib. "📺 Seç" düyməsi ilə əlavə edə bilərsən.</div>`;
+        return;
+      }
+
+      container.innerHTML = currentSortSelection.map((id, idx) => {
+        const ch = map.get(id) || { id, name: id, group: "" };
+        return `
+          <div class="ch-row">
+            <div class="ch-left">
+              <span class="dev-badge">${idx + 1}</span>
+              <div style="min-width:0;">
+                <div class="ch-name">${escapeHtml(ch.name)}</div>
+                ${ch.group ? `<div class="ch-group">${escapeHtml(ch.group)}</div>` : ""}
+              </div>
+            </div>
+            <div class="sort-btns">
+              <button onclick="moveChannel(${idx}, -1)" title="Yuxarı">▲</button>
+              <button onclick="moveChannel(${idx}, 1)" title="Aşağı">▼</button>
+              <button class="btn-del" onclick="removeSortedChannel(${idx})" title="Sil">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function moveChannel(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentSortSelection.length) return;
+      const tmp = currentSortSelection[idx];
+      currentSortSelection[idx] = currentSortSelection[target];
+      currentSortSelection[target] = tmp;
+      renderSortList();
+    }
+
+    function removeSortedChannel(idx) {
+      currentSortSelection.splice(idx, 1);
+      renderSortList();
+    }
+
+    async function saveClientChannels(channelIds) {
+      const res = await fetch(`/api/clients/${currentToken}/channels`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": pass()
+        },
+        body: JSON.stringify({ channels: channelIds })
+      });
+      if (!res.ok) {
+        alert("Kanalları yadda saxlamaq alınmadı.");
+        return;
+      }
+      closeModal("pickerModal");
+      closeModal("sortModal");
+      alert(`${channelIds.length} kanal yadda saxlandı!`);
+      loadClients();
+    }
+
+    /* --- ƏSAS MÜŞTƏRİ FUNKSİYALARI --- */
     async function createClient() {
       const name = document.getElementById("clientName").value.trim();
       const duration = document.getElementById("durationSelect").value;
@@ -201,15 +500,16 @@
     }
 
     async function toggleBlock(token) {
-      await fetch(`/api/clients/${token}/toggle-block`, {
+      const res = await fetch(`/api/clients/${token}/toggle-block`, {
         method: "POST",
         headers: { "X-Admin-Password": pass() }
       });
+      if (!res.ok) { alert("Xəta baş verdi."); return; }
       loadClients();
     }
 
     async function extendClient(token, duration) {
-      await fetch(`/api/clients/${token}/extend`, {
+      const res = await fetch(`/api/clients/${token}/extend`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -217,15 +517,17 @@
         },
         body: JSON.stringify({ duration })
       });
+      if (!res.ok) { alert("Xəta baş verdi."); return; }
       loadClients();
     }
 
     async function deleteClient(token) {
       if (!confirm("Bu müştəri linkini silmək istəyirsən?")) return;
-      await fetch(`/api/clients/${token}`, {
+      const res = await fetch(`/api/clients/${token}`, {
         method: "DELETE",
         headers: { "X-Admin-Password": pass() }
       });
+      if (!res.ok) { alert("Xəta baş verdi."); return; }
       loadClients();
     }
 
