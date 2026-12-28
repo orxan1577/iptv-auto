@@ -80,7 +80,7 @@ http://drmtv.xyz:25461/qf682/2862622/84
 #EXTINF:-1 tvg-id="2605" tvg-name="D EURO" tvg-logo="http://epg.one/img/3945.png" group-title="Turkiye", D EURO
 http://drmtv.xyz:25461/qf682/2862622/1088
 #EXTINF:-1 tvg-id="2596" tvg-name="TV 8 HD" tvg-logo="https://webtetv.github.io/tvlogo/turkey/tv8.webp" group-title="Turkiye", TV 8 HD
-http://drmtv.xyz:25461/qf682/2862622/85
+http://flussonic.izone.az:80/tv8/index.m3u8
 #EXTINF:-1 tvg-id="2596" tvg-name="TV 8 " tvg-logo="http://epg.one/img/2596.png" group-title="Turkiye", TV 8
 http://flussonic.izone.az:80/tv8/index.m3u8
 #EXTINF:-1 tvg-id="8900" tvg-name="Show TV ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/show.webp" group-title="Turkiye", Show TV ʜᴅ
