@@ -104,5 +104,14 @@
         "last_seen": 1798389066
       }
     ]
+  },
+  "Hzdev1Cdfc": {
+    "name": "Səyyar əkbər",
+    "duration": "12m",
+    "created_at": 1798443517,
+    "expires_at": 1829979517,
+    "blocked": false,
+    "max_devices": 1,
+    "devices": []
   }
 }
