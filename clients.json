@@ -5,13 +5,7 @@
     "created_at": 1797421580,
     "expires_at": 1813230932,
     "blocked": false,
-    "devices": [
-      {
-        "ip": "212.47.129.164",
-        "ua": "Player (Linux; Android 15)",
-        "last_seen": 1798479389
-      }
-    ],
+    "devices": [],
     "channels": [
       "f1aac410147c",
       "cc40259a5bcd",
