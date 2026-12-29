@@ -4303,5 +4303,14 @@
       "bc6306e7ca36",
       "914100d23136"
     ]
+  },
+  "ZgJZiLiHp7": {
+    "name": "Telegram",
+    "duration": "12h",
+    "created_at": 1798567865,
+    "expires_at": 1798611065,
+    "blocked": false,
+    "max_devices": 0,
+    "devices": []
   }
 }
