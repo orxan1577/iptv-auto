@@ -5,7 +5,7 @@ http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 https://stream.dunyatv.az/live/dunyatv.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/HzY4VMo.png", İctimai TV
 https://live.itv.az/itv.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="tvg-logo=&quot;https://yoda.az/logos/atv.svg&quot;", ATV Azərbaycan
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://atv.az/assets/images/logo_white.png", ATV Azərbaycan
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/snBMMeH.png", Az TV
 https://operativmm.az/tvs/az/stream9/index.m3u86
