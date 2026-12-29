@@ -4309,7 +4309,7 @@
     "duration": "12h",
     "created_at": 1798567865,
     "expires_at": 1798611065,
-    "blocked": false,
+    "blocked": true,
     "max_devices": 0,
     "devices": []
   }
