@@ -43,10 +43,10 @@ https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/lSBMeBU.png", MTV AZƏRBAYCAN
 http://flussonic.izone.az:80/muztvaz/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://yt3.googleusercontent.com/T3QXTIeYlArDh_o3z-CSxPy-7h8IMB8YUd81iSxPLgYvyoEK_79d6ATGS-JawiMEIj8OO9jN=s900-c-k-c0x00ffffff-no-rj", Show Plus
-https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.scdn.co/image/ab67616d0000b2737a2bc0b82631fc7759287ebf", Kanal 65 Music
 https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://yt3.googleusercontent.com/T3QXTIeYlArDh_o3z-CSxPy-7h8IMB8YUd81iSxPLgYvyoEK_79d6ATGS-JawiMEIj8OO9jN=s900-c-k-c0x00ffffff-no-rj", Show Plus
+https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/KKomvF9.png", Max TV
 https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.ytimg.com/vi/0ttvR-GThQU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDuSGhzxuskoa_QL9dE6Ql_3gfBIQ", Mahnı TV
