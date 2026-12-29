@@ -4310,7 +4310,7 @@
     "created_at": 1798567865,
     "expires_at": 1798611065,
     "blocked": true,
-    "max_devices": 0,
+    "max_devices": 1,
     "devices": []
   }
 }
