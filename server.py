@@ -149,6 +149,7 @@ def parse_m3u_channels(raw_m3u: str) -> tuple[str, list[dict]]:
     """
     M3U mətnini (header, channels) olaraq ayırır.
     Hər kanal: { id, name, group, extinf, url, extra_lines }
+    id yalnız kanalın adına görə yaradılır ki, .m3u8 linki dəyişəndə müştəridən silinməsin.
     """
     lines = raw_m3u.splitlines()
     header = '#EXTM3U xtv-name="ORXAN USTA 0508932436"'
@@ -184,7 +185,8 @@ def parse_m3u_channels(raw_m3u: str) -> tuple[str, list[dict]]:
                 name = extinf.split(",", 1)[1].strip() if "," in extinf else url
                 m_grp = re.search(r'group-title="([^"]*)"', extinf)
                 group = m_grp.group(1).strip() if m_grp else ""
-                ch_id = hashlib.md5(f"{name}|{url}".encode("utf-8")).hexdigest()[:12]
+                norm_name = re.sub(r"\s+", " ", name.strip().lower())
+                ch_id = hashlib.md5(norm_name.encode("utf-8")).hexdigest()[:12]
                 channels.append({
                     "id": ch_id,
                     "name": name,
@@ -417,7 +419,6 @@ def update_client_channels(token: str, req: UpdateClientChannelsRequest, x_admin
     clients = load_clients()
     if token not in clients:
         raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
-    # Dublikatları təmizləyib sıranı qoruyuruq
     seen = set()
     cleaned = []
     for ch_id in req.channels:
@@ -547,7 +548,6 @@ def get_client_playlist(token: str, request: Request):
     if not raw_m3u.strip():
         return m3u_notice("Bloklanıb", "no_playlist")
 
-    # Müştəriyə özəl kanal siyahısı seçilibsə, yalnız onları və həmin sıra ilə qaytarır
     selected_channels = client.get("channels")
     if isinstance(selected_channels, list) and len(selected_channels) > 0:
         filtered_m3u = build_filtered_m3u(raw_m3u, selected_channels)
