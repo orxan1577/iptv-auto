@@ -1,8 +1,6 @@
-import base64
-import hashlib
+İmport base64
 import json
 import os
-import re
 import secrets
 import subprocess
 import time
@@ -19,7 +17,6 @@ BASE_DIR = Path(__file__).resolve().parent
 LOCAL_PLAYLIST_PATH = BASE_DIR / "playlist.m3u"
 LOCAL_CLIENTS_PATH = BASE_DIR / "clients.json"
 LOCAL_ORXANTV_PATH = BASE_DIR / "orxantv_source.json"
-LOCAL_PANEL_PATH = BASE_DIR / "musteri_panel.html"
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Orxan1577")
 BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
@@ -58,10 +55,6 @@ class ExtendClientRequest(BaseModel):
 
 class UpdateDevicesLimitRequest(BaseModel):
     max_devices: int
-
-
-class UpdateClientChannelsRequest(BaseModel):
-    channels: list[str]
 
 
 class SetOrxanTvRequest(BaseModel):
@@ -145,79 +138,6 @@ def load_playlist_text() -> str:
     return ""
 
 
-def parse_m3u_channels(raw_m3u: str) -> tuple[str, list[dict]]:
-    """
-    M3U mətnini (header, channels) olaraq ayırır.
-    Hər kanal: { id, name, group, extinf, url, extra_lines }
-    id yalnız kanalın adına görə yaradılır ki, .m3u8 linki dəyişəndə müştəridən silinməsin.
-    """
-    lines = raw_m3u.splitlines()
-    header = '#EXTM3U xtv-name="ORXAN USTA 0508932436"'
-    channels: list[dict] = []
-
-    i = 0
-    while i < len(lines):
-        line = lines[i].strip()
-        if line.startswith("#EXTM3U"):
-            header = line
-            i += 1
-            continue
-        if line.startswith("#EXTINF"):
-            extinf = line
-            extra_lines = []
-            i += 1
-            url = ""
-            while i < len(lines):
-                cur = lines[i].strip()
-                if not cur:
-                    i += 1
-                    continue
-                if cur.startswith("#EXTINF"):
-                    break
-                if cur.startswith("#"):
-                    extra_lines.append(cur)
-                    i += 1
-                    continue
-                url = cur
-                i += 1
-                break
-            if url:
-                name = extinf.split(",", 1)[1].strip() if "," in extinf else url
-                m_grp = re.search(r'group-title="([^"]*)"', extinf)
-                group = m_grp.group(1).strip() if m_grp else ""
-                norm_name = re.sub(r"\s+", " ", name.strip().lower())
-                ch_id = hashlib.md5(norm_name.encode("utf-8")).hexdigest()[:12]
-                channels.append({
-                    "id": ch_id,
-                    "name": name,
-                    "group": group,
-                    "extinf": extinf,
-                    "extra_lines": extra_lines,
-                    "url": url,
-                })
-            continue
-        i += 1
-
-    return header, channels
-
-
-def build_filtered_m3u(raw_m3u: str, selected_ids: list[str]) -> str:
-    """Seçilmiş kanal ID-lərinə və onların sırasına görə yeni M3U qurur."""
-    header, channels = parse_m3u_channels(raw_m3u)
-    ch_map = {c["id"]: c for c in channels}
-
-    out_lines = [header]
-    for ch_id in selected_ids:
-        ch = ch_map.get(ch_id)
-        if not ch:
-            continue
-        out_lines.append(ch["extinf"])
-        out_lines.extend(ch["extra_lines"])
-        out_lines.append(ch["url"])
-
-    return "\n".join(out_lines) + "\n"
-
-
 def load_orxantv_url() -> str:
     gh_text, _ = github_get_file("orxantv_source.json")
     if gh_text:
@@ -281,12 +201,221 @@ def m3u_notice(title: str, tag: str) -> PlainTextResponse:
     return PlainTextResponse(content=content, media_type="audio/x-mpegurl; charset=utf-8")
 
 
+PANEL_HTML = """<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORXAN USTA — Müştəri Paneli</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    .box { max-width: 720px; margin: 0 auto; background: #1e293b; padding: 16px; border-radius: 12px; }
+    h2 { margin-top: 0; color: #38bdf8; }
+    input, select, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; font-size: 15px; }
+    input, select { background: #0f172a; color: #fff; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    button.warn { background: #d97706; }
+    button.danger { background: #dc2626; }
+    button.ok { background: #16a34a; }
+    button.ext { background: #2563eb; }
+    button.reset { background: #7c3aed; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .ext-select { width: auto; min-width: 110px; margin-bottom: 0; padding: 9px; }
+    .card { background: #0f172a; padding: 12px; border-radius: 10px; margin-top: 12px; border: 1px solid #334155; }
+    .link-box { word-break: break-all; background: #1e293b; padding: 8px; border-radius: 6px; margin: 6px 0; font-size: 13px; color: #93c5fd; }
+    .dev-tag { display: inline-block; background: #0c4a6e; color: #7dd3fc; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ORXAN USTA — Müştəri İdarəetmə Paneli</h2>
+    <label>Admin Parolu</label>
+    <input id="pwd" type="password" value="Orxan1577" />
+    <button onclick="loadClients()">Siyahını Aç / Yenilə</button>
+
+    <hr style="border-color:#334155; margin:16px 0;" />
+
+    <h3>ORXAN TV — Canlı Yayım Linki</h3>
+    <input id="otv_url" type="text" placeholder="AzTV və ya istənilən canlı yayım linkini bura at" />
+    <button class="ok" onclick="saveOrxanTv()">Linki Yadda Saxla</button>
+    <div id="otv_info" style="margin-top:8px; font-size:13px; color:#93c5fd; word-break:break-all;"></div>
+
+    <hr style="border-color:#334155; margin:16px 0;" />
+
+    <h3>Yeni Müştəri Linki Yarat</h3>
+    <input id="cname" type="text" placeholder="Müştərinin adı (məs: Əli)" />
+    <select id="cdur">
+      <option value="1h">1 saat</option>
+      <option value="3h">3 saat</option>
+      <option value="12h">12 saat</option>
+      <option value="6m">6 ay</option>
+      <option value="12m">12 ay</option>
+    </select>
+    <select id="cdev">
+      <option value="1" selected>1 Cihaz</option>
+      <option value="2">2 Cihaz</option>
+      <option value="3">3 Cihaz</option>
+      <option value="0">Limitsiz Cihaz</option>
+    </select>
+    <button class="ok" onclick="createClient()">+ Link Yarat</button>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    function hdr() {
+      return {
+        "Content-Type": "application/json",
+        "x-admin-password": document.getElementById("pwd").value
+      };
+    }
+
+    async function loadOrxanTv() {
+      try {
+        const r = await fetch("/api/orxantv");
+        const data = await r.json();
+        const el = document.getElementById("otv_info");
+        if (data.source_url) {
+          document.getElementById("otv_url").value = data.source_url;
+          el.textContent = "Aktiv link: " + data.source_url;
+        } else {
+          el.textContent = "Hələ link əlavə edilməyib.";
+        }
+      } catch (e) {}
+    }
+
+    async function saveOrxanTv() {
+      const url = document.getElementById("otv_url").value.trim();
+      if (!url) { alert("Zəhmət olmasa linki yazın!"); return; }
+      const r = await fetch("/api/orxantv/set", {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ url })
+      });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      document.getElementById("otv_info").textContent = "Aktiv link: " + url;
+      alert("Hazırdır! İndi ORXAN TV kanalında bu yayım göstəriləcək.");
+    }
+
+    async function loadClients() {
+      loadOrxanTv();
+      const r = await fetch("/api/clients", { headers: hdr() });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      const base = data.base_url || window.location.origin;
+      const el = document.getElementById("list");
+      el.innerHTML = "";
+      (data.clients || []).forEach(c => {
+        const fullUrl = base + c.path;
+        const expDate = new Date(c.expires_at * 1000).toLocaleString("az-AZ");
+        const statusText = c.status === "blocked" ? "BLOKLANIB" : (c.status === "expired" ? "VAXTI BİB" : "AKTİV");
+        const maxDev = (c.max_devices !== undefined && c.max_devices !== null) ? Number(c.max_devices) : 1;
+        const activeDev = c.active_devices || 0;
+        const devText = maxDev === 0 ? `Limitsiz (${activeDev} aktiv)` : `${activeDev} / ${maxDev} Cihaz`;
+
+        el.innerHTML += `
+          <div class="card">
+            <div>
+              <b>${c.name}</b> — <span>${statusText}</span>
+              <span class="dev-tag">${devText}</span>
+            </div>
+            <div style="margin-top:4px;">Bitmə vaxtı: ${expDate}</div>
+            <div class="link-box">${fullUrl}</div>
+            <div class="row">
+              <select id="ext_${c.token}" class="ext-select">
+                <option value="1h">+1 saat</option>
+                <option value="3h">+3 saat</option>
+                <option value="12h">+12 saat</option>
+                <option value="6m">+6 ay</option>
+                <option value="12m">+12 ay</option>
+              </select>
+              <button class="ext" onclick="extendClient('${c.token}')">Müddəti Artır</button>
+              <select id="dev_${c.token}" class="ext-select" onchange="changeLimit('${c.token}')">
+                <option value="1" ${maxDev === 1 ? "selected" : ""}>1 Cihaz</option>
+                <option value="2" ${maxDev === 2 ? "selected" : ""}>2 Cihaz</option>
+                <option value="3" ${maxDev === 3 ? "selected" : ""}>3 Cihaz</option>
+                <option value="0" ${maxDev === 0 ? "selected" : ""}>Limitsiz</option>
+              </select>
+              <button class="reset" onclick="resetDevices('${c.token}')">Cihazları Sıfırla</button>
+              <button onclick="navigator.clipboard.writeText('${fullUrl}')">Kopyala</button>
+              <button class="warn" onclick="toggleBlock('${c.token}')">${c.blocked ? "Blokdan Çıxar" : "Blokla"}</button>
+              <button class="danger" onclick="delClient('${c.token}')">Sil</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    async function extendClient(token) {
+      const sel = document.getElementById(`ext_${token}`);
+      const duration = sel ? sel.value : "1h";
+      const r = await fetch(`/api/clients/${token}/extend`, {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ duration })
+      });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      loadClients();
+    }
+
+    async function changeLimit(token) {
+      const sel = document.getElementById(`dev_${token}`);
+      const max_devices = parseInt(sel.value, 10);
+      const r = await fetch(`/api/clients/${token}/device-limit`, {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ max_devices })
+      });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    async function resetDevices(token) {
+      if (!confirm("Bu müştərinin qoşulu cihazlarını sıfırlamaq istəyirsən?")) return;
+      const r = await fetch(`/api/clients/${token}/reset-devices`, { method: "POST", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    async function createClient() {
+      const name = document.getElementById("cname").value;
+      const duration = document.getElementById("cdur").value;
+      const max_devices = parseInt(document.getElementById("cdev").value, 10);
+      const r = await fetch("/api/clients", {
+        method: "POST",
+        headers: hdr(),
+        body: JSON.stringify({ name, duration, max_devices })
+      });
+      const data = await r.json();
+      if (!r.ok) { alert(data.detail || "Xəta"); return; }
+      document.getElementById("cname").value = "";
+      loadClients();
+    }
+
+    async function toggleBlock(token) {
+      const r = await fetch(`/api/clients/${token}/toggle-block`, { method: "POST", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    async function delClient(token) {
+      const r = await fetch(`/api/clients/${token}`, { method: "DELETE", headers: hdr() });
+      if (!r.ok) { alert("Xəta"); return; }
+      loadClients();
+    }
+
+    loadOrxanTv();
+  </script>
+</body>
+</html>
+"""
+
+
 @app.get("/", response_class=HTMLResponse)
 @app.get("/panel", response_class=HTMLResponse)
 def open_panel():
-    if LOCAL_PANEL_PATH.exists():
-        return LOCAL_PANEL_PATH.read_text(encoding="utf-8")
-    return "<h3>musteri_panel.html tapılmadı</h3>"
+    return PANEL_HTML
 
 
 @app.post("/api/orxantv/set")
@@ -314,21 +443,6 @@ def open_orxantv_redirect():
     return RedirectResponse(url=real_url, status_code=302)
 
 
-@app.get("/api/channels")
-def list_all_channels(x_admin_password: str | None = Header(default=None)):
-    require_admin(x_admin_password)
-    raw_m3u = load_playlist_text()
-    if not raw_m3u.strip():
-        return {"channels": []}
-    _, channels = parse_m3u_channels(raw_m3u)
-    return {
-        "channels": [
-            {"id": c["id"], "name": c["name"], "group": c["group"]}
-            for c in channels
-        ]
-    }
-
-
 @app.get("/api/clients")
 def list_clients(x_admin_password: str | None = Header(default=None)):
     require_admin(x_admin_password)
@@ -347,7 +461,6 @@ def list_clients(x_admin_password: str | None = Header(default=None)):
             status = "active"
         devices = c.get("devices") if isinstance(c.get("devices"), list) else []
         max_devices = int(c.get("max_devices", 1))
-        ch_list = c.get("channels") if isinstance(c.get("channels"), list) else []
         items.append({
             "token": token,
             "name": c.get("name", ""),
@@ -359,8 +472,6 @@ def list_clients(x_admin_password: str | None = Header(default=None)):
             "status": status,
             "max_devices": max_devices,
             "active_devices": len(devices),
-            "channels": ch_list,
-            "channel_count": len(ch_list),
             "path": f"/m3u/{token}.m3u",
         })
     items.sort(key=lambda x: x["created_at"], reverse=True)
@@ -388,7 +499,6 @@ def create_client(req: CreateClientRequest, x_admin_password: str | None = Heade
         "blocked": False,
         "max_devices": max_dev,
         "devices": [],
-        "channels": [],
     }
     save_clients(clients)
 
@@ -398,37 +508,8 @@ def create_client(req: CreateClientRequest, x_admin_password: str | None = Heade
         "expires_at": expires_at,
         "blocked": False,
         "max_devices": max_dev,
-        "channels": [],
         "path": f"/m3u/{token}.m3u",
     }
-
-
-@app.get("/api/clients/{token}/channels")
-def get_client_channels(token: str, x_admin_password: str | None = Header(default=None)):
-    require_admin(x_admin_password)
-    clients = load_clients()
-    if token not in clients:
-        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
-    ch_list = clients[token].get("channels")
-    return {"channels": ch_list if isinstance(ch_list, list) else []}
-
-
-@app.put("/api/clients/{token}/channels")
-def update_client_channels(token: str, req: UpdateClientChannelsRequest, x_admin_password: str | None = Header(default=None)):
-    require_admin(x_admin_password)
-    clients = load_clients()
-    if token not in clients:
-        raise HTTPException(status_code=404, detail="Müştəri tapılmadı")
-    seen = set()
-    cleaned = []
-    for ch_id in req.channels:
-        cid = str(ch_id).strip()
-        if cid and cid not in seen:
-            seen.add(cid)
-            cleaned.append(cid)
-    clients[token]["channels"] = cleaned
-    save_clients(clients)
-    return {"token": token, "channels": cleaned, "channel_count": len(cleaned)}
 
 
 @app.post("/api/clients/{token}/device-limit")
@@ -527,6 +608,7 @@ def get_client_playlist(token: str, request: Request):
                 client["devices"] = devices
                 save_clients(clients)
             else:
+                # İşıq sönüb-yananda IP dəyişibsə (eyni cihaz/pleyerdən 60 san sonra gəlirsə) icazə ver
                 reclaimed = False
                 for d in devices:
                     if d.get("ua") == ua and (now - int(d.get("last_seen", 0))) >= 60:
@@ -547,10 +629,5 @@ def get_client_playlist(token: str, request: Request):
     raw_m3u = load_playlist_text()
     if not raw_m3u.strip():
         return m3u_notice("Bloklanıb", "no_playlist")
-
-    selected_channels = client.get("channels")
-    if isinstance(selected_channels, list) and len(selected_channels) > 0:
-        filtered_m3u = build_filtered_m3u(raw_m3u, selected_channels)
-        return PlainTextResponse(content=filtered_m3u, media_type="audio/x-mpegurl; charset=utf-8")
 
     return PlainTextResponse(content=raw_m3u, media_type="audio/x-mpegurl; charset=utf-8")
