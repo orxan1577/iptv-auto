@@ -15,13 +15,13 @@ http://flussonic.izone.az:80/xezertv/mono.m3u8
 http://flussonic.izone.az:80/arb/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Kanal%20S.png", Kanal S
 https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
-#EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan", ORXAN TV
+#EXTINF:-1 tvg-id="orxantv" tvg-name="ORXAN TV" group-title="Azərbaycan" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKMfPTp2sQUY-ZWLg918kgrHVDPCxPrK3SeM6yCDDvrwTvPuEzC-dXPY5f&s=10", ORXAN TV
 https://orxan-tv-production.up.railway.app/orxantv.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Kanal 17
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://thumb.wikimedia.org/wikipedia/en/thumb/7/70/Kapaz_TV_Logo_2019.png/250px-Kapaz_TV_Logo_2019.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail", Kəpəz Tv
 http://85.132.78.122:8050/hls/stream/index.m3u8
-#EXTINF:-1, AZ Live tv
+#EXTINF:-1 tvg-logo="https://play-lh.googleusercontent.com/rP4bcFkURKg-gVBYbmRd-nmSaQ18ng1fnNkk8M-sC1zJTDzm-Eo3_XtLnxlDrR6OebZr6N3QEtLtnq4A0Sw6fjQ=s0-br30", Live tv
 http://drmtv.xyz:25461/qf682/2862622/396
-#EXTINF:-1 group-title="Azərbaycan", Şirvan TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSnb3fa4kK3ocxy35JUQSmYCsWZBtWArhG5fFWW2FYzHsFgJ_mMnpy6Abb&s=10", Şirvan TV
 https://a8.radyotelekom.com.tr/p/3326/hybrid/play.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/tTlokZ2.png", EL TV
 http://85.132.53.162:1935/live/eltv/playlist.m3u8
@@ -39,25 +39,25 @@ https://bucharest.zeuscdn724.com/lb0/H3/index.m3u8
 https://nl.livekadeh.com/hls2/vilayet.m3u8
 #EXTINF:-1 tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png", Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/720p/720p.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Azstar TV HD
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://yt3.googleusercontent.com/wIhDmArnSYVRHcEX2a5NZEpe-ZVzGdHyNA7KiLXr8YqvJ2CfSR1feZRT14_aQUMTtLMgNYM9iA=s900-c-k-c0x00ffffff-no-rj", Azstar TV HD
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/lSBMeBU.png", MTV AZƏRBAYCAN
 http://flussonic.izone.az:80/muztvaz/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Show Plus
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://yt3.googleusercontent.com/T3QXTIeYlArDh_o3z-CSxPy-7h8IMB8YUd81iSxPLgYvyoEK_79d6ATGS-JawiMEIj8OO9jN=s900-c-k-c0x00ffffff-no-rj", Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Kanal 65 Music
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.scdn.co/image/ab67616d0000b2737a2bc0b82631fc7759287ebf", Kanal 65 Music
 https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/KKomvF9.png", Max TV
 https://cdn4.yayin.com.tr/maxtv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Mahnı TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.ytimg.com/vi/0ttvR-GThQU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDuSGhzxuskoa_QL9dE6Ql_3gfBIQ", Mahnı TV
 https://mahnitvonline.xyz/mahnitv/index.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Son Ümid TV
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://play-lh.googleusercontent.com/GCDFdFJMhGpCdDjHqb5zOQy-zYdPZQJgODo94wLwwGvJR_qT8wmmv5SYx3bSkQFNFzU", Son Ümid TV
 https://cdn-sonumidtv.yayin.com.tr/sonumidtv/sonumidtv/playlist.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Music Azerbaijan
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://yt3.googleusercontent.com/1fv7cABm8XvMadFbGDnLpeoiW840sgKwXNz_yVMnQePP7Thm4r5dMMlTYpgTN1VV_hFpB7v1G8c=w544-c-h544-k-c0x00ffffff-no-l90-rj", Music Azerbaijan
 https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Sirius TV HD
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://image.winudf.com/v2/image/Y28uc2lyaXVzdHYubmVidWxhLm1vYmlsZV9pY29uXzE1MjI5NjIzNDdfMDEx/icon.png?w=184&fakeurl=1", Sirius TV HD
 https://streamsat.siriushdtv-onlineclap.workers.dev/siriustvhd.m3u8
-#EXTINF:-1 group-title="Azərbaycan", Now Music AZ
+#EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLitn6TztisMzpypwHDPxaZmFoygwSQbTknvIxerEwTIMXEN1xcNc2Us0R&s=10", Now Music AZ
 https://v2.catcast.tv/content/48694/seg-25410024-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="2557" tvg-name="Medeniyyet TV" tvg-logo="https://p.rapidnas.org/img/logos/azer/medeniyyet.png" group-title="Azerbaijan", Medeniyyet TV
 http://185.32.44.154/medeniyyet/index.m3u8
