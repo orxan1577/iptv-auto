@@ -1169,8 +1169,6 @@ https://jmp2.uk/plu-5f1ac9a2d3611d0007a844bb.m3u8
 https://jmp2.uk/plu-68d25c623175a2780d051d3a.m3u8
 #EXTINF:-1 group-title="Kino Kanalları" tvg-logo="https://images.pluto.tv/channels/62ea3d24b8e02600071fa296/colorLogoPNG.png", Pluto TV Comedy Movies
 https://jmp2.uk/plu-62ea3d24b8e02600071fa296.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/41Ej2io.png", Hustler
-http://5.57.74.130:8000/play/a0df/index.m3u8
 #EXTINF:-1, Wowman
 https://live.redtraffic.net/woman.m3u8
 #EXTINF:-1, Bigas
@@ -1359,8 +1357,14 @@ http://1.rtmp.org/tv217/yayin.stream/playlist.m3u8
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
 #EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/5/53/BeIN_Sports_3_2017_Rectangle.png/revision/latest/scale-to-width-down/1000?cb=20251213114000", TR-WEB | beIN Sports 3 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8
+#EXTINF:-1, Errd2
+https://fasterwebtv.com/milf.m3u8
+#EXTINF:-1, Redd
+https://fasterwebtv.com/livecams.m3u8
 #EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457", TR-WEB | beIN Sports 1 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
+#EXTINF:-1, Redd3
+https://fasterwebtv.com/bigtits.m3u8
 #EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/9/96/Logo_bein_sports_4.png/revision/latest/scale-to-width-down/1000?cb=20251213115820", TR-WEB | beIN Sports 4 Turk
 http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/p3ON1oX.png", TR-WEB | Benguturk TV [Not 24/7]
