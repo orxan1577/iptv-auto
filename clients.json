@@ -2598,9 +2598,9 @@
     "max_devices": 1,
     "devices": [
       {
-        "ip": "158.181.45.143",
+        "ip": "158.181.45.72",
         "ua": "Mozilla/5.0 (m3u-ip.tv 3.1.7) Android",
-        "last_seen": 1798570247
+        "last_seen": 1798649111
       }
     ],
     "channels": [
