@@ -1359,16 +1359,16 @@ https://fasterwebtv.com/livecams.m3u8
 https://cdn.adultiptv.net/bigass.m3u8
 #EXTINF:-1, Wowman
 https://live.redtraffic.net/woman.m3u8
-#EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457", TR-WEB | beIN Sports 1 Turk
-http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
-#EXTINF:-1, Redd3
-https://fasterwebtv.com/bigtits.m3u8
-#EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/9/96/Logo_bein_sports_4.png/revision/latest/scale-to-width-down/1000?cb=20251213115820", TR-WEB | beIN Sports 4 Turk
-http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
 #EXTINF:-1, Kitay
 http://live.redtraffic.xyz:80/pov.m3u8
+#EXTINF:-1, Redd3
+https://fasterwebtv.com/bigtits.m3u8
+#EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457", TR-WEB | beIN Sports 1 Turk
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/p3ON1oX.png", TR-WEB | Benguturk TV [Not 24/7]
 https://tv.ensonhaber.com/benguturk/benguturk.m3u8
+#EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/9/96/Logo_bein_sports_4.png/revision/latest/scale-to-width-down/1000?cb=20251213115820", TR-WEB | beIN Sports 4 Turk
+http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8
 #EXTINF:-1 tvg-logo="https://iptvx.one/picons/cartoon-network.png", TR-WEB | Cartoon Network
 http://176.65.153.40:6002/play/a013/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/TXDV1ty.png", TR-WEB | Bric ve Satranc TV [Not 24/7]
