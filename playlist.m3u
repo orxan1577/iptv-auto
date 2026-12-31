@@ -8,7 +8,7 @@ https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://atv.az/assets/images/logo_white.png", ATV Azərbaycan
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/snBMMeH.png", Az TV
-https://operativmm.az/tvs/az/stream/index.m3u8
+https://operativmm.az/tvs/az/stream9/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png", Xəzər TV
 http://flussonic.izone.az:80/xezertv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/E97M2OL.png", ARB TV
