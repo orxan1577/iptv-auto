@@ -4315,7 +4315,7 @@
     "created_at": 1798710936,
     "expires_at": 1814262936,
     "blocked": false,
-    "max_devices": 3,
+    "max_devices": 0,
     "devices": [
       {
         "ip": "212.47.148.187",
