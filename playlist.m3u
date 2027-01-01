@@ -2,7 +2,7 @@
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ufvVQJH.png", Space tv
 http://erlyvideo.izone.az:80/spacetv/mono.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://dunyatv.az/logo.png", Dünya TV
-http://185.118.50.218/dunyatv/video.m3u8
+https://185.118.50.218/dunyatv/video.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://i.imgur.com/HzY4VMo.png", İctimai TV
 https://live.itv.az/itv.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://atv.az/assets/images/logo_white.png", ATV Azərbaycan
