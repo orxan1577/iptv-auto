@@ -1,9 +1,6 @@
 #EXTM3U url-tvg="https://orxan-tv.onrender.com/epg.xml"
 #EXTM3U name="ORXAN USTA 0508932436"
 
-#EXTINF:-1 group-title="Türkiyə" tvg-name="NOW TV", NOW TV
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ufvVQJH.png", Space tv
 https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 group-title="Azərbaycan" tvg-logo="https://dunyatv.az/logo.png", Dünya TV
@@ -70,6 +67,9 @@ http://185.32.44.154/medeniyyet/index.m3u8
 http://drmtv.xyz:25461/qf682/2862622/76
 #EXTINF:-1 tvg-id="" tvg-name="CBC SPORT ʜᴅ" tvg-logo="https://p.rapidnas.org/img/logos/azer/cbc-sport.png" group-title="Sport", CBC SPORT ʜᴅ
 http://drmtv.xyz:25461/qf682/2862622/2240
+#EXTINF:-1 group-title="Türkiyə" tvg-name="NOW TV", NOW TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
 #EXTINF:-1 tvg-id="3077" tvg-name="NOW ʜᴅ" tvg-logo="https://webtetv.github.io/tvlogo/turkey/now.webp" group-title="Turkiye", NOW ʜᴅ
 http://stream.tvcdn.net/ulusal/now-tv.m3u8
 #EXTINF:-1 tvg-id="ch001" tvg-name="TRT 1 HD" tvg-logo="https://iptvx.one/picons/trt-1-hd.png" group-title="Turkiye", TRT 1 HD
