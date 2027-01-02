@@ -3,18 +3,20 @@ import json
 import os
 import secrets
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
 import requests
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
 LOCAL_PLAYLIST_PATH = BASE_DIR / "playlist.m3u"
 LOCAL_CLIENTS_PATH = BASE_DIR / "clients.json"
+LOCAL_DEVICES_PATH = BASE_DIR / "devices.json"
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Orxan1577")
 BASE_URL = os.environ.get("BASE_URL", "").rstrip("/")
@@ -121,6 +123,32 @@ def save_clients(data: dict) -> None:
     serialized = json.dumps(data, ensure_ascii=False, indent=2)
     LOCAL_CLIENTS_PATH.write_text(serialized, encoding="utf-8")
     github_put_file("clients.json", serialized, "Update clients.json from admin panel")
+
+
+def load_devices() -> dict:
+    gh_text, _ = github_get_file("devices.json")
+    if gh_text is not None:
+        try:
+            LOCAL_DEVICES_PATH.write_text(gh_text, encoding="utf-8")
+            parsed = json.loads(gh_text)
+            if isinstance(parsed, dict):
+                return parsed
+        except Exception:
+            pass
+
+    if LOCAL_DEVICES_PATH.exists():
+        try:
+            data = json.loads(LOCAL_DEVICES_PATH.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def save_devices(data: dict) -> None:
+    serialized = json.dumps(data, ensure_ascii=False, indent=2)
+    LOCAL_DEVICES_PATH.write_text(serialized, encoding="utf-8")
+    github_put_file("devices.json", serialized, "Update devices.json from QR panel")
 
 
 def load_playlist_text() -> str:
@@ -334,6 +362,151 @@ def open_panel():
     return PANEL_HTML
 
 
+# --- QR Kod İdarəetmə Səhifəsi və TV API ---
+
+@app.get("/device/{device_id}", response_class=HTMLResponse)
+def device_page(device_id: str):
+    devices = load_devices()
+    d = devices.get(device_id, {
+        "m3u_url": "",
+        "expires_at": (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d"),
+        "tiktok": True,
+        "youtube": True,
+    })
+    tt_checked = "checked" if d.get("tiktok", True) else ""
+    yt_checked = "checked" if d.get("youtube", True) else ""
+    m3u_val = d.get("m3u_url", "")
+    exp_val = d.get("expires_at", (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d"))
+
+    html = f"""<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OM TV — {device_id}</title>
+  <style>
+    body {{ background:#111; color:#fff; font-family:sans-serif; padding:20px; margin:0; }}
+    .card {{ background:#1c1c1c; max-width:440px; margin:auto; padding:22px; border-radius:14px; border:1px solid #333; }}
+    h2 {{ margin-top:0; color:#FFD54F; text-align:center; }}
+    label {{ display:block; margin-top:14px; margin-bottom:6px; font-size:14px; color:#ccc; }}
+    input[type=text], input[type=date] {{
+      width:100%; box-sizing:border-box; padding:12px; border-radius:8px;
+      border:1px solid #444; background:#262626; color:#fff; font-size:15px;
+    }}
+    .row {{ display:flex; align-items:center; justify-content:space-between; background:#262626;
+           padding:12px; border-radius:8px; margin-top:12px; }}
+    button {{
+      width:100%; margin-top:20px; padding:14px; border:none; border-radius:8px;
+      background:#E53935; color:#fff; font-size:17px; font-weight:bold; cursor:pointer;
+    }}
+    #msg {{ margin-top:14px; text-align:center; font-weight:bold; }}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📺 OM TV — {device_id}</h2>
+    <label>M3U Linki:</label>
+    <input type="text" id="m3u_url" value="{m3u_val}" placeholder="https://...m3u" required />
+
+    <label>Bitmə Tarixi (Vaxt):</label>
+    <input type="date" id="expires_at" value="{exp_val}" required />
+
+    <div class="row">
+      <span>♪ TikTok aktiv olsun</span>
+      <input type="checkbox" id="tiktok" {tt_checked} style="transform:scale(1.4);" />
+    </div>
+
+    <div class="row">
+      <span>▶ YouTube Shorts aktiv olsun</span>
+      <input type="checkbox" id="youtube" {yt_checked} style="transform:scale(1.4);" />
+    </div>
+
+    <button onclick="saveDevice()">Yadda saxla və TV-yə göndər</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    async function saveDevice() {{
+      const msg = document.getElementById("msg");
+      msg.style.color = "#FFD54F";
+      msg.textContent = "Yadda saxlanılır...";
+      const payload = {{
+        m3u_url: document.getElementById("m3u_url").value.trim(),
+        expires_at: document.getElementById("expires_at").value.trim(),
+        tiktok: document.getElementById("tiktok").checked,
+        youtube: document.getElementById("youtube").checked
+      }};
+      try {{
+        const r = await fetch("/api/device/{device_id}", {{
+          method: "POST",
+          headers: {{ "Content-Type": "application/json" }},
+          body: JSON.stringify(payload)
+        }});
+        if (r.ok) {{
+          msg.style.color = "#4caf50";
+          msg.textContent = "✅ Yadda saxlanıldı! Televizor avtomatik yenilənəcək.";
+        }} else {{
+          msg.style.color = "#f44336";
+          msg.textContent = "❌ Xəta baş verdi.";
+        }}
+      }} catch (e) {{
+        msg.style.color = "#f44336";
+        msg.textContent = "❌ İnternet / server xətası.";
+      }}
+    }}
+  </script>
+</body>
+</html>"""
+    return html
+
+
+@app.post("/api/device/{device_id}")
+async def save_device_api(device_id: str, request: Request):
+    body = await request.json()
+    m3u_url = str(body.get("m3u_url", "")).strip()
+    expires_at = str(body.get("expires_at", "")).strip()
+    tiktok = bool(body.get("tiktok", True))
+    youtube = bool(body.get("youtube", True))
+
+    devices = load_devices()
+    devices[device_id] = {
+        "m3u_url": m3u_url,
+        "expires_at": expires_at,
+        "tiktok": tiktok,
+        "youtube": youtube,
+        "updated_at": datetime.now().isoformat(),
+    }
+    save_devices(devices)
+    return JSONResponse({"ok": True, "device_id": device_id})
+
+
+@app.get("/api/device/{device_id}")
+def get_device_api(device_id: str):
+    devices = load_devices()
+    d = devices.get(device_id)
+    if not d:
+        return JSONResponse({"m3u_url": "", "expired": False, "tiktok": True, "youtube": True})
+
+    expired = False
+    exp_str = d.get("expires_at", "")
+    if exp_str:
+        try:
+            exp_date = datetime.strptime(exp_str, "%Y-%m-%d").date()
+            expired = datetime.now().date() > exp_date
+        except Exception:
+            pass
+
+    return JSONResponse({
+        "m3u_url": d.get("m3u_url", ""),
+        "expires_at": exp_str,
+        "expired": expired,
+        "tiktok": bool(d.get("tiktok", True)),
+        "youtube": bool(d.get("youtube", True)),
+    })
+
+
+# --- Mövcud Müştəri İdarəetmə API-ləri ---
+
 @app.get("/api/clients")
 def list_clients(x_admin_password: str | None = Header(default=None)):
     require_admin(x_admin_password)
@@ -499,7 +672,6 @@ def get_client_playlist(token: str, request: Request):
                 client["devices"] = devices
                 save_clients(clients)
             else:
-                # İşıq sönüb-yananda IP dəyişibsə (eyni cihaz/pleyerdən 60 san sonra gəlirsə) icazə ver
                 reclaimed = False
                 for d in devices:
                     if d.get("ua") == ua and (now - int(d.get("last_seen", 0))) >= 60:
