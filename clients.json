@@ -2465,6 +2465,13 @@
       "58b3fc1d1e83",
       "6540744c6227",
       "dc0e33c6eadc"
+    ],
+    "devices": [
+      {
+        "ip": "154.61.82.218",
+        "ua": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.270 Safari/537.36 WebAppManager",
+        "last_seen": 1798863263
+      }
     ]
   },
   "m7bi4EsWxh": {
